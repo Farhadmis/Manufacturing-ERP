@@ -2498,6 +2498,60 @@
             background: linear-gradient(180deg, #a855f7, #6d28d9)
         }
 
+        .wa-w {
+            position: relative
+        }
+
+        .sc-ac .wa {
+            background: linear-gradient(180deg, #25d366, #0e8f45)
+        }
+
+        .wa-m {
+            display: none;
+            position: absolute;
+            bottom: calc(100% + 8px);
+            left: 0;
+            z-index: 50;
+            min-width: 240px;
+            padding: 10px;
+            border-radius: 14px;
+            background: #fff;
+            border: 1px solid var(--line);
+            box-shadow: 0 14px 34px rgba(16, 44, 92, .3)
+        }
+
+        .wa-m.on {
+            display: block
+        }
+
+        .wa-m b {
+            display: block;
+            font-size: 12px;
+            color: var(--mute);
+            margin: 0 4px 8px
+        }
+
+        .wa-m div {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px
+        }
+
+        .sc-ac .wa-m button {
+            padding: 9px 12px;
+            font-size: 13px;
+            color: var(--navy);
+            background: #eef4fd;
+            border: 1px solid #cfe0ff;
+            border-radius: 10px;
+            box-shadow: none
+        }
+
+        .sc-ac .wa-m button:hover {
+            background: #25d366;
+            color: #fff
+        }
+
         /* ===== Preview popup ===== */
         .sc-h {
             position: relative
@@ -2580,7 +2634,7 @@
             background: #fff;
             box-shadow: 0 2px 10px rgba(16, 44, 92, .12);
             overflow: hidden;
-            height: calc(100vh - 345px);
+            height: calc(100vh - 215px);
             min-height: 320px
         }
 
@@ -2828,6 +2882,536 @@
         select.ei {
             min-width: 112px
         }
+
+        .mdot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+            vertical-align: -1px
+        }
+
+        .mdot.g {
+            background: #22c55e;
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, .25)
+        }
+
+        .mdot.r {
+            background: #ef4444;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, .25)
+        }
+
+        .mst {
+            font-size: 11.5px;
+            font-weight: 800;
+            margin-left: 8px
+        }
+
+        .mst.g {
+            color: #15803d
+        }
+
+        .mst.r {
+            color: #b91c1c
+        }
+
+        .gzl tr.gp.rg td {
+            background: #e6f7ea
+        }
+
+        .gzl tr.gp.rr td {
+            background: #fde8e8
+        }
+
+        .gzl tr.jg td {
+            background: #f0fdf4
+        }
+
+        .gzl tr.jg td.gm {
+            box-shadow: inset 4px 0 #22c55e
+        }
+
+        .gzl tr.jy td {
+            background: #fffbe0
+        }
+
+        .gzl tr.jy td.gm {
+            box-shadow: inset 4px 0 #facc15
+        }
+
+        .gzl tr.jd td {
+            background: #f4f6fa;
+            color: #8190ab
+        }
+
+        .gzl tr.jd td.gm {
+            box-shadow: inset 4px 0 #b8c3d9
+        }
+
+        .gbar.chg {
+            background: linear-gradient(180deg, #fde047, #ca8a04);
+            color: #3b2a00
+        }
+
+        .gbar.dn {
+            background: linear-gradient(180deg, #cbd5e1, #94a3b8)
+        }
+
+        .gbar.mt {
+            background: linear-gradient(180deg, #f87171, #b91c1c);
+            height: 18px
+        }
+
+        .gbar.co {
+            background: linear-gradient(180deg, #fb923c, #c2410c);
+            padding: 0;
+            text-align: center;
+            color: #fff;
+            z-index: 2
+        }
+
+        /* ===== Capacity(MC & Mold) Details — redesigned look (visual only; no behaviour change) ===== */
+        main:has(.cph-top) {
+            background: radial-gradient(1100px 360px at 88% -80px, rgba(120, 180, 255, .30), transparent 70%), linear-gradient(180deg, #e8f1fd 0%, #f3f7fe 50%, #edf3fc 100%)
+        }
+
+        .cph {
+            gap: 14px;
+            margin: 0 0 12px
+        }
+
+        .cph-top {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 18px 0 2px
+        }
+
+        .cph-top .ci {
+            width: 58px;
+            height: 58px;
+            flex: none;
+            fill: none;
+            stroke: #1c5fd1;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            filter: drop-shadow(0 4px 6px rgba(28, 95, 209, .25))
+        }
+
+        .cph-top .sep {
+            width: 2px;
+            align-self: stretch;
+            min-height: 48px;
+            background: #0f2a5a;
+            border-radius: 2px;
+            opacity: .8
+        }
+
+        .cph-top h1 {
+            margin: 0;
+            font-size: clamp(22px, 2.3vw, 32px);
+            font-weight: 800;
+            color: #0b2a6b;
+            line-height: 1.15;
+            letter-spacing: -.2px
+        }
+
+        .cph-top p {
+            margin: 4px 0 0;
+            font-size: clamp(13px, 1.2vw, 16px);
+            font-weight: 600;
+            color: #1b3f86
+        }
+
+        .cpt {
+            background: linear-gradient(180deg, #fff, #e8f0fb);
+            border: 1px solid #cfe0f7;
+            border-radius: 999px;
+            padding: 5px;
+            gap: 6px;
+            box-shadow: 0 6px 16px rgba(30, 80, 170, .14), inset 0 1px 0 #fff
+        }
+
+        .cpt button {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            border-radius: 999px;
+            padding: 10px 26px;
+            font-size: 14px
+        }
+
+        .cpt button svg {
+            width: 19px;
+            height: 19px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+
+        .cpt button.on {
+            background: linear-gradient(180deg, #2a7bf0, #0b3fa8);
+            box-shadow: 0 5px 14px rgba(15, 70, 190, .45), inset 0 1px 0 rgba(255, 255, 255, .35)
+        }
+
+        .cf {
+            gap: 12px
+        }
+
+        .cfw {
+            display: inline-flex;
+            align-items: center;
+            padding-left: 14px;
+            background: linear-gradient(180deg, #14408f, #07225b);
+            border: 1px solid #2a5bc4;
+            border-radius: 999px;
+            box-shadow: 0 5px 14px rgba(11, 37, 84, .28), inset 0 1px 0 rgba(255, 255, 255, .18)
+        }
+
+        .cfw>svg.fi {
+            width: 17px;
+            height: 17px;
+            flex: none;
+            fill: none;
+            stroke: #e6f0ff;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            pointer-events: none
+        }
+
+        .cf .cfw select {
+            appearance: none;
+            -webkit-appearance: none;
+            background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 12px;
+            border: 0;
+            box-shadow: none;
+            outline: 0;
+            min-width: 0;
+            width: auto;
+            max-width: 190px;
+            padding: 11px 34px 11px 9px;
+            border-radius: 999px
+        }
+
+        .cf .cfw select.act {
+            border: 0;
+            box-shadow: none
+        }
+
+        .cfw:has(select.act) {
+            border-color: #7cc4ff;
+            box-shadow: 0 0 0 2px rgba(98, 180, 255, .5), 0 5px 14px rgba(11, 37, 84, .28)
+        }
+
+        .cf .cs {
+            flex: 1 1 240px;
+            max-width: none;
+            min-width: 220px;
+            background: linear-gradient(180deg, #14408f, #07225b);
+            border-color: #2a5bc4;
+            box-shadow: 0 5px 14px rgba(11, 37, 84, .28), inset 0 1px 0 rgba(255, 255, 255, .18)
+        }
+
+        .cf .cr {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border-radius: 999px;
+            padding: 10px 18px;
+            color: #0b2a6b;
+            background: linear-gradient(180deg, #fff, #edf3fd);
+            border: 1px solid #cfdcf0;
+            box-shadow: 0 4px 12px rgba(30, 70, 150, .15)
+        }
+
+        .cf .cr svg {
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+
+        .cf .cx {
+            border-radius: 999px;
+            padding: 11px 22px;
+            background: linear-gradient(180deg, #3a98ff, #1456d6)
+        }
+
+        .cf .cfw {
+            padding-left: 11px
+        }
+
+        .cf .cfw select {
+            font-size: 13px;
+            padding: 10px 28px 10px 7px;
+            background-position: right 10px center
+        }
+
+        .cf .cr {
+            padding: 9px 15px
+        }
+
+        .cf .cx {
+            padding: 10px 18px
+        }
+
+        @media (min-width: 1360px) {
+            .cf {
+                flex-wrap: nowrap;
+                gap: 9px
+            }
+
+            .cf .cs {
+                flex: 1 1 110px;
+                min-width: 110px
+            }
+
+            .cf .cr,
+            .cf .cx {
+                flex: none
+            }
+        }
+
+        .cph .cm {
+            padding-left: 6px;
+            font-size: 12.5px
+        }
+
+        .tw.cp {
+            border-radius: 18px;
+            border: 1px solid #cfe0f7;
+            background: #fff;
+            box-shadow: 0 12px 30px rgba(20, 60, 140, .14);
+            max-height: calc(100vh - 330px)
+        }
+
+        .tw.cp th {
+            background: linear-gradient(180deg, #0e2f73, #06194a);
+            font-size: 13px;
+            padding: 13px 10px;
+            border-right: 1px solid rgba(120, 170, 255, .22);
+            text-shadow: 0 1px 1px rgba(0, 0, 0, .3)
+        }
+
+        .tw.cp th:last-child {
+            border-right: 0
+        }
+
+        .tw.cp td {
+            padding: 9px 10px;
+            border-top: 1px solid #e3ecf8;
+            color: #12306b
+        }
+
+        .tw.cp tbody tr:nth-child(even) td {
+            background: #eef4fd
+        }
+
+        .tw.cp tbody tr:hover td {
+            background: #e1ecff
+        }
+
+        .tw.cp .by {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-width: 130px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            font-size: 12.5px;
+            background: linear-gradient(180deg, #d4f8c8, #a9ec9d);
+            border-color: #7bd776;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 2px 5px rgba(40, 130, 40, .18)
+        }
+
+        .tw.cp .by::before {
+            content: "";
+            width: 15px;
+            height: 15px;
+            flex: none;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%231f8a3a'/%3E%3Cpath d='M7 12.5l3.2 3.2L17 9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat
+        }
+
+        .tw.cp .mcl {
+            gap: 6px;
+            min-width: 380px;
+            max-width: 560px
+        }
+
+        .tw.cp .mcc {
+            border-radius: 999px;
+            padding: 4px 11px;
+            background: linear-gradient(180deg, #e3f1ff, #bddcff);
+            border-color: #86b9ee;
+            color: #0e3a80;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 1px 3px rgba(30, 90, 180, .2)
+        }
+
+        .tw.cp .mcc:hover {
+            background: linear-gradient(180deg, #cfe6ff, #9fcbfa)
+        }
+
+        .tw.cp .mcc.on {
+            background: #0f2a5a;
+            border-color: #0f2a5a;
+            color: #fff
+        }
+
+        /* ===== Capacity: tabs + multi-select filters + count in ONE line ===== */
+        .cph .cf {
+            flex-wrap: wrap;
+            gap: 9px;
+            align-items: center
+        }
+
+        .cph .cf .cpt {
+            align-self: center;
+            flex: none
+        }
+
+        .cph .cf .dd {
+            position: relative;
+            flex: none
+        }
+
+        .cph .cf .ddb {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            height: 42px;
+            padding: 0 12px 0 14px;
+            border-radius: 999px;
+            border: 1px solid #2a5bc4;
+            background: linear-gradient(180deg, #14408f, #07225b);
+            color: #fff;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+            box-shadow: 0 5px 14px rgba(11, 37, 84, .28), inset 0 1px 0 rgba(255, 255, 255, .18)
+        }
+
+        .cph .cf .ddb svg {
+            width: 16px;
+            height: 16px;
+            flex: none;
+            fill: none;
+            stroke: #e6f0ff;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+
+        .cph .cf .ddb svg.ch {
+            width: 13px;
+            height: 13px;
+            stroke: #fff;
+            stroke-width: 3
+        }
+
+        .cph .cf .ddb em {
+            font-style: normal;
+            background: #fff;
+            color: #0f2a5a;
+            border-radius: 999px;
+            padding: 0 7px;
+            font-size: 11.5px;
+            line-height: 18px
+        }
+
+        .cph .cf .dd.act .ddb {
+            border-color: #7cc4ff;
+            box-shadow: 0 0 0 2px rgba(98, 180, 255, .5), 0 5px 14px rgba(11, 37, 84, .28)
+        }
+
+        .cph .cf .ddf button {
+            flex: 1;
+            height: 36px;
+            padding: 0;
+            border-radius: 10px;
+            border: 1px solid #cfe0ff;
+            background: #fff;
+            color: var(--navy);
+            font: inherit;
+            font-weight: 800;
+            cursor: pointer
+        }
+
+        .cph .cf .ddf button:hover {
+            background: #eef4fd
+        }
+
+        .cph .cf .cs {
+            flex: 1 1 150px;
+            min-width: 150px;
+            max-width: 340px
+        }
+
+        .cph .cf .cs input {
+            padding: 11px 0
+        }
+
+        .cph .cf .cmi {
+            display: flex;
+            flex-direction: column;
+            flex: none;
+            line-height: 1.25;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--mute);
+            white-space: nowrap
+        }
+
+        .cph .cf .cmi b {
+            font-weight: 700;
+            color: #1b3f86
+        }
+
+        .cph .cf .cr,
+        .cph .cf .cx {
+            flex: none;
+            height: 42px
+        }
+
+        .tw.cp {
+            max-height: calc(100vh - 290px)
+        }
+
+        .cph-top .cfr {
+            margin-left: auto;
+            flex: none;
+            flex-wrap: nowrap;
+            gap: 12px
+        }
+
+        .cph-top .cfr .cmi {
+            text-align: right
+        }
+
+        .cph .cf .cs {
+            max-width: none
+        }
+
+        @media (max-width: 900px) {
+            .cph-top {
+                flex-wrap: wrap
+            }
+
+            .cph-top .cfr {
+                margin-left: 0
+            }
+        }
     </style>
 </head>
 
@@ -2897,6 +3481,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <script src="erp.js"></script>
     <script src="plan_calendar.js"></script>
+    <script src="plan_caltip.js"></script>
     <script>
         /* Planning পেজ · ডেটা আসে Admin → Data Manager → Production & Planning → ↳ Planning → › (৬টি section, প্রতিটার আলাদা Upload)
            ডেটা ERP.packed() দিয়ে আসে, তাই Office/Audit dual-mode নিজে থেকেই আলাদা থাকে (একটি আরেকটিতে মেশে না)। */
@@ -2904,7 +3489,7 @@
         const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
         const SEC = {}; ERP.PLAN.forEach(x => SEC[x.k] = x);
         const PAGE = 100, CACHE = {}, ST = {};
-        let PS = null, CUR = "";
+        let PS = null, CUR = "", CAN_EDIT = false;
         const msg = (t, d) => `<div class="empty"><b>${t}</b>${d}</div>`;
         const cellH = v => typeof v === "number" ? `<td class="n">${Number.isInteger(v) ? v.toLocaleString("en-US") : v.toLocaleString("en-US", { maximumFractionDigits: 2 })}</td>` : `<td>${esc(v)}</td>`;
 
@@ -2966,13 +3551,13 @@
         }
         /* Model row filter · MC / Status / Bay মেলে Compatible MCs-এর যেকোনো একটির সাথে */
         function cpModelOk(C, m, f, q) {
-            return (!f.buyer || m.buyer === f.buyer) && (!f.model || m.model === f.model) && (!f.color || m.color === f.color) && (f.pri === "" || String(m.pri) === f.pri)
-                && (!f.mc || m.mcs.includes(f.mc)) && (!f.status || m.mcs.some(x => (C.mm.get(x) || {}).status === f.status)) && (!f.bay || m.mcs.some(x => (C.mm.get(x) || {}).loc === f.bay)) && (!q || m.s.includes(q))
+            return (!f.buyer.size || f.buyer.has(m.buyer)) && (!f.model.size || f.model.has(m.model)) && (!f.color.size || f.color.has(m.color)) && (!f.pri.size || f.pri.has(String(m.pri)))
+                && (!f.mc.size || m.mcs.some(x => f.mc.has(x))) && (!f.status.size || m.mcs.some(x => f.status.has((C.mm.get(x) || {}).status))) && (!f.bay.size || m.mcs.some(x => f.bay.has((C.mm.get(x) || {}).loc))) && (!q || m.s.includes(q))
         }
         /* Machine row filter · Buyer / Model / Color / Priority মেলে সেই Model-এর Compatible MCs দিয়ে */
         function cpMcAllow(C, f) {
-            if (!(f.buyer || f.model || f.color || f.pri !== "")) return null;
-            const a = new Set(), g = { buyer: f.buyer, model: f.model, color: f.color, pri: f.pri, mc: "", status: "", bay: "" };
+            if (!(f.buyer.size || f.model.size || f.color.size || f.pri.size)) return null;
+            const a = new Set(), E = new Set(), g = { buyer: f.buyer, model: f.model, color: f.color, pri: f.pri, mc: E, status: E, bay: E };
             C.models.forEach(m => { if (cpModelOk(C, m, g, "")) m.mcs.forEach(x => a.add(x)) }); return a
         }
         const CP_MC = [
@@ -2999,13 +3584,13 @@
                 { h: "Budget", v: r => piNum(r.bg) ?? 0, c: r => `<td>${cpN(r.bg, 1)}</td>`, x: r => piNum(r.bg) == null ? "" : Math.round(piNum(r.bg)) },
                 { h: "Tonna", v: r => piNum(r.ton) ?? 0, c: r => `<td>${cpD(r.ton)}</td>`, x: r => r.ton },
                 { h: "Tonnage<br>Grow", v: r => r.tg, c: r => `<td>${cpD(r.tg)}</td>`, x: r => r.tg, xh: "Tonnage Grow" },
-                { h: "Compatible MCs", ns: 1, c: r => `<td><div class="mcl">${r.mcs.map(x => `<span class="mcc${S.f.mc === x ? " on" : ""}" data-mc="${esc(x)}" title="Click to filter this MC">${esc(x)}</span>`).join("")}</div></td>`, x: r => r.mcs.join(" | ") }
+                { h: "Compatible MCs", ns: 1, c: r => `<td><div class="mcl">${r.mcs.map(x => `<span class="mcc${S.f.mc.has(x) ? " on" : ""}" data-mc="${esc(x)}" title="Click to filter this MC">${esc(x)}</span>`).join("")}</div></td>`, x: r => r.mcs.join(" | ") }
             ]
         }
         function cpRows(C, S) {
             const q = S.q.trim().toLowerCase(), f = S.f; let rows;
             if (S.tab === "model") rows = C.models.filter(m => cpModelOk(C, m, f, q));
-            else { const al = cpMcAllow(C, f); rows = C.mcs.filter(r => (!al || al.has(r.mc)) && (!f.mc || r.mc === f.mc) && (!f.status || r.status === f.status) && (!f.bay || r.loc === f.bay) && (!q || r.s.includes(q))) }
+            else { const al = cpMcAllow(C, f); rows = C.mcs.filter(r => (!al || al.has(r.mc)) && (!f.mc.size || f.mc.has(r.mc)) && (!f.status.size || f.status.has(r.status)) && (!f.bay.size || f.bay.has(r.loc)) && (!q || r.s.includes(q))) }
             const cols = S.tab === "model" ? cpModelCols(S) : CP_MC;
             if (S.sc >= 0 && cols[S.sc] && cols[S.sc].v) { const fn = cols[S.sc].v; rows = rows.slice().sort((a, b) => { const x = fn(a), y = fn(b); return (typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), undefined, { numeric: true })) * S.sd }) }
             return { rows, cols }
@@ -3016,10 +3601,9 @@
             box.innerHTML = `<table><thead><tr>${cols.map((c, j) => `<th${c.span ? ` colspan="${c.span}"` : ""}${c.ns ? "" : ` data-c="${j}" style="cursor:pointer"`}>${c.h}${S.sc === j ? (S.sd > 0 ? " ▲" : " ▼") : ""}</th>`).join("")}</tr></thead><tbody>${rows.map((r, i) => "<tr>" + cols.map(c => c.c(r, i + 1)).join("") + "</tr>").join("") || `<tr><td colspan="30" style="padding:30px;color:var(--mute)">No matching rows</td></tr>`}</tbody></table>`;
             $("#in").textContent = `${rows.length.toLocaleString()} ${S.tab === "model" ? "models / tools" : "machines"}`;
             box.querySelectorAll("th[data-c]").forEach(h => h.onclick = () => { const c = +h.dataset.c; S.sd = S.sc === c ? -S.sd : 1; S.sc = c; cpDraw() });
-            box.querySelectorAll(".mcc").forEach(e => e.onclick = () => { S.f.mc = S.f.mc === e.dataset.mc ? "" : e.dataset.mc; cpSync(); cpDraw() });
-            document.querySelectorAll(".cf select").forEach(s => s.classList.toggle("act", !!s.value))
+            box.querySelectorAll(".mcc").forEach(e => e.onclick = () => { const v = e.dataset.mc; S.f.mc.has(v) ? S.f.mc.delete(v) : S.f.mc.add(v); cpSync(); cpDraw() });
         }
-        function cpSync() { document.querySelectorAll(".cf select").forEach(s => { s.value = ST.cap.f[s.dataset.k]; s.classList.toggle("act", !!s.value) }) }
+        function cpSync() { document.querySelectorAll(".cf .dd").forEach(el => el.refresh && el.refresh()) }
         function cpExport() {
             const C = CACHE.capC, S = ST.cap, { rows, cols } = cpRows(C, S), ec = cols.flatMap(c => c.span === 2 ? [{ xh: "S/N", x: r => r.sn }, { xh: "Art#", x: r => r.art }] : [c]);
             const aoa = [ec.map(c => c.xh || String(c.h).replace(/<br>/g, " "))].concat(rows.map((r, i) => ec.map(c => cpV(c.x(r, i + 1))))), nm = S.tab === "model" ? "MODEL & TOOL" : "MACHINE", fn = "Capacity_" + (S.tab === "model" ? "Model_Tool" : "Machine") + ".xlsx";
@@ -3027,6 +3611,21 @@
             const csv = aoa.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\r\n"), a = document.createElement("a");
             a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv" })); a.download = fn.replace(".xlsx", ".csv"); a.click()
         }
+        /* ===== Capacity page icons (visual only) ===== */
+        const CPI = {
+            buyer: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',
+            model: '<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/>',
+            color: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
+            pri: '<path d="M12 3l8 3v6c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+            mc: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9-4.3-4.1 5.9-.8z"/>',
+            status: '<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+            bay: '<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>',
+            gear: '<circle cx="12" cy="12" r="3.2"/><path d="M19.4 14a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+            bld: '<path d="M3 21V9l6 3.5V9l6 3.5V4h4v17z"/><path d="M7 17h2M12 17h2M17 17h.01"/>',
+            rs: '<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/>',
+            fac: '<path d="M3 21V10l6 3.5V10l6 3.5V4h3v9.5h3V21z"/><path d="M6 17h2M11 17h2M16 17h2"/><path d="M16.5 4c0-1 .8-1.6 1.7-1.6"/>'
+        };
+        const cpIc = (p, c) => `<svg class="${c || ""}" viewBox="0 0 24 24">${p || ""}</svg>`;
         async function showCap() {
             const c = $("#pgc");
             if (!PS) { c.innerHTML = msg("Planning data source not found", "Create the “Planning” sub-module under Production &amp; Planning in Admin Console."); return }
@@ -3045,20 +3644,41 @@
             }
             const C = CACHE.capC;
             if (!C.models.length && !C.mcs.length) { c.innerHTML = msg("No usable sheet found", "The Excel needs two sheets named <b>MODEL &amp; TOOL</b> and <b>MACHINE</b>."); return }
-            const S = ST.cap || (ST.cap = { tab: "model", q: "", sc: -1, sd: 1, f: { buyer: "", model: "", color: "", pri: "", mc: "", status: "", bay: "" } });
+            const S = ST.cap || (ST.cap = { tab: "model", q: "", sc: -1, sd: 1, f: { buyer: new Set(), model: new Set(), color: new Set(), pri: new Set(), mc: new Set(), status: new Set(), bay: new Set() } });
             const opts = k => k === "pri" ? (C.hasPri ? PI_PR.map((p, i) => [String(i), p[1]]) : []) : C.opt[k].map(x => [x, x]);
-            c.innerHTML = `<div class="cph"><div class="cpt"><button data-t="model">MODEL &amp; TOOL</button><button data-t="mc">MACHINE</button></div>
-            <div class="cf">${CP_FL.map(([k, lb]) => `<select data-k="${k}"><option value="">${lb}</option>${opts(k).map(o => `<option value="${esc(o[0])}">${esc(o[1])}</option>`).join("")}</select>`).join("")}
+            const O = {}; CP_FL.forEach(([k]) => O[k] = opts(k));
+            const chev = cpIc('<path d="M6 9l6 6 6-6"/>', "ch");
+            c.innerHTML = `<div class="cph"><div class="cph-top">${cpIc(CPI.fac, "ci")}<span class="sep"></span><div><h1>Capacity (MC &amp; Mold) Details</h1><p>Machine • Mold • Capacity • Plan</p></div><div class="cf cfr"><div class="cmi" title="${esc(new Date(d.v).toLocaleString())}"><b id="in"></b><span>Updated ${new Date(d.v).toLocaleString()}</span></div><button class="cr" id="cr">${cpIc(CPI.rs)}Reset</button><button class="cx" id="cx"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4 19h16"/></svg>Export</button></div></div>
+            <div class="cf"><div class="cpt"><button data-t="model">${cpIc(CPI.gear)}MODEL &amp; TOOL</button><button data-t="mc">${cpIc(CPI.bld)}MACHINE</button></div>
+            ${CP_FL.map(([k, lb]) => `<div class="dd" data-k="${k}"><button type="button" class="ddb">${cpIc(CPI[k], "fi")}<span>${lb}</span>${chev}</button><div class="ddp"><input class="dds" type="text" placeholder="Search…"><div class="ddl"></div><div class="ddf"><button type="button" data-a="all">Select all</button><button type="button" data-a="clr">Clear</button></div></div></div>`).join("")}
             <label class="cs"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="cq" type="text" placeholder="Search…"></label>
-            <button class="cr" id="cr">Reset</button>
-            <button class="cx" id="cx"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4 19h16"/></svg>Export</button></div>
-            <div class="cm"><span id="in"></span><span>Updated ${new Date(d.v).toLocaleString()}</span></div></div><div class="tw cp" id="tw"></div>`;
+</div></div><div class="tw cp" id="tw"></div>`;
             const tabs = () => c.querySelectorAll(".cpt button").forEach(b => b.classList.toggle("on", b.dataset.t === S.tab));
-            tabs(); cpSync(); $("#cq").value = S.q;
+            tabs(); $("#cq").value = S.q;
             c.querySelectorAll(".cpt button").forEach(b => b.onclick = () => { if (S.tab !== b.dataset.t) { S.tab = b.dataset.t; S.sc = -1; S.sd = 1 } tabs(); cpDraw() });
-            c.querySelectorAll(".cf select").forEach(s => s.onchange = () => { S.f[s.dataset.k] = s.value; cpDraw() });
+            const ddRefresh = el => {
+                const k = el.dataset.k, sel = S.f[k], qq = el.querySelector(".dds").value.trim().toLowerCase(), lb = CP_FL.find(x => x[0] === k)[1];
+                const vis = O[k].filter(o => !qq || String(o[1]).toLowerCase().includes(qq));
+                el.querySelector(".ddl").innerHTML = vis.length ? vis.map(o => `<label class="ddi"><input type="checkbox" data-v="${esc(o[0])}"${sel.has(o[0]) ? " checked" : ""}><span>${esc(o[1])}</span></label>`).join("") : '<div class="ddn">No match</div>';
+                el.querySelector(".ddb span").innerHTML = lb + (sel.size ? ` <em>${sel.size}</em>` : "");
+                el.classList.toggle("act", sel.size > 0)
+            };
+            c.querySelectorAll(".cf .dd").forEach(el => {
+                const k = el.dataset.k, sel = S.f[k], inp = el.querySelector(".dds");
+                el.refresh = () => ddRefresh(el); ddRefresh(el);
+                el.querySelector(".ddb").onclick = e => {
+                    e.stopPropagation(); const was = el.classList.contains("open");
+                    document.querySelectorAll(".dd.open").forEach(x => x.classList.remove("open"));
+                    if (!was) { el.classList.add("open"); inp.value = ""; ddRefresh(el); const p = el.querySelector(".ddp"); p.style.left = "0"; p.style.right = "auto"; if (p.getBoundingClientRect().right > innerWidth - 8) { p.style.left = "auto"; p.style.right = "0" } inp.focus() }
+                };
+                inp.oninput = () => ddRefresh(el);
+                el.querySelector(".ddl").onchange = e => { const v = e.target.dataset.v; if (v == null) return; e.target.checked ? sel.add(v) : sel.delete(v); ddRefresh(el); S.sc = S.sc; cpDraw() };
+                el.querySelector('[data-a="all"]').onclick = () => { const qq = inp.value.trim().toLowerCase(); O[k].forEach(o => { if (!qq || String(o[1]).toLowerCase().includes(qq)) sel.add(o[0]) }); ddRefresh(el); cpDraw() };
+                el.querySelector('[data-a="clr"]').onclick = () => { sel.clear(); inp.value = ""; ddRefresh(el); cpDraw() }
+            });
+            if (!window.CP_DD_BOUND) { window.CP_DD_BOUND = 1; document.addEventListener("click", e => { if (!e.target.closest(".dd")) document.querySelectorAll(".dd.open").forEach(x => x.classList.remove("open")) }) }
             $("#cq").oninput = e => { S.q = e.target.value; cpDraw() };
-            $("#cr").onclick = () => { Object.keys(S.f).forEach(k => S.f[k] = ""); S.q = ""; $("#cq").value = ""; cpSync(); cpDraw() };
+            $("#cr").onclick = () => { Object.keys(S.f).forEach(k => S.f[k].clear()); S.q = ""; $("#cq").value = ""; document.querySelectorAll(".cf .dd").forEach(el => { el.querySelector(".dds").value = ""; el.classList.remove("open") }); cpSync(); cpDraw() };
             $("#cx").onclick = cpExport; cpDraw()
         }
         async function showSec(k) {
@@ -3150,7 +3770,7 @@
 
         function piBuild(d, capD, schD) {
             const O = piSheet(d, /outstanding/i) || { cols: d.cols, rows: d.rows }, DL = piSheet(d, /deliver/i), SP = piSheet(d, /special/i);
-            const o = { art: piCol(O.cols, ["art", "artno"]), buyer: piCol(O.cols, ["buyer"]), model: piCol(O.cols, ["model"]), color: piCol(O.cols, ["color"]), stock: piCol(O.cols, ["availablestock"]), dem: piCol(O.cols, ["totaldemand"]), req: piCol(O.cols, ["productionrequirement"]), wk: piWkCol(O), wks: piWkCols(O) };
+            const o = { art: piCol(O.cols, ["art", "artno"]), buyer: piCol(O.cols, ["buyer"]), model: piCol(O.cols, ["model"]), color: piCol(O.cols, ["color"]), stock: piCol(O.cols, ["availablestock"]), dem: piCol(O.cols, ["totaldemand"]), req: piCol(O.cols, ["productionrequirement"]), lc: piCol(O.cols, ["lc", "lcname", "other", "others"]), wk: piWkCol(O), wks: piWkCols(O) };
             const g = (r, i) => i < 0 ? "" : r[i];
             const dmap = new Map(), smap = new Map(); let dN = 0, dMiss = 0;
             if (DL) {
@@ -3164,7 +3784,7 @@
             const cap = piCapIndex(capD), sch = piSchIndex(schD), used = new Set(), rows = []; let wkMiss = 0;
             O.rows.forEach(r => {
                 const k = piKey(g(r, o.art), g(r, o.buyer), g(r, o.model), g(r, o.color)); if (k === "|||") return; used.add(k);
-                const x = { art: g(r, o.art), buyer: g(r, o.buyer), model: g(r, o.model), color: g(r, o.color), stock: piNum(g(r, o.stock)), dem: piNum(g(r, o.dem)), req: piNum(g(r, o.req)) };
+                const x = { art: g(r, o.art), buyer: g(r, o.buyer), model: g(r, o.model), color: g(r, o.color), stock: piNum(g(r, o.stock)), dem: piNum(g(r, o.dem)), req: piNum(g(r, o.req)), lc: String(g(r, o.lc) ?? "").trim() };
                 x.dels = (dmap.get(k) || []).slice().sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"));
                 x.sps = smap.get(k) || [];
                 const c = piCapGet(cap, x.model, x.color); x.md = c ? c.md : null; x.ad = c ? c.ad : null; x.bg = c ? c.bg : null;
@@ -3176,7 +3796,7 @@
                 x.wkq = o.wks.length ? new Array(11).fill(0) : null;   /* 1..10 Weeks, 11 = More than 10 Weeks (tooltip chart) */
                 if (o.wks.length) o.wks.forEach(w => { const v = piNum(g(r, w.i)); if (v > 0) { x.wkq[Math.min(Math.max(w.n, 1), 11) - 1] += v; if (wkv == null || w.n > wkv) wkv = w.n } }); else wkv = piWeeks(g(r, o.wk));
                 x.wk = wkv; x.p = piPri(x.wk); if (x.wk == null) wkMiss++;
-                x.s = [x.art, x.buyer, x.model, x.color, PI_PR[x.p][1], x.mc, ...x.dels.map(z => z.status + " " + piDate(z.date)), ...x.sps.map(z => z.who + " " + z.status)].join(" ").toLowerCase();
+                x.s = [x.art, x.buyer, x.model, x.color, x.lc, PI_PR[x.p][1], x.mc, ...x.dels.map(z => z.status + " " + piDate(z.date)), ...x.sps.map(z => z.who + " " + z.status)].join(" ").toLowerCase();
                 rows.push(x)
             });
             let un = 0; const unArts = new Set(); dmap.forEach((v, k) => { if (!used.has(k)) { un += v.length; unArts.add(k.split("|")[0]) } });
@@ -3203,6 +3823,7 @@
             { h: "Total Demand", v: r => r.dem ?? -1, c: r => `<td class="n">${piFmt(r.dem)}</td>` },
             { h: "Available Stock", v: r => r.stock ?? -1, c: r => `<td class="n">${piFmt(r.stock)}</td>` },
             { h: "Production Requirement", v: r => r.req ?? -1, c: r => `<td class="n">${piFmt(r.req)}</td>` },
+            { h: "LC", v: r => r.lc || "", c: r => `<td>${r.lc ? esc(r.lc) : '<span class="nd">—</span>'}</td>` },
             { h: "Delivery Date", v: r => (r.dels.find(z => z.date) || {}).date || "9999", c: r => `<td>${r.dels.length ? r.dels.map(z => `<div class="dl">${z.date ? esc(piDate(z.date)) : '<span class="nd">—</span>'}</div>`).join("") : '<span class="nd">—</span>'}</td>` },
             { h: "Delivery Qty", v: r => r.dels.reduce((s, z) => s + (z.qty || 0), 0), c: r => `<td class="n">${r.dels.length ? r.dels.map(z => `<div class="dl">${piFmt(z.qty)}</div>`).join("") : '<span class="nd">—</span>'}</td>` },
             { h: "Delivery Status", v: r => (r.dels[0] || {}).status || "", c: r => `<td>${r.dels.length ? r.dels.map(z => `<div class="dl">${piChip(z.status)}</div>`).join("") : '<span class="nd">—</span>'}</td>` }
@@ -3228,7 +3849,7 @@
             const gs = PI_GRP.map(g => g.reduce((a, w) => a + q[w - 1], 0)), mine = gs[r.p], pct = mine / tot * 100, rank = 1 + gs.filter(x => x > mine).length;
             const wl = grp.slice().reverse().map(w => w === 11 ? "10+" : w).join(", ");
             const banner = mine > 0 && rank === 1 ? `<i>🏆</i><div>Highest Outstanding<small>in this Plan</small></div>` : `<i>📊</i><div>#${rank} by Outstanding<small>among the 4 priorities</small></div>`;
-            const card = `<div class="tpd"><div class="dh"><u>${r.p + 1}</u>${pn}<em>📅</em></div><div class="db"><div class="kv"><span>Outstanding</span><b>${Math.round(mine).toLocaleString("en-US")} Pcs</b></div><div class="kv"><span>Percentage</span><b>${pct.toFixed(1)}%</b></div><div class="pg"><i><b style="width:${Math.min(100, pct)}%"></b></i><em>${pct.toFixed(1)}%</em></div><div class="kv"><span>Weeks</span><b>${wl}</b></div><div class="dv"></div><div class="kv ic"><span>🏷️ ART#</span><b>${esc(r.art)}</b></div><div class="kv ic"><span>📄 Model</span><b>${esc(r.model)}</b></div><div class="kv ic"><span>🎨 Color</span><b>${esc(r.color)}</b></div></div><div class="hb">${banner}</div></div>`;
+            const card = `<div class="tpd"><div class="dh"><u>${r.p + 1}</u>${pn}<em>📅</em></div><div class="db"><div class="kv"><span>Outstanding</span><b>${Math.round(mine).toLocaleString("en-US")} Pcs</b></div><div class="kv"><span>LC</span><b>${r.lc ? esc(r.lc) : "—"}</b></div><div class="kv"><span>Percentage</span><b>${pct.toFixed(1)}%</b></div><div class="pg"><i><b style="width:${Math.min(100, pct)}%"></b></i><em>${pct.toFixed(1)}%</em></div><div class="kv"><span>Weeks</span><b>${wl}</b></div><div class="dv"></div><div class="kv ic"><span>🏷️ ART#</span><b>${esc(r.art)}</b></div><div class="kv ic"><span>📄 Model</span><b>${esc(r.model)}</b></div><div class="kv ic"><span>🎨 Color</span><b>${esc(r.color)}</b></div></div><div class="hb">${banner}</div></div>`;
             return head + `<div class="tpb"><div class="tpc">${chart}</div>${card}</div>`
         }
         const PI_FZ = 6;   /* freeze: # · ART# · Buyer · Model · Color · Priority */
@@ -3331,7 +3952,40 @@
             piDraw()
         }
         /* ===== Machine Plan → Automated Production Schedule ===== */
-        const SCH_CFG = { chgMin: 45, offDow: [5], horizon: 400, dayStartH: 0, defHrs: 24 };
+        /* chgUse: Changeover sheet-এর row-তে মেশিন কতক্ষণ বন্ধ — "dur" = Duration(min) দিলে সেটা (না দিলে পুরো shift hrs); "shift" = সবসময় পুরো shift hrs */
+        /* ===== Changeover ladder: Changeover sheet → per-MC model status (2.1 Running green · 2.2 Scheduled yellow · 2.3+ History) =====
+           One sheet row = one changeover on one MC: from→to model, window [from, to] (Date & Time + Duration). The old model stays 2.1 until the window
+           ends; the new model is 2.2 (yellow) until then and never runs earlier; after it, new = 2.1, old → history. Records are never dropped. */
+        const mcKey = s => String(s == null ? "" : s).toLowerCase().replace(/[^a-z0-9]/g, "");
+        const LG_CACHE = new WeakMap();
+        function lgSegs(mc) {                                  // model segments of one MC, oldest → newest
+            const E = (window.CAL_CHG || {})[mcKey(mc)]; if (!E || !E.length) return [];
+            if (LG_CACHE.has(E)) return LG_CACHE.get(E);
+            const S = [];
+            if (E[0].fromModel) S.push({ model: E[0].fromModel, run: "", stop: E[0].to, barEnd: E[0].from, ev: E[0], init: true });
+            E.forEach((e, i) => { if (!e.toModel) return; const n = E[i + 1]; S.push({ model: e.toModel, run: e.to, stop: n ? n.to : "", barEnd: n ? n.from : "", ev: e }) });
+            LG_CACHE.set(E, S); return S
+        }
+        const lgSt = (g, now) => g.run && now < g.run ? "up" : !g.stop || now < g.stop ? "run" : "done";
+        function lgMatch(r) {                                  // planner row → its segment on that MC (same model name)
+            const sg = lgSegs(r.mc).filter(g => mcKey(g.model) === mcKey(r.model)); if (!sg.length) return null;
+            const ov = sg.filter(g => (!g.stop || (r.start || "") < g.stop) && (!g.run || (r.end || "") > g.run)), L = ov.length ? ov : sg;
+            return L[L.length - 1]
+        }
+        function schStatus(r, now) {                           // date-based status, overridden by the Changeover sheet
+            const base = now < r.start ? "up" : now <= r.end ? "run" : "done";
+            if (!r.mc) return base; const segs = lgSegs(r.mc); if (!segs.length) return base;
+            const g = lgMatch(r); if (g) return lgSt(g, now);
+            return base === "run" && segs.some(x => lgSt(x, now) === "run") ? "up" : base      // never "run" while the sheet has another model running here
+        }
+        function lgVirtual(mc, planRows) {                     // sheet models that have no planner row → read-only rows
+            const used = new Set(planRows.map(lgMatch).filter(Boolean));
+            return lgSegs(mc).map((g, i) => ({ g, i })).filter(x => !used.has(x.g)).map(({ g, i }) => ({ virt: true, id: "v" + mcKey(mc) + i, mc, model: g.model, tool: g.ev.tool, art: g.ev.art, color: "", start: g.run || "", end: g.barEnd || "", ev: g.ev, g }))
+        }
+        if (!window.__schTick) window.__schTick = setInterval(() => { try { const a = document.activeElement; if (CUR === "sch" && !(a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)) && !document.querySelector(".pcm-bd")) showSch() } catch (e) { } }, 60000);   // status moves by itself at the changeover time
+        /* Maintenance sheet → window.CAL_MAINT (machine key = letters/digits only, lower-case) — "B1-01" ও "b1 01" একই মেশিন */
+        const mtOf = mc => (window.CAL_MAINT || {})[String(mc == null ? "" : mc).toLowerCase().replace(/[^a-z0-9]/g, "")] || {};
+        const SCH_CFG = { chgMin: 45, offDow: [5], horizon: 400, dayStartH: 0, defHrs: 24, chgUse: "dur" };
         const dkey = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
         const dtkey = d => dkey(d) + "T" + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
         const hashS = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return String(h) };
@@ -3339,7 +3993,7 @@
         const SCH_D = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
         const fmtDay = s => { const d = new Date(s); return isNaN(d) ? "-" : `${SCH_D[d.getDay()]}, ${String(d.getDate()).padStart(2, "0")} ${PI_MON[d.getMonth()]} '${String(d.getFullYear()).slice(2)}` };
         /* Holiday / Maintenance বদলালে এই signature বদলায় → Calendar-এ "প্ল্যান পুরনো" দেখায় */
-        const calSig = () => { const a = []; for (const k in CAL_DAYS) if (/^(hol|chg|mnt)$/.test(CAL_DAYS[k])) a.push(k + CAL_DAYS[k]); const m = window.CAL_MAINT || {}; for (const mc in m) for (const k in m[mc]) a.push(mc + "@" + k); return a.sort().join(",") };
+        const calSig = () => { const a = []; for (const k in CAL_DAYS) if (/^(hol|chg|mnt)$/.test(CAL_DAYS[k])) a.push(k + CAL_DAYS[k]); const m = window.CAL_MAINT || {}; for (const mc in m) for (const k in m[mc]) a.push(mc + "@" + k); const mw = window.CAL_MNT_WIN || {}; for (const k in mw) mw[k].forEach(c => a.push("M" + k + "@" + c.date + c.shift + c.hrs)); const cc = window.CAL_CHG || {}; for (const k in cc) cc[k].forEach(c => a.push("C" + k + "@" + c.from + c.shift + c.hrs + (c.dur || "") + c.toModel)); return a.sort().join(",") };
         const calStale = () => { const P = SchStore.get("draft") || SchStore.get("live"); return P && P.sig !== hashS(calSig()) ? '<em class="yc-stale">⚠ প্ল্যান পুরনো হয়ে গেছে, আবার Machine Plan চালান</em>' : "" };
 
         /* Draft / Live সংরক্ষণ — এখন localStorage (এই browser-এ)। Server-এ রাখতে হলে শুধু get/set বদলাতে হবে */
@@ -3373,12 +4027,37 @@
             C.mcs.forEach(m => { if (/^active$/i.test(m.status)) mcs.set(m.mc, { mc: m.mc, bay: m.loc || "No Bay", hrs: m.hr > 0 ? m.hr : SCH_CFG.defHrs, pos: 0, last: "", wd: null }) });
             if (!mcs.size) throw new Error("Active MC পাওয়া যায়নি (MACHINE sheet দেখুন)");
             /* মেশিনের কাজের দিন: শুক্রবার, Holiday আর ঐ মেশিনের Maintenance বাদ */
-            const wdOf = x => { if (x.wd) return x.wd; const mt = maint[x.mc] || {}, a = []; for (let i = 0; i < SCH_CFG.horizon; i++) { const d = new Date(today); d.setDate(d.getDate() + i); if (SCH_CFG.offDow.includes(d.getDay()) || hol.has(dkey(d)) || mt[dkey(d)]) continue; a.push(d) } return x.wd = a };
+            const wdOf = x => { if (x.wd) return x.wd; const mt = mtOf(x.mc), a = []; for (let i = 0; i < SCH_CFG.horizon; i++) { const d = new Date(today); d.setDate(d.getDate() + i); if (SCH_CFG.offDow.includes(d.getDay()) || hol.has(dkey(d)) || mt[dkey(d)]) continue; a.push(d) } return x.wd = a };
             const at = (x, pos, isEnd) => {
                 const wd = wdOf(x); let k = Math.floor(pos + 1e-9), f = pos - k;
                 if (isEnd && f < 1e-6 && k > 0) { k--; f = 1 }
                 if (k >= wd.length) return null;
                 const d = new Date(wd[k]), mi = Math.round(f * x.hrs * 60); d.setHours(SCH_CFG.dayStartH, isEnd ? Math.min(mi, x.hrs * 60 - 1) : mi, 0, 0); return d
+            };
+            /* Changeover sheet (Date + Shift) = ঐ সময় মেশিন বন্ধ। বন্ধ সময় = Duration(min) (না থাকলে shift-এর hrs), shift-এর শুরু থেকে। Job ওটা টপকে পরে চলে। */
+            const chgs = window.CAL_CHG || {}, chKey = s => String(s == null ? "" : s).toLowerCase().replace(/[^a-z0-9]/g, "");
+            const blOf = x => {                                   /* মেশিনের blackout গুলো position-unit-এ (দিন = 1.0), merge করা */
+                if (x.bl) return x.bl;
+                const wd = wdOf(x), idx = new Map(wd.map((d, i) => [dkey(d), i])), dm = x.hrs * 36e5, seg = [];
+                [...(chgs[chKey(x.mc)] || []), ...((window.CAL_MNT_WIN || {})[chKey(x.mc)] || [])].forEach(c => {
+                    const A = new Date(c.from); if (isNaN(A)) return;
+                    const lost = c.m ? (+c.hrs > 0 ? +c.hrs * 60 : 0) : SCH_CFG.chgUse === "dur" && +c.dur > 0 ? +c.dur : (+c.hrs > 0 ? +c.hrs * 60 : 0); if (!lost) return;
+                    const B = new Date(A.getTime() + lost * 6e4);
+                    new Set([dkey(A), dkey(B)]).forEach(k => {      /* Night shift পরের দিনে গড়ালে দুই দিনেই কাটে; off-day/Holiday/Maintenance দিনে কিছু হয় না */
+                        if (!idx.has(k)) return; const i = idx.get(k), d0 = wd[i].getTime(), a = Math.max(A.getTime(), d0), b = Math.min(B.getTime(), d0 + dm);
+                        if (b > a) seg.push([i + (a - d0) / dm, i + (b - d0) / dm])
+                    })
+                });
+                seg.sort((p, q) => p[0] - q[0]); const m = [];
+                seg.forEach(g => { const l = m[m.length - 1]; if (l && g[0] <= l[1] + 1e-9) l[1] = Math.max(l[1], g[1]); else m.push(g.slice()) });
+                return x.bl = m
+            };
+            const place = (x, s, len) => {                        /* s থেকে len পরিমাণ কাজ বসাও — blackout-এ শুরু হলে শেষ পর্যন্ত ঠেলো, মাঝে পড়লে থেমে পরে চালাও */
+                const bl = blOf(x); let t = s;
+                for (const [a, b] of bl) { if (b <= t) continue; if (a <= t) t = b; else break }
+                const st = t; let rem = len;
+                for (const [a, b] of bl) { if (b <= t) continue; const free = a - t; if (rem <= free + 1e-9) break; rem -= free; t = b }
+                return { s: st, e: t + rem }
             };
             const add = (m, k, v) => { (m.get(k) || m.set(k, []).get(k)).push(v) }, byA = new Map(), byMC = new Map(), byM = new Map();
             C.models.forEach(m => { add(byA, piKey(m.art, m.model, m.color), m); add(byMC, piKey(m.model, m.color), m); add(byM, piKey(m.model), m) });
@@ -3391,14 +4070,19 @@
                 if (!ts.length) { notes.push(`${r.art} · ${r.model} · ${r.color} — Capacity data-তে Tool / Avg. Daily Output নেই`); return }
                 const ds = [(r.dels.find(z => z.date) || {}).date, ...r.sps.filter(z => z.date && !/done|complete|closed|deliver/i.test(z.status)).map(z => z.date)].filter(Boolean).map(s => String(s).slice(0, 10)).sort();
                 const tot = ts.reduce((s, t) => s + piNum(t.ad), 0); let left = Math.round(r.req);
-                ts.forEach((t, i) => { const q = i === ts.length - 1 ? left : Math.round(r.req * piNum(t.ad) / tot); left -= q; if (q > 0) jobs.push({ r, t, ad: piNum(t.ad), qty: q, due: ds[0] || "" }) })
+                const spOpen = r.sps.some(z => !/done|complete|closed|deliver/i.test(z.status));
+                ts.forEach((t, i) => { const q = i === ts.length - 1 ? left : Math.round(r.req * piNum(t.ad) / tot); left -= q; if (q > 0) jobs.push({ r, t, ad: piNum(t.ad), qty: q, due: ds[0] || "", sp: spOpen }) })
             });
-            jobs.sort((a, b) => a.r.p - b.r.p || (a.due || "9999").localeCompare(b.due || "9999") || (b.r.wk || 0) - (a.r.wk || 0) || b.qty - a.qty);
+            jobs.sort((a, b) => a.r.p - b.r.p
+                || (a.r.lc ? 0 : 1) - (b.r.lc ? 0 : 1)
+                || (a.sp ? 0 : 1) - (b.sp ? 0 : 1)
+                || (a.due || "9999").localeCompare(b.due || "9999")
+                || (b.r.wk || 0) - (a.r.wk || 0) || b.qty - a.qty);
             jobs.forEach(j => {
                 const cand = j.t.mcs.map(n => mcs.get(n)).filter(Boolean);
                 if (!cand.length) { notes.push(`${j.r.art} · ${j.r.model} · Tool ${j.t.tool} — Compatible MC নেই বা সব Inactive`); return }
                 const sig = j.r.model + "|" + j.t.tool, days = j.qty / j.ad; let best = null;
-                cand.forEach(x => { const chg = x.last && x.last !== sig ? SCH_CFG.chgMin / 60 / x.hrs : 0, s = x.pos + chg, e = s + days; if (!best || e < best.e - 1e-9) best = { x, chg, s, e } });
+                cand.forEach(x => { const chg = x.last && x.last !== sig ? SCH_CFG.chgMin / 60 / x.hrs : 0, p = place(x, x.pos + chg, days), s = p.s, e = p.e; if (!best || e < best.e - 1e-9) best = { x, chg, s, e } });
                 const { x, chg, s, e } = best, ts = at(x, s), te = at(x, e, true);
                 if (!ts || !te) { notes.push(`${j.r.art} · ${j.r.model} · Tool ${j.t.tool} — ${SCH_CFG.horizon} দিনের মধ্যে জায়গা হয়নি`); return }
                 const cs = chg ? at(x, x.pos) : null, sk = Math.floor(s + 1e-9), ek = Math.ceil(e - 1e-9) - 1;
@@ -3421,7 +4105,7 @@
 
         /* কাজের দিন গোনা: শুক্রবার, Holiday আর ঐ মেশিনের Maintenance বাদ */
         function wdCount(s, e, mc) {
-            if (!s || !e) return null; const mt = (window.CAL_MAINT || {})[mc] || {}, d = new Date(s.slice(0, 10) + "T00:00"), z = new Date(e.slice(0, 10) + "T00:00");
+            if (!s || !e) return null; const mt = mtOf(mc), d = new Date(s.slice(0, 10) + "T00:00"), z = new Date(e.slice(0, 10) + "T00:00");
             if (isNaN(d) || isNaN(z)) return null; let n = 0, g = 0;
             for (; d <= z && g < 3000; d.setDate(d.getDate() + 1), g++) { const k = dkey(d); if (!SCH_CFG.offDow.includes(d.getDay()) && CAL_DAYS[k] !== "hol" && !mt[k]) n++ }
             return n
@@ -3477,7 +4161,7 @@
     <div class="tw sc-t" id="pvt"><table><thead><tr><th>#</th>${SCH_COLS.map(x => `<th>${x[0]}</th>`).join("")}</tr></thead><tbody>${vis.map((r, i) => `<tr><td class="rn">${i + 1}</td>${SCH_COLS.map(x => scCell(r, x)).join("")}</tr>`).join("") || `<tr><td colspan="16" style="padding:30px;color:var(--mute)">এই Bay / তারিখে কোনো কাজ নেই</td></tr>`}</tbody></table></div>
     <div class="sc-ft"><span>Total Records: ${vis.length}</span><span>Total Planned Qty: ${qty.toLocaleString("en-US")}</span><span>Total Work Days: ${wd}</span></div>
     <div class="sc-ac"><button class="g" id="pv-cr">+ Create</button><button class="b" id="pv-rc">Recal</button><button class="o" id="pv-up">Update</button><button class="v" id="pv-sb">Submit</button></div>
-    ${P.notes && P.notes.length ? `<div class="pin"><b>সাজানো যায়নি (${P.notes.length}):</b><br>${P.notes.map(n => "• " + esc(n)).join("<br>")}</div>` : ""}</div></div>`;
+    ${CAN_EDIT && P.notes && P.notes.length ? `<div class="pin"><b>সাজানো যায়নি (${P.notes.length}):</b><br>${P.notes.map(n => "• " + esc(n)).join("<br>")}</div>` : ""}</div></div>`;
             $("#pvt").scrollTop = sy;
             b.querySelectorAll(".sc-bays button").forEach(x => x.onclick = () => { S.bay = x.dataset.b; renderPrev() });
             $("#pvf").onchange = e => { S.from = e.target.value; renderPrev() }; $("#pvt2").onchange = e => { S.to = e.target.value; renderPrev() };
@@ -3498,40 +4182,166 @@
         /* ===== Automated Production Schedule পেজ (Submit-করা Schedule): বাঁয়ে Machine-ভিত্তিক তালিকা, ডানে Gantt — সব cell edit করা যায় ===== */
         const GDW = 24, GRH = 34, GDOW = ["S", "M", "T", "W", "T", "F", "S"];
         const fmtN = n => n == null || n === "" ? "-" : Number(n).toLocaleString("en-US", { maximumFractionDigits: 2 });
-        function showSch() {
+        /* ===== Share to WhatsApp · Bay-ভিত্তিক PPC Planning PDF (Production Planning Form) ===== */
+        const PDF_JS = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js", PDF_AT = "https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js";
+        const loadJs = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => no(new Error("Load failed: " + src)); document.head.appendChild(s) });
+        let PDFL = null; const pdfLibs = () => PDFL || (PDFL = loadJs(PDF_JS).then(() => loadJs(PDF_AT)).catch(e => { PDFL = null; throw e }));
+        const logoData = () => new Promise(ok => { const i = new Image(); i.onload = () => { try { const c = document.createElement("canvas"); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext("2d").drawImage(i, 0, 0); ok({ d: c.toDataURL("image/png"), w: i.naturalWidth, h: i.naturalHeight }) } catch (e) { ok(null) } }; i.onerror = () => ok(null); i.src = "assets/logo.png" });
+        /* Priority Intelligence Excel → Outstanding sheet: Art# + Model + Color ধরে Buyer · Hook · Print · Accessories · Other · Material · Master · Rubber · MTRL */
+        let SCH_OUT = null;
+        async function schOut() {
+            let d = CACHE.pi; if (!d) { try { d = (await ERP.packed(PS.id, SEC.pi.file)) || null } catch (e) { d = null } }
+            if (!d) return null; if (SCH_OUT && SCH_OUT.d === d) return SCH_OUT;
+            const O = piSheet(d, /outstanding/i) || (d.cols && d.rows ? { cols: d.cols, rows: d.rows } : null); if (!O) return null;
+            const nm = O.cols.map(piN), f = (...a) => { for (const x of a) { const i = nm.indexOf(x); if (i >= 0) return i } return -1 };
+            const pr = x => { const i = f(x + "name", x); const s = i >= 0 && /^share/.test(nm[i + 1] || "") ? i + 1 : f(x + "share", x + "sharepercent"); return [i, s] };
+            const ix = { art: f("art", "artno"), model: f("model"), color: f("color"), buyer: f("buyer"), hook: f("hook"), print: f("print"), acc: f("accessories", "accessory"), oth: f("lc", "other", "others"), mt: f("materialtype", "mtrltype"), mn: f("mastername", "master"), mb: f("masterbatch", "masterbatchpercent"), p: ["rubber1", "rubber2", "mtrl1", "mtrl2", "mtrl3"].map(pr) };
+            const k3 = new Map(), k2 = new Map(), g = (r, i) => i < 0 ? "" : r[i];
+            O.rows.forEach(r => { const a = piKey(g(r, ix.art), g(r, ix.model), g(r, ix.color)), b = piKey(g(r, ix.model), g(r, ix.color)); if (!k3.has(a)) k3.set(a, r); if (!k2.has(b)) k2.set(b, r) });
+            return SCH_OUT = { d, ix, k3, k2 }
+        }
+        async function schPdf(bay, P, capMcs, S) {
+            await pdfLibs(); const { jsPDF } = window.jspdf, out = await schOut(), logo = await logoData();
+            const rows = P.rows.filter(r => r.bay === bay), ss = rows.map(r => r.start).filter(Boolean).sort(), ee = rows.map(r => r.end).filter(Boolean).sort();
+            const from = S.from || (ss[0] || dkey(new Date())).slice(0, 10), to = S.to || (ee[ee.length - 1] || from).slice(0, 10);
+            const now = dtkey(new Date()), stOf = r => schStatus(r, now), rank = { run: 0, up: 1, done: 2 };
+            const mcs = new Set(); capMcs.forEach(m => { if ((m.loc || "No Bay") === bay) mcs.add(m.mc) }); rows.forEach(r => { if (r.mc) mcs.add(r.mc) });
+            const cv = v => v == null ? "" : typeof v === "number" ? String(Math.round(v * 100) / 100) : String(v).trim();
+            const fdt = s => s ? piDate(s) + " " + String(s).slice(11, 16) : "";
+            const body = [], meta = [];
+            [...mcs].sort(natCmp).forEach(mc => {
+                const js = rows.filter(r => r.mc === mc && stOf(r) !== "done" && (r.start || "").slice(0, 10) <= to && (r.end || "").slice(0, 10) >= from)
+                    .sort((a, b) => rank[stOf(a)] - rank[stOf(b)] || (a.start || "").localeCompare(b.start || ""));
+                js.forEach((r, ji) => {
+                    const o = out && (out.k3.get(piKey(r.art, r.model, r.color)) || out.k2.get(piKey(r.model, r.color))), x = out && out.ix, g = i => o && i >= 0 ? cv(o[i]) : "";
+                    const run = stOf(r) === "run", q = Math.round(r.qty || 0), mq = Math.ceil(q / 2);
+                    const mcCell = ji === 0 ? (run ? mc : mc + "\nC/O " + fdt(r.chg || r.start)) : "C/O\n" + fdt(r.chg || r.start);
+                    const pc = []; if (x) x.p.forEach(([n, s]) => { pc.push(g(n), g(s)) }); else for (let i = 0; i < 10; i++) pc.push("");
+                    body.push([mcCell, cv(r.art), g(x && x.buyer), cv(r.model), cv(r.color), g(x && x.hook), g(x && x.print), g(x && x.acc), g(x && x.oth), q ? mq.toLocaleString("en-US") : "", q ? (q - mq).toLocaleString("en-US") : "", g(x && x.mt), g(x && x.mn), g(x && x.mb), ...pc]);
+                    meta.push(run ? "run" : "chg")
+                })
+            });
+            if (!body.length) return null;
+            const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a3" }), W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight();
+            const NV = [15, 42, 90], BL = [31, 90, 150], days = Math.round((new Date(to + "T00:00") - new Date(from + "T00:00")) / 864e5) + 1;
+            const box = (x, y, w, h, label, val) => { doc.setDrawColor(190, 205, 225); doc.setFillColor(247, 250, 254); doc.setLineWidth(.2); doc.rect(x, y, w, h, "FD"); doc.setFont("helvetica", "bold"); doc.setFontSize(8.5); doc.setTextColor(...NV); doc.text(label, x + 3, y + h / 2 + 1.3); if (val) { doc.setFont("helvetica", "normal"); doc.text(val, x + 5 + doc.getTextWidth(label), y + h / 2 + 1.3) } };
+            const bw = (W - 16 - 8) / 3;
+            const hd = (t, n, c) => ({ content: t, colSpan: n, styles: { fillColor: c, halign: "center", fontSize: 7.5 } });
+            const lb = ["MC", "ART #", "BUYER", "MODEL", "COLOR", "HOOK", "PRINT", "ACCESSORIES", "LC", "MORNING\nSHIFT", "NIGHT\nSHIFT", "MATERIAL\nTYPE", "MASTER\nNAME", "MASTER\nBATCH %", "RUBBER-1\nNAME", "SHARE\n%", "RUBBER-2\nNAME", "SHARE\n%", "MTRL-1\nNAME", "SHARE\n%", "MTRL-2\nNAME", "SHARE\n%", "MTRL-3\nNAME", "SHARE\n%"];
+            const cw = [21, 14, 20, 32, 22, 14, 14, 22, 16, 15, 15, 16, 20, 13, 18, 12, 18, 12, 18, 12, 18, 12, 18, 12];
+            const colSt = {}; cw.forEach((w, i) => colSt[i] = { cellWidth: w });
+            doc.autoTable({
+                head: [[hd("PRODUCTION DETAILS", 9, [18, 58, 107]), hd("PLANNED QTY", 2, [46, 107, 58]), hd("MATERIAL & MASTER", 3, [42, 90, 130]), hd("RUBBER COMPONENTS", 4, [90, 107, 128]), hd("MTRL COMPONENTS", 6, [90, 107, 128])], lb.map(t => ({ content: t }))],
+                body, startY: 40, margin: { top: 40, left: 8, right: 8, bottom: 24 }, theme: "grid", columnStyles: colSt, rowPageBreak: "avoid",
+                styles: { font: "helvetica", fontSize: 7.5, cellPadding: 1.3, overflow: "linebreak", halign: "center", valign: "middle", lineColor: [160, 180, 205], lineWidth: .15, textColor: [20, 30, 60], minCellHeight: 8 },
+                headStyles: { fillColor: [31, 90, 150], textColor: 255, fontStyle: "bold", fontSize: 6.8, lineColor: [255, 255, 255], lineWidth: .15 },
+                didParseCell: d => { if (d.section !== "body") return; const m = meta[d.row.index]; if (m === "chg") { d.cell.styles.fillColor = [255, 247, 205] } else if (d.column.index === 0) { d.cell.styles.fillColor = [206, 241, 214]; d.cell.styles.fontStyle = "bold" } else if (d.row.index % 2) { d.cell.styles.fillColor = [247, 250, 254] } },
+                didDrawPage: () => {
+                    if (logo) { const h = 16; doc.addImage(logo.d, "PNG", 8, 6, h * logo.w / logo.h, h) } else { doc.setFont("helvetica", "bold"); doc.setFontSize(20); doc.setTextColor(...NV); doc.text("MAINETTI", 8, 17) }
+                    doc.setFont("helvetica", "bold"); doc.setFontSize(17); doc.setTextColor(...NV); doc.text("MAINETTI BANGLADESH (PVT.) LTD.", W / 2, 14, { align: "center" });
+                    doc.setFontSize(9.5); doc.setTextColor(...BL); doc.text("PRODUCTION PLANNING & CONTROL (PPC)", W / 2, 21, { align: "center" });
+                    box(8, 27, bw, 9, "DATE FROM:", piDate(from)); box(8 + bw + 4, 27, bw, 9, "DATE TO:", piDate(to)); box(8 + 2 * (bw + 4), 27, bw, 9, "PLANNING PERIOD:", days + " days | " + bay);
+                    box(8, H - 19, bw, 9, "PREPARED BY:", ""); box(8 + bw + 4, H - 19, bw, 9, "CHECKED BY:", ""); box(8 + 2 * (bw + 4), H - 19, bw, 9, "APPROVED BY:", "")
+                }
+            });
+            const n = doc.getNumberOfPages(); for (let i = 1; i <= n; i++) { doc.setPage(i); doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor(110, 124, 153); doc.text("Page " + i + " / " + n, W - 8, H - 5, { align: "right" }) }
+            return { doc, name: ("PPC_Plan_" + bay + "_" + from + "_to_" + to + ".pdf").replace(/[^\w.\-]+/g, "_") }
+        }
+        async function schShare(bay, P, capMcs, S) {
+            const mob = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent); let w = null;
+            if (!mob) { try { w = window.open("", "_blank"); if (w) w.document.write("<title>WhatsApp</title><p style='font:16px sans-serif;padding:24px'>PDF তৈরি হচ্ছে…</p>") } catch (e) { w = null } }
+            calToast("PDF তৈরি হচ্ছে…");
+            try {
+                const r = await schPdf(bay, P, capMcs, S);
+                if (!r) { if (w) w.close(); calToast(bay + ": এই সময়ে কোনো plan নেই"); return }
+                if (mob && navigator.canShare) { const file = new File([r.doc.output("blob")], r.name, { type: "application/pdf" }); if (navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: r.name }); return } }
+                r.doc.save(r.name); calToast("PDF নেমেছে — WhatsApp গ্রুপে দিন");
+                if (w) w.location.href = "https://web.whatsapp.com/"; else if (!mob) calToast("Pop-up বন্ধ — web.whatsapp.com নিজে খুলুন")
+            } catch (e) { if (w) w.close(); if (e && e.name === "AbortError") return; console.error(e); calToast("PDF হয়নি — ইন্টারনেট/library দেখুন") }
+        }
+
+        async function showSch() {
             const c = $("#pgc"), P = SchStore.get("live");
             if (!P) {
                 const dr = SchStore.get("draft");
                 c.innerHTML = msg("এখনো কোনো Submit করা Schedule নেই", dr ? `একটি Draft আছে — <button class="sc-lnk" id="sc-od">Draft খুলুন</button> আর Submit করুন।` : "Annual Planning Calendar → <b>Machine Plan</b> চাপুন, Preview দেখে Submit করুন।");
                 if ($("#sc-od")) $("#sc-od").onclick = openPrev; return
             }
+            /* MACHINE sheet (Capacity upload) থেকে MC তালিকা */
+            if (CACHE.cap === undefined) { try { CACHE.cap = (await ERP.packed(PS.id, SEC.cap.file)) || null } catch (e) { CACHE.cap = null } if (CUR !== "sch") return }
+            if (CACHE.cap && (!CACHE.schMc || CACHE.schMc.v !== CACHE.cap.v)) { try { CACHE.schMc = { v: CACHE.cap.v, mcs: cpBuild(CACHE.cap, null).mcs } } catch (e) { console.error(e); CACHE.schMc = { v: CACHE.cap.v, mcs: [] } } }
+            const capMcs = (CACHE.schMc && CACHE.schMc.mcs) || [];
             const S = GV || (GV = { bay: "", from: "", to: "", q: "", off: {} });
-            const bays = [...new Set(P.rows.map(r => r.bay))].sort(natCmp); if (!bays.includes(S.bay)) S.bay = bays[0] || "";
+            const bays = [...new Set([...capMcs.map(m => m.loc || "No Bay"), ...P.rows.map(r => r.bay)])].filter(Boolean).sort(natCmp); if (!bays.includes(S.bay)) S.bay = bays[0] || "";
             const bayRows = P.rows.filter(r => r.bay === S.bay), ss = bayRows.map(r => r.start).filter(Boolean).sort(), ee = bayRows.map(r => r.end).filter(Boolean).sort();
             const from = S.from || (ss[0] || dkey(new Date())).slice(0, 10), to = S.to || (ee[ee.length - 1] || from).slice(0, 10), q = S.q.trim().toLowerCase();
-            const vis = bayRows.filter(r => (r.start || "").slice(0, 10) <= to && (r.end || "").slice(0, 10) >= from && (!q || [r.art, r.model, r.color, r.tool, r.mc].join(" ").toLowerCase().includes(q)));
-            const groups = new Map(); vis.forEach(r => (groups.get(r.mc) || groups.set(r.mc, []).get(r.mc)).push(r));
-            const gk = [...groups.keys()].sort(natCmp); gk.forEach(k => groups.get(k).sort((a, b) => (a.start || "").localeCompare(b.start || "")));
+            const now = dtkey(new Date()), todayK = dkey(new Date()), maint = window.CAL_MAINT || {}, chgs = window.CAL_CHG || {};
+            const stOf = r => r.virt ? lgSt(r.g, now) : schStatus(r, now), rank = { run: 0, up: 1, done: 2 };
+            /* এই Bay-র সব MC (MACHINE sheet) + Schedule-এ থাকা MC */
+            const info = new Map(); capMcs.forEach(m => { if ((m.loc || "No Bay") === S.bay) info.set(m.mc, m) });
+            bayRows.forEach(r => { if (r.mc && !info.has(r.mc)) info.set(r.mc, { mc: r.mc, status: "Active" }) });
+            const groups = new Map(); info.forEach((_, k) => groups.set(k, []));
+            bayRows.filter(r => (r.start || "").slice(0, 10) <= to && (r.end || "").slice(0, 10) >= from).forEach(r => (groups.get(r.mc) || groups.set(r.mc, []).get(r.mc)).push(r));
+            const vall = new Map();   /* Changeover-sheet models (no planner row) → read-only 2.x rows */
+            [...groups.keys()].forEach(k => { const v = lgVirtual(k, bayRows.filter(r => r.mc === k)); if (v.length) { vall.set(k, v); v.forEach(x => groups.get(k).push(x)) } });
+            let gk = [...groups.keys()].sort(natCmp);
+            if (q) gk = gk.filter(k => k.toLowerCase().includes(q) || groups.get(k).some(r => [r.art, r.model, r.color, r.tool].join(" ").toLowerCase().includes(q)));
+            gk.forEach(k => groups.get(k).sort((a, b) => { const sa = stOf(a), sb = stOf(b); return rank[sa] - rank[sb] || (sa === "done" ? (b.end || b.start || "").localeCompare(a.end || a.start || "") : (a.start || "").localeCompare(b.start || "")) }));   /* 2.1 running · 2.2 scheduled (nearest first) · then history, newest first */
             const rs = new Date(from + "T00:00"), nd = Math.max(1, Math.min(400, Math.round((new Date(to + "T00:00") - rs) / 864e5) + 1)), W = nd * GDW;
             const px = s => { const t = new Date(s); return isNaN(t) ? null : (t - rs) / 864e5 * GDW };
-            const bar = (ri, a, b, cls, tx, tt) => { const x1 = px(a), x2 = px(b); if (x1 == null || x2 == null) return ""; const l = Math.max(0, x1), w = Math.min(W, x2) - l; if (w <= 0) return ""; return `<div class="gbar ${cls}" style="left:${l}px;width:${Math.max(w, 5)}px;top:${ri * GRH + (cls === "grp" ? 12 : 8)}px" title="${esc(tt)}">${w > 80 ? esc(tx) : ""}</div>` };
+            const bar = (ri, a, b, cls, tx, tt) => { const x1 = px(a), x2 = px(b); if (x1 == null || x2 == null) return ""; const l = Math.max(0, x1), w = Math.min(W, x2) - l; if (w <= 0) return ""; return `<div class="gbar ${cls}" style="left:${l}px;width:${Math.max(w, 5)}px;top:${ri * GRH + 8}px" title="${esc(tt)}">${w > 80 ? esc(tx) : ""}</div>` };
+            const blk = (ri, i, n, tt) => `<div class="gbar mt" style="left:${i * GDW}px;width:${n * GDW}px;top:${ri * GRH + 8}px" title="${esc(tt)}"></div>`;
+            /* Changeover sheet (Date + Shift) → orange block on that MC's row, covering the shift window (Morning 06–18, Night 18–06) */
+            const mws = window.CAL_MNT_WIN || {};
+            const mob = (ri, k, c) => {
+                const x1 = px(c.from), e2 = px(new Date(new Date(c.from).getTime() + c.hrs * 36e5)); if (x1 == null || e2 == null) return "";
+                const l = Math.max(0, x1), w = Math.min(W, e2) - l; if (w <= 0) return "";
+                const tt = `MC ${k}: Maintenance${c.type ? " · " + c.type : ""}\n${c.date} · ${c.shift} shift (${c.hrs} hrs from ${c.from.slice(11)})` + (c.remarks ? `\n${c.remarks}` : "");
+                return `<div class="gbar mt" style="left:${l}px;width:${Math.max(w, 8)}px;top:${ri * GRH + 8}px;padding:0;z-index:2" title="${esc(tt)}"></div>`
+            };
+            const cokey = s => String(s == null ? "" : s).toLowerCase().replace(/[^a-z0-9]/g, "");
+            const cob = (ri, k, c) => {
+                const x1 = px(c.from), x2 = px(c.to); if (x1 == null || x2 == null) return ""; const l = Math.max(0, x1), w = Math.min(W, x2) - l; if (w <= 0) return "";
+                const tt = `MC ${k}: Changeover\n${c.date} · ${c.shift} shift (${c.from.slice(11)} → ${c.to.slice(11)})` + (c.fromModel || c.toModel ? `\n${c.fromModel || "-"} → ${c.toModel || "-"}` : "") + (c.tool ? `\nTool ${c.tool}` : "") + (c.art ? ` · ART ${c.art}` : "") + (c.dur !== "" && c.dur != null ? `\nDuration ${c.dur} min` : "") + (c.remarks ? `\n${c.remarks}` : "");
+                return `<div class="gbar co" style="left:${l}px;width:${Math.max(w, 8)}px;top:${ri * GRH + 8}px" title="${esc(tt)}">⇄</div>`
+            };
             let ri = 0, L = "", B = "", totQ = 0, totD = 0, jobs = 0;
             gk.forEach((k, gi) => {
-                const rg = groups.get(k), open = !S.off[k], tq = rg.reduce((s, r) => s + (r.qty || 0), 0), td = rg.reduce((s, r) => s + (r.days || 0), 0);
-                const a = rg.map(r => r.start).filter(Boolean).sort()[0] || "", z = rg.map(r => r.end).filter(Boolean).sort().pop() || "";
-                L += `<tr class="gp"><td><button class="gt" data-g="${esc(k)}">${open ? "−" : "+"}</button></td><td colspan="2" class="gname">MC ${esc(k || "—")}</td><td></td><td></td><td>${a ? esc(fmtDay(a)) : "-"}</td><td>${z ? esc(fmtDay(z)) : "-"}</td><td></td><td>${fmtN(tq)}</td><td></td><td>${td}</td><td></td><td class="mu">${rg.length} job</td></tr>`;
-                B += bar(ri, a, z, "grp", "", `MC ${k}: ${a} → ${z}`); ri++;
+                const rg = groups.get(k), open = !S.off[k], inf = info.get(k) || {}, mt = mtOf(k), all = bayRows.filter(r => r.mc === k);
+                const inactive = inf.status && !/^active$/i.test(inf.status), running = all.some(r => stOf(r) === "run") || (vall.get(k) || []).some(r => stOf(r) === "run");
+                const red = inactive || !!mt[todayK] || !running;
+                const why = inactive ? "Inactive" : mt[todayK] ? "Maintenance" : !running ? "No Production" : "Running";
+                const tq = rg.reduce((s, r) => s + (r.qty || 0), 0), td = rg.reduce((s, r) => s + (r.days || 0), 0);
+                const a = rg.filter(r => !r.virt).map(r => r.start).filter(Boolean).sort()[0] || "", z = rg.filter(r => !r.virt).map(r => r.end).filter(Boolean).sort().pop() || "";
+                L += `<tr class="gp ${red ? "rr" : "rg"}"><td><button class="gt" data-g="${esc(k)}">${open ? "−" : "+"}</button></td><td colspan="2" class="gname"><span class="mdot ${red ? "r" : "g"}"></span>MC ${esc(k || "—")}<span class="mst ${red ? "r" : "g"}">${why}</span></td><td></td><td></td><td>${a ? esc(fmtDay(a)) : "-"}</td><td>${z ? esc(fmtDay(z)) : "-"}</td><td></td><td>${tq ? fmtN(tq) : ""}</td><td></td><td>${td || ""}</td><td></td><td class="mu">${rg.filter(r => !r.virt).length} job</td></tr>`;
+                /* Group row: Maintenance / Inactive হলে লাল ব্লক */
+                if (inactive) B += blk(ri, 0, nd, `MC ${k}: Inactive`);
+                else for (let i = 0; i < nd; i++) { const d = new Date(rs); d.setDate(d.getDate() + i); if (mt[dkey(d)]) B += blk(ri, i, 1, `MC ${k}: Maintenance ${dkey(d)}${mt[dkey(d)] && mt[dkey(d)] !== "Maintenance" ? " · " + mt[dkey(d)] : ""}`) }
+                (chgs[cokey(k)] || []).forEach(c => { B += cob(ri, k, c) }); (mws[cokey(k)] || []).forEach(c => { B += mob(ri, k, c) });
+                ri++;
                 if (!open) return;
                 rg.forEach((r, ji) => {
+                    if (r.virt) {                                  /* Changeover-sheet model: read-only row, status from the changeover time */
+                        const s = stOf(r), rc = s === "run" ? "jg" : s === "up" ? "jy" : "jd", cls = s === "run" ? "" : s === "up" ? "chg" : "dn", e = r.ev;
+                        const fd = t => t ? t.slice(8, 10) + "/" + t.slice(5, 7) + "/" + t.slice(0, 4) + " " + t.slice(11, 16) : "-";
+                        const tip = `Changeover ${e.from.replace("T", " ")} → ${e.to.replace("T", " ")}${e.dur !== "" && e.dur != null ? " (" + e.dur + " min)" : ""}\n${e.fromModel || "-"} → ${e.toModel || "-"}`;
+                        const lab = s === "up" ? "Changeover scheduled" : s === "run" ? "Running (changeover done)" : "History";
+                        L += `<tr class="${rc}"><td><button class="gc on" title="${esc(tip)}">⇄</button></td>
+<td class="gm"><span class="gn">${gi + 1}.${ji + 1}</span>${esc(r.model)}</td><td>${esc(r.tool)}</td><td></td>
+<td class="mu">${r.start ? esc(fmtDay(r.start)) : "-"}</td><td class="mu">${fd(r.start)}</td><td class="mu">${fd(r.end)}</td><td class="mu">-</td>
+<td></td><td></td><td></td><td>${esc(r.art)}</td><td class="rm"><div><span class="chip${s === "run" ? " ok" : ""}">${lab}</span> ${esc(e.remarks || "")}</div></td></tr>`;
+                        B += bar(ri, r.start || from + "T00:00", r.end || to + "T23:59", cls, r.model, `${r.model} · ${lab}\n${tip}`); ri++; return
+                    }
                     totQ += r.qty || 0; totD += r.days || 0; jobs++;
+                    const s = stOf(r), cls = s === "run" ? "" : s === "up" ? "chg" : "dn", rc = s === "run" ? "jg" : s === "up" ? "jy" : "jd";
                     const ed = (f, v, t = "text") => `<input class="ei" type="${t}" data-id="${r.id}" data-f="${f}" ${t === "number" ? 'step="any"' : ""} value="${esc(v ?? "")}">`;
                     const late = r.due && r.end && r.end.slice(0, 10) > r.due, chip = r.due && r.end ? (late ? `<span class="chip ovd" title="Due ${esc(r.due)}">Late</span>` : `<span class="chip ok" title="Due ${esc(r.due)}">On Time</span>`) : "";
                     const dd = r.start && r.end ? Math.round((new Date(r.end.slice(0, 10)) - new Date(r.start.slice(0, 10))) / 864e5) + 1 : NaN;
-                    L += `<tr><td>${r.chg ? `<button class="gc on" data-id="${r.id}" title="Changeover ${esc(r.chg.replace("T", " "))} (${SCH_CFG.chgMin} min) — ক্লিক করে বদলান">⇄</button>` : `<button class="gc" data-id="${r.id}" title="Changeover নেই — ক্লিক করে সময় দিন">+</button>`}</td>
+                    L += `<tr class="${rc}"><td>${r.chg ? `<button class="gc on" data-id="${r.id}" title="Changeover ${esc(r.chg.replace("T", " "))} (${SCH_CFG.chgMin} min) — ক্লিক করে বদলান">⇄</button>` : `<button class="gc" data-id="${r.id}" title="Changeover নেই — ক্লিক করে সময় দিন">+</button>`}</td>
 <td class="gm"><span class="gn">${gi + 1}.${ji + 1}</span>${ed("model", r.model)}</td><td>${ed("tc", r.tool + (r.cav ? "-" + r.cav : ""))}</td><td>${ed("ad", r.ad, "number")}</td>
 <td class="mu">${r.start ? esc(fmtDay(r.start)) : "-"}</td><td>${ed("start", r.start, "datetime-local")}</td><td>${ed("end", r.end, "datetime-local")}</td><td class="mu">${isNaN(dd) ? "-" : dd + " d"}</td>
 <td>${ed("qty", r.qty, "number")}</td><td>${ed("dev", r.dev)}</td><td>${ed("days", r.days, "number")}</td><td>${ed("art", r.art)}</td><td class="rm"><div>${chip}${ed("remark", r.remark)}</div></td></tr>`;
-                    B += bar(ri, r.start, r.end, late ? "late" : "", `${r.model} · ${fmtN(r.qty)}`, `${r.model} · ${r.art}\n${r.start.replace("T", " ")} → ${r.end.replace("T", " ")}\nQty ${fmtN(r.qty)}`); ri++
+                    B += bar(ri, r.start, r.end, cls, `${r.model} · ${fmtN(r.qty)}`, `${r.model} · ${r.art}\n${s === "run" ? "Running" : s === "up" ? "Changeover (অপেক্ষায়)" : "Done"}\n${r.start.replace("T", " ")} → ${r.end.replace("T", " ")}\nQty ${fmtN(r.qty)}`); ri++
                 })
             });
             let wk = "", dy = "", dw = "", off = ""; const hol = CAL_DAYS;
@@ -3542,23 +4352,22 @@
                 if (f || h) off += `<i class="gx${h && !f ? " h" : ""}" style="left:${i * GDW}px;width:${GDW}px"></i>`
             }
             const t0 = new Date(); t0.setHours(0, 0, 0, 0); const tx = (t0 - rs) / 864e5 * GDW, today = tx >= 0 && tx < W ? `<i class="gtd" style="left:${tx}px" title="আজ"></i>` : "";
-            const stale = P.sig !== hashS(calSig()), gl0 = $("#glp"), gr0 = $("#grp"), keep = gl0 ? [gl0.scrollTop, gl0.scrollLeft, gr0.scrollLeft] : [0, 0, 0];
+            const gl0 = $("#glp"), gr0 = $("#grp"), keep = gl0 ? [gl0.scrollTop, gl0.scrollLeft, gr0.scrollLeft] : [0, 0, 0];
             c.innerHTML = `<div class="sc">
-    <div class="sc-h"><b>Automated Production Schedule</b><span>Plan Smart • Produce Better</span></div>
-    <div class="sc-w">Submitted ${esc(new Date(P.submittedAt || P.at).toLocaleString())} — যেকোনো cell edit করলে নিজে থেকেই সংরক্ষণ হয়।${stale ? " ⚠ Holiday/Maintenance বদলেছে, প্ল্যান পুরনো — Recal চালান।" : ""}</div>
     <div class="sc-f"><label>From <input type="date" id="gf" value="${esc(from)}"></label><label>To <input type="date" id="gt" value="${esc(to)}"></label>
         <label class="gq"><input type="search" id="gq" placeholder="Search ART / Model / Tool / MC" value="${esc(S.q)}"></label>
         <div class="sc-bays">${bays.map(x => `<button class="${x === S.bay ? "on" : ""}" data-b="${esc(x)}">${esc(x)}</button>`).join("")}</div></div>
     <div class="gz">
       <div class="gzl" id="glp"><table><colgroup><col style="width:70px"><col style="width:130px"><col style="width:110px"><col style="width:100px"><col style="width:120px"><col style="width:160px"><col style="width:160px"><col style="width:90px"><col style="width:110px"><col style="width:90px"><col style="width:80px"><col style="width:90px"><col style="width:210px"></colgroup>
         <thead><tr><th>Change<br>Log</th><th>Mould<br>Model</th><th>Tool &amp;<br>Cavity</th><th>Capacity<br>Per Day</th><th>Planned<br>Day</th><th>Plan<br>Start At</th><th>Plan<br>End At</th><th>Plan<br>Duration</th><th>Planned<br>Qty</th><th>% Dev<br>From Plan</th><th>WORK<br>DAYS</th><th>ART</th><th>Remark</th></tr></thead>
-        <tbody>${L || `<tr><td colspan="13" style="padding:30px;color:var(--mute)">এই Bay / তারিখে কোনো কাজ নেই</td></tr>`}</tbody></table></div>
+        <tbody>${L || `<tr><td colspan="13" style="padding:30px;color:var(--mute)">এই Bay-তে কোনো MC নেই (MACHINE sheet-এর Location দেখুন)</td></tr>`}</tbody></table></div>
       <div class="gzr" id="grp"><div class="gh" style="width:${W}px"><div class="wk">${wk}</div><div class="dy">${dy}</div><div class="dw">${dw}</div></div>
         <div class="gb" style="width:${W}px;height:${Math.max(ri, 1) * GRH}px">${off}${today}${B}</div></div>
     </div>
-    <div class="sc-ft"><span>Total Jobs: ${jobs}</span><span>Total Planned Qty: ${totQ.toLocaleString("en-US")}</span><span>Total Work Days: ${totD}</span></div>
-    <div class="sc-ac"><button class="g" id="gz-cr">+ Create</button><button class="b" id="gz-rc">Recal</button><button class="o" id="gz-up">Update</button></div>
-    ${P.notes && P.notes.length ? `<div class="pin"><b>সাজানো যায়নি (${P.notes.length}):</b><br>${P.notes.map(n => "• " + esc(n)).join("<br>")}</div>` : ""}</div>`;
+    <div class="sc-ft"><span>Total MC: ${gk.length}</span><span>Total Jobs: ${jobs}</span><span>Total Planned Qty: ${totQ.toLocaleString("en-US")}</span><span>Total Work Days: ${totD}</span></div>
+    <div class="sc-ac"><button class="g" id="gz-cr">+ Create</button><button class="b" id="gz-rc">Recal</button><button class="o" id="gz-up">Update</button>
+        <div class="wa-w"><button class="wa" id="gz-wa">Share to WhatsApp</button><div class="wa-m" id="wa-m"><b>কোন Bay-র Planning PDF পাঠাবেন?</b><div>${bays.map(x => `<button data-b="${esc(x)}">${esc(x)}</button>`).join("")}</div></div></div></div>
+    ${CAN_EDIT && P.notes && P.notes.length ? `<div class="pin"><b>সাজানো যায়নি (${P.notes.length}):</b><br>${P.notes.map(n => "• " + esc(n)).join("<br>")}</div>` : ""}</div>`;
             const gl = $("#glp"), gr = $("#grp"); gl.scrollTop = gr.scrollTop = keep[0]; gl.scrollLeft = keep[1]; gr.scrollLeft = keep[2];
             let lk = 0; gl.onscroll = () => { if (gr.scrollTop !== gl.scrollTop) { lk = 1; gr.scrollTop = gl.scrollTop } };
             gr.onscroll = () => { if (lk) { lk = 0; return } if (gl.scrollTop !== gr.scrollTop) gl.scrollTop = gr.scrollTop };
@@ -3568,6 +4377,7 @@
             $("#gq").onchange = e => { S.q = e.target.value; showSch() };
             c.querySelectorAll(".gt").forEach(x => x.onclick = () => { S.off[x.dataset.g] = !S.off[x.dataset.g]; showSch() });
             c.querySelectorAll(".gc").forEach(x => x.onclick = () => {
+                if (!(window.PlanCal && PlanCal.isAdmin())) { calToast("Changeover শুধু Admin বদলাতে পারবে"); return }
                 const r = P.rows.find(z => z.id === +x.dataset.id); if (!r) return;
                 const v = prompt("Changeover তারিখ-সময় (YYYY-MM-DDTHH:MM)। খালি রাখলে মুছে যাবে।", r.chg || ""); if (v === null) return;
                 r.chg = v.trim(); sv(); showSch()
@@ -3575,7 +4385,13 @@
             gl.onchange = e => { const t = e.target, f = t.dataset.f; if (!f) return; const r = P.rows.find(x => x.id === +t.dataset.id); if (!r) return; schApply(r, f, t); sv(); later(() => { if (CUR === "sch") showSch() }) };
             $("#gz-cr").onclick = () => { P.rows.push(newRow(P, S.bay, gk[0], from)); sv(); showSch() };
             $("#gz-rc").onclick = () => runMachinePlan();
-            $("#gz-up").onclick = () => { sv(); calToast("Update হয়েছে") }
+            $("#gz-up").onclick = () => { sv(); calToast("Update হয়েছে") };
+            const wm = $("#wa-m");
+            $("#gz-wa").onclick = e => { e.stopPropagation(); wm.classList.toggle("on"); pdfLibs().catch(() => { }) };
+            wm.onclick = e => e.stopPropagation();
+            wm.querySelectorAll("button").forEach(x => x.onclick = () => { wm.classList.remove("on"); schShare(x.dataset.b, P, capMcs, S) });
+            if (window.__waDoc) document.removeEventListener("click", window.__waDoc);
+            window.__waDoc = () => { const m = $("#wa-m"); if (m) m.classList.remove("on") }; document.addEventListener("click", window.__waDoc)
         }
 
         /* ===== Annual Planning Calendar ===== */
@@ -3653,12 +4469,12 @@
             </div>
         </div>`;
             $("#cy").onchange = e => { CALY = +e.target.value; renderCal() };
-            $("#pgc").querySelectorAll(".yc-btn").forEach(b => b.onclick = () => b.dataset.s === "Holiday Setup" ? PlanCal.openSetup() : b.dataset.s === "Machine Plan" ? runMachinePlan() : calToast(b.dataset.s + " – coming soon"))
+            $("#pgc").querySelectorAll(".yc-btn").forEach(b => b.onclick = () => b.dataset.s === "Holiday Setup" ? PlanCal.openSetup() : b.dataset.s === "Changeover Setup" ? PlanCal.openChangeover() : b.dataset.s === "Maintenance Setup" ? PlanCal.openMaintenance() : b.dataset.s === "Machine Plan" ? runMachinePlan() : calToast(b.dataset.s + " – coming soon"))
         }
         function show(k) {
             if (!SEC[k] && k !== "cal") k = "pi"; CUR = k;
             document.querySelectorAll(".nv[data-p]").forEach(n => n.classList.toggle("on", n.dataset.p === k));
-            const isCal = k === "cal"; $("#pt").style.display = $("#ps").style.display = (isCal || k === "pi" || k === "sch") ? "none" : ""; $("main").classList.toggle("calm", isCal);
+            const isCal = k === "cal"; $("#pt").style.display = $("#ps").style.display = (isCal || k === "pi" || k === "sch" || k === "cap") ? "none" : ""; $("main").classList.toggle("calm", isCal);
             if (!isCal) { $("#pt").textContent = SEC[k].name; $("#ps").textContent = SEC[k].sub }
             (isCal ? renderCal() : showSec(k)); location.hash = k
         }
@@ -3671,7 +4487,8 @@
             const mods = await ERP.tree(), M = mods.find(x => /production/i.test(String(x.name)));
             if (!M || !(ERP.can(ME, M.id) || M.subs.some(s => ERP.can(ME, s.id, "v", M.id)))) { location.replace("portal.html"); return }
             PS = M.subs.find(ERP.isPlanSub) || null;
-            if (PS) await PlanCal.init({ PS, ME, DAYS: CAL_DAYS, onChange: () => { if (CUR === "cal") renderCal() } });   /* Phase 1: Calendar Master → calendar (mode-isolated) */
+            CAN_EDIT = ME.role === "admin" || !!(PS && ERP.can(ME, PS.id, "e", M.id));   /* Admin + edit permission পাওয়া user */
+            if (PS) await PlanCal.init({ PS, ME, canEdit: CAN_EDIT, DAYS: CAL_DAYS, onChange: () => { if (CUR === "cal") renderCal() } });   /* Phase 1: Calendar Master → calendar (mode-isolated) */
             ERP.sideBanner([M.id, ...M.subs.map(s => s.id)], PS ? ERP.PLAN.map(x => [PS.id, x.file]) : []);
             show(location.hash.slice(1))
         })().catch(e => console.error(e));
