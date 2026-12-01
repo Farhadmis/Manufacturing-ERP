@@ -243,12 +243,8 @@ const ERP = {
       meas: ["durationmin", "events"], need: ["date", "durationmin"],
       fix(v) { v[1] = 1; }          /* প্রতিটি Excel row = ১টি failure/event */
     },
-    machine: {
-      match: /machine\s*overview/i,
-      dims: ["date", "bayname", "shifttime", "mcno", "modelname", "colorname", "toolno", "group", "productcategory", "materialtype", "standardcavity", "runningcavity", "standardcycle", "runningcycle"],
-      upper: ["bayname", "shifttime", "mcno", "modelname", "colorname", "toolno", "group"],
-      meas: PP_MACH_M, need: ["date", "mcno"], fix: ppFixMach
-    },
+    /* Machine Overview · Machine-Final.xlsx (sheet: Machine + Mold) — table হিসেবে জমা (generic), দৈনিক production pack নয় */
+    machine: { match: /machine\s*overview/i, generic: true },
     manpower: {
       match: /manpower/i,
       dims: ["date", "bayname", "criteria", "shifttime", "mcno", "modelname", "tool", "unitname", "mctype"],
@@ -304,12 +300,16 @@ ERP.sideBanner = async function (ids, packs) {
       /* বাকি জায়গা কার্ড নেবে; জায়গা কম হলে min-height রেখে সাইডবার স্ক্রল হবে */
       ".sbc{flex:0 1 auto;min-height:0;margin:auto 12px 12px;border-radius:14px;position:relative;overflow:hidden;" +
       "display:flex;flex-direction:column;" +
-      "background:#fff;box-shadow:0 4px 14px rgba(16,44,92,.12)}" +
+      /* watermark: shada box/shadow nei, pic ta halka (opacity) + ধারে fade; ager jaygay-i thake */
+      "background:transparent;box-shadow:none}" +
       ".sbc img{flex:0 1 auto;min-height:0;width:100%;height:auto;object-fit:cover;object-position:center top;display:block;" +
+      "opacity:.14;pointer-events:none;user-select:none;-webkit-user-drag:none;" +
+      "-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%);" +
+      "mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%);" +
       "image-rendering:auto;-webkit-backface-visibility:hidden;backface-visibility:hidden}" +
       ".sbc .sbf{flex:none;display:flex;align-items:center;gap:10px;padding:12px;" +
-      "color:#fff;background:linear-gradient(180deg,#0c3a8f,#052a72);font-family:Inter,sans-serif}" +
-      ".sbc .sbf svg{width:20px;height:20px;flex:none;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}" +
+      "color:#102C5C;background:transparent;border-top:1px solid rgba(16,44,92,.12);font-family:Inter,sans-serif}" +
+      ".sbc .sbf svg{width:20px;height:20px;flex:none;fill:none;stroke:#102C5C;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}" +
       ".sbc .sbf small{display:block;font-size:10px;font-weight:500;opacity:.92;line-height:1.3}" +
       ".sbc .sbf b{display:block;font-size:11px;font-weight:700;line-height:1.35}" +
       "aside.col .sbc{display:none}" +
