@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Mainetti · Machine Overview</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0f2a5a;
+            --red: #a61935;
+            --mute: #6d7c99;
+            --line: #dbe4f2;
+            --gold: #e0b24a
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, sans-serif;
+            color: var(--navy);
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: #f1f5fb;
+            font-size: 13px
+        }
+
+        /* ===== header ===== */
+        header {
+            flex: none;
+            position: relative;
+            z-index: 60;
+            display: flex;
+            align-items: stretch;
+            height: clamp(66px, 9vh, 88px);
+            background: linear-gradient(90deg, #f8fbff, #e8f0fc);
+            box-shadow: 0 4px 18px rgba(16, 44, 92, .12)
+        }
+
+        .hl {
+            display: flex;
+            align-items: center;
+            gap: clamp(12px, 1.5vw, 24px);
+            padding: 0 clamp(14px, 1.8vw, 30px);
+            position: relative;
+            z-index: 2;
+            flex: none
+        }
+
+        .hl img {
+            height: clamp(40px, 6.2vh, 58px);
+            display: block
+        }
+
+        .logo {
+            font-weight: 800;
+            letter-spacing: .06em;
+            font-size: 20px;
+            line-height: 1;
+            color: var(--navy)
+        }
+
+        .logo small {
+            display: block;
+            font-size: 9px;
+            letter-spacing: .2em;
+            margin-top: 3px;
+            color: #12408f
+        }
+
+        .sep {
+            width: 1px;
+            height: 46px;
+            background: #9fb3d3;
+            flex: none
+        }
+
+        .tag {
+            font-style: italic;
+            font-weight: 600;
+            color: #12408f;
+            font-size: clamp(12px, 1.15vw, 18px);
+            white-space: nowrap
+        }
+
+        .tag i {
+            font-style: normal;
+            margin: 0 .7em;
+            opacity: .55
+        }
+
+        .gr {
+            font-size: 11.5px;
+            color: var(--mute);
+            margin-top: 3px;
+            white-space: nowrap
+        }
+
+        .hp {
+            flex: 1;
+            min-width: 0;
+            position: relative;
+            overflow: hidden
+        }
+
+        .hp::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: url(assets/header-photo.jpg) right center/cover no-repeat;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%);
+            mask-image: linear-gradient(90deg, transparent, #000 40%)
+        }
+
+        .hr {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: clamp(10px, 1.2vw, 18px);
+            padding: 0 clamp(14px, 1.6vw, 26px) 0 clamp(54px, 5vw, 84px);
+            color: #fff;
+            flex: none
+        }
+
+        .hr::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(100deg, #0a2a70, #0b3d94);
+            clip-path: polygon(44px 0, 100% 0, 100% 100%, 0 100%);
+            z-index: -1
+        }
+
+        .hr svg.fy {
+            width: clamp(30px, 2.6vw, 42px);
+            height: clamp(30px, 2.6vw, 42px);
+            flex: none
+        }
+
+        .ht b {
+            display: block;
+            font-size: clamp(15px, 1.5vw, 23px);
+            font-weight: 800;
+            white-space: nowrap
+        }
+
+        .ht span {
+            display: block;
+            font-size: clamp(9.5px, .8vw, 12px);
+            opacity: .92;
+            margin-top: 2px;
+            white-space: nowrap
+        }
+
+        .user {
+            position: relative
+        }
+
+        .ub {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, .14);
+            border: 1px solid rgba(255, 255, 255, .4);
+            color: #fff;
+            border-radius: 999px;
+            padding: 4px 14px 4px 4px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+            font-family: inherit
+        }
+
+        .av {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #fff;
+            color: #0b3d94;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 12px
+        }
+
+        .menu {
+            position: absolute;
+            right: 0;
+            top: 46px;
+            background: #fff;
+            color: var(--navy);
+            border-radius: 12px;
+            box-shadow: 0 14px 34px rgba(16, 44, 92, .25);
+            min-width: 170px;
+            display: none;
+            overflow: hidden;
+            z-index: 30
+        }
+
+        .menu div {
+            padding: 12px 16px;
+            cursor: pointer;
+            font-weight: 600
+        }
+
+        .menu div:hover {
+            background: #f1f5fc
+        }
+
+        /* ===== layout ===== */
+        .bk {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid #9fb3d3;
+            background: #fff;
+            color: var(--navy);
+            font-size: 18px;
+            cursor: pointer;
+            flex: none
+        }
+
+        .lay {
+            flex: 1;
+            min-height: 0;
+            display: flex
+        }
+
+        aside {
+            flex: none;
+            width: 250px;
+            background: #fff;
+            border-right: 1px solid var(--line);
+            padding: 10px 0;
+            transition: .2s;
+            overflow: hidden
+        }
+
+        aside.col {
+            width: 62px
+        }
+
+        .nv {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #3a4d73;
+            border-left: 3px solid transparent
+        }
+
+        .nv span {
+            line-height: 1.25
+        }
+
+        aside.col .nv span {
+            white-space: nowrap
+        }
+
+        .nv svg {
+            width: 20px;
+            height: 20px;
+            flex: none;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.9;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+
+        .nv:hover {
+            background: #f5f8fd
+        }
+
+        .nv.on {
+            color: var(--red);
+            background: #fdeff2;
+            border-left-color: var(--red)
+        }
+
+        .nv.t {
+            color: var(--mute);
+            margin-bottom: 6px
+        }
+
+        main {
+            flex: 1;
+            min-width: 0;
+            overflow: auto;
+            padding: 0 22px 30px
+        }
+
+        .ttl {
+            font-size: 20px;
+            font-weight: 800;
+            margin: 18px 0 2px
+        }
+
+        .sub {
+            color: var(--mute);
+            margin: 0 0 14px
+        }
+
+        .empty {
+            background: #fff;
+            border-radius: 16px;
+            padding: 60px 20px;
+            text-align: center;
+            color: var(--mute)
+        }
+
+        .empty b {
+            display: block;
+            color: var(--navy);
+            font-size: 17px;
+            margin-bottom: 6px
+        }
+
+        @media(max-width:900px) {
+            body {
+                height: 100dvh;
+                overflow: hidden
+            }
+
+            aside {
+                width: 62px
+            }
+
+            .nv span {
+                display: none
+            }
+
+            .hl {
+                padding: 8px 12px
+            }
+        }
+
+        .ld {
+            padding: 60px 20px;
+            text-align: center;
+            color: var(--mute);
+            font-weight: 600
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="hl"><button class="bk" onclick="location.href='production.html'" title="Back">←</button>
+            <img src="assets/logo.png" style="cursor:pointer" onclick="location.href='portal.html'"
+                alt="Mainetti Bangladesh"
+                onerror="this.outerHTML='<div class=&quot;logo&quot;>MAINETTI<small>BANGLADESH PVT. LTD.</small></div>'">
+            <div class="sep"></div>
+            <div>
+                <div class="tag">Drive Efficiency<i>/</i>Ensure Quality<i>/</i>Grow Together</div>
+                <div class="gr" id="gr"></div>
+            </div>
+        </div>
+        <div class="hp"></div>
+        <div class="hr"><svg class="fy" viewBox="0 0 24 24">
+                <path fill="#fff" d="M2 21V10l6 3.6V10l6 3.6V4h3.4v9.6H22V21z" />
+                <path fill="rgba(11,61,148,.55)" d="M5 17h2.2v2.2H5zM10 17h2.2v2.2H10zM15 17h2.2v2.2H15z" />
+                <path fill="#fff" opacity=".7" d="M16.2 1.5h2.6v2h-2.6z" />
+            </svg>
+            <div class="ht"><b>Machine Overview</b><span>Machine fleet status &amp; age analytics</span></div>
+            <div class="user"><button class="ub" id="ub"><span class="av" id="av"></span><span id="un"></span>
+                    ▾</button>
+                <div class="menu" id="mn">
+                    <div onclick="location.href='portal.html'">Portal</div>
+                    <div onclick="location.href='production.html'">Production &amp; Planning</div>
+                    <div id="adm" style="display:none" onclick="location.href='admin.html'">Admin Console</div>
+                    <div onclick="out()">Sign out</div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="lay">
+        <aside id="sd">
+            <div class="nv t" onclick="$('#sd').classList.toggle('col')"><svg viewBox="0 0 24 24">
+                    <path d="M4 6h16M4 12h16M4 18h16" />
+                </svg><span>Menu</span></div>
+            <div class="nv" data-p="oee" onclick="location.href='shopfloor-oee.html'"><svg viewBox="0 0 24 24">
+                    <path d="M4 17a8 8 0 1 1 16 0M12 17l4-5M6.5 17h1M16.5 17h1" />
+                </svg><span>OEE Performance Overview</span></div>
+            <div class="nv" data-p="prod" onclick="location.href='shopfloor-production.html'"><svg viewBox="0 0 24 24">
+                    <path d="M5 20V11M11 20V5M17 20v-6M3 20h18" />
+                </svg><span>Production Performance</span></div>
+            <div class="nv" data-p="down" onclick="location.href='downtime.html'"><svg viewBox="0 0 24 24">
+                    <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2" />
+                </svg><span>Downtime Analysis</span></div>
+            <div class="nv" data-p="man" onclick="location.href='shopfloor.html#man'"><svg viewBox="0 0 24 24">
+                    <path
+                        d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 11a2.5 2.5 0 1 0 0-5M17 14c2.5 0 4 2 4 5" />
+                </svg><span>Manpower Performance</span></div>
+            <div class="nv" data-p="mat" onclick="location.href='shopfloor.html#mat'"><svg viewBox="0 0 24 24">
+                    <path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5" />
+                </svg><span>Machine-wise Material Allocation</span></div>
+            <div class="nv on" data-p="mco" onclick=""><svg viewBox="0 0 24 24">
+                    <path d="M3 5h18v11H3zM8 20h8M12 16v4" />
+                </svg><span>Machine Overview</span></div>
+        </aside>
+        <main>
+            <h1 class="ttl" id="pt"></h1>
+            <p class="sub" id="ps"></p>
+            <div id="pgc"></div>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script src="erp.js"></script>
+    <script>
+        /* ===================== Machine Overview (isolated) =====================
+           ডেটা : Admin → Data Manager → Production & Planning → ↳ Machine Overview (Machine-Final.xlsx → "Machine" sheet)
+           Cards (Total · Active · Non-Active · Avg Age · Old) + Year-to-Year Machine Addition Trend + ১২টি filter।
+           অন্য কোনো page-এর কোড/ডেটা ছোঁয়া হয় না; শুধু window.show-তে "mco" যোগ হয়েছে। */
+        (function () {
+            const Q = s => document.querySelector(s);
+            const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+            const nk = h => String(h == null ? "" : h).toLowerCase().replace(/[^a-z0-9]/g, "");
+            const MSG = (t, d) => '<div class="empty"><b>' + t + '</b>' + d + '</div>';
+            /* key, label, Excel header (normalized) alternatives */
+            const COLS = [
+                ["mc", "MC No", ["mcno"]], ["ton", "Tonnage", ["tonnage"]], ["tg", "Tonnage Group", ["tonnagegroup"]],
+                ["sn", "Machine Serial No", ["machineserialno", "serialno"]], ["yr", "Manufactory Years", ["manufactoryyears", "manufactoryyear", "manufacturingyear", "mfgyear"]],
+                ["loc", "Location", ["location"]], ["pos", "Position", ["position"]], ["age", "Age", ["age"]],
+                ["tie", "TieBarDis", ["tiebardis"]], ["st", "MC Status", ["mcstatus", "status"]],
+                ["ag", "MC Age Group", ["mcagegroup"]], ["ar", "Age Range", ["agerange"]]
+            ];
+            const NOW = new Date().getFullYear();
+            /* Excel-এর IFS সূত্রের একই সীমা; Age প্রতি বছর নিজে থেকে হালনাগাদ হয় (Manufactory Year থেকে) */
+            const grp = a => a <= 4 ? "Very New" : a <= 9 ? "New" : a <= 14 ? "Mid Age" : a <= 19 ? "Mature" : "Old";
+            const rng = a => a <= 4 ? "0-4 Yr" : a <= 9 ? "5-9 Yr" : a <= 14 ? "10-14 Yr" : a <= 19 ? "15-19 Yr" : a <= 24 ? "20-24 Yr" : "25+ Yr";
+            let SUBM = null, R = null, OPT = {}, ERR = "", F = {}, loading = false;
+
+            const IC = {
+                mc: '<rect x="3" y="7" width="18" height="9" rx="1.5"/><path d="M7 7V4h4v3M7 16v3M17 16v3M3 11.5h3M18 11.5h3"/>',
+                ok: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/>',
+                pause: '<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
+                cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M8 14h2M12 14h2M16 14h2"/>',
+                clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
+            };
+            const sv = k => '<svg viewBox="0 0 24 24">' + IC[k] + '</svg>';
+
+            function css() {
+                if (Q("#mco-css")) return;
+                const s = document.createElement("style"); s.id = "mco-css";
+                s.textContent = `
+.mco-fb{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px;box-shadow:0 2px 8px rgba(16,44,92,.05)}
+.mco-fh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-weight:700;color:var(--navy)}
+.mco-fh button{border:1px solid var(--line);background:#fff;color:var(--red);border-radius:8px;padding:5px 12px;font-weight:600;cursor:pointer;font-size:12px}
+.mco-fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px}
+.mco-f{position:relative}
+.mco-f>label{display:block;font-size:11px;font-weight:600;color:var(--mute);margin-bottom:3px}
+.mco-f>button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 10px;font-size:13px;color:var(--navy);cursor:pointer;text-align:left}
+.mco-f>button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mco-f.on>button{border-color:var(--navy);background:#eef3fb;font-weight:600}
+.mco-pop{display:none;position:absolute;z-index:60;top:100%;left:0;margin-top:4px;width:240px;max-width:86vw;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px rgba(16,44,92,.2);padding:8px}
+.mco-f.open .mco-pop{display:block}
+.mco-pop input[type=text]{width:100%;border:1px solid var(--line);border-radius:7px;padding:6px 8px;font-size:13px;margin-bottom:6px;box-sizing:border-box}
+.mco-ls{max-height:220px;overflow:auto}
+.mco-ls label{display:flex;gap:8px;align-items:center;padding:4px 4px;font-size:13px;cursor:pointer;border-radius:6px;color:var(--navy)}
+.mco-ls label:hover{background:#eef3fb}
+.mco-pf{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;color:var(--mute)}
+.mco-pf a{color:var(--red);cursor:pointer;font-weight:600}
+.mco-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.mco-c{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 2px 8px rgba(16,44,92,.06)}
+.mco-c.t{background:linear-gradient(135deg,#0c3a8f,#0a2a6e);color:#fff;border-color:transparent}
+.mco-ci{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center}
+.mco-ci svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mco-c b{display:block;font-size:28px;line-height:1.05;font-weight:800;color:var(--navy)}
+.mco-c.t b{color:#fff}
+.mco-c span.l{display:block;font-size:12.5px;font-weight:600;color:var(--mute);margin-top:2px}
+.mco-c.t span.l{color:#dbe6ff}
+.mco-c i{display:inline-block;font-style:normal;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:middle}
+.mco-ch{position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#f3f7fd;box-shadow:0 6px 22px rgba(16,44,92,.12)}
+.mco-chh{position:relative;z-index:2;display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,#fff,#eef3fb);height:60px;padding:0 0 0 18px;box-shadow:0 3px 12px rgba(16,44,92,.1)}
+.mco-lo{display:flex;align-items:center;gap:14px;flex:none}
+.mco-lo img{height:34px;display:block}
+.mco-lt{font-weight:800;font-size:24px;color:#0f2a5a;letter-spacing:.01em}.mco-lt b{color:#c8102e}
+.mco-sp{width:1px;height:38px;background:#9fb3d3;flex:none}
+.mco-tw{position:relative;flex:1;min-width:230px;height:100%;display:flex;align-items:stretch;margin-left:4px}
+.mco-tw::before{content:"";position:absolute;left:-2px;top:0;bottom:0;width:46px;background:linear-gradient(100deg,#e11d3f,#b3122e);clip-path:polygon(24px 0,100% 0,calc(100% - 22px) 100%,0 100%)}
+.mco-tb{position:relative;flex:1;margin-left:16px;background:linear-gradient(100deg,#0a2a70,#0b3d94);clip-path:polygon(26px 0,100% 0,calc(100% - 26px) 100%,0 100%);display:flex;align-items:center;justify-content:center}
+.mco-tb h3{margin:0;color:#fff;font-size:clamp(14px,1.6vw,21px);font-weight:700;letter-spacing:.01em;white-space:nowrap;padding:0 34px}
+.mco-lg{display:flex;gap:18px;font-size:12.5px;font-weight:600;color:#0f2a5a;padding:0 22px 0 4px;flex:none;white-space:nowrap}
+.mco-lg span{display:flex;align-items:center;gap:7px}
+.mco-lg em{display:inline-block;width:18px;height:18px;border-radius:50%;font-style:normal;box-shadow:0 2px 5px rgba(10,40,110,.35)}
+.mco-cw{position:relative;z-index:1;overflow-x:auto}
+.mco-cw svg{display:block;width:100%;min-width:640px;height:auto}
+.mco-cw text{font-family:Inter,system-ui,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.mco-cw .v{paint-order:stroke;stroke:rgba(255,255,255,.9);stroke-width:4px;stroke-linejoin:round}
+.mco-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px;margin-top:14px}
+.mco-dc{display:flex;flex-direction:column;background:linear-gradient(180deg,#fff,#f3f7fd);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 4px 16px rgba(16,44,92,.1)}
+.mco-dh{display:flex;align-items:center;gap:10px;background:linear-gradient(100deg,#0a2a70,#0b3d94);color:#fff;padding:0 18px 0 0;height:46px;clip-path:none}
+.mco-dh i{flex:none;width:46px;height:46px;background:#fff;display:grid;place-items:center;border-radius:0 0 14px 0}
+.mco-dh i svg{width:26px;height:26px}
+.mco-dh h4{margin:0;font-size:16px;font-weight:700;letter-spacing:.01em}
+.mco-db{flex:1;display:flex;align-items:center;justify-content:center;padding:18px 22px 20px}
+.mco-dc text{font-family:Inter,system-ui,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+.mco-age{display:flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,40px);flex-wrap:wrap;width:100%}
+.mco-age svg{width:min(250px,100%);flex:none;height:auto;filter:drop-shadow(0 6px 10px rgba(10,42,112,.16))}
+.mco-al{display:flex;flex-direction:column;gap:8px;min-width:210px}
+.mco-al div{display:flex;align-items:center;gap:12px;padding:7px 12px 7px 10px;background:#fff;border:1px solid #e3ebf7;border-radius:12px;box-shadow:0 1px 4px rgba(16,44,92,.05)}
+.mco-al u{flex:none;width:16px;height:16px;border-radius:50%;text-decoration:none;box-shadow:0 2px 5px rgba(10,40,110,.3)}
+.mco-al p{margin:0;flex:1;min-width:0}
+.mco-al b{display:block;font-size:13px;font-weight:700;color:#0f2a5a;white-space:nowrap}
+.mco-al span{display:block;font-size:12px;font-weight:600;color:#6d7c99;margin-top:1px}
+.mco-al em{flex:none;font-style:normal;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;color:#fff;min-width:46px;text-align:center}
+.mco-ton svg{display:block;width:100%;height:auto}
+.mco-no{padding:60px 20px;text-align:center;color:var(--mute);font-weight:600}`;
+                document.head.appendChild(s)
+            }
+
+            async function findSub() {
+                if (SUBM !== null) return;
+                try { const mods = await ERP.tree(), M = mods.find(x => /production/i.test(String(x.name))); SUBM = M ? (M.subs.find(s => ERP.packKey(s.name) === "machine") || false) : false } catch (e) { console.error(e); SUBM = false }
+            }
+            async function load() {
+                if (R || loading) return; loading = true; ERR = "";
+                try {
+                    const pk = await ERP.packed(SUBM.id, "machine");
+                    if (!pk) { ERR = "empty" }
+                    else {
+                        const nm = pk.sheets && Object.keys(pk.sheets).find(k => /^\s*machines?\s*$/i.test(k));
+                        const T = nm ? pk.sheets[nm] : (pk.cols && pk.rows ? { cols: pk.cols, rows: pk.rows } : null);
+                        if (!T) ERR = "old"; else build(T)
+                    }
+                } catch (e) { console.error(e); ERR = "err" }
+                loading = false
+            }
+            function build(T) {
+                const hx = {}; T.cols.forEach((h, i) => { const k = nk(h); if (!(k in hx)) hx[k] = i });
+                const ix = {}; COLS.forEach(c => { const a = c[2].find(n => hx[n] != null); ix[c[0]] = a == null ? -1 : hx[a] });
+                const miss = ["mc", "yr", "st"].filter(k => ix[k] < 0);
+                if (miss.length) { ERR = "cols:" + miss.map(k => COLS.find(c => c[0] === k)[1]).join(", ") + " | " + T.cols.join(", "); return }
+                const rows = [];
+                T.rows.forEach(r => {
+                    const o = {}; COLS.forEach(c => { const v = ix[c[0]] < 0 ? "" : r[ix[c[0]]]; o[c[0]] = String(v == null ? "" : v).trim() });
+                    if (!o.mc) return;
+                    const y = parseInt(o.yr, 10);
+                    if (y > 1900) { o.yn = y; o.an = Math.max(0, NOW - y); o.age = String(o.an); o.ag = grp(o.an); o.ar = rng(o.an) }
+                    else { o.yn = null; const a = parseFloat(o.age); o.an = isNaN(a) ? null : a }
+                    rows.push(o)
+                });
+                R = rows; OPT = {}; F = {};
+                COLS.forEach(c => {
+                    const s = [...new Set(rows.map(r => r[c[0]]))], num = s.every(v => v === "" || !isNaN(parseFloat(v)) && isFinite(v));
+                    s.sort((a, b) => a === "" ? 1 : b === "" ? -1 : num ? a - b : a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
+                    OPT[c[0]] = s; F[c[0]] = new Set()
+                })
+            }
+            const rowsF = () => R.filter(r => COLS.every(c => !F[c[0]].size || F[c[0]].has(r[c[0]])));
+
+            /* ---------- filters ---------- */
+            function btnTxt(k) { const s = F[k]; return !s.size ? "All" : s.size === 1 ? ([...s][0] || "(Blank)") : s.size + " selected" }
+            function filterHTML() {
+                return '<div class="mco-fb"><div class="mco-fh"><span>Filters</span><button type="button" data-a="reset">Reset all</button></div><div class="mco-fg">' +
+                    COLS.map(c => '<div class="mco-f" data-k="' + c[0] + '"><label>' + E(c[1]) + '</label><button type="button" data-a="tog"><span>' + E(btnTxt(c[0])) + '</span><small>▾</small></button>' +
+                        '<div class="mco-pop"><input type="text" placeholder="Search…" data-a="q"><div class="mco-ls"></div><div class="mco-pf"><a data-a="clr">Clear</a><span></span></div></div></div>').join("") + '</div></div>'
+            }
+            function fillList(f, q) {
+                const k = f.dataset.k, ls = f.querySelector(".mco-ls"); q = (q || "").toLowerCase();
+                const items = OPT[k].filter(v => !q || (v || "(blank)").toLowerCase().includes(q)).slice(0, 300);
+                ls.innerHTML = items.map(v => '<label><input type="checkbox" value="' + E(v) + '"' + (F[k].has(v) ? " checked" : "") + '>' + E(v || "(Blank)") + '</label>').join("") || '<div style="padding:6px;color:var(--mute);font-size:12px">No match</div>';
+                f.querySelector(".mco-pf span").textContent = F[k].size ? F[k].size + " selected" : ""
+            }
+            function syncF(f) { const k = f.dataset.k; f.classList.toggle("on", F[k].size > 0); f.querySelector("button span").textContent = btnTxt(k) }
+            function bindFilters(box) {
+                box.addEventListener("click", e => {
+                    const a = e.target.closest("[data-a]"); if (!a) return; const f = a.closest(".mco-f");
+                    if (a.dataset.a === "reset") { COLS.forEach(c => F[c[0]].clear()); box.querySelectorAll(".mco-f").forEach(x => { syncF(x); x.classList.remove("open") }); draw() }
+                    else if (a.dataset.a === "tog") { const was = f.classList.contains("open"); box.querySelectorAll(".mco-f.open").forEach(x => x.classList.remove("open")); if (!was) { f.classList.add("open"); const q = f.querySelector("input[type=text]"); q.value = ""; fillList(f, ""); q.focus() } }
+                    else if (a.dataset.a === "clr") { F[f.dataset.k].clear(); fillList(f, f.querySelector("input[type=text]").value); syncF(f); draw() }
+                });
+                box.addEventListener("input", e => { const t = e.target, f = t.closest(".mco-f"); if (!f) return; if (t.dataset.a === "q") fillList(f, t.value) });
+                box.addEventListener("change", e => {
+                    const t = e.target; if (t.type !== "checkbox") return; const f = t.closest(".mco-f"), k = f.dataset.k;
+                    t.checked ? F[k].add(t.value) : F[k].delete(t.value); f.querySelector(".mco-pf span").textContent = F[k].size ? F[k].size + " selected" : ""; syncF(f); draw()
+                })
+            }
+            if (!window.__mcoDoc) { window.__mcoDoc = 1; document.addEventListener("click", e => { if (!e.target.closest(".mco-f")) document.querySelectorAll(".mco-f.open").forEach(x => x.classList.remove("open")) }) }
+
+            /* ---------- cards ---------- */
+            function cardsHTML(L) {
+                const n = L.length, act = L.filter(r => /^active$/i.test(r.st)).length, non = n - act, ag = L.filter(r => r.an != null);
+                const avg = ag.length ? ag.reduce((s, r) => s + r.an, 0) / ag.length : 0, old = L.filter(r => r.ag === "Old" || (r.an != null && r.an >= 20));
+                const oc = {}; old.forEach(r => oc[r.ar] = (oc[r.ar] || 0) + 1); const oR = Object.keys(oc).sort((a, b) => oc[b] - oc[a])[0] || "20-24 Yr";
+                const pc = v => n ? (v / n * 100).toFixed(1) + "%" : "0.0%";
+                const card = (cls, ico, bg, fg, val, lab, pill) => '<div class="mco-c ' + cls + '"><div class="mco-ci" style="background:' + bg + ';color:' + fg + '">' + sv(ico) + '</div><div><b>' + val + '</b><span class="l">' + lab + (pill || "") + '</span></div></div>';
+                return '<div class="mco-cards">' +
+                    card("t", "mc", "rgba(255,255,255,.16)", "#fff", n.toLocaleString(), "Total MC") +
+                    card("", "ok", "#e3f6ea", "#1f9d55", act.toLocaleString(), "Active MC", '<i style="background:#1f9d55;color:#fff">' + pc(act) + '</i>') +
+                    card("", "pause", "#fff0e0", "#f08a14", non.toLocaleString(), "Non-Active", '<i style="background:#f08a14;color:#fff">' + pc(non) + '</i>') +
+                    card("", "cal", "#e0f4fb", "#1796c4", avg.toFixed(1), "Avg Age (Yr)") +
+                    card("", "clock", "#fde6ea", "#d6293f", old.length.toLocaleString(), "Old Machines (" + E(oR.replace("-", "–")) + ")") + '</div>'
+            }
+
+            /* ---------- Year-to-Year Machine Addition Trend ---------- */
+            const MCO_BG = "data:image/jpeg;base64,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LgRbG9TRsb1NS0UXAj2N6mja3qakooGR7G9TS7W9TT6KLgMw3qaTB9TUlFFxEe1vU0bG9TUlKKLgRbW9TRtPqalpKLgR7W9TRtb1NSUUXAj2t6ml2t6mn0UDGbW9TSYb1NSUUAR7T6mja3qakoouAzDepow3qafRQIZtb1NG1vU0+ii4xm1vU0bW9TT6KQDNrepow3qafRTAZtb1NG1vU0+ii4hm1vU0bW9TT6KBjNrepo2t6mn0UAM2t6mja3qafS0AR7W9TRtb1NSGkoAZtb1NG1vU0+igBm1vU0bW9TT6KAGbW9TRtb1NSUGgCPa3qaNrepp9LQBHtb1NG1vU1IaSgBm1vU0bW9TT6KAGbW9TRtb1NPooAZhvU0Yb1NPooAZtb1NG1vU0+igBm1vU0bW9TUgooAj2t6mja3qafS5xQBHtb1NJg+pqQmmk0IBvPqaQ59TQaTNMQHPqaYQfU1JmkxVAREH1NJtPqalxRigRFsb1NLtPqalxRRcZFtb1NG0+pqWgAUhEexvU0uxvU1KBRRcZEUb1NJsb1NSmii7Ai2N6mjY3qaloouKxF5beppQjepqWg07jItjeppDG3qamopXAg2N6mja3qamNNxTuIj2n1NG1vU0+lPSncBgDeppcH1NLnFBagBMH1NNYH1NOZqYWosAxlPqaTB9TTiaTNUIac+ppjZ9TTyaYeaaJbGFSe5o2H1NO5paoQqIR3NTKD6mogTTwzCpZSJgSO5pOfU1EWajcanlHclDY9aduqEE08GlYLjjTSaCaYzUWG7Ckn1NMyfU0m6mlqpIm4pJ9TSHOOppu6jPFVYVxOfU0c+po4opiubVFFFchuFFFFABRRRQAUUUUAJSGlooENNIRTqQ0wGGinUUwEFLRRSAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooGFFFFAgooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAoopM0ALRRmigAoozRQAUUUhNAC01mppamHJqkgHE03NFLiqsIaTSA0/AoK0CGZp2aXbSYoAXNGaOlFAwzRR+FFABSjikozSYDqKbmjdSsMcaSkzS0wCig0maBDqDSbqTNFgFFKabmkzRYLimikzSE07CuKaaTRSGgBOaRzSmkIzVIWxGaTNSbaaVpisNxRin4oxRcEhhWgLUmKTFFwsNC0bafRRcBoFLinA0E0XAaRRikJFJuAoAd3oJpu4etBIppA2JuoODTGOO9MLU+XUTY/ig1FuNN3GqsK5I3SmZpM0ZppE3FpynimZpCTTYHQUUUVwnSFFFFABRRRQAUUUUAFJS0lAhKQ0ppDTASiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigYUUUUCCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKBhRRRQIKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigApCcUhfHSoyc00rgPL0m6mUtVYVx2aN1NoNFgHbqXd71HRkUWC48tSE00EUvFFhhRilzRmmITFLRmkzSAWgUlKDRYBx5phODS5pCKLCFxmlApAfWlDA96TGIab0pzc9KTHrTQCUdKTNNLU0hD80GmbqQtTsBJmjdUW6jNFgHlqaTQKWgBAc04Gm4pe1Agz70hPHWjHNGKBgDS0lJmizEPpCKQNTxzQ0FxmKKVqaTihIYppDSFxTS1NJk3H0VEz00yVVguTEim7qiLU3OaLCuSM5Hek30zNJxVWESeZ70jSZ71GaTFCQh28+tIWNJRimFxcn1pcn1pAOadigBlFOxzSNtX7zqv1NF7ANpMVGl1CzFd2CPWpxg9CCPancLDMUYp5FJincQ3FKBS4pQKTdwNyiiiuI6QooooAKKKKACiiigApKWkoEJSGlpDTASiiigAoooxQAUUUUAFFFFABRRRQAUUUtACUUtFACUUuKSgAoopaAEooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACilpKACiiloASilpKACiiigAopaSgAooooAKKWigBKKKWgBKKWkoAKKKKACiiigApjN6UrE0yqSEJRQaSqQC0UUUwEoFGKOlAgJxTc0GkxQAZo3U0g0mDTsIl3UZzUeDT1BpDHUZFGDSYNAC5oNABowaAEpQaSgikAvUU0DBpwpcUAICaU0tLilcZHikYVIRTSKaYiHFLinMMU1XAODVAJtpwU05mGOCKQSKOpFK4hQtOxTQ4PcUuRS1HcXFNPWgmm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";
+            function chartHTML(L) {
+                const by = {}; L.forEach(r => { if (r.yn) by[r.yn] = (by[r.yn] || 0) + 1 });
+                const ys = Object.keys(by).map(Number).sort((a, b) => a - b);
+                const logo = '<img src="assets/logo.png" alt="Mainetti" onerror="this.outerHTML=\'<span class=&quot;mco-lt&quot;><b>m</b> mainetti</span>\'">';
+                const head = '<div class="mco-chh"><div class="mco-lo">' + logo + '</div><div class="mco-sp"></div><div class="mco-tw"><div class="mco-tb"><h3>Year-to-Year Machine Addition Trend</h3></div></div>' +
+                    '<div class="mco-lg"><span><em style="background:radial-gradient(circle at 35% 30%,#9bd2ff,#0a47c8)"></em>New MC Added</span><span><em style="background:radial-gradient(circle at 35% 30%,#ffd28f,#f07c0a)"></em>Cumulative MC</span></div></div>';
+                const W = 1000, H = 360, ml = 50, mr = 30, mt = 38, mb = 78, pw = W - ml - mr, ph = H - mt - mb, ih = mt + ph + 6, iw = ih * 1540 / 386;
+                const back = '<defs><linearGradient id="mcoSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7faff"/><stop offset="1" stop-color="#e6eef9"/></linearGradient>' +
+                    '<linearGradient id="mcoBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3db2ff"/><stop offset="1" stop-color="#0a45c6"/></linearGradient>' +
+                    '<linearGradient id="mcoPill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#143a8c"/><stop offset="1" stop-color="#08205e"/></linearGradient>' +
+                    '<radialGradient id="mcoDot" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffd9a0"/><stop offset=".55" stop-color="#f58a14"/><stop offset="1" stop-color="#c45a00"/></radialGradient></defs>' +
+                    '<rect width="' + W + '" height="' + H + '" fill="url(#mcoSky)"/>' +
+                    '<image href="' + MCO_BG + '" x="' + (W - iw) + '" y="0" width="' + iw + '" height="' + ih + '" preserveAspectRatio="none"/>' +
+                    '<path d="M0 ' + (H - 30) + ' Q380 ' + (H - 4) + ' ' + W + ' ' + (H - 18) + ' L' + W + ' ' + H + ' L0 ' + H + 'Z" fill="#0b2a73"/>' +
+                    '<path d="M0 ' + (H - 36) + ' Q120 ' + (H - 12) + ' 330 ' + (H - 7) + ' Q150 ' + (H - 2) + ' 0 ' + (H - 5) + 'Z" fill="#d81e3c"/>' +
+                    '<path d="M' + W + ' ' + (H - 28) + ' Q900 ' + (H - 11) + ' 760 ' + (H - 6) + ' L' + W + ' ' + (H - 4) + 'Z" fill="#d81e3c"/>';
+                if (!ys.length) return '<div class="mco-ch">' + head + '<div class="mco-cw"><svg viewBox="0 0 ' + W + ' ' + H + '">' + back + '<text x="' + W / 2 + '" y="' + H / 2 + '" text-anchor="middle" font-size="20" font-weight="600" fill="#6d7c99">No machines match the selected filters.</text></svg></div></div>';
+                let c = 0; const D = ys.map(y => { c += by[y]; return { y, n: by[y], c } });
+                const mx = c, step = [5, 10, 20, 25, 50, 100, 200].find(q => mx / q <= 5) || 500, top = Math.ceil(mx / step) * step;
+                const bw = pw / D.length, X = i => ml + bw * (i + .5), Y = v => mt + ph - v / top * ph;
+                let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Year-to-year machine additions">' + back;
+                for (let t = 0; t <= top; t += step) s += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + Y(t) + '" y2="' + Y(t) + '" stroke="#c4d3e8" stroke-width="1"/><text x="' + (ml - 9) + '" y="' + (Y(t) + 6) + '" text-anchor="end" font-size="17" font-weight="700" fill="#0f2a5a">' + t + '</text>';
+                s += '<line x1="' + ml + '" x2="' + ml + '" y1="' + (mt - 8) + '" y2="' + (mt + ph) + '" stroke="#0f2a5a" stroke-width="1.8"/><line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + (mt + ph) + '" y2="' + (mt + ph) + '" stroke="#0f2a5a" stroke-width="2"/>';
+                const w = Math.min(bw * .5, 64), pwd = Math.min(66, bw - 9), pf = pwd < 52 ? 13 : pwd < 62 ? 15 : 17;
+                D.forEach((d, i) => {
+                    const h = Math.max(3, d.n / top * ph), x = X(i) - w / 2, y0 = mt + ph - h, gap = y0 - Y(d.c);
+                    s += '<rect x="' + x + '" y="' + y0 + '" width="' + w + '" height="' + h + '" rx="6" fill="url(#mcoBar)"><title>' + d.y + ': ' + d.n + ' new, ' + d.c + ' cumulative</title></rect>' +
+                        '<rect x="' + (x + 4) + '" y="' + (y0 + 3) + '" width="' + (w * .28) + '" height="' + Math.max(0, h - 7) + '" rx="3" fill="#fff" opacity=".2"/>';
+                    if (d.c === d.n) { }
+                    else if (gap >= 30) s += '<text class="v" x="' + X(i) + '" y="' + (y0 - 8) + '" text-anchor="middle" font-size="17" font-weight="700" fill="#0f2a5a">' + d.n + '</text>';
+                    else if (h >= 26) s += '<text x="' + X(i) + '" y="' + (y0 + 20) + '" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">' + d.n + '</text>';
+                    else s += '<text class="v" x="' + (X(i) + w / 2 + 8) + '" y="' + (mt + ph - 5) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f2a5a">' + d.n + '</text>';
+                    s += '<rect x="' + (X(i) - pwd / 2) + '" y="' + (mt + ph + 12) + '" width="' + pwd + '" height="28" rx="8" fill="url(#mcoPill)"/><text x="' + X(i) + '" y="' + (mt + ph + 31) + '" text-anchor="middle" font-size="' + pf + '" font-weight="700" letter-spacing=".2" fill="#fff">' + d.y + '</text>'
+                });
+                s += '<polyline fill="none" stroke="#f58a14" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" points="' + D.map((d, i) => X(i) + "," + Y(d.c)).join(" ") + '"/>';
+                D.forEach((d, i) => { s += '<circle cx="' + X(i) + '" cy="' + Y(d.c) + '" r="9.5" fill="url(#mcoDot)" stroke="#fff" stroke-width="1.5"><title>' + d.y + ': ' + d.c + ' cumulative</title></circle><text class="v" x="' + X(i) + '" y="' + (Y(d.c) - 16) + '" text-anchor="middle" font-size="18" font-weight="700" fill="#0f2a5a">' + d.c + '</text>' });
+                return '<div class="mco-ch">' + head + '<div class="mco-cw">' + s + '</svg></div></div>'
+            }
+            /* ---------- Machine Age Distribution (donut) ---------- */
+            const AGC = [["Very New", "0–4 Yr", "#22c55e", "#4ade80"], ["New", "5–9 Yr", "#2f80ed", "#60a5fa"], ["Mid Age", "10–14 Yr", "#8b5cf6", "#a78bfa"], ["Mature", "15–19 Yr", "#f59e0b", "#fbbf24"], ["Old", "20–24 Yr", "#ef4444", "#f87171"]];
+            const DH = (ico, t) => '<div class="mco-dh"><i>' + ico + '</i><h4>' + t + '</h4></div>';
+            const ICO_PIE = '<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z" fill="#22c55e"/><path d="M14 2.2A9 9 0 0 1 21.8 10H14z" fill="#2f80ed"/></svg>';
+            const ICO_LAY = '<svg viewBox="0 0 24 24" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 3l9 4.5-9 4.5-9-4.5z" fill="#2f80ed" stroke="#2f80ed"/><path d="M3 12l9 4.5 9-4.5" stroke="#2f80ed"/><path d="M3 16.5l9 4.5 9-4.5" stroke="#2f80ed"/></svg>';
+            function ageHTML(L) {
+                const n = L.length, cnt = AGC.map(a => L.filter(r => r.ag === a[0]).length), CX = 100, CY = 100, R = 92, r0 = 54;
+                let svg = '<svg viewBox="0 0 200 200" role="img" aria-label="Machine age distribution"><defs>' + AGC.map((a, i) => '<linearGradient id="mcoAg' + i + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + a[3] + '"/><stop offset="1" stop-color="' + a[2] + '"/></linearGradient>').join("") + '<filter id="mcoSh" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0a2a70" flood-opacity=".25"/></filter></defs>';
+                const pt = (a, r) => [CX + r * Math.cos(a), CY + r * Math.sin(a)];
+                const tot = cnt.reduce((x, y) => x + y, 0);
+                if (!tot) svg += '<circle cx="100" cy="100" r="73" fill="none" stroke="#dbe4f2" stroke-width="38"/>';
+                else {
+                    let a0 = -Math.PI / 2;
+                    AGC.forEach((a, i) => {
+                        if (!cnt[i]) return; const ang = cnt[i] / tot * Math.PI * 2, a1 = a0 + ang;
+                        if (cnt[i] === tot) svg += '<circle cx="100" cy="100" r="' + (R + r0) / 2 + '" fill="none" stroke="url(#mcoAg' + i + ')" stroke-width="' + (R - r0) + '"/>';
+                        else {
+                            const p1 = pt(a0, R), p2 = pt(a1, R), p3 = pt(a1, r0), p4 = pt(a0, r0), big = ang > Math.PI ? 1 : 0;
+                            svg += '<path d="M' + p1 + ' A' + R + ' ' + R + ' 0 ' + big + ' 1 ' + p2 + ' L' + p3 + ' A' + r0 + ' ' + r0 + ' 0 ' + big + ' 0 ' + p4 + 'Z" fill="url(#mcoAg' + i + ')" stroke="#fff" stroke-width="2"><title>' + a[0] + ' (' + a[1] + '): ' + cnt[i] + ' MC</title></path>'
+                        }
+                        const m = pt((a0 + a1) / 2, (R + r0) / 2); if (ang > .2 || cnt[i] === tot) svg += '<text x="' + m[0] + '" y="' + (m[1] + 6) + '" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">' + cnt[i] + '</text>';
+                        a0 = a1
+                    })
+                }
+                svg += '<circle cx="100" cy="100" r="' + (r0 - 3) + '" fill="#fff" filter="url(#mcoSh)"/><text x="100" y="104" text-anchor="middle" font-size="30" font-weight="800" fill="#0f2a5a">' + n.toLocaleString() + '</text><text x="100" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#3a4d73">Total MC</text></svg>';
+                const lg = '<div class="mco-al">' + AGC.map((a, i) => '<div><u style="background:radial-gradient(circle at 35% 30%,' + a[3] + ',' + a[2] + ')"></u><p><b>' + a[0] + ' (' + a[1] + ')</b><span>' + cnt[i].toLocaleString() + ' MC</span></p><em style="background:' + a[2] + '">' + (tot ? (cnt[i] / tot * 100).toFixed(1) : "0.0") + '%</em></div>').join("") + '</div>';
+                return '<div class="mco-dc">' + DH(ICO_PIE, "Machine Age Distribution") + '<div class="mco-db"><div class="mco-age">' + svg + lg + '</div></div></div>'
+            }
+
+            /* ---------- Tonnage Group Distribution (bars) ---------- */
+            const TGC = [["#22c55e", "#4ade80"], ["#2f80ed", "#60a5fa"], ["#8b5cf6", "#a78bfa"], ["#f59e0b", "#fbbf24"], ["#ef4444", "#f87171"], ["#14b8a6", "#5eead4"], ["#ec4899", "#f9a8d4"]];
+            function tonHTML(L) {
+                const by = {}; L.forEach(r => { if (!r.tg) return; by[r.tg] = (by[r.tg] || 0) + 1 });
+                const ks = Object.keys(by).sort((a, b) => (parseFloat(a) || 0) - (parseFloat(b) || 0) || a.localeCompare(b));
+                const head = DH(ICO_LAY, "Tonnage Group Distribution");
+                if (!ks.length) return '<div class="mco-dc">' + head + '<div class="mco-db"><div class="mco-no" style="padding:40px 10px">No machines match the selected filters.</div></div></div>';
+                const W = 420, H = 235, ml = 14, mr = 14, base = 188, maxH = 136, top = Math.max(...ks.map(k => by[k])), bw = (W - ml - mr) / ks.length, w = Math.min(bw * .62, 62);
+                let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Tonnage group distribution"><defs>' + TGC.map((c, i) => '<linearGradient id="mcoTg' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c[1] + '"/><stop offset="1" stop-color="' + c[0] + '"/></linearGradient>').join("") + '</defs>' +
+                    '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + base + '" y2="' + base + '" stroke="#c4d3e8" stroke-width="1.5"/>';
+                ks.forEach((k, i) => {
+                    const c = by[k], h = Math.max(6, c / top * maxH), cx = ml + bw * (i + .5), ci = i % TGC.length, lab = k;
+                    s += '<rect x="' + (cx - w / 2) + '" y="' + (base - h) + '" width="' + w + '" height="' + h + '" rx="7" fill="url(#mcoTg' + ci + ')"><title>' + E(lab) + ': ' + c + ' MC</title></rect>' +
+                        '<rect x="' + (cx - w / 2 + 5) + '" y="' + (base - h + 4) + '" width="' + (w * .2) + '" height="' + Math.max(0, h - 10) + '" rx="3" fill="#fff" opacity=".22"/>' +
+                        '<text x="' + cx + '" y="' + (base - h - 8) + '" text-anchor="middle" font-size="19" font-weight="800" fill="#0f2a5a">' + c + '</text>' +
+                        '<text x="' + cx + '" y="' + (base + 22) + '" text-anchor="middle" font-size="' + (bw < 58 ? 11 : 13) + '" font-weight="700" fill="#3a4d73">' + E(lab) + '</text>'
+                });
+                return '<div class="mco-dc mco-ton">' + head + '<div class="mco-db">' + s + '</svg></div></div>'
+            }
+            function draw() {
+                const L = rowsF(), b = Q("#mco-body"); if (!b) return;
+                b.innerHTML = cardsHTML(L) + chartHTML(L) + '<div class="mco-two">' + ageHTML(L) + tonHTML(L) + '</div>'
+            }
+
+            async function showMco() {
+                const c = Q("#pgc"); if (!c) return; css();
+                c.innerHTML = '<div class="ld">Loading data…</div>';
+                await findSub(); if (CUR !== "mco") return;
+                if (!SUBM) { c.innerHTML = MSG("Machine Overview data source not found", "Create the “Machine Overview” sub-module under Production &amp; Planning in Admin Console."); return }
+                await load(); if (CUR !== "mco") return;
+                if (!R) {
+                    c.innerHTML = ERR === "err" ? MSG("Could not load data", "Check your connection or your access to Machine Overview, then reload.")
+                        : ERR === "old" ? MSG("Machine file needs to be uploaded again", "The stored data uses an older format. Upload the Machine Excel in Admin Console → Data Manager → Production &amp; Planning → Machine Overview.")
+                            : ERR.indexOf("cols:") === 0 ? MSG("Machine sheet columns not found", E(ERR.slice(5)))
+                                : MSG("No data connected yet", "Upload the Machine Excel (Machine &amp; Mold sheets) in Admin Console → Data Manager → Production &amp; Planning → Machine Overview.");
+                    return
+                }
+                c.innerHTML = filterHTML() + '<div id="mco-body"></div>'; bindFilters(c.firstElementChild); draw()
+            }
+            window.__showMco = showMco;
+        })();
+    </script>
+    <script>
+        const $ = s => document.querySelector(s), out = () => ERP.signOut();
+        let CUR = "mco";
+        (async () => {
+            const ME = await ERP.require(); if (!ME) return;
+            const nm = ME.name || ME.login_id; $("#un").textContent = nm; $("#av").textContent = nm.slice(0, 2).toUpperCase();
+            const hr = new Date().getHours(); $("#gr").textContent = `Good ${hr < 12 ? "morning" : hr < 17 ? "afternoon" : "evening"}, ${nm.split(" ")[0]}. Here is your operation at a glance.`;
+            if (ME.role === "admin") $("#adm").style.display = "block";
+            $("#ub").onclick = e => { e.stopPropagation(); const m = $("#mn"); m.style.display = m.style.display === "block" ? "none" : "block" }; document.onclick = () => $("#mn").style.display = "none";
+            const mods = await ERP.tree(), M = mods.find(x => /production/i.test(String(x.name)));
+            if (!M || !(ERP.can(ME, M.id) || M.subs.some(s => ERP.can(ME, s.id, "v", M.id)))) { location.replace("portal.html"); return }
+            const S = M.subs.find(s => ERP.packKey(s.name) === "machine") || null;
+            ERP.sideBanner([M.id, ...M.subs.map(s => s.id)], S ? [[S.id, "machine"]] : []);
+            $("#pt").textContent = "Machine Overview"; $("#ps").textContent = "Status of every machine on the floor";
+            window.__showMco();
+        })().catch(e => console.error(e));
+    </script>
+</body>
+
+</html>
