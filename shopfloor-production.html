@@ -2865,6 +2865,348 @@
             font-weight: 600
         }
 
+        /* ===== Finish Status card ===== */
+        .cd.fsc {
+            grid-column: 1 / -1
+        }
+
+        .fsc .fsb {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            padding: 16px;
+            align-items: center;
+            background: linear-gradient(180deg, #f5f9ff, #eaf3ff)
+        }
+
+        .fsc .fsp {
+            flex: 0 1 300px;
+            display: flex;
+            justify-content: center
+        }
+
+        .fsc .fsp svg {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            filter: drop-shadow(0 10px 14px rgba(10, 42, 112, .28))
+        }
+
+        .fsc .fsr {
+            flex: 1 1 320px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-width: 0
+        }
+
+        .fsc .fsl {
+            display: flex;
+            align-items: center;
+            gap: 14px
+        }
+
+        .fsc .fsl .dot {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            flex: none;
+            box-shadow: 0 0 0 4px #fff, 0 4px 10px rgba(16, 44, 92, .25)
+        }
+
+        .fsc .fsl .nm {
+            flex: 1;
+            font-size: clamp(18px, 2vw, 28px);
+            font-weight: 800;
+            color: #0a1a3a;
+            white-space: nowrap
+        }
+
+        .fsc .fsl .pc {
+            min-width: 130px;
+            text-align: center;
+            padding: 10px 16px;
+            border-radius: 16px;
+            font-size: clamp(22px, 2.4vw, 34px);
+            font-weight: 800;
+            color: #0b2a6b
+        }
+
+        .fsc .fsl.a .dot {
+            background: radial-gradient(circle at 35% 30%, #3b7be0, #0b3d91)
+        }
+
+        .fsc .fsl.a .pc {
+            background: #d8e8fb
+        }
+
+        .fsc .fsl.b .dot {
+            background: radial-gradient(circle at 35% 30%, #ffe35a, #f5a000)
+        }
+
+        .fsc .fsl.b .pc {
+            background: #fdf0c6
+        }
+
+        .fsc .fsv {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 18px;
+            border-radius: 18px;
+            background: linear-gradient(180deg, #ecfaef, #d9f5e1);
+            border: 1px solid #bfe6c9;
+            color: #138a2e;
+            font-weight: 800
+        }
+
+        .fsc .fsv.dn {
+            background: linear-gradient(180deg, #fff0f0, #ffe1e1);
+            border-color: #f6c0c0;
+            color: #c4161f
+        }
+
+        .fsc .fsv.na {
+            background: #eef3fb;
+            border-color: #dbe4f2;
+            color: #6d7c99
+        }
+
+        .fsc .fsv svg {
+            width: 38px;
+            height: 38px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex: none
+        }
+
+        .fsc .fsv .t {
+            font-size: clamp(14px, 1.5vw, 20px)
+        }
+
+        .fsc .fsv .sp {
+            width: 2px;
+            align-self: stretch;
+            background: currentColor;
+            opacity: .45
+        }
+
+        .fsc .fsv .v {
+            font-size: clamp(24px, 2.6vw, 36px);
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .fsc .fsn {
+            padding: 0 16px 14px;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--mute)
+        }
+
+        /* ===== Finish Status KPI card (replaces WIP Product) ===== */
+        .kc.fk {
+            background: linear-gradient(180deg, #f7faff, #e4f0ff);
+            color: #0f2a5a;
+            padding: 0;
+            gap: 0;
+            border: 1px solid #bcd3f5;
+            box-shadow: 0 12px 28px rgba(16, 44, 92, .20), inset 0 0 0 1px rgba(255, 255, 255, .8)
+        }
+
+        .kc.fk::before,
+        .kc.fk::after {
+            display: none
+        }
+
+        .fk .fkh {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            background: linear-gradient(100deg, #0a2a70, #0b3d94);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: .03em
+        }
+
+        .fk .fkc {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #fff;
+            color: #0b3d94;
+            display: grid;
+            place-items: center;
+            flex: none
+        }
+
+        .fk .fkc svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+
+        .fk .fkg {
+            margin-left: auto;
+            width: 24px;
+            height: 24px;
+            color: #fff
+        }
+
+        .fk .fkg svg {
+            width: 100%;
+            height: 100%;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.4;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+
+        .fk .fkb {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 12px;
+            padding: 12px 12px 14px
+        }
+
+        .fk .fkp {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .fk .fkp>svg {
+            flex: 0 0 46%;
+            width: 46%;
+            height: auto;
+            filter: drop-shadow(0 6px 8px rgba(10, 42, 112, .30))
+        }
+
+        .fk .fkl {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .fk .fkr .n {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12.5px;
+            font-weight: 800;
+            color: #0a1a3a;
+            white-space: nowrap
+        }
+
+        .fk .fkr .n i {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            flex: none;
+            box-shadow: 0 0 0 2px #fff, 0 2px 5px rgba(16, 44, 92, .25)
+        }
+
+        .fk .fkr.a .n i {
+            background: radial-gradient(circle at 35% 30%, #3b7be0, #0b3d91)
+        }
+
+        .fk .fkr.b .n i {
+            background: radial-gradient(circle at 35% 30%, #ffe35a, #f5a000)
+        }
+
+        .fk .fkr .pc {
+            margin-top: 3px;
+            padding: 3px 8px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 19px;
+            font-weight: 800;
+            color: #0b2a6b
+        }
+
+        .fk .fkr.a .pc {
+            background: #d8e8fb
+        }
+
+        .fk .fkr.b .pc {
+            background: #fdf0c6
+        }
+
+        .fk .fkv {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border-radius: 14px;
+            background: linear-gradient(180deg, #ecfaef, #d9f5e1);
+            border: 1px solid #bfe6c9;
+            color: #138a2e;
+            font-weight: 800
+        }
+
+        .fk .fkv.dn {
+            background: linear-gradient(180deg, #fff0f0, #ffe1e1);
+            border-color: #f6c0c0;
+            color: #c4161f
+        }
+
+        .fk .fkv.na {
+            background: #eef3fb;
+            border-color: #dbe4f2;
+            color: #6d7c99
+        }
+
+        .fk .fkv svg {
+            width: 26px;
+            height: 26px;
+            flex: none;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+
+        .fk .fkv .t {
+            font-size: 13px;
+            white-space: nowrap
+        }
+
+        .fk .fkv .sp {
+            width: 2px;
+            align-self: stretch;
+            background: currentColor;
+            opacity: .4
+        }
+
+        .fk .fkv .v {
+            margin-left: auto;
+            font-size: 22px;
+            white-space: nowrap
+        }
+
+        .fk .fkno {
+            text-align: center;
+            font-weight: 600;
+            color: #6d7c99;
+            padding: 30px 6px
+        }
+
         /* ===== Production Achievement Analysis ===== */
         .ach .achs {
             margin-left: 8px;
@@ -3423,7 +3765,7 @@
             <div class="nv" data-p="mat" onclick="show('mat')"><svg viewBox="0 0 24 24">
                     <path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5" />
                 </svg><span>Machine-wise Material Allocation</span></div>
-            <div class="nv" data-p="mco" onclick="show('mco')"><svg viewBox="0 0 24 24">
+            <div class="nv" data-p="mco" onclick="location.href='machine-overview.html'"><svg viewBox="0 0 24 24">
                     <path d="M3 5h18v11H3zM8 20h8M12 16v4" />
                 </svg><span>Machine Overview</span></div>
         </aside>
@@ -3493,11 +3835,12 @@
         let F = { year: new Set(), month: new Set(), from: "", to: "", bay: new Set(), shift: new Set(), mc: new Set(), model: new Set(), tool: new Set(), cat: new Set(), group: new Set(), mct: new Set() };
         const ST = { mm: "fg", ym: "fg", hm: "fg" };
 
+        let WIPD = null;
         async function loadPK() {
             if (PK || LOADING) return; LOADING = true;
             try {
                 PK = await Promise.race([ERP.packed(SUB.id, "shopfloor"), new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 10000))]);
-                if (!PK || !PK.m) { PK = null; PKERR = "empty" } else prep(PK)
+                if (!PK || !PK.m) { PK = null; PKERR = "empty" } else { prep(PK); WIPD = await ERP._fetchStorage(SUB.id + "/shopfloor_wip.json").then(r => r.json()).catch(() => null) }
             } catch (e) { console.error(e); PK = null; PKERR = "err" }
             LOADING = false
         }
@@ -4751,6 +5094,131 @@ ${sel(".ft")}{padding:7px 12px;font-size:11.5px;font-weight:600;color:#6d7c99;ba
             const p = (cur / ly - 1) * 100, up = p >= 0, good = inv ? !up : up;
             return `<span class="ly ${good ? "g" : "b"}">${up ? "▲" : "▼"} ${up ? "+" : ""}${p.toFixed(1)}% vs LY</span>`
         }
+        /* ---------- WIP Product card · Finish Status Pie (Admin upload-এর WIP sheet: Direct FG vs WIP Finish, শুধু %) ---------- */
+        {
+            const st = document.createElement("style");
+            st.textContent = `.wpie{display:flex;align-items:center;gap:12px;margin-top:8px;padding:9px 12px;border-radius:16px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}.wpie svg{flex:none;width:76px;height:76px;filter:drop-shadow(0 3px 6px rgba(8,40,90,.30))}.wpie .wl{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}.wpie .wh{font-size:9.5px;font-weight:800;letter-spacing:.14em;color:rgba(255,255,255,.8)}.wpie .wr{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#fff;white-space:nowrap}.wpie .wr i{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.55)}.wpie .wr b{margin-left:auto;font-size:15px;font-weight:800}.wpie .wno{font-size:11px;font-weight:600;color:rgba(255,255,255,.85)}`;
+            document.head.appendChild(st)
+        }
+        function wipPieHTML() {
+            const rows = (WIPD && WIPD.rows) || []; let a = 0, b = 0;
+            rows.forEach(r => {
+                const s = String(r[0]), y = s.slice(0, 4), mo = String(+s.slice(5, 7));
+                if ((!F.year.size || F.year.has(y)) && (!F.month.size || F.month.has(mo)) && (!F.from || s >= F.from) && (!F.to || s <= F.to)) { a += +r[1] || 0; b += +r[2] || 0 }
+            });
+            const T = a + b, hd = `<div class="wh">FINISH STATUS</div>`;
+            if (!(T > 0)) return `<div class="wpie"><div class="wl">${hd}<div class="wno">${WIPD ? "No WIP data for this filter" : "WIP sheet not uploaded"}</div></div></div>`;
+            /* দুটি % মিলে ঠিক 100.0 (largest remainder, ১ দশমিক) */
+            let pa = Math.floor(a / T * 1000), pb = Math.floor(b / T * 1000); const rem = 1000 - pa - pb; if (rem > 0) { if ((a / T * 1000 - pa) >= (b / T * 1000 - pb)) pa += rem; else pb += rem }
+            const P2 = [[pa / 10, "#0b3d91", "#fff", "Direct Finish"], [pb / 10, "#ffd54a", "#5a3b00", "WIP Finish"]], cx = 40, cy = 40, r = 36;
+            let ang = -Math.PI / 2, sv = "";
+            if (pa === 1000 || pb === 1000) { const k = pa === 1000 ? 0 : 1; sv = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${P2[k][1]}"/><text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="13" font-weight="800" fill="${P2[k][2]}">100%</text>` }
+            else P2.forEach(([p, f, tc]) => {
+                const da = p / 100 * Math.PI * 2, x1 = cx + r * Math.cos(ang), y1 = cy + r * Math.sin(ang), x2 = cx + r * Math.cos(ang + da), y2 = cy + r * Math.sin(ang + da);
+                sv += `<path d="M${cx} ${cy}L${x1.toFixed(2)} ${y1.toFixed(2)}A${r} ${r} 0 ${da > Math.PI ? 1 : 0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}Z" fill="${f}" stroke="rgba(255,255,255,.9)" stroke-width="1.5"/>`;
+                if (p >= 8) { const m = ang + da / 2, lx = cx + r * .6 * Math.cos(m), ly = cy + r * .6 * Math.sin(m); sv += `<text x="${lx.toFixed(1)}" y="${(ly + 3.5).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${tc}">${p.toFixed(1)}%</text>` }
+                ang += da
+            });
+            return `<div class="wpie" data-tip="Direct Finish vs WIP Finish · WIP sheet (date filter অনুযায়ী)"><svg viewBox="0 0 80 80">${sv}</svg><div class="wl">${hd}${P2.map(x => `<div class="wr"><i style="background:${x[1]}"></i>${x[3]}<b>${x[0].toFixed(1)}%</b></div>`).join("")}</div></div>`
+        }
+        /* ---------- Finish Status card (WIP sheet : Direct Finish vs WIP Finish, vs Previous period) ---------- */
+        function finishSplit(from, to) {
+            const rows = (WIPD && WIPD.rows) || []; let a = 0, b = 0;
+            rows.forEach(r => {
+                const s = String(r[0]), y = s.slice(0, 4), mo = String(+s.slice(5, 7));
+                const okD = from || to ? (!from || s >= from) && (!to || s <= to) : (!F.year.size || F.year.has(y)) && (!F.month.size || F.month.has(mo)) && (!F.from || s >= F.from) && (!F.to || s <= F.to);
+                if (okD) { a += +r[1] || 0; b += +r[2] || 0 }
+            });
+            return { a, b, T: a + b }
+        }
+        function finishStatusCard() {
+            const head = `<div class="ch"><div class="ic">${ic("ck")}</div><div class="tt"><h3>FINISH STATUS</h3><p>Direct Finish vs WIP Finish</p></div></div>`;
+            const cur = finishSplit();
+            if (!(cur.T > 0)) return `<section class="cd dk fsc">${head}<div class="ld">${WIPD ? "No WIP data for the selected filters" : "WIP sheet not uploaded"}</div></section>`;
+            /* দুটি % মিলে ঠিক 100.0 (largest remainder, ১ দশমিক) */
+            let pa = Math.floor(cur.a / cur.T * 1000), pb = Math.floor(cur.b / cur.T * 1000); const rem = 1000 - pa - pb;
+            if (rem > 0) { if ((cur.a / cur.T * 1000 - pa) >= (cur.b / cur.T * 1000 - pb)) pa += rem; else pb += rem }
+            const A = pa / 10, B = pb / 10;
+            /* vs Previous : selected period-er ager same-length period */
+            let prevA = null;
+            const rows = (WIPD && WIPD.rows) || [];
+            let lo = "", hi = "";
+            if (F.from || F.to) { lo = F.from || (rows.length ? String(rows[0][0]) : ""); hi = F.to || P.last }
+            else if (F.year.size || F.month.size) {
+                rows.forEach(r => { const s = String(r[0]), y = s.slice(0, 4), mo = String(+s.slice(5, 7)); if ((!F.year.size || F.year.has(y)) && (!F.month.size || F.month.has(mo))) { if (!lo || s < lo) lo = s; if (!hi || s > hi) hi = s } })
+            }
+            else { rows.forEach(r => { const s = String(r[0]); if (!lo || s < lo) lo = s; if (!hi || s > hi) hi = s }) }
+            if (lo && hi && (F.from || F.to || F.year.size || F.month.size)) {
+                const d0 = Date.UTC(+lo.slice(0, 4), +lo.slice(5, 7) - 1, +lo.slice(8, 10)), d1 = Date.UTC(+hi.slice(0, 4), +hi.slice(5, 7) - 1, +hi.slice(8, 10)), len = Math.round((d1 - d0) / 864e5) + 1;
+                const iso = ms => new Date(ms).toISOString().slice(0, 10), pTo = iso(d0 - 864e5), pFrom = iso(d0 - len * 864e5);
+                const pv = finishSplit(pFrom, pTo); if (pv.T > 0) prevA = Math.round(pv.a / pv.T * 1000) / 10
+            }
+            const R = 100, cx = 130, cy = 120, ang0 = -Math.PI / 2;
+            const arc = (p0, p1, fill) => {
+                const a0 = ang0 + p0 / 100 * 2 * Math.PI, a1 = ang0 + p1 / 100 * 2 * Math.PI, x0 = cx + R * Math.cos(a0), y0 = cy + R * Math.sin(a0), x1 = cx + R * Math.cos(a1), y1 = cy + R * Math.sin(a1);
+                return `<path d="M${cx} ${cy}L${x0.toFixed(2)} ${y0.toFixed(2)}A${R} ${R} 0 ${(p1 - p0) > 50 ? 1 : 0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}Z" fill="${fill}" stroke="#fff" stroke-width="3"/>`
+            };
+            const lab = (p0, p1, txt, col) => { const m = ang0 + (p0 + p1) / 2 / 100 * 2 * Math.PI, x = cx + R * .58 * Math.cos(m), y = cy + R * .58 * Math.sin(m); return `<text x="${x.toFixed(1)}" y="${(y + 7).toFixed(1)}" text-anchor="middle" font-size="22" font-weight="800" fill="${col}">${txt}</text>` };
+            let sv;
+            if (A >= 100 || B >= 100) { const k = A >= 100; sv = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${k ? "#0b3d91" : "#ffd21f"}" stroke="#fff" stroke-width="3"/><text x="${cx}" y="${cy + 8}" text-anchor="middle" font-size="26" font-weight="800" fill="${k ? "#fff" : "#4a3000"}">100%</text>` }
+            else sv = arc(0, A, "#0b3d91") + arc(A, 100, "#ffd21f") + (A >= 6 ? lab(0, A, A.toFixed(1) + "%", "#fff") : "") + (B >= 6 ? lab(A, 100, B.toFixed(1) + "%", "#3b2a00") : "");
+            const pie = `<svg viewBox="0 0 260 250" role="img" aria-label="Finish status"><ellipse cx="${cx}" cy="${cy + 18}" rx="${R}" ry="${R * .98}" fill="#072a70"/>${sv}</svg>`;
+            const UP = '<svg viewBox="0 0 24 24"><path d="M4 20v-5M10 20v-9M16 20v-6M3 14l5-4 4 3 8-8M15 5h5v5"/></svg>';
+            let vs;
+            if (prevA == null) vs = `<div class="fsv na">${UP}<span class="t">vs Previous</span><span class="sp"></span><span class="v">n/a</span></div>`;
+            else {
+                const d = Math.round((A - prevA) * 10) / 10, up = d >= 0;
+                vs = `<div class="fsv${up ? "" : " dn"}">${UP}<span class="t">vs Previous</span><span class="sp"></span><span class="v">${up ? "+" : ""}${d.toFixed(1)}<span style="font-size:.7em">${up ? "▲" : "▼"}</span></span></div>`
+            }
+            const body = `<div class="fsb"><div class="fsp">${pie}</div><div class="fsr"><div class="fsl a"><i class="dot"></i><span class="nm">Direct Finish</span><span class="pc">${A.toFixed(1)}%</span></div><div class="fsl b"><i class="dot"></i><span class="nm">WIP Finish</span><span class="pc">${B.toFixed(1)}%</span></div>${vs}</div></div><div class="fsn">vs Previous = Direct Finish % change (percentage points) compared with the previous period of the same length</div>`;
+            return `<section class="cd dk fsc">${head}${body}</section>`
+        }
+        /* ---------- Finish Status KPI card (WIP sheet : Direct Finish vs WIP Finish, vs Previous period) ---------- */
+        function fkSplit(from, to) {
+            const rows = (WIPD && WIPD.rows) || []; let a = 0, b = 0;
+            rows.forEach(r => {
+                const s = String(r[0]), y = s.slice(0, 4), mo = String(+s.slice(5, 7));
+                const okD = from || to ? (!from || s >= from) && (!to || s <= to) : (!F.year.size || F.year.has(y)) && (!F.month.size || F.month.has(mo)) && (!F.from || s >= F.from) && (!F.to || s <= F.to);
+                if (okD) { a += +r[1] || 0; b += +r[2] || 0 }
+            });
+            return { a, b, T: a + b }
+        }
+        function finishStatusKPI() {
+            const head = `<div class="fkh"><span class="fkc">${ic("ck")}</span><span>FINISH STATUS</span><span class="fkg">${ic("chart")}</span></div>`;
+            const cur = fkSplit();
+            if (!(cur.T > 0)) return `<div class="kc fk">${head}<div class="fkb"><div class="fkno">${WIPD ? "No WIP data for this filter" : "WIP sheet not uploaded"}</div></div></div>`;
+            /* duti % mile thik 100.0 (largest remainder) */
+            let pa = Math.floor(cur.a / cur.T * 1000), pb = Math.floor(cur.b / cur.T * 1000); const rem = 1000 - pa - pb;
+            if (rem > 0) { if ((cur.a / cur.T * 1000 - pa) >= (cur.b / cur.T * 1000 - pb)) pa += rem; else pb += rem }
+            const A = pa / 10, B = pb / 10;
+            /* vs Previous : selected period-er ager same-length period */
+            const rows = (WIPD && WIPD.rows) || []; let lo = "", hi = "", prevA = null;
+            if (F.from || F.to) { lo = F.from || (rows.length ? String(rows[0][0]) : ""); hi = F.to || P.last }
+            else if (F.year.size || F.month.size) {
+                rows.forEach(r => { const s = String(r[0]), y = s.slice(0, 4), mo = String(+s.slice(5, 7)); if ((!F.year.size || F.year.has(y)) && (!F.month.size || F.month.has(mo))) { if (!lo || s < lo) lo = s; if (!hi || s > hi) hi = s } })
+            }
+            if (lo && hi) {
+                const d0 = Date.UTC(+lo.slice(0, 4), +lo.slice(5, 7) - 1, +lo.slice(8, 10)), d1 = Date.UTC(+hi.slice(0, 4), +hi.slice(5, 7) - 1, +hi.slice(8, 10)), len = Math.round((d1 - d0) / 864e5) + 1;
+                const iso = ms => new Date(ms).toISOString().slice(0, 10), pv = fkSplit(iso(d0 - len * 864e5), iso(d0 - 864e5));
+                if (pv.T > 0) prevA = Math.round(pv.a / pv.T * 1000) / 10
+            }
+            /* pie */
+            const R0 = 56, cx = 70, cy = 60, g0 = -Math.PI / 2;
+            const arc = (p0, p1, fill) => {
+                const a0 = g0 + p0 / 100 * 2 * Math.PI, a1 = g0 + p1 / 100 * 2 * Math.PI;
+                return `<path d="M${cx} ${cy}L${(cx + R0 * Math.cos(a0)).toFixed(2)} ${(cy + R0 * Math.sin(a0)).toFixed(2)}A${R0} ${R0} 0 ${(p1 - p0) > 50 ? 1 : 0} 1 ${(cx + R0 * Math.cos(a1)).toFixed(2)} ${(cy + R0 * Math.sin(a1)).toFixed(2)}Z" fill="${fill}" stroke="#fff" stroke-width="2.5"/>`
+            };
+            const lab = (p0, p1, t, col) => { const m = g0 + (p0 + p1) / 2 / 100 * 2 * Math.PI; return `<text x="${(cx + R0 * .58 * Math.cos(m)).toFixed(1)}" y="${(cy + R0 * .58 * Math.sin(m) + 4.5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="${col}">${t}</text>` };
+            let sv;
+            if (A >= 100 || B >= 100) { const k = A >= 100; sv = `<circle cx="${cx}" cy="${cy}" r="${R0}" fill="${k ? "#0b3d91" : "#ffd21f"}" stroke="#fff" stroke-width="2.5"/><text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="15" font-weight="800" fill="${k ? "#fff" : "#4a3000"}">100%</text>` }
+            else sv = arc(0, A, "#0b3d91") + arc(A, 100, "#ffd21f") + (A >= 8 ? lab(0, A, A.toFixed(1) + "%", "#fff") : "") + (B >= 8 ? lab(A, 100, B.toFixed(1) + "%", "#3b2a00") : "");
+            const pie = `<svg viewBox="0 0 140 130" role="img" aria-label="Finish status"><ellipse cx="${cx}" cy="${cy + 9}" rx="${R0}" ry="${R0 - 1}" fill="#072a70"/>${sv}</svg>`;
+            const UP = '<svg viewBox="0 0 24 24"><path d="M4 20v-5M10 20v-9M16 20v-6M3 14l5-4 4 3 8-8M15 5h5v5"/></svg>';
+            let vs;
+            if (prevA == null) vs = `<div class="fkv na">${UP}<span class="t">vs Previous</span><span class="sp"></span><span class="v">n/a</span></div>`;
+            else { const d = Math.round((A - prevA) * 10) / 10, up = d >= 0; vs = `<div class="fkv${up ? "" : " dn"}">${UP}<span class="t">vs Previous</span><span class="sp"></span><span class="v">${up ? "+" : ""}${d.toFixed(1)} ${up ? "▲" : "▼"}</span></div>` }
+            return `<div class="kc fk">${head}<div class="fkb"><div class="fkp">${pie}<div class="fkl"><div class="fkr a"><div class="n"><i></i>Direct Finish</div><div class="pc">${A.toFixed(1)}%</div></div><div class="fkr b"><div class="n"><i></i>WIP Finish</div><div class="pc">${B.toFixed(1)}%</div></div></div></div>${vs}</div></div>`
+        }
         function kpiHTML(R) {
             const nb = R.nb, defs = [["fg", "Finish Product", "fg", "k1"], ["wip", "WIP Product", "wip", "k2"], ["good", "Good Production", "good", "k3"]];
             const bays = []; for (let bi = 0; bi < nb; bi++) { let t = 0; for (let yi = 0; yi < R.ny; yi++) for (let q = 0; q < 3; q++) t += R.yb[(yi * nb + bi) * 3 + q]; if (t > 0) bays.push(bi) }
@@ -4759,6 +5227,7 @@ ${sel(".ft")}{padding:7px 12px;font-size:11.5px;font-weight:600;color:#6d7c99;ba
             const chips = f => `<div class="kbay" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${bays.map((bi, i) => f(bi, i)).join("") || '<span><span>No data</span></span>'}</div>`;
             const dot = i => `<i style="background:${PAL[i % PAL.length]}"></i>`;
             let h = defs.map(([k, label, icon, cls], mi) => {
+                if (k === "wip") return finishStatusKPI();   // WIP Product card-er bodole Finish Status
                 const tot = R.tot3[mi];
                 return `<div class="kc ${cls}"><div class="kt"><div class="kic">${ic(icon)}</div><div class="kn">${label}</div></div><div class="kv2" data-tip="${fv(tot)}">${fc(tot)}</div><div class="ksub">${lyChip(tot, R.lyT[mi], R.lyOk)}</div>${dv}${chips((bi, i) => { let t = 0; for (let yi = 0; yi < R.ny; yi++) t += R.yb[(yi * nb + bi) * 3 + mi]; return `<span data-tip="${fc(t)}"><span>${dot(i)}${esc(R.bayD[bi] || "All")}</span><b>${fv(t)}</b></span>` })}</div>`
             }).join("");
@@ -4884,7 +5353,7 @@ ${sel(".ft")}{padding:7px 12px;font-size:11.5px;font-weight:600;color:#6d7c99;ba
             if (!M || !(ERP.can(ME, M.id) || M.subs.some(s => ERP.can(ME, s.id, "v", M.id)))) { location.replace("portal.html"); return }
             SUB = M.subs.find(s => ERP.packKey(s.name) === "shopfloor") || null;
             ERP.sideBanner([M.id, ...M.subs.map(s => s.id)], SUB ? [[SUB.id, "shopfloor"]] : []);
-            const h = location.hash.slice(1); if (h === "down") { location.replace("downtime.html"); return } if (h === "oee") { location.replace("shopfloor-oee.html"); return } show(PG[h] ? h : "prod")
+            const h = location.hash.slice(1); if (h === "down") { location.replace("downtime.html"); return } if (h === "oee") { location.replace("shopfloor-oee.html"); return } if (h === "mco") { location.replace("machine-overview.html"); return } show(PG[h] ? h : "prod")
         })().catch(e => console.error(e));
     </script>
     <script id="rsp-v1-js">
