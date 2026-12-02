@@ -2143,6 +2143,22 @@
                         font-weight: 600
                     }
 
+                    #hmtt {
+                        min-width: 440px !important;
+                        max-width: 520px
+                    }
+
+                    #hmtt .rz-body {
+                        max-height: 300px
+                    }
+
+                    #hmtt .nd2 {
+                        padding: 14px 4px;
+                        text-align: center;
+                        color: #0e8a3e;
+                        font-weight: 700
+                    }
+
                     #hmtt .tp-h b {
                         font-size: 16px
                     }
@@ -2784,6 +2800,99 @@
                 }
                 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest(".ovb"); if (!b || !OVC) return; OVM = b.dataset.m; const pn = $("#pov"); if (pn) pn.innerHTML = overview(OVC[0], OVC[1]) });
 
+                /* ---------- Reason-wise M/C Breakdown Analysis (Bay header chips + Year/Month filter + reason colour stacks) ---------- */
+                let RMB = null, RML = null;
+                const RMCOL = ["#1f5fd6", "#2f7cf0", "#18b6d9", "#22b35e", "#ff9a2e", "#ff5a64", "#8b5cf6", "#14b8a6", "#3b82f6", "#e0a100"];
+                function rmc() {
+                    const { C, n, dd, dur, D } = P, cm = C.mcno, cb = C.bayname, cs = C.shift, ct = C.mctype, cc = C.category, cr = C.reason, ctl = P.tk ? C[P.tk] : null;
+                    const hd = `<h3>${IC(IP.gear)}<span>Reason wise MC Breakdown Analysis</span></h3>`;
+                    /* scan rows: global filters (type / M/C / bay / shift / tool / category) apply, period = this panel's Year + Month */
+                    const mcs = new Map(), rt = new Map(); let last = 0, uni = new Map();
+                    for (let i = 0; i < n; i++) {   /* all machines per bay (even with no breakdown) — same scope rules as the heatmap */
+                        if (F.mct.size && ct && !F.mct.has(ct[i])) continue; if (F.mc.size && cm && !F.mc.has(cm[i])) continue; if (F.bay.size && cb && !F.bay.has(cb[i])) continue;
+                        const bn = String(cb && D.bayname ? D.bayname[cb[i]] : "–"); let us = uni.get(bn); if (!us) { us = new Set(); uni.set(bn, us) } us.add(cm ? cm[i] : 0)
+                    }
+                    for (let i = 0; i < n; i++) {
+                        const du = dur[i] || 0; if (!du) continue;
+                        const x = dd[C.date[i]]; if (RG) { const sd = x.s.slice(0, 10); if (sd < RG.a.s || sd > RG.z.s) continue } else if (!inMo(x.mi)) continue;
+                        if (F.mct.size && ct && !F.mct.has(ct[i])) continue; if (F.mc.size && cm && !F.mc.has(cm[i])) continue;
+                        if (F.bay.size && cb && !F.bay.has(cb[i])) continue; if (F.shift.size && cs && !F.shift.has(cs[i])) continue;
+                        if (F.tool.size && ctl && !F.tool.has(ctl[i])) continue; if (F.cat.size && cc && !F.cat.has(cc[i])) continue;
+                        const m = cm ? cm[i] : 0, bi = cb ? cb[i] : 0, key = bi + "|" + m, rn = pre(cr && D.reason ? D.reason[cr[i]] : "Others") || "Others";
+                        let o = mcs.get(key); if (!o) { o = { bay: String(cb && D.bayname ? D.bayname[bi] : "–"), name: String(D.mcno ? D.mcno[m] : m), tot: 0, ev: 0, rs: new Map(), re: new Map(), dt: new Map() }; mcs.set(key, o) }
+                        const ec = (P.ev && P.ev[i]) || 0, dn = C.detailsoccurrence && D.detailsoccurrence ? String(D.detailsoccurrence[C.detailsoccurrence[i]] ?? "").trim() : "", dk = rn + "\u0001" + dn; let q = o.dt.get(dk); if (!q) { q = { rn, dn, h: 0, e: 0 }; o.dt.set(dk, q) } q.h += du; q.e += ec; o.tot += du; o.ev += ec; o.re.set(rn, (o.re.get(rn) || 0) + ec); o.rs.set(rn, (o.rs.get(rn) || 0) + du); rt.set(rn, (rt.get(rn) || 0) + du); if (x.mi > last) last = x.mi
+                    }
+                    if (!mcs.size) return hd + `<div class="nd2">No breakdown data for the selected period</div>`;
+                    const bays = [...new Set([...mcs.values()].map(o => o.bay))].sort(nat);
+                    if (!RMB || !bays.includes(RMB)) RMB = bays[0];
+                    const chips = `<div class="rm-bays"><span class="rm-l">Bay</span>` + bays.map(b => `<button type="button" class="rm-b${RMB === b ? " on" : ""}" data-bay="${esc(b)}">${esc(b)}</button>`).join("") + `</div>`;
+                    const list = [...mcs.values()].filter(o => o.bay === RMB).sort((a, b) => nat(a.name, b.name));
+                    /* reason order + colour = overall order in this period (same palette as Reason-wise Downtime panel) */
+                    const order = [...rt].sort((a, b) => b[1] - a[1]).map(x => x[0]), col = new Map(order.map((r, i) => [r, RMCOL[i % RMCOL.length]]));
+                    const bt = new Map(); list.forEach(o => o.rs.forEach((v, k) => bt.set(k, (bt.get(k) || 0) + v)));
+                    RML = { list, col }; const reasons2 = order.filter(r => bt.has(r)), tot = list.reduce((a, o) => a + o.tot, 0);
+                    const N = list.length, avail = (($("#prm") && $("#prm").clientWidth) || 1200) - 30, l = 46, r = 10, t = 40, bb = 66, H = 372, h = H - t - bb, iw = Math.max(avail, 560) - l - r;
+                    const colW = Math.max(46, Math.min(150, iw / N)), W = Math.max(avail, l + r + N * colW), yb = t + h, bwd = Math.min(colW * .7, 46);
+                    let g = "", defs = "", bars = "", lab = "";
+                    for (let i = 0; i <= 4; i++) { const y = yb - h * i / 4; g += `<line x1="${l}" x2="${W - r}" y1="${y}" y2="${y}" stroke="${i ? "#e1e9f6" : "#b9c9e6"}" ${i ? 'stroke-dasharray="3 4"' : ""}/><text x="${l - 8}" y="${y + 3.5}" text-anchor="end" font-size="10.5" font-weight="700" fill="#6d7c99">${25 * i}%</text>` }
+                    list.forEach((o, i) => {
+                        const cx = l + colW * i + colW / 2; let y = yb;
+                        defs += `<clipPath id="rmk${i}"><rect x="${cx - bwd / 2}" y="${t}" width="${bwd}" height="${h}" rx="7"/></clipPath>`;
+                        let seg = "", txt = "";
+                        reasons2.filter(rn => o.rs.has(rn)).forEach(rn => {
+                            const v = o.rs.get(rn), sh = v / o.tot * 100, sg = h * v / o.tot; y -= sg;
+                            seg += `<rect x="${cx - bwd / 2}" y="${y}" width="${bwd}" height="${sg + .4}" fill="${col.get(rn)}" stroke="#fff" stroke-width=".8" ${T(`${esc(o.bay)} · ${esc(o.name)}<br>${esc(rn)}<br>${n1(v / 60)} hrs (${pc(sh)})`)} data-rmi="${i}"/>`;
+                            if (sg >= 14) txt += `<text x="${cx}" y="${y + sg / 2 + 3.5}" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" pointer-events="none">${sh >= 99.95 ? "100" : sh.toFixed(1)}%</text>`
+                        });
+                        bars += `<rect x="${cx - bwd / 2 - 3}" y="${t - 3}" width="${bwd + 6}" height="${h + 3}" rx="9" fill="#f1f6ff"/><g clip-path="url(#rmk${i})">${seg}</g>` + txt;
+                        const tx = f1(o.tot / 60), wd = tw(tx, 10.5, 10);
+                        lab += pill(cx, t - 16, wd, 17, "#e6f1ff", "#cfe1fb", "#0f2a5a", tx, 10.5);
+                        lab += `<text transform="translate(${cx + 5} ${yb + 15}) rotate(-40)" text-anchor="end" font-size="11" font-weight="700" fill="#3b4d73" data-rmi="${i}">${esc(o.name)}</text>`
+                    });
+                    const svg = `<div class="rm-sc"><svg viewBox="0 0 ${W} ${H}" style="width:${W}px;height:${H}px"><defs>${defs}</defs>${g}${bars}${lab}</svg></div>`;
+                    const top = [...bt].sort((a, b) => b[1] - a[1])[0];
+                    const sub = `<div class="rm-n"><b>${esc(RMB)}</b><span>${N} M/C</span><span>Total ${n1(tot / 60)} hrs</span><span>Top reason: ${esc(top[0])} ${pc(top[1] / tot * 100)}</span></div>`;
+                    const lg = `<div class="rm-lg">` + reasons2.map(rn => `<span ${T(`${esc(rn)}<br>${n1(bt.get(rn) / 60)} hrs (${pc(bt.get(rn) / tot * 100)})`)}><i style="background:${col.get(rn)}"></i>${esc(rn)}</span>`).join("") + `</div>`;
+                    const totM = (uni.get(RMB) || new Set()).size, withM = N, noM = Math.max(0, totM - withM), pm = v => (totM ? (v / totM * 100).toFixed(2) : "0.00") + "%", evR = new Map();
+                    list.forEach(o => o.re.forEach((v, k) => evR.set(k, (evR.get(k) || 0) + v)));
+                    const z2 = v => String(v).padStart(2, "0"), st = `<div class="rm-st"><div class="l1">Total MC-${z2(Math.max(totM, withM))} || DT-${z2(withM)} || No DT-${z2(noM)}</div><div class="l2">` + reasons2.map(rn => `${esc(rn)}-${z2(evR.get(rn) || 0)}`).join(", ") + `</div></div>`;
+                    return hd + chips + sub + st + svg + lg
+                }
+                /* selected main-filter period as DD-Mon-YY (e.g. 28-Nov-26) */
+                function rmPer() {
+                    const f = (mi, d) => String(d).padStart(2, "0") + "-" + MS[mi % 12] + "-" + String(Math.floor(mi / 12)).slice(-2);
+                    let a, z, da, dz;
+                    if (RG) { a = RG.a.mi; z = RG.z.mi; da = RG.a.d; dz = RG.z.d }
+                    else { const sm = scopeMonths(); if (!sm.length) return ""; a = Math.min(...sm); z = Math.max(...sm); da = a === P.mi0 ? +P.minS.slice(8, 10) : 1; dz = z === P.miN ? P.lastD : dim(Math.floor(z / 12), z % 12) }
+                    const x = f(a, da), y = f(z, dz); return x === y ? x : x + " → " + y
+                }
+                function rmPop(i) {
+                    if (!RML) return; const o = RML.list[i]; if (!o) return;
+                    const rs = [...o.rs].sort((a, b) => b[1] - a[1]), tot = o.tot, cx = 130, cy = 130, R = 118; let a0 = -Math.PI / 2, sl = "", lb = "", rows = "";
+                    rs.forEach(([rn, v]) => {
+                        const f = v / tot, a1 = a0 + f * 2 * Math.PI, c = RML.col.get(rn) || "#1f5fd6", ev = o.re.get(rn) || 0, tp = T(`${esc(rn)}<br>${n1(v / 60)} hrs · ${ev} times (${pc(f * 100)})`);
+                        if (f >= .9999) { sl += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${c}" ${tp}/>`; lb += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" pointer-events="none">100%</text>` }
+                        else {
+                            const x0 = cx + R * Math.cos(a0), y0 = cy + R * Math.sin(a0), x1 = cx + R * Math.cos(a1), y1 = cy + R * Math.sin(a1);
+                            sl += `<path d="M${cx} ${cy}L${x0} ${y0}A${R} ${R} 0 ${f > .5 ? 1 : 0} 1 ${x1} ${y1}Z" fill="${c}" stroke="#fff" stroke-width="2" ${tp}/>`;
+                            if (f >= .05) { const am = (a0 + a1) / 2; lb += `<text x="${cx + R * .64 * Math.cos(am)}" y="${cy + R * .64 * Math.sin(am) + 4}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" pointer-events="none">${(f * 100).toFixed(1)}%</text>` }
+                        }
+                        a0 = a1;
+                        rows += `<div class="rmp-r main"><span class="rn"><i style="background:${c}"></i>${esc(rn)}</span><span>${n1(v / 60)}</span><span>${ev}</span><span>${pc(f * 100)}</span></div>`;
+                        const dts = [...o.dt.values()].filter(q => q.rn === rn).sort((a, b) => b.h - a.h);
+                        if (dts.length) rows += `<div class="rmp-d" style="--c:${c}"><div class="rmp-dl">Details Occurrence</div>` + dts.map(q => `<div class="rmp-r sub"><span class="rn">${esc(q.dn || "(No details)")}</span><span>${n1(q.h / 60)}</span><span>${q.e}</span><span>${pc(q.h / tot * 100)}</span></div>`).join("") + `</div>`
+                    });
+                    const html = `<div class="rmp-c"><div class="rmp-h">${IC(IP.gear)}<div class="rmp-k"><small>MC No</small><b>${esc(o.name)}</b></div><div class="rmp-k"><small>Downtime Hrs</small><b>${n1(tot / 60)}</b></div><div class="rmp-k"><small>Times</small><b>${o.ev.toLocaleString("en-US")}</b></div><span class="rmp-per">${IC(IP.cal, 1)}${rmPer()}</span><span class="rmp-bay">${esc(o.bay)}</span><button type="button" class="rmp-x" title="Close">✕</button></div>` +
+                        `<div class="rmp-b"><svg viewBox="0 0 260 260">${sl}${lb}</svg><div class="rmp-t"><div class="rmp-r hd"><span>Reason</span><span>Downtime (Hrs)</span><span>Times</span><span>Share %</span></div>${rows}</div></div></div>`;
+                    let el = $("#rmpop"); if (!el) { el = document.createElement("div"); el.id = "rmpop"; document.body.appendChild(el) }
+                    el.innerHTML = html; el.style.display = "flex"
+                }
+                const rmClose = () => { const el = $("#rmpop"); if (el) el.style.display = "none" };
+                document.addEventListener("click", e => { const m = e.target.closest && e.target.closest("[data-rmi]"); if (m) { rmPop(+m.dataset.rmi); return } if (e.target.id === "rmpop" || (e.target.closest && e.target.closest(".rmp-x"))) rmClose() });
+                document.addEventListener("keydown", e => { if (e.key === "Escape") rmClose() });
+                function rmFill() { const e = $("#prm"); if (e) e.innerHTML = rmc() }
+                document.addEventListener("click", e => { const b = e.target.closest && e.target.closest(".rm-b"); if (!b) return; RMB = b.dataset.bay; rmFill() });
+
                 function reasons(p) {
                     const tot = p.dur / 60, m = new Map();
                     p.rs.forEach((v, k) => { const nm = pre(P.D.reason ? P.D.reason[k] : "Others") || "Others"; m.set(nm, (m.get(nm) || 0) + v / 60) });
@@ -2819,7 +2928,7 @@
                         if (F.shift.size && cs && !F.shift.has(cs[i])) continue; if (F.tool.size && ctl && !F.tool.has(ctl[i])) continue;
                         if (F.cat.size && cc && !F.cat.has(cc[i])) continue; if (HM_UNPLANNED_ONLY && cc && !un[cc[i]]) continue; if (HM.cat === "pl" && cc && un[cc[i]]) continue; if (HM.cat === "un" && cc && !un[cc[i]]) continue;
                         if (!test(dd[C.date[i]])) continue;
-                        rows++; let a = agg.get(m); if (!a) { a = { d: 0, e: 0 }; agg.set(m, a) } a.d += dur[i] || 0; a.e += ev[i] || 0; if (dur[i]) { let md = mdet.get(m); if (!md) { md = { rs: new Map(), pl: 0, un: 0 }; mdet.set(m, md) } const rl = cr && RL.length ? String(RL[cr[i]] ?? "Other") : "Other"; md.rs.set(rl, (md.rs.get(rl) || 0) + dur[i]); if (cc && un[cc[i]]) md.un += dur[i]; else md.pl += dur[i] }
+                        rows++; let a = agg.get(m); if (!a) { a = { d: 0, e: 0 }; agg.set(m, a) } a.d += dur[i] || 0; a.e += ev[i] || 0; if (dur[i]) { let md = mdet.get(m); if (!md) { md = { rs: new Map(), ec: new Map(), pl: 0, un: 0 }; mdet.set(m, md) } const rl = cr && RL.length ? String(RL[cr[i]] ?? "Other") : "Other"; md.rs.set(rl, (md.rs.get(rl) || 0) + dur[i]); md.ec.set(rl, (md.ec.get(rl) || 0) + (ev[i] || 0)); if (cc && un[cc[i]]) md.un += dur[i]; else md.pl += dur[i] }
                     }
                     const bays = new Map(); uni.forEach((b, m) => { if (!bays.has(b)) bays.set(b, []); bays.get(b).push(m) });
                     const mn = m => String(D.mcno[m]), bn = b => cb && D.bayname ? String(D.bayname[b]) : "All";
@@ -2839,7 +2948,7 @@
                         const cells = ms.map(m => {
                             const a = agg.get(m), d = a ? a.d : 0, e = a ? a.e : 0, k = d > HM_RED ? "r" : d > 0 ? "y" : "g";
                             if (d > 0) dt++; tot += d;
-                            const md0 = mdet.get(m) || { rs: new Map(), pl: 0, un: 0 }; HMD.set(String(m), { name: mn(m), bay: bn(b), total: d, ev: e, rs: md0.rs, pl: md0.pl, un: md0.un });
+                            const md0 = mdet.get(m) || { rs: new Map(), ec: new Map(), pl: 0, un: 0 }; HMD.set(String(m), { lab: label, name: mn(m), bay: bn(b), total: d, ev: e, rs: md0.rs, ec: md0.ec, pl: md0.pl, un: md0.un });
                             return `<div class="hm-c ${k}" data-m="${esc(m)}" title="Click for details">${esc(mn(m))}</div>`
                         }).join("");
                         nd += dt; tm += ms.length;
@@ -2862,33 +2971,31 @@
                 let TT2 = null;
                 const tfmt = v => v >= 60 ? (v / 60).toFixed(2) + " hrs (" + f1(v) + " min)" : f1(v) + " min";
                 function ttHTML(key) {
-                    const it = HIST.get(String(key)); if (!it) return "";
-                    const years = [...it.years.keys()].sort((a, b) => a - b);
-                    const last = years[years.length - 1];
-                    const split = y => { const v = it.years.get(y), t = v.pl + v.un; return { t, pp: t ? v.pl / t * 100 : 0, pu: t ? v.un / t * 100 : 0 } };
-                    const fp = p => (+p.toFixed(1)) + "%";
-                    const clock = `<svg viewBox="0 0 24 24" fill="none" stroke="#1f5fd6" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2.5"/></svg>`;
-                    const card = (y, withPill) => {
-                        const s = split(y);
-                        return `<div class="yc tt-col" data-y="${y}" title="Hover for month wise">` +
-                            (withPill ? `<span class="tt-hl">${tfmt(s.t)}</span>` : `<span class="tt-hl tt-hl-ghost"></span>`) +
-                            `<div class="tt-card"><div class="tt-ch">${y}</div>` +
-                            `<div class="tt-cb"><b class="tt-pl">${fp(s.pp)}</b><hr><b class="tt-un">${fp(s.pu)}</b></div></div></div>`;
-                    };
-                    const h = split(last);
-                    const left = years.slice(0, -1);
-                    const sideL = left.map(y => card(y, true)).join("");
-                    const sideR = years.length >= 2 ? card(last, false) : "";
-                    const hero = `<div class="yc tt-hero" data-y="${last}" title="Hover for month wise">` +
-                        `<div class="tt-pillar">` +
-                        `<div class="tt-seg-un" style="flex-basis:${h.pu}%">${fp(h.pu)}</div>` +
-                        `<div class="tt-seg-pl" style="flex-basis:${h.pp}%">${h.pp >= 6 ? fp(h.pp) : ""}</div></div>` +
-                        `<div class="tt-ped"></div><span class="tt-yp">${last}</span></div>`;
+                    const it = HMD.get(String(key)); if (!it) return "";
+                    const m = new Map();
+                    const cn = new Map();
+                    it.rs.forEach((v, k) => { const nm = pre(k) || "Others"; m.set(nm, (m.get(nm) || 0) + v / 60); cn.set(nm, (cn.get(nm) || 0) + ((it.ec && it.ec.get(k)) || 0)) });
+                    const a = [...m].filter(x => x[1] > 0).sort((x, y) => y[1] - x[1]);
+                    const tot = a.reduce((q, x) => q + x[1], 0);
+                    const h2 = v => v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
                     const icon = `<svg class="tt-ic" viewBox="0 0 24 24" fill="#fff"><path d="M2 21V10l5 3V10l5 3V6l5 3v12H2zM19 21V3h3v18z"/></svg>`;
-                    return `<div class="tp-h">${icon}<b>${esc(it.name)}</b><span>${esc(it.bay)}</span><button class="tt-x" title="Close">×</button></div>` +
-                        `<div class="tt-top"><span class="tt-hl-top">${clock}${tfmt(h.t)}</span></div>` +
-                        `<div class="tt-stage">${sideL}${hero}${sideR}</div>` +
-                        `<div class="tt-legend"><span><i style="background:radial-gradient(circle at 35% 30%,#7fb8ff,#1f63e0 60%,#0b3d9a)"></i>Planned</span><span><i style="background:radial-gradient(circle at 35% 30%,#ffe98a,#ffa010 60%,#e05a00)"></i>Unplanned</span></div>`;
+                    const hd = `<div class="tp-h">${icon}<b>${esc(it.name)}</b><span>${esc(it.bay)} · ${esc(it.lab || "")}</span><button class="tt-x" title="Close">×</button></div>`;
+                    if (!tot) return hd + `<div class="mr-none"><svg viewBox="0 0 24 24" fill="none" stroke="#0e8a3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>No breakdown in this period</div>`;
+                    const RC = ["#1f5fd6", "#2f7cf0", "#18b6d9", "#22b35e", "#ff9a2e", "#ff5a64", "#8b5cf6", "#14b8a6", "#3b82f6", "#e0a100"], mx = a[0][1];
+                    /* donut: circumference = 100 (r = 15.9155) */
+                    let off = 0; const gap = a.length > 1 ? .8 : 0;
+                    const arcs = a.map(([nm, v], i) => {
+                        const p = v / tot * 100, c = RC[i % RC.length];
+                        const r = `<circle cx="21" cy="21" r="15.9155" fill="none" stroke="${c}" stroke-width="6.5" stroke-dasharray="${Math.max(.2, p - gap)} ${100 - Math.max(.2, p - gap)}" stroke-dashoffset="${-off}"><title>${esc(nm)} · ${h2(v)} hrs (${pc(p)}) · ${cn.get(nm) || 0} times</title></circle>`;
+                        off += p; return r;
+                    }).join("");
+                    const pie = `<div class="mr-pie"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9155" fill="none" stroke="#e6eefb" stroke-width="6.5"/>${arcs}</svg><div class="mr-pc"><b>${h2(tot)}</b><span>Hrs</span></div></div>`;
+                    const kp = (l, v, c) => `<div class="mr-k"><span>${l}</span><b style="color:${c}">${v}</b></div>`;
+                    const kps = `<div class="mr-kp">${kp("Breakdowns", it.ev, "#0b2f7a")}${kp("Reasons", a.length, "#0b2f7a")}${kp("Planned (Hrs)", h2(it.pl / 60), "#2f6fd6")}${kp("Unplanned (Hrs)", h2(it.un / 60), "#f08a24")}</div>`;
+                    const rows = a.map(([nm, v], i) => { const c = RC[i % RC.length]; return `<div class="rz-w"><span class="rz-k">${i + 1}</span><span class="rz-n">${rIcon(nm, c)}<span class="nm" title="${esc(nm)}">${esc(nm)}</span></span><span class="rz-b"><i style="width:${Math.max(2, v / mx * 100)}%;background:linear-gradient(90deg,${c},${c}bb)"></i></span><span class="rz-v">${h2(v)}</span><span class="rz-s"><b style="background:${c}22;color:${c}">${pc(v / tot * 100)}</b></span><span class="rz-c"><b>${cn.get(nm) || 0}</b></span></div>` }).join("");
+                    return hd + `<div class="mr-top">${pie}${kps}</div>` +
+                        `<div class="mr-tb"><div class="rz-h"><span>#</span><span>Reason</span><span></span><span>Downtime (Hrs)</span><span>Share %</span><span>Times (Qty)</span></div><div class="rz-body">${rows}</div></div>` +
+                        `<div class="rz-tot">${IC(IP.clock)}<span>Total Downtime (Hrs)</span><b>${h2(tot)}</b></div>`;
                 }
                 function seg(p, c, k) { return `<div class="tc-seg" data-k="${k}" style="flex-basis:${p}%;background-color:${c}">${p >= 6 ? (+p.toFixed(1)) + "%" : ""}</div>` }
                 function placeTT(x, y) {
@@ -3022,27 +3129,19 @@
                             TT2.style.display = "none"; SUB2.style.display = "none";
                             SUB2.dataset.moved = ""; SUB2.dataset.y = "";
                         }, true);
-                        TT2.onmouseover = e => {
-                            const yc = e.target.closest && e.target.closest(".yc");
-                            if (!yc || !CUR) return;
-                            clearHide();
-                            const it = HIST.get(String(CUR)); if (!it) return;
-                            const y = +yc.dataset.y;
-                            if (SUB2.style.display === "block" && SUB2.dataset.y == y) return;
-                            SUB2.dataset.y = y;
-                            SUB2.innerHTML = monHTML(it, y); setView(""); SUB2.style.display = "block"; placeSub();
-                        };
                     }
-                    el.onmouseover = e => {
-                        clearHide(); if (PIN) return;
+                    /* click (not hover) opens the reason-wise card; click again / outside / × closes it */
+                    el.onmouseover = null; el.onmouseleave = null;
+                    TT2.style.display = "none"; SUB2.style.display = "none"; PIN = false;
+                    el.onclick = e => {
                         const c = e.target.closest && e.target.closest(".hm-c");
                         if (!c) return;
-                        const changed = c.dataset.m !== CUR || TT2.style.display !== "block";
-                        CUR = c.dataset.m;
+                        if (TT2.style.display === "block" && CUR === c.dataset.m) { TT2.style.display = "none"; SUB2.style.display = "none"; PIN = false; return }
+                        CUR = c.dataset.m; PIN = true;
                         TT2.innerHTML = ttHTML(CUR); TT2.style.display = "block"; SUB2.style.display = "none";
-                        if (changed) placeTT(e.clientX, e.clientY);
+                        TT2.style.left = "0px"; TT2.style.top = "0px"; TT2.dataset.moved = "";
+                        placeTT(e.clientX, e.clientY);
                     };
-                    el.onmouseleave = scheduleHide;
                     const y = el.querySelector("#hmy"), m = el.querySelector("#hmm");
                     el.querySelector("#hmc").onchange = e => { HM.cat = e.target.value; heat() };
                     y.onchange = e => { HM.y = +e.target.value; if (HM.m === "yd") HM.m = "all"; heat() };
@@ -3105,9 +3204,11 @@
  <div class="pg g2"><div class="pn dk" id="pc1">${c1Panel(S)}</div>
  <div class="pn dk" id="pc2">${c2Panel(S)}</div></div>
  <div class="pg g3"><div class="pn dk">${donutPanel(c, S)}</div><div class="pn dk">${reasons(cur)}</div><div class="pn dk">${bayPanel(cur, S)}</div></div>
+ <div class="pn dk" id="prm" style="margin-bottom:12px"></div>
  <div class="pn dk ov" id="pov">${overview(cur, S)}</div>
  <details class="fm"><summary>How it is calculated</summary><div>Operating Time = 24 hrs × days in period × machines in scope · <b>MTBF</b> = Operating Time ÷ Total Failures · <b>MTTR</b> = Total Repair Time ÷ Total Failures · <b>Recurrence</b> = Repeat Failures ÷ Total Failures (same M/C + Reason + Detail again in the period) · <b>Efficiency</b> = (Operating Time − Downtime) ÷ Operating Time × 100 · No failure → MTBF / MTTR shown as “–”.</div></details>`;
                     try { heat() } catch (e) { console.error("heatmap", e); const h = $("#hm"); if (h) h.innerHTML = "" }
+                    try { rmFill() } catch (e) { console.error("rmc", e); const h = $("#prm"); if (h) h.innerHTML = "" }
                 }
                 window.DT_render = function () { filters(); render(); $("#lu").textContent = P.ver ? new Date(P.ver).toLocaleString("en-GB", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "—" };
                 window.DT_empty = function (msg) { $("#dash").innerHTML = `<div class="pn"><div class="nd2" style="font-size:15px">${msg}</div></div>` };
@@ -3791,6 +3892,523 @@
                 text-align: center;
                 font-weight: 700;
                 color: #6c7ea3
+            }
+        </style>
+        <style id="hmtt-v5">
+            #hmtt {
+                width: 680px;
+                padding: 0 0 16px !important;
+                background: linear-gradient(180deg, #f4f9ff, #fff 45%, #f3f8ff)
+            }
+
+            #hmtt::before,
+            #hmtt::after {
+                display: none !important
+            }
+
+            #hmtt>* {
+                position: relative;
+                z-index: 1
+            }
+
+            #hmtt .tp-h {
+                margin: 0;
+                border-radius: 0;
+                padding: 14px 64px 14px 18px;
+                flex-wrap: wrap;
+                gap: 8px 14px;
+                box-shadow: none
+            }
+
+            #hmtt .tp-h b {
+                font-size: 22px
+            }
+
+            #hmtt .tp-h span {
+                font-size: 13px;
+                font-weight: 700;
+                padding-left: 14px;
+                border-left: 2px solid rgba(255, 255, 255, .45);
+                color: #d6e6ff
+            }
+
+            #hmtt .tt-x {
+                right: 16px;
+                width: 30px;
+                height: 30px;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, .16);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 20px;
+                padding: 0;
+                margin: 0
+            }
+
+            #hmtt .tt-x:hover {
+                background: rgba(255, 255, 255, .3)
+            }
+
+            #hmtt .mr-top {
+                display: flex;
+                align-items: center;
+                gap: 22px;
+                padding: 16px 18px 4px
+            }
+
+            #hmtt .mr-pie {
+                position: relative;
+                width: 160px;
+                height: 160px;
+                flex: none;
+                filter: drop-shadow(0 6px 10px rgba(20, 60, 140, .18))
+            }
+
+            #hmtt .mr-pie svg {
+                width: 100%;
+                height: 100%;
+                transform: rotate(-90deg);
+                display: block
+            }
+
+            #hmtt .mr-pie circle {
+                transition: stroke-width .15s
+            }
+
+            #hmtt .mr-pie circle:hover {
+                stroke-width: 7.6
+            }
+
+            #hmtt .mr-pc {
+                position: absolute;
+                inset: 0;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                pointer-events: none
+            }
+
+            #hmtt .mr-pc b {
+                font-size: 24px;
+                font-weight: 800;
+                color: #0b2f7a;
+                line-height: 1
+            }
+
+            #hmtt .mr-pc span {
+                font-size: 11px;
+                font-weight: 700;
+                color: #6d7c99;
+                margin-top: 3px;
+                letter-spacing: .08em;
+                text-transform: uppercase
+            }
+
+            #hmtt .mr-kp {
+                flex: 1;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px
+            }
+
+            #hmtt .mr-k {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+                background: #fff;
+                border: 1px solid #dbe4f2;
+                border-radius: 12px;
+                padding: 9px 12px;
+                box-shadow: 0 3px 8px rgba(20, 60, 140, .08)
+            }
+
+            #hmtt .mr-k span {
+                font-size: 10.5px;
+                font-weight: 700;
+                color: #6d7c99;
+                text-transform: uppercase;
+                letter-spacing: .05em
+            }
+
+            #hmtt .mr-k b {
+                font-size: 19px;
+                font-weight: 800
+            }
+
+            #hmtt .mr-tb {
+                margin: 10px 14px 0
+            }
+
+            #hmtt .rz-h,
+            #hmtt .rz-w {
+                grid-template-columns: 22px minmax(110px, 1.05fr) minmax(36px, 1.4fr) 72px 58px 66px
+            }
+
+            #hmtt .rz-h span:nth-child(6) {
+                text-align: center
+            }
+
+            #hmtt .rz-c b {
+                display: block;
+                text-align: center;
+                background: #fff4e5;
+                color: #c25e00;
+                border: 1px solid #ffd9a8;
+                border-radius: 8px;
+                padding: 2px 0;
+                font-size: 12px;
+                font-weight: 800
+            }
+
+            #hmtt .rz-body {
+                max-height: 250px
+            }
+
+            #hmtt .rz-tot {
+                margin: 10px 14px 0
+            }
+
+            #hmtt .rz-tot svg {
+                width: 22px;
+                height: 22px;
+                flex: none
+            }
+
+            #hmtt .mr-none {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                padding: 34px 18px;
+                color: #0e8a3e;
+                font-weight: 700;
+                font-size: 14px
+            }
+
+            #hmtt .mr-none svg {
+                width: 26px;
+                height: 26px
+            }
+        </style>
+        <style id="rmc-v2">
+            .rm-bays {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 8px;
+                padding: 9px 12px;
+                margin-bottom: 10px;
+                background: #f1f6ff;
+                border: 1px solid #dbe6fa;
+                border-radius: 12px
+            }
+
+            .rm-l {
+                font-size: 12.5px;
+                font-weight: 800;
+                color: #0f2a5a;
+                margin-right: 4px
+            }
+
+            .rm-b {
+                all: unset;
+                cursor: pointer;
+                font-size: 12.5px;
+                font-weight: 700;
+                color: #0f2a5a;
+                padding: 5px 16px;
+                border-radius: 999px;
+                border: 1px solid #c3d4f2;
+                background: #fff;
+                user-select: none;
+                transition: .15s
+            }
+
+            .rm-b:hover {
+                background: #e4eefc;
+                transform: translateY(-1px)
+            }
+
+            .rm-b.on {
+                background: linear-gradient(100deg, #0a3aa8, #2a7af0);
+                color: #fff;
+                border-color: #0a3aa8;
+                box-shadow: 0 3px 8px rgba(10, 58, 168, .3)
+            }
+
+            .rm-n {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 8px;
+                margin: 0 0 8px
+            }
+
+            .rm-n b {
+                background: #0f2a5a;
+                color: #fff;
+                border-radius: 8px;
+                padding: 5px 12px;
+                font-size: 13px;
+                font-weight: 800
+            }
+
+            .rm-n span {
+                background: #e6f1ff;
+                border: 1px solid #cfe1fb;
+                color: #0f2a5a;
+                border-radius: 8px;
+                padding: 4px 11px;
+                font-size: 12px;
+                font-weight: 700
+            }
+
+            .rm-sc {
+                overflow-x: auto;
+                overflow-y: hidden;
+                padding-bottom: 2px
+            }
+
+            .rm-sc [data-rmi] {
+                cursor: pointer
+            }
+
+            .rm-sc rect[data-rmi]:hover {
+                opacity: .88
+            }
+
+            #rmpop {
+                display: none;
+                position: fixed;
+                inset: 0;
+                z-index: 900;
+                background: rgba(6, 20, 60, .55);
+                align-items: center;
+                justify-content: center;
+                padding: 16px;
+                backdrop-filter: blur(2px)
+            }
+
+            .rmp-c {
+                background: #fff;
+                border-radius: 16px;
+                width: min(900px, 100%);
+                max-height: 94vh;
+                overflow: auto;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, .4)
+            }
+
+            .rmp-h {
+                display: flex;
+                align-items: center;
+                gap: 22px;
+                padding: 12px 18px;
+                color: #fff;
+                background: linear-gradient(100deg, #0a3aa8, #1259d6 62%, #2a7af0)
+            }
+
+            .rmp-h svg.i {
+                width: 26px;
+                height: 26px
+            }
+
+            .rmp-k small {
+                display: block;
+                font-size: 11px;
+                font-weight: 600;
+                opacity: .85
+            }
+
+            .rmp-k b {
+                font-size: 20px;
+                font-weight: 800
+            }
+
+            .rmp-per {
+                margin-left: auto;
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                background: rgba(255, 255, 255, .14);
+                border: 1px solid rgba(255, 255, 255, .45);
+                border-radius: 999px;
+                padding: 5px 14px;
+                font-size: 13px;
+                font-weight: 700;
+                white-space: nowrap
+            }
+
+            .rmp-per svg.i {
+                width: 16px;
+                height: 16px
+            }
+
+            .rmp-bay {
+                background: rgba(255, 255, 255, .16);
+                border: 1px solid rgba(255, 255, 255, .45);
+                border-radius: 999px;
+                padding: 4px 12px;
+                font-size: 12px;
+                font-weight: 700
+            }
+
+            .rmp-x {
+                all: unset;
+                cursor: pointer;
+                width: 30px;
+                height: 30px;
+                border-radius: 50%;
+                display: grid;
+                place-items: center;
+                background: rgba(255, 255, 255, .2);
+                font-size: 14px;
+                font-weight: 800
+            }
+
+            .rmp-x:hover {
+                background: rgba(255, 255, 255, .35)
+            }
+
+            .rmp-b {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: center;
+                gap: 18px;
+                padding: 18px
+            }
+
+            .rmp-b svg {
+                width: 260px;
+                height: 260px;
+                flex: none
+            }
+
+            .rmp-t {
+                flex: 1;
+                min-width: 280px
+            }
+
+            .rmp-r {
+                display: grid;
+                grid-template-columns: minmax(0, 2fr) 1.1fr .6fr .8fr;
+                gap: 8px;
+                align-items: center;
+                padding: 8px 10px;
+                border-bottom: 1px solid #e3ebf8;
+                font-size: 13px;
+                font-weight: 700;
+                color: #0f2a5a
+            }
+
+            .rmp-r>* {
+                text-align: right
+            }
+
+            .rmp-r>:first-child {
+                text-align: left
+            }
+
+            .rmp-r.main {
+                border-bottom: 0;
+                padding-bottom: 4px;
+                margin-top: 4px
+            }
+
+            .rmp-d {
+                margin: 0 0 6px 6px;
+                padding: 2px 0 4px 10px;
+                border-left: 3px solid var(--c);
+                border-bottom: 1px solid #e3ebf8
+            }
+
+            .rmp-dl {
+                font-size: 10.5px;
+                font-weight: 800;
+                letter-spacing: .05em;
+                text-transform: uppercase;
+                color: #6d7c99;
+                padding: 2px 10px 0
+            }
+
+            .rmp-r.sub {
+                border-bottom: 0;
+                padding: 3px 10px;
+                font-size: 12px;
+                font-weight: 600;
+                color: #3b4d73
+            }
+
+            .rmp-r.sub .rn {
+                white-space: normal;
+                word-break: break-word
+            }
+
+            .rmp-r.hd {
+                background: #eaf1fc;
+                border-radius: 8px;
+                font-size: 11.5px;
+                color: #3b4d73
+            }
+
+            .rmp-r .rn {
+                display: flex;
+                align-items: center;
+                gap: 8px
+            }
+
+            .rmp-r i {
+                width: 12px;
+                height: 12px;
+                border-radius: 50%;
+                flex: none
+            }
+
+            .rm-st {
+                margin: 0 2px 8px;
+                padding: 6px 12px;
+                border-left: 3px solid #2f7cf0;
+                background: #f8fbff;
+                border-radius: 0 8px 8px 0;
+                font-size: 12px;
+                line-height: 1.65;
+                color: #3b4d73;
+                font-weight: 600
+            }
+
+            .rm-st .l1 {
+                font-weight: 800;
+                color: #0f2a5a
+            }
+
+            .rm-lg {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 6px 20px;
+                margin-top: 6px;
+                padding: 9px 14px;
+                border: 1px solid #dbe6fa;
+                border-radius: 12px;
+                background: #f8fbff
+            }
+
+            .rm-lg span {
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                font-size: 12.5px;
+                font-weight: 700;
+                color: #0f2a5a
+            }
+
+            .rm-lg i {
+                width: 12px;
+                height: 12px;
+                border-radius: 50%;
+                display: inline-block
             }
         </style>
 </body>
