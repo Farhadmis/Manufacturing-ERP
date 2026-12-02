@@ -659,6 +659,16 @@
       }
       return r;
     };
+    /* Shopfloor Excel-এর "WIP" sheet → [তারিখ, Direct FG, WIP Finish] (Finish Status Pie Chart-এর জন্য) */
+    function wipSheet(wb, df) {
+      const nm = wb.SheetNames.find(n => /^\s*wip(\s*sheet)?\s*$/i.test(n)); if (!nm) return null;
+      const A = XLSX.utils.sheet_to_json(wb.Sheets[nm], { header: 1, raw: true, defval: "" }); if (!A.length || !A[0]) return null;
+      const ix = {}; A[0].map(nrm).forEach((h, i) => { if (!(h in ix)) ix[h] = i });
+      if (ix.date == null || ix.directfg == null || ix.wipfinish == null) return { err: "WIP sheet-এ Date / Direct FG / WIP Finish column পাওয়া যায়নি (পাওয়া গেছে: " + A[0].join(", ") + ")" };
+      const num = x => parseFloat(String(x ?? "").replace(/,/g, "")) || 0, by = new Map();
+      for (let r = 1; r < A.length; r++) { const d = isoD(A[r][ix.date], df); if (!d) continue; const e = by.get(d) || [0, 0]; e[0] += num(A[r][ix.directfg]); e[1] += num(A[r][ix.wipfinish]); by.set(d, e) }
+      return { rows: [...by].sort((x, y) => x[0] < y[0] ? -1 : 1).map(([d, v]) => [d, Math.round(v[0]), Math.round(v[1])]) };
+    }
     async function pack(inp) {
       const f = inp.files[0]; inp.value = ""; if (!f) return;
       if (f.size > 150 * 1048576) return alert("ফাইল ১৫০ MB-এর বেশি (" + mbf(f.size) + ")। অপ্রয়োজনীয় sheet/row বাদ দিয়ে ছোট করে আবার চেষ্টা করুন।");
@@ -669,7 +679,7 @@
         log("1/5 ফাইল পড়া হচ্ছে… (বড় ফাইলে ১–৩ মিনিট লাগতে পারে, ট্যাব বন্ধ করবেন না)"); await tick();
         let wb = XLSX.read(await f.arrayBuffer(), { type: "array", cellDates: true });
         let A = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true, defval: "" });
-        wb = null; if (!A.length || !A[0]) throw new Error("ফাইলে কোনো ডেটা পাওয়া যায়নি (প্রথম sheet খালি)");
+        const WS = c.key === "shopfloor" ? wipSheet(wb, df) : null; wb = null; if (!A.length || !A[0]) throw new Error("ফাইলে কোনো ডেটা পাওয়া যায়নি (প্রথম sheet খালি)");
         const ix = {}; A[0].map(nrm).forEach((h, i) => { if (!(h in ix)) ix[h] = i });
         const miss = c.need.filter(k => ix[k] == null); if (miss.length) throw new Error("Column পাওয়া যায়নি: " + miss.join(", ") + " | ফাইলের column: " + A[0].join(", "));
         const raw = A.length - 1; log("   মোট row: " + raw.toLocaleString());
@@ -703,6 +713,11 @@
         log("4/5 Storage-এ আপলোড হচ্ছে…"); await tick();
         let r = await upRetry(st, ERP.spath(m.id + "/" + c.key + ".json.gz", DMM), gz, { upsert: true, contentType: "application/gzip", cacheControl: "0" }); if (r.error) throw r.error;
         r = await upRetry(st, ERP.spath(m.id + "/" + c.key + "_meta.json", DMM), new Blob([JSON.stringify({ v: ver, n, raw, bad, mb, at: new Date().toISOString(), file: f.name, totals })], { type: "application/json" }), { upsert: true, contentType: "application/json", cacheControl: "0" }); if (r.error) throw new Error("ডেটা সেভ হয়েছে কিন্তু meta লেখা যায়নি — আবার Upload করুন: " + r.error.message);
+        if (c.key === "shopfloor") {
+          const wp = ERP.spath(m.id + "/shopfloor_wip.json", DMM);
+          if (WS && WS.rows) { const rw = await upRetry(st, wp, new Blob([JSON.stringify({ v: ver, rows: WS.rows })], { type: "application/json" }), { upsert: true, contentType: "application/json", cacheControl: "0" }); log(rw.error ? "   ⚠ WIP sheet সেভ হয়নি: " + rw.error.message : "   WIP sheet: " + WS.rows.length + " দিনের ডেটা জমা হয়েছে") }
+          else { try { await st.remove([wp]) } catch (e) { } log(WS && WS.err ? "   ⚠ " + WS.err : "   WIP sheet পাওয়া যায়নি (Finish Status Pie দেখাবে না)") }
+        }
         log("5/5 ✔ সম্পন্ন! Totals উপরের মতো আপনার Excel-এর সাথে মিলিয়ে নিন।"); toast("Upload done")
       } catch (e) { const msg = String(e.message || JSON.stringify(e)); log("✖ ত্রুটি: " + msg + (/fetch|network|timeout|Load failed|aborted/i.test(msg) ? "\n   → নেটওয়ার্ক সমস্যা। ইন্টারনেট ঠিক করে আবার চেষ্টা করুন (আগের ডেটা নষ্ট হয়নি)।" : "")) }
       await data().catch(err)
@@ -757,7 +772,7 @@
 
     async function dClr() {
       const { m, c } = CUR; if (!confirm("Delete ALL " + DMM.toUpperCase() + " data of " + m.name + "? (আপনার মূল Excel আলাদা জায়গায় আছে তো?)")) return;
-      const { error } = await sb.storage.from("erp-data").remove([ERP.spath(m.id + "/" + c.key + ".json.gz", DMM), ERP.spath(m.id + "/" + c.key + "_meta.json", DMM)]); if (error) return err(error); LOG = ""; await data(); toast("Data deleted")
+      const { error } = await sb.storage.from("erp-data").remove([ERP.spath(m.id + "/" + c.key + ".json.gz", DMM), ERP.spath(m.id + "/" + c.key + "_meta.json", DMM)].concat(c.key === "shopfloor" ? [ERP.spath(m.id + "/shopfloor_wip.json", DMM)] : [])); if (error) return err(error); LOG = ""; await data(); toast("Data deleted")
     }
 
     /* backup restore-এর জন্য পুরনো ফাংশন (রেখে দেওয়া হলো) */
