@@ -2327,6 +2327,178 @@
       box-shadow: 0 0 0 2px #fff
     }
 
+    /* ===== Process wise / Process Wise Status : equal height, filled and tidy ===== */
+    .cg .pwc {
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 18px rgba(16, 44, 92, .10)
+    }
+
+    .cg .pwc .pwb {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 22px 18px
+    }
+
+    .cg .pwc .pwp {
+      --lw: clamp(170px, 40%, 300px)
+    }
+
+    .cg .pwc .pwp .pwrows {
+      flex: 1;
+      display: flex;
+      flex-direction: column
+    }
+
+    .cg .pwc .pwr {
+      flex: 1;
+      height: auto;
+      min-height: 28px;
+      max-height: 46px;
+      border-bottom: 1px solid #eef2f9
+    }
+
+    .cg .pwc .pwr:last-child {
+      border-bottom: 0
+    }
+
+    .cg .pwc .pwr .nm {
+      font-size: 12px
+    }
+
+    .cg .pwc .pwr .tr {
+      height: 20px
+    }
+
+    .cg .pwc .pwr .bar {
+      height: 20px
+    }
+
+    .cg .pwc .pwr .vo {
+      line-height: 20px
+    }
+
+    .cg .pwc .pwd {
+      flex: 1;
+      align-items: center;
+      grid-template-columns: minmax(180px, 38%) minmax(0, 1fr);
+      gap: 22px
+    }
+
+    .cg .pwc .pwdc {
+      height: clamp(260px, 30vw, 340px)
+    }
+
+    .cg .pwc .pwl {
+      box-shadow: 0 2px 10px rgba(16, 44, 92, .06)
+    }
+
+    .cg .pwc .pwl .r {
+      padding: 11px 14px
+    }
+
+    .cg .pwc .pwl .h {
+      padding: 11px 14px
+    }
+
+    @media (max-width: 1100px) {
+      .cg .pwc .pwd {
+        grid-template-columns: 1fr
+      }
+    }
+
+    /* ===== Demand Coverage : buyer click tooltip ===== */
+    #dg-tip {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      display: none;
+      width: 600px;
+      max-width: calc(100vw - 16px);
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 10px 30px rgba(15, 42, 90, .22);
+      border: 1px solid #e3e8f2;
+      font-family: Inter, sans-serif
+    }
+
+    #dg-tip .h {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f2a5a;
+      line-height: 1.3;
+      word-break: break-word
+    }
+
+    #dg-tip .h span {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #6d7c99;
+      margin-top: 2px
+    }
+
+    #dg-tip .by {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      color: #6d7c99;
+      margin: 10px 0 6px
+    }
+
+    #dg-tip .r {
+      display: grid;
+      grid-template-columns: 100px repeat(3, minmax(0, 1fr));
+      align-items: center;
+      gap: 12px;
+      margin: 6px 0;
+      font-size: 12.5px
+    }
+
+    #dg-tip .rh span {
+      font-size: 11px;
+      font-weight: 800;
+      color: #0f2a5a
+    }
+
+    #dg-tip .r em {
+      font-style: normal;
+      color: #0b5fa5;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    #dg-tip .c3 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 46px;
+      align-items: center;
+      gap: 6px
+    }
+
+    #dg-tip .c3 u {
+      display: block;
+      height: 8px;
+      border-radius: 9px;
+      background: #e8ecf3;
+      text-decoration: none;
+      overflow: hidden
+    }
+
+    #dg-tip .c3 u i {
+      display: block;
+      height: 100%;
+      border-radius: 9px
+    }
+
+    #dg-tip .c3 b {
+      text-align: right;
+      color: #0f2a5a;
+      font-weight: 800
+    }
+
     /* ===== Demand Coverage and Gap Analysis header (Model / Buyer) ===== */
     .agc .bh #dg-t {
       flex: 1 1 0;
@@ -2765,6 +2937,7 @@
     const clean = s => String(s ?? "").replace(/\s+/g, " ").trim(), num = v => { const x = parseFloat(String(v ?? "").replace(/,/g, "")); return isNaN(x) ? 0 : x };
     const KS = ["availablestock", "totaldemand", "totallcrequirement", "productionrequirement"], RK = ["av", "dm", "lc", "pr"];
     const MT = { av: "Available Stock", dm: "Total Demand", lc: "Total LC Requirement", pr: "Production Requirement" };
+    const CL = { av: "Total Stock", dm: "Total Order", lc: "Total LC", pr: "Need To Produce" };
     const PL = Array.from({ length: 11 }, (_, i) => (i == 0 ? "1st" : i == 1 ? "2nd" : i == 2 ? "3rd" : (i + 1) + "th") + " Priority");
     const OL = Array.from({ length: 11 }, (_, i) => (i + 1) + (i ? " Weeks" : " Week"));
     const SL = ["0–30 days", "31–60 days", "61–90 days", "91–180 days", "181–365 days", "366–730 days", "730 days+++"];
@@ -2780,9 +2953,11 @@
       const mv = j => (P.m && (P.m[KS[j]] || P.m[j])) || [], dv = (k, j) => P.c[k] ? clean((P.dict[k] || [])[P.c[k][j]]) : "", n = P.c.buyer.length, M = [0, 1, 2, 3].map(mv);
       const G = k => { const x = P.m && (Array.isArray(P.m) ? P.m[ERP.PACK.order.meas.indexOf(k)] : P.m[k]); return x || [] };
       const GP = ORD_P.map(G), GO = ORD_O.map(G), GS = ORD_S.map(G);
+      const hcKey = Object.keys(P.c).find(k => /artwise/.test(k) && /status/.test(k)) || Object.keys(P.c).find(k => /hook/.test(k) && /clip/.test(k) && /status/.test(k));
+      if (!hcKey) console.warn("Outstanding: 'ART wise Hook & Clip Status' column not found in data pack. Available:", Object.keys(P.c));
       const pk = (j, ...ks) => { for (const k of ks) if (P.c[k]) return dv(k, j); return "" };
       if (!["hook", "print", "accessories", "other"].some(k => P.c[k])) console.warn("Outstanding: Hook / Print / Accessories / Other column not found in data pack. Available:", Object.keys(P.c));
-      for (let j = 0; j < n; j++) R.push({ buyer: dv("buyer", j).toUpperCase() || "N/A", model: dv("model", j).toUpperCase() || "N/A", color: dv("color", j).toUpperCase(), art: dv("art", j), cat: dv("category", j).toUpperCase() || "N/A", st: dv("stockstatus", j), proc: dv("process", j).toUpperCase(), tp: dv("timesofprocess", j).toUpperCase(), av: num(M[0][j]), dm: num(M[1][j]), lc: num(M[2][j]), pr: num(M[3][j]), pri: GP.map(a => num(a[j])), oa: GO.map(a => num(a[j])), sa: GS.map(a => num(a[j])), hook: pk(j, "hook", "hooks"), prt: pk(j, "print", "prints"), acc: pk(j, "accessories", "accessory"), oth: pk(j, "other", "others") });
+      for (let j = 0; j < n; j++) R.push({ buyer: dv("buyer", j).toUpperCase() || "N/A", model: dv("model", j).toUpperCase() || "N/A", color: dv("color", j).toUpperCase(), art: dv("art", j), cat: dv("category", j).toUpperCase() || "N/A", st: dv("stockstatus", j), proc: dv("process", j).toUpperCase(), tp: dv("timesofprocess", j).toUpperCase(), hc: hcKey ? dv(hcKey, j) : "", av: num(M[0][j]), dm: num(M[1][j]), lc: num(M[2][j]), pr: num(M[3][j]), pri: GP.map(a => num(a[j])), oa: GO.map(a => num(a[j])), sa: GS.map(a => num(a[j])), hook: pk(j, "hook", "hooks"), prt: pk(j, "print", "prints"), acc: pk(j, "accessories", "accessory"), oth: pk(j, "other", "others") });
       if (!R.length) msg = "The uploaded sheet has no valid rows."
       return true
     }
@@ -2831,12 +3006,14 @@
     };
     function kcard(a, cls, k) {
       const v = sum(a, k), t = grp(a, r => r.buyer).sort((x, y) => y[k] - x[k])[0], sub = t && t[k] > 0 && v ? `Top: ${esc(t.k)} · ${(t[k] / v * 100).toFixed(1)}%` : "–";
-      return `<div class="rk ${cls}"><div class="rk-ic">${IC[k]}</div><div class="rk-tx"><small>${MT[k]}</small><b>${n0(v)}</b><span class="rk-g na">${sub}</span></div></div>`
+      return `<div class="rk ${cls}"><div class="rk-ic">${IC[k]}</div><div class="rk-tx"><small>${CL[k]}</small><b>${n0(v)}</b><span class="rk-g na">${sub}</span></div></div>`
     }
     const stn = s => String(s || "").toLowerCase().replace(/[^a-z]/g, "");
     const stq = (a, s, k) => a.reduce((t, r) => t + (stn(r.st) === s ? r[k] : 0), 0);
     function scard(a) {
-      return `<div class="rk rk-5 rk-o rk-ex"><div class="rk-ic">${IC.ex}</div><div class="rk-tx"><small>Excess Stock &amp; Order Status</small><div class="rk-oo"><div><i>Only Stock</i><b>${n0(stq(a, "stockonly", "av"))}</b></div><div><i>Uncovered Orders</i><b>${n0(stq(a, "uncoveredorders", "dm"))}</b></div></div></div></div>`
+      /* Stock Covered = how much of Total Order is covered by stock (per row: min of stock, order); Required Qty = Total Order - Stock Covered */
+      const cv = a.reduce((t, r) => t + Math.min(r.av, r.dm), 0), rq = a.reduce((t, r) => t + Math.max(0, r.dm - r.av), 0);
+      return `<div class="rk rk-5 rk-o rk-ex"><div class="rk-ic">${IC.ex}</div><div class="rk-tx"><small style="text-align:center">Stock Status</small><div class="rk-oo"><div><i>Stock Covered</i><b>${n0(cv)}</b></div><div><i>Required Qty</i><b>${n0(rq)}</b></div></div></div></div>`
     }
     const SBADGE = s => s ? `<span class="sbg s-${stn(s)}">${esc(s)}</span>` : "–";
     function topModel(a, k) {
@@ -2899,25 +3076,24 @@
     }
     /* ---------- Stock Status Distribution (donut + table) ----------
        Qty follows the selected tab: Product Priority = Production Requirement, Order Analysis = Total Demand, Stock & Aging = Available Stock */
+    /* Total Stock split: Stock Covered + No Order + Excess Stock = Total Stock (per row, so the sum always equals the Total Stock card) */
+    const stCov = r => r.dm > 0 ? Math.min(r.av, r.dm) : 0, stNoo = r => r.dm > 0 ? 0 : r.av, stExc = r => r.dm > 0 ? Math.max(0, r.av - r.dm) : 0;
     const SS = [
-      { k: "uncoveredorders", n: "Uncovered Orders", d: "Stock Not Available for Open Orders", c: "#2563eb", bg: "#dbe7ff", fg: "#1d4ed8" },
-      { k: "stockonly", n: "Stock Only", d: "No Pending Order, Stock Available", c: "#16a34a", bg: "#d5f3de", fg: "#15803d" },
-      { k: "extrastock", n: "Extra Stock", d: "Fulfilment Done, Then Stock Available", c: "#f59e0b", bg: "#ffe9c2", fg: "#a16207" },
-      { k: "stockshortage", n: "Stock Shortage", d: "Need to Produce More", c: "#dc2626", bg: "#ffd9d9", fg: "#b91c1c" },
-      { k: "stockmatched", n: "Stock Matched", d: "Order & Stock Aligned", c: "#7c3aed", bg: "#e6dcff", fg: "#6d28d9" },
-      { k: "norequirement", n: "No Requirement", d: "No Order & No Stock Required", c: "#9ca3af", bg: "#e9ecf2", fg: "#4b5563" }
+      { k: "cov", n: "Stock Covered", d: "Stock Used for Orders", c: "#16a34a", bg: "#d5f3de", fg: "#15803d", f: stCov },
+      { k: "noo", n: "No Order", d: "Stock Available, No Pending Order", c: "#2563eb", bg: "#dbe7ff", fg: "#1d4ed8", f: stNoo },
+      { k: "exc", n: "Excess Stock", d: "Stock Beyond Order Qty", c: "#f59e0b", bg: "#ffe9c2", fg: "#a16207", f: stExc }
     ];
     function ssCard(a) {
-      const T = SS.map(s => ({ ...s, q: Math.max(0, a.reduce((t, r) => t + (stn(r.st) === s.k ? (r[TB] || []).reduce((u, v) => u + v, 0) : 0), 0)) })), tot = T.reduce((s, x) => s + x.q, 0);
+      const T = SS.map(s => ({ ...s, q: Math.max(0, a.reduce((t, r) => t + s.f(r), 0)) })), tot = T.reduce((s, x) => s + x.q, 0);
       const pc1 = q => tot ? (q / tot * 100).toFixed(1) + "%" : "0.0%";
-      $("#sd-n").textContent = fv(tot); $("#sd-t").innerHTML = "Stock Status Distribution" + `<em class="ts"> – ${esc(AG[TB].s)}</em>`;
+      $("#sd-n").textContent = fv(tot); $("#sd-t").textContent = "Stock Status";
       $("#sd-l").innerHTML = `<div class="sdh"><span class="n">Stock Status</span><span class="d">Description</span><span class="p">Percentage (%)</span><span class="q">Qty</span></div>` +
         T.map(x => `<div class="sdr"><span class="n"><i style="background:${x.c}"></i>${esc(x.n)}</span><span class="d">${esc(x.d)}</span><span class="p"><span style="background:${x.bg};color:${x.fg}">${pc1(x.q)}</span></span><span class="q">${fv(x.q)}</span></div>`).join("");
-      /* hover tooltip (donut slice + table row): Top 10 Model · Qty of that Stock Status */
+      /* hover tooltip (pie slice + table row): Top 10 Model · Qty of that slice */
       const ssTip = document.getElementById("ag-tip") || document.body.appendChild(Object.assign(document.createElement("div"), { id: "ag-tip" }));
       const ssShow = (i, px, py) => {
         const s = T[i]; if (!s || !s.q) { ssTip.style.display = "none"; return }
-        const m = new Map(); a.forEach(r => { if (stn(r.st) === s.k) { const q = (r[TB] || []).reduce((u, v) => u + v, 0); if (q > 0) { const k = r.model || "N/A"; m.set(k, (m.get(k) || 0) + q) } } });
+        const m = new Map(); a.forEach(r => { const q = s.f(r); if (q > 0) { const k = r.model || "N/A"; m.set(k, (m.get(k) || 0) + q) } });
         const L = [...m].map(([k, q]) => ({ k, q })).sort((x, y) => y.q - x.q).slice(0, 10), mx = L.length ? L[0].q : 1;
         ssTip.innerHTML = `<div class="h">${esc(s.n)}<span>${fv(s.q)} · ${pc1(s.q)}</span></div><div class="by">TOP ${L.length} MODEL · QTY</div>` + L.map(x => `<div class="r"><em title="${esc(x.k)}">${esc(x.k)}</em><u><i style="width:${(x.q / mx * 100).toFixed(1)}%;background:linear-gradient(90deg,${s.c}99,${s.c})"></i></u><b>${fv(x.q)}</b></div>`).join("");
         ssTip.style.display = "block"; let x = px + 16, y = py - 20;
@@ -2941,18 +3117,22 @@
         }]
       })
     }
+    /* buyer tooltip closes on any click outside the chart, or Esc */
+    document.addEventListener("click", e => { const t2 = document.getElementById("dg-tip"); if (t2 && !(e.target && e.target.id === "c3")) t2.style.display = "none" });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") { const t2 = document.getElementById("dg-tip"); if (t2) t2.style.display = "none" } });
     /* header: double-click must never select text */
     ["selectstart", "dblclick"].forEach(ev => document.addEventListener(ev, e => { if (e.target && e.target.closest && e.target.closest(".bq .bh")) e.preventDefault() }));
     document.addEventListener("mousedown", e => { if (e.detail > 1 && e.target.closest && e.target.closest(".bq .bh")) e.preventDefault() });
     /* ---------- Process wise + Times of Process (two linked cards, Stock & Aging style) ---------- */
     const PW_P = ["ALL PLASTIC", "ALL PLASTIC + PRINT", "PLASTIC BAR + PRINT + HOOK", "PLASTIC BAR + PRINT + HOOK + CLIP", "PLASTIC BAR + HOOK + CLIP", "PLASTIC BAR + HOOK", "PLASTIC BAR + PC HOOK", "PLASTIC BAR + CLIP", "PLASTIC BAR + HOOK + NOTCH", "PLASTIC BAR + PRINT + CLIP", "PLASTIC BAR + HOOK + PLASTIC CLIP + PAD + CLIPPING", "PLASTIC BAR + BAR RUBBERING + NOTCH + HOOK"];
-    const PW_T = ["1 TIME PROCESS", "2 TIME PROCESS", "3 TIME PROCESS", "4 TIME PROCESS", "5 TIME PROCESS"];
+    const PW_T = []; /* filled from the ART wise Hook & Clip Status column */
     const PW_M = { pr: "Production Requirement", dm: "Total Demand", lc: "Total LC Requirement", av: "Available Stock" };
     let PWK = "pr"; const PWS = { p: null, t: null };
     const pwN = t => String(t || "").toUpperCase().replace(/\s+/g, " ").replace(/\s*\+\s*/g, " + ").trim();
     const pwMP = new Map(PW_P.map(x => [pwN(x), x])), pwMT = new Map(PW_T.map(x => [pwN(x), x]));
-    const pwKp = r => pwMP.get(pwN(r.proc)) || "OTHERS", pwKt = r => pwMT.get(pwN(r.tp)) || "OTHERS";
-    const TCOL = ["#2563eb", "#16a34a", "#f59e0b", "#dc2626", "#7c3aed", "#9ca3af"], TBG = ["#dbe7ff", "#d5f3de", "#ffe9c2", "#ffd9d9", "#e6dcff", "#e9ecf2"], TFG = ["#1d4ed8", "#15803d", "#a16207", "#b91c1c", "#6d28d9", "#4b5563"];
+    const HCM = new Map(); /* status names are shown exactly as written in the sheet */
+    const pwKp = r => pwMP.get(pwN(r.proc)) || "OTHERS", pwKt = r => { const v = clean(r.hc); if (!v) return "OTHERS"; const l = v.toLowerCase(); if (!HCM.has(l)) HCM.set(l, v); return HCM.get(l) };
+    const TCOL = ["#2563eb", "#16a34a", "#f59e0b", "#dc2626", "#7c3aed", "#0891b2", "#db2777", "#65a30d", "#ea580c", "#4f46e5", "#9ca3af"], TBG = ["#dbe7ff", "#d5f3de", "#ffe9c2", "#ffd9d9", "#e6dcff", "#cffafe", "#fce7f3", "#ecfccb", "#ffedd5", "#e0e7ff", "#e9ecf2"], TFG = ["#1d4ed8", "#15803d", "#a16207", "#b91c1c", "#6d28d9", "#0e7490", "#be185d", "#4d7c0f", "#c2410c", "#4338ca", "#4b5563"];
     (function () {
       if (document.getElementById("pw-css")) return;
       const st = document.createElement("style"); st.id = "pw-css";
@@ -3003,9 +3183,10 @@
     })();
     function pwRender(a) {
       const q = TB, val = r => (r[TB] || []).reduce((u, v) => u + v, 0), fq = x => Math.abs(x) >= 1e6 ? (x / 1e6).toFixed(1) + "M" : Math.abs(x) >= 1e3 ? Math.round(x / 1e3) + "K" : n0(x), fm = x => x >= 1e6 ? (x / 1e6).toFixed(2) + "M" : x >= 1e5 ? Math.round(x / 1e3) + "K" : x >= 1e3 ? (x / 1e3).toFixed(1) + "K" : n0(x);
-      const tp = document.getElementById("pw-tip"), hasP = a.some(r => r.proc || r.tp);
+      PW_T.length = 0; PW_T.push(...[...new Set(R.map(pwKt).filter(k => k !== "OTHERS"))].sort((x, y) => x.localeCompare(y, undefined, { numeric: true })));
+      const tp = document.getElementById("pw-tip"), hasP = a.some(r => r.proc || r.hc);
       document.getElementById("pw-lt").innerHTML = `Process wise<em style="font-style:normal;font-weight:600;opacity:.9"> – ${esc(AG[TB].s)}</em>`;
-      document.getElementById("pw-rt").innerHTML = `Times of Process<em style="font-style:normal;font-weight:600;opacity:.9"> – ${esc(AG[TB].s)}</em>`;
+      document.getElementById("pw-rt").innerHTML = `Process Wise Status<em style="font-style:normal;font-weight:600;opacity:.9"> – ${esc(AG[TB].s)}</em>`;
       const models = (arr, kf, key) => { const m = new Map(); arr.forEach(r => { if (kf(r) === key) m.set(r.model || "N/A", (m.get(r.model || "N/A") || 0) + val(r)) }); return [...m].map(([k, v]) => ({ k, q: v })).filter(x => x.q > 0).sort((x, y) => y.q - x.q).slice(0, 10) };
       const tip = (el, name, qty, pct, rows) => {
         const mx = rows.length ? rows[0].q : 1;
@@ -3026,33 +3207,36 @@
       const amax = Math.max(stp, Math.ceil(mxp / stp - 1e-9) * stp), ticks = []; for (let t = 0; t <= amax + stp / 1e6; t += stp) ticks.push(t);
       const gr = AG[TB].c, pcx = v => (v / amax * 100);
       lb.className = "pwb pwp" + (PWS.p ? " sel" : "");
-      lb.innerHTML = (PWS.t ? `<div class="pwfl" id="pw-lc" title="Clear"><b>Times of Process: ${esc(PWS.t)}</b> ✕</div>` : "") + (LP.length ? `<div class="pwrows"><div class="pwgl">${ticks.map(t => `<i style="left:${pcx(t).toFixed(3)}%"></i>`).join("")}</div>` + LP.map((x, i) => { const w = pcx(x.q), inn = w > 24, tx = fq(x.q) + " – " + pp(x.q); return `<div class="pwr${PWS.p === x.k ? " on" : ""}"><div class="lb" title="${esc(x.k)}"><span class="no">${i + 1}</span><span class="nm">${esc(x.k)}</span></div><div class="tr"><span class="bar" style="width:${w.toFixed(3)}%;background:linear-gradient(90deg,${gr[0]},${gr[1]})">${inn ? `<em>${tx}</em>` : ""}</span>${inn ? "" : `<span class="vo" style="left:calc(${w.toFixed(3)}% + 8px)">${tx}</span>`}</div></div>` }).join("") + `</div><div class="pwax">${ticks.map(t => `<span style="left:${pcx(t).toFixed(3)}%">${ab(t)}</span>`).join("")}</div>` : `<div style="padding:30px 8px;color:#6d7c99;font:600 13px Inter,sans-serif">No data for this selection</div>`);
+      lb.innerHTML = (PWS.t ? `<div class="pwfl" id="pw-lc" title="Clear"><b>Process Wise Status: ${esc(PWS.t)}</b> ✕</div>` : "") + (LP.length ? `<div class="pwrows"><div class="pwgl">${ticks.map(t => `<i style="left:${pcx(t).toFixed(3)}%"></i>`).join("")}</div>` + LP.map((x, i) => { const w = pcx(x.q), inn = w > 24, tx = fq(x.q) + " – " + pp(x.q); return `<div class="pwr${PWS.p === x.k ? " on" : ""}"><div class="lb" title="${esc(x.k)}"><span class="no">${i + 1}</span><span class="nm">${esc(x.k)}</span></div><div class="tr"><span class="bar" style="width:${w.toFixed(3)}%;background:linear-gradient(90deg,${gr[0]},${gr[1]})">${inn ? `<em>${tx}</em>` : ""}</span>${inn ? "" : `<span class="vo" style="left:calc(${w.toFixed(3)}% + 8px)">${tx}</span>`}</div></div>` }).join("") + `</div><div class="pwax">${ticks.map(t => `<span style="left:${pcx(t).toFixed(3)}%">${ab(t)}</span>`).join("")}</div>` : `<div style="padding:30px 8px;color:#6d7c99;font:600 13px Inter,sans-serif">No data for this selection</div>`);
       const lc = document.getElementById("pw-lc"); if (lc) lc.onclick = () => { PWS.t = null; pwRender(a) };
       lb.querySelectorAll(".pwr").forEach((el, i) => { const x = LP[i]; el.onclick = () => { PWS.p = PWS.p === x.k ? null : x.k; pwRender(a) }; tip(el, x.k, x.q, pp(x.q), models(aP, pwKp, x.k)) });
-      /* RIGHT · Times of Process (1–5 TIME PROCESS) */
+      /* RIGHT · Process Wise Status (ART wise Hook & Clip Status column) */
       const gt = new Map(PW_T.map(k => [k, 0])); aT.forEach(r => { const k = pwKt(r); gt.set(k, (gt.get(k) || 0) + val(r)) });
-      const LT = [...gt].map(([k, v]) => ({ k, q: Math.max(0, v) })).filter(x => x.q > 0), TT = LT.reduce((t, x) => t + x.q, 0), pt = x => TT ? (x / TT * 100).toFixed(1) + "%" : "0.0%", ci = k => k === "OTHERS" ? 5 : PW_T.indexOf(k);
+      const LT = [...gt].map(([k, v]) => ({ k, q: Math.max(0, v) })).filter(x => x.q > 0), TT = LT.reduce((t, x) => t + x.q, 0), pt = x => TT ? (x / TT * 100).toFixed(1) + "%" : "0.0%", ci = k => k === "OTHERS" ? 10 : PW_T.indexOf(k) % 10;
       document.getElementById("pw-n").textContent = fq(TT);
       document.getElementById("pw-rf").innerHTML = PWS.p ? `<div class="pwfl" id="pw-rc" title="Clear"><b>Process: ${esc(PWS.p)}</b> ✕</div>` : "";
       const rc = document.getElementById("pw-rc"); if (rc) rc.onclick = () => { PWS.p = null; pwRender(a) };
       const rl = document.getElementById("pw-rl");
-      rl.innerHTML = `<div class="h"><span>Times of Process</span><span>Percentage (%)</span><span>Qty</span></div>` + LT.map(x => `<div class="r${PWS.t === x.k ? " on" : ""}"><span class="n"><i style="background:${TCOL[ci(x.k)]}"></i>${esc(x.k)}</span><span class="p"><span style="background:${TBG[ci(x.k)]};color:${TFG[ci(x.k)]}">${pt(x.q)}</span></span><span class="q">${fq(x.q)}</span></div>`).join("");
+      rl.innerHTML = `<div class="h"><span>Process Wise Status</span><span>Percentage (%)</span><span>Qty</span></div>` + LT.map(x => `<div class="r${PWS.t === x.k ? " on" : ""}"><span class="n"><i style="background:${TCOL[ci(x.k)]}"></i>${esc(x.k)}</span><span class="p"><span style="background:${TBG[ci(x.k)]};color:${TFG[ci(x.k)]}">${pt(x.q)}</span></span><span class="q">${fq(x.q)}</span></div>`).join("");
       rl.querySelectorAll(".r").forEach((el, i) => { const x = LT[i]; el.onclick = () => { PWS.t = PWS.t === x.k ? null : x.k; pwRender(a) }; tip(el, x.k, x.q, pt(x.q), models(aT, pwKt, x.k)) });
-      document.getElementById("pw-note").textContent = hasP || !a.length ? "" : "Process / Times of Process data not found. Re-upload the Outstanding Excel from Admin Console → Data Manager (columns: Process, Times of Process).";
+      document.getElementById("pw-note").textContent = !a.length || a.some(r => r.hc) ? "" : "Process / ART wise Hook & Clip Status data not found. Re-upload the Outstanding Excel from Admin Console → Data Manager (columns: Process, ART wise Hook & Clip Status).";
       mk("pw-c", {
         type: "doughnut",
         data: { labels: LT.map(x => x.k), datasets: [{ data: TT ? LT.map(x => x.q) : [1], backgroundColor: TT ? LT.map(x => TCOL[ci(x.k)]) : ["#e5e9f2"], borderColor: "#fff", borderWidth: 3, hoverOffset: 6 }] },
         options: { responsive: true, maintainAspectRatio: false, cutout: "58%", onClick: (e, els) => { if (els.length) { const k = LT[els[0].index].k; PWS.t = PWS.t === k ? null : k; pwRender(a) } }, plugins: { legend: { display: false }, tooltip: { enabled: !!TT, callbacks: { label: c => ` ${c.label}: ${fq(c.parsed)} (${pt(c.parsed)})` } } } },
-        plugins: [{ id: "pwp", afterDatasetsDraw(ch) { if (!TT) return; const { ctx } = ch; ctx.save(); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#fff"; ctx.font = "800 12.5px Inter,sans-serif"; ch.getDatasetMeta(0).data.forEach((arc, i) => { if (LT[i].q / TT < .045) return; const p = arc.getCenterPoint(); ctx.fillText(pt(LT[i].q), p.x, p.y) }); ctx.restore() } }]
+        plugins: [{ id: "pwp", afterDatasetsDraw(ch) { if (!TT) return; const { ctx } = ch; ctx.save(); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#fff"; ctx.font = "800 12.5px Inter,sans-serif"; ch.getDatasetMeta(0).data.forEach((arc, i) => { if (LT[i].q / TT < .065) return; const p = arc.getCenterPoint(); ctx.fillText(pt(LT[i].q), p.x, p.y) }); ctx.restore() } }]
       })
     }
-    /* ---------- Demand Coverage and Gap Analysis : Model / Buyer · Top 25 ---------- */
-    let DG = "model";
+    /* ---------- Demand Coverage and Gap Analysis : Model / Buyer · All, scrollable ---------- */
+    let DG = "model", DGS = null;
     const dgq = v => Math.abs(v) >= 1e6 ? (v / 1e6).toFixed(1) + "M" : Math.abs(v) >= 1e3 ? (v / 1e3).toFixed(1) + "K" : n0(v);
-    function dgChart(a) {
-      const isM = DG === "model", t = grp(a, r => (isM ? r.model : r.buyer) || "N/A").filter(x => x.dm > 0).sort((x, y) => y.dm - x.dm).slice(0, 25);
+    function dgChart(a, pos) {
+      const isM = DG === "model", t = grp(a, r => (isM ? r.model : r.buyer) || "N/A").filter(x => x.dm > 0).sort((x, y) => y.dm - x.dm);
       document.querySelectorAll(".dgt button").forEach(b => b.classList.toggle("on", b.dataset.d === DG));
-      const sb = $("#dg-s"); if (sb) sb.textContent = "TOP " + t.length + (isM ? " MODELS" : " BUYERS") + "  |  SORTED BY TOTAL DEMAND  |  TOTAL DEMAND = 100%  |  VALUE ABOVE BAR = TOTAL DEMAND QTY";
+      const sb = $("#dg-s"); if (sb) sb.textContent = "ALL " + t.length + (isM ? " MODELS" : " BUYERS") + "  |  SORTED BY TOTAL DEMAND  |  TOTAL DEMAND = 100%  |  VALUE ABOVE BAR = TOTAL DEMAND QTY  |  SCROLL RIGHT FOR MORE" + (isM ? "" : "  |  CLICK A BUYER BAR FOR DETAILS");
+      /* scrollable width: ~64px per bar */
+      const w3 = $("#c3w"); if (w3) { const pw = w3.parentElement.clientWidth || 800; w3.style.width = Math.max(pw, t.length * 64 + 70) + "px" }
+      if (isM || !t.some(x => x.k === DGS)) DGS = null;
       /* Demand = 100%.  Covered by stock = Demand − Production Requirement (stock beyond demand is excess, not counted here) */
       const cov = x => Math.min(x.dm, Math.max(0, x.dm - x.pr)), gap = x => Math.min(x.dm, Math.max(0, x.pr));
       const S = [{ l: "Stock Coverage", f: cov, c: "#1259c4" }, { l: "Production Requirement (Gap)", f: gap, c: "#ffa000" }], o = opt(true, false);
@@ -3061,25 +3245,37 @@
       o.scales.y = { stacked: true, min: 0, max: 100, border: { display: false }, grid: { color: "#e9ebf0" }, ticks: { stepSize: 25, callback: v => v + "%", color: "#0f2a5a", font: { size: 12, weight: "700" } } };
       o.plugins.legend.labels = { boxWidth: 26, boxHeight: 10, padding: 18, font: { size: 13 }, color: "#0f2a5a" };
       o.plugins.tooltip = { callbacks: { label: c => ` ${c.dataset.label}: ${n0(S[c.datasetIndex].f(t[c.dataIndex]))} (${c.parsed.y.toFixed(1)}%)`, afterBody: it => { const x = t[it[0].dataIndex]; return ["Total Demand: " + n0(x.dm), "Available Stock (total): " + n0(x.av)] } } };
+      o.onHover = (e, els) => { if (e.native && e.native.target) e.native.target.style.cursor = !isM && els.length ? "pointer" : "default" };
+      o.onClick = (e, els) => { if (isM) return; if (!els.length) { DGS = null; dgChart(a); return } const k = t[els[0].index].k, same = DGS === k; DGS = same ? null : k; dgChart(a, same ? null : { x: e.native.clientX, y: e.native.clientY }) };
+      /* buyer click tooltip : Model-wise Total Order / Total Stock / Need To Produce */
+      const dtp = document.getElementById("dg-tip") || document.body.appendChild(Object.assign(document.createElement("div"), { id: "dg-tip" })); dtp.style.display = "none";
+      const sx = DGS ? t.find(x => x.k === DGS) : null;
+      if (sx && pos) {
+        const m = new Map(); a.forEach(r => { if (r.buyer !== DGS) return; const k = r.model || "N/A"; let o2 = m.get(k); if (!o2) m.set(k, o2 = { k, dm: 0, av: 0, pr: 0 }); o2.dm += r.dm; o2.av += r.av; o2.pr += r.pr });
+        const L = [...m.values()].filter(x => x.dm || x.av || x.pr).sort((x, y) => y.dm - x.dm).slice(0, 10), M = ["dm", "av", "pr"], mx = M.map(k => Math.max(1, ...L.map(x => x[k]))), CC = ["linear-gradient(90deg,#7db2ff,#1f5fd6)", "linear-gradient(90deg,#5b82d6,#0d3b99)", "linear-gradient(90deg,#6fdc8c,#15803d)"];
+        dtp.innerHTML = `<div class="h">${esc(sx.k)}<span>Total Order ${fv(sx.dm)} · Total Stock ${fv(sx.av)} · Need To Produce ${fv(sx.pr)}</span></div><div class="by">TOP ${L.length} MODEL · QTY</div><div class="r rh"><em></em><span>Total Order</span><span>Total Stock</span><span>Need To Produce</span></div>` +
+          L.map(x => `<div class="r"><em title="${esc(x.k)}">${esc(x.k)}</em>` + M.map((k, q) => `<div class="c3"><u><i style="width:${(x[k] / mx[q] * 100).toFixed(1)}%;background:${CC[q]}"></i></u><b>${fv(x[k])}</b></div>`).join("") + `</div>`).join("");
+        dtp.style.display = "block"; let px = pos.x + 16, py = pos.y - 20;
+        if (px + dtp.offsetWidth > innerWidth - 8) px = pos.x - dtp.offsetWidth - 16; if (py + dtp.offsetHeight > innerHeight - 8) py = innerHeight - dtp.offsetHeight - 8;
+        dtp.style.left = Math.max(8, px) + "px"; dtp.style.top = Math.max(8, py) + "px"
+      }
       mk("c3", {
-        type: "bar", data: { labels: t.map(x => x.k), datasets: S.map(d => ({ label: d.l, data: t.map(x => x.dm ? d.f(x) / x.dm * 100 : 0), backgroundColor: d.c, borderColor: "#fff", borderWidth: 1.5, borderSkipped: false, barPercentage: .8, categoryPercentage: .96 })) }, options: o,
+        type: "bar", data: { labels: t.map(x => x.k), datasets: S.map(d => ({ label: d.l, data: t.map(x => x.dm ? d.f(x) / x.dm * 100 : 0), backgroundColor: c => DGS && t[c.dataIndex] && t[c.dataIndex].k !== DGS ? d.c + "55" : d.c, borderColor: "#fff", borderWidth: 1.5, borderSkipped: false, barPercentage: .8, categoryPercentage: .96 })) }, options: o,
         plugins: [{ id: "dgl", afterDatasetsDraw(ch) { const { ctx } = ch; ctx.save(); ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ch.data.datasets.forEach((d, i) => ch.getDatasetMeta(i).data.forEach((bar, j) => { const v = d.data[j], h = Math.abs(bar.base - bar.y); if (v < 3 || h < 15) return; ctx.font = "700 " + (bar.width < 40 ? 10 : 11.5) + "px Inter,sans-serif"; ctx.fillText(v.toFixed(1) + "%", bar.x, (bar.y + bar.base) / 2) })); ctx.fillStyle = "#0f2a5a"; ctx.font = "800 12.5px Inter,sans-serif"; ctx.textBaseline = "bottom"; const y0 = ch.scales.y.getPixelForValue(100) - 6; ch.getDatasetMeta(0).data.forEach((bar, j) => ctx.fillText(dgq(t[j].dm), bar.x, y0)); ctx.restore() } }]
       })
     }
     function ov(a) {
-      $("#pgc").innerHTML = `<div class="rkp">${kcard(a, "rk-t", "av")}${kcard(a, "rk-1", "dm")}${kcard(a, "rk-2", "lc")}${kcard(a, "rk-3", "pr")}${scard(a)}</div>
+      $("#pgc").innerHTML = `<div class="rkp">${kcard(a, "rk-1", "dm")}${kcard(a, "rk-2", "lc")}${kcard(a, "rk-t", "av")}${kcard(a, "rk-3", "pr")}${scard(a)}</div>
 <div class="cg">
  <div class="c bq bh-s agc"><div class="bh"><svg viewBox="0 0 24 24"><path fill="#fff" d="M3 20h18v2H3zM4 11h4v8H4zm6-7h4v15h-4zm6 4h4v11h-4z"/></svg><span id="ag-t"></span><span class="agt"><button data-t="pri">Product Priority</button><button data-t="oa">Order Analysis</button><button data-t="sa">Stock &amp; Aging</button></span></div><div class="bb"><div class="cv" style="height:300px"><canvas id="c1"></canvas></div></div></div>
- <div class="c bq bh-s agc sdc"><div class="bh"><svg viewBox="0 0 24 24"><path fill="#fff" d="M3 20h18v2H3zM4 11h4v8H4zm6-7h4v15h-4zm6 4h4v11h-4z"/></svg><span id="sd-t">Stock Status Distribution</span><span class="agt"><button data-t="pri">Product Priority</button><button data-t="oa">Order Analysis</button><button data-t="sa">Stock &amp; Aging</button></span></div><div class="bb"><div class="sdw"><div class="sdd"><canvas id="c2"></canvas><div class="sdt"><small>Total</small><b id="sd-n">0</b><small>Qty</small></div></div><div class="sdl" id="sd-l"></div></div></div></div>
+ <div class="c bq bh-s agc sdc"><div class="bh"><svg viewBox="0 0 24 24"><path fill="#fff" d="M3 20h18v2H3zM4 11h4v8H4zm6-7h4v15h-4zm6 4h4v11h-4z"/></svg><span id="sd-t">Stock Status</span></div><div class="bb"><div class="sdw"><div class="sdd"><canvas id="c2"></canvas><div class="sdt"><small>Total</small><b id="sd-n">0</b><small>Qty</small></div></div><div class="sdl" id="sd-l"></div></div></div></div>
  <div class="c pwc" id="pw-l"><div class="pwh"><svg viewBox="0 0 24 24"><path fill="#fff" d="M3 20h18v2H3zM4 11h4v8H4zm6-7h4v15h-4zm6 4h4v11h-4z"/></svg><span class="pwtt" id="pw-lt">Process wise</span><span class="agt"><button data-t="pri">Product Priority</button><button data-t="oa">Order Analysis</button><button data-t="sa">Stock &amp; Aging</button></span></div><div class="pwb" id="pw-lb"></div></div>
- <div class="c pwc" id="pw-r"><div class="pwh"><svg viewBox="0 0 24 24"><path fill="#fff" d="M3 20h18v2H3zM4 11h4v8H4zm6-7h4v15h-4zm6 4h4v11h-4z"/></svg><span class="pwtt" id="pw-rt">Times of Process</span><span class="agt"><button data-t="pri">Product Priority</button><button data-t="oa">Order Analysis</button><button data-t="sa">Stock &amp; Aging</button></span></div><div class="pwb"><div id="pw-rf"></div><div class="pwd"><div class="pwdc"><canvas id="pw-c"></canvas><div class="pwt"><small>Total</small><b id="pw-n">0</b><small>Qty</small></div></div><div class="pwl" id="pw-rl"></div></div><div id="pw-note" style="font-size:12.5px;color:var(--mute);padding:6px 2px"></div></div></div>
- <div class="c w bq bh-s agc dgc"><div class="bh"><svg viewBox="0 0 24 24"><path fill="#fff" d="M3 20h18v2H3zM4 11h4v8H4zm6-7h4v15h-4zm6 4h4v11h-4z"/></svg><span id="dg-t">Demand Coverage and Gap Analysis</span><span class="dgt"><button data-d="model">Model</button><button data-d="buyer">Buyer</button></span></div><div class="bb"><div id="dg-s" style="font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--mute);margin:0 0 8px"></div><div class="cv" style="height:400px"><canvas id="c3"></canvas></div></div></div>
- <div class="c w"><div style="font-size:19px;font-weight:800;color:var(--navy);letter-spacing:.01em;line-height:1.2">TOP 20 MODEL – PRODUCTION REQUIREMENT</div><div id="c9s" style="font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--mute);margin:6px 0 10px"></div><div class="cv" style="height:400px"><canvas id="c9"></canvas></div><div style="text-align:right;font-size:12px;color:var(--mute);margin-top:6px">Production Requirement by model &nbsp;·&nbsp; Darker green = higher qty</div></div></div>`;
+ <div class="c pwc" id="pw-r"><div class="pwh"><svg viewBox="0 0 24 24"><path fill="#fff" d="M3 20h18v2H3zM4 11h4v8H4zm6-7h4v15h-4zm6 4h4v11h-4z"/></svg><span class="pwtt" id="pw-rt">Process Wise Status</span><span class="agt"><button data-t="pri">Product Priority</button><button data-t="oa">Order Analysis</button><button data-t="sa">Stock &amp; Aging</button></span></div><div class="pwb"><div id="pw-rf"></div><div class="pwd"><div class="pwdc"><canvas id="pw-c"></canvas><div class="pwt"><small>Total</small><b id="pw-n">0</b><small>Qty</small></div></div><div class="pwl" id="pw-rl"></div></div><div id="pw-note" style="font-size:12.5px;color:var(--mute);padding:6px 2px"></div></div></div>
+ <div class="c w bq bh-s agc dgc"><div class="bh"><svg viewBox="0 0 24 24"><path fill="#fff" d="M3 20h18v2H3zM4 11h4v8H4zm6-7h4v15h-4zm6 4h4v11h-4z"/></svg><span id="dg-t">Demand Coverage and Gap Analysis</span><span class="dgt"><button data-d="model">Model</button><button data-d="buyer">Buyer</button></span></div><div class="bb"><div id="dg-s" style="font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--mute);margin:0 0 8px"></div><div style="overflow-x:auto;overflow-y:hidden"><div id="c3w" class="cv" style="height:400px"><canvas id="c3"></canvas></div></div></div></div>`;
       const top = (id, k, col) => { const t = grp(a, r => r.buyer).filter(x => x[k] > 0).sort((x, y) => y[k] - x[k]).slice(0, 10); mk(id, { type: "bar", data: { labels: t.map(x => x.k), datasets: [{ label: MT[k], data: t.map(x => x[k]), backgroundColor: col, borderRadius: 5 }] }, options: opt(false, true) }) };
       document.querySelectorAll(".agt button").forEach(b => b.onclick = () => { TB = b.dataset.t; agChart(a); ssCard(a); pwRender(a) }); agChart(a); ssCard(a);
       document.querySelectorAll(".dgt button").forEach(b => b.onclick = () => { DG = b.dataset.d; dgChart(a) }); dgChart(a);
-      pwRender(a);
-      topModel(a, "pr")
+      pwRender(a)
     }
 
     /* ---------- raw data : Model hover · Hook - Print - Accessories - Other of that model ---------- */
@@ -3141,7 +3337,7 @@
       PV.forEach(o => { PT.mav = Math.max(PT.mav, o.av); PT.mdm = Math.max(PT.mdm, o.dm); PT.mpr = Math.max(PT.mpr, o.pr) });
       GK.forEach(g => { PT.gm[g] = Math.max(0, ...PV.map(o => Math.max(0, ...o[g]))); PT.gt[g] = Math.max(0, ...PV.map(o => o[g + "t"])); PT.gs[g] = GD[g][0].map((_, i) => PV.reduce((s, o) => s + o[g][i], 0)) });
       pgn = 0;
-      $("#pgc").innerHTML = `<div class="rkp">${kcard(a, "rk-t", "av")}${kcard(a, "rk-1", "dm")}${kcard(a, "rk-2", "lc")}${kcard(a, "rk-3", "pr")}${scard(a)}</div>
+      $("#pgc").innerHTML = `<div class="rkp">${kcard(a, "rk-1", "dm")}${kcard(a, "rk-2", "lc")}${kcard(a, "rk-t", "av")}${kcard(a, "rk-3", "pr")}${scard(a)}</div>
 <div class="pg"><span id="pi"></span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input id="rq" type="text" placeholder="Search ART / model / color…" value="${esc(RQ)}" style="border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;min-width:210px"><button class="bx" onclick="pvAll(1)"><i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i>Expand All</button><button class="bx" onclick="pvAll(0)"><i><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></i>Collapse All</button><button class="bx" onclick="pp(-1)">‹ Prev</button><button class="bx" onclick="pp(1)">Next ›</button><button class="bx dk" onclick="dx()"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download Excel</button></div></div><div class="rwt" id="tb"></div>`;
       $("#rq").oninput = e => { RQ = e.target.value; pgn = 0; rt() }; rt()
     }
