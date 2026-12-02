@@ -398,11 +398,13 @@
             <div class="nv" data-p="down" onclick="location.href='downtime.html'"><svg viewBox="0 0 24 24">
                     <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2" />
                 </svg><span>Downtime Analysis</span></div>
-            <div class="nv" data-p="man" onclick="location.href='shopfloor.html#man'"><svg viewBox="0 0 24 24">
+            <div class="nv" data-p="man" onclick="location.href='shopfloor-production.html#man'"><svg
+                    viewBox="0 0 24 24">
                     <path
                         d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 11a2.5 2.5 0 1 0 0-5M17 14c2.5 0 4 2 4 5" />
                 </svg><span>Manpower Performance</span></div>
-            <div class="nv" data-p="mat" onclick="location.href='shopfloor.html#mat'"><svg viewBox="0 0 24 24">
+            <div class="nv" data-p="mat" onclick="location.href='shopfloor-production.html#mat'"><svg
+                    viewBox="0 0 24 24">
                     <path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5" />
                 </svg><span>Machine-wise Material Allocation</span></div>
             <div class="nv on" data-p="mco" onclick=""><svg viewBox="0 0 24 24">
@@ -454,10 +456,11 @@
                 if (Q("#mco-css")) return;
                 const s = document.createElement("style"); s.id = "mco-css";
                 s.textContent = `
-.mco-fb{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px;box-shadow:0 2px 8px rgba(16,44,92,.05)}
+.mco-fb{position:sticky;top:0;z-index:50;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px;box-shadow:0 4px 14px rgba(16,44,92,.12)}
 .mco-fh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-weight:700;color:var(--navy)}
 .mco-fh button{border:1px solid var(--line);background:#fff;color:var(--red);border-radius:8px;padding:5px 12px;font-weight:600;cursor:pointer;font-size:12px}
-.mco-fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px}
+.mco-fg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media(max-width:900px){.mco-fg{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
 .mco-f{position:relative}
 .mco-f>label{display:block;font-size:11px;font-weight:600;color:var(--mute);margin-bottom:3px}
 .mco-f>button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 10px;font-size:13px;color:var(--navy);cursor:pointer;text-align:left}
@@ -516,6 +519,22 @@
 .mco-al span{display:block;font-size:12px;font-weight:600;color:#6d7c99;margin-top:1px}
 .mco-al em{flex:none;font-style:normal;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;color:#fff;min-width:46px;text-align:center}
 .mco-ton svg{display:block;width:100%;height:auto}
+.mco-age svg text,.mco-bay svg text{pointer-events:none}
+.mco-bay{margin-top:14px}
+.mco-bay svg{display:block;width:100%;height:auto}
+.mco-bay rect[data-bay]{cursor:pointer}
+.mco-bay rect[data-bay]:hover{filter:brightness(1.07)}
+.mco-age path[data-ag],.mco-al div[data-ag]{cursor:pointer}
+.mco-age path[data-ag]:hover{filter:brightness(1.07)}
+#mco-tip{position:fixed;z-index:9999;display:none;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(16,44,92,.28);padding:10px 12px;max-width:min(560px,92vw);max-height:80vh;overflow:hidden;font-size:12px;color:var(--navy)}
+#mco-tip h5{margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line);font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px}
+#mco-tip h5 u{width:12px;height:12px;border-radius:50%;flex:none}
+#mco-tip .th{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:10.5px;font-weight:700;color:var(--mute);margin-bottom:3px;text-transform:uppercase;letter-spacing:.03em}
+#mco-tip .tl{column-width:190px;column-gap:14px}
+#mco-tip .tl div{display:flex;justify-content:space-between;gap:10px;padding:2px 0;break-inside:avoid;border-bottom:1px dashed #e8eef8}
+#mco-tip .tl b{font-weight:700}
+#mco-tip .tl span{color:#3a4d73;font-weight:600;white-space:nowrap}
+#mco-tip .tm{margin-top:6px;color:var(--mute);font-weight:600}
 .mco-no{padding:60px 20px;text-align:center;color:var(--mute);font-weight:600}`;
                 document.head.appendChild(s)
             }
@@ -562,9 +581,10 @@
 
             /* ---------- filters ---------- */
             function btnTxt(k) { const s = F[k]; return !s.size ? "All" : s.size === 1 ? ([...s][0] || "(Blank)") : s.size + " selected" }
+            const FKEYS = ["tg", "yr", "loc", "st", "ag", "ar"]; /* filter bar-e shudhu ei koyta */
             function filterHTML() {
                 return '<div class="mco-fb"><div class="mco-fh"><span>Filters</span><button type="button" data-a="reset">Reset all</button></div><div class="mco-fg">' +
-                    COLS.map(c => '<div class="mco-f" data-k="' + c[0] + '"><label>' + E(c[1]) + '</label><button type="button" data-a="tog"><span>' + E(btnTxt(c[0])) + '</span><small>▾</small></button>' +
+                    FKEYS.map(k => COLS.find(c => c[0] === k)).map(c => '<div class="mco-f" data-k="' + c[0] + '"><label>' + E(c[1]) + '</label><button type="button" data-a="tog"><span>' + E(btnTxt(c[0])) + '</span><small>▾</small></button>' +
                         '<div class="mco-pop"><input type="text" placeholder="Search…" data-a="q"><div class="mco-ls"></div><div class="mco-pf"><a data-a="clr">Clear</a><span></span></div></div></div>').join("") + '</div></div>'
             }
             function fillList(f, q) {
@@ -649,8 +669,9 @@
             const DH = (ico, t) => '<div class="mco-dh"><i>' + ico + '</i><h4>' + t + '</h4></div>';
             const ICO_PIE = '<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z" fill="#22c55e"/><path d="M14 2.2A9 9 0 0 1 21.8 10H14z" fill="#2f80ed"/></svg>';
             const ICO_LAY = '<svg viewBox="0 0 24 24" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 3l9 4.5-9 4.5-9-4.5z" fill="#2f80ed" stroke="#2f80ed"/><path d="M3 12l9 4.5 9-4.5" stroke="#2f80ed"/><path d="M3 16.5l9 4.5 9-4.5" stroke="#2f80ed"/></svg>';
+            let AGL = [];
             function ageHTML(L) {
-                const n = L.length, cnt = AGC.map(a => L.filter(r => r.ag === a[0]).length), CX = 100, CY = 100, R = 92, r0 = 54;
+                AGL = L; const n = L.length, cnt = AGC.map(a => L.filter(r => r.ag === a[0]).length), CX = 100, CY = 100, R = 92, r0 = 54;
                 let svg = '<svg viewBox="0 0 200 200" role="img" aria-label="Machine age distribution"><defs>' + AGC.map((a, i) => '<linearGradient id="mcoAg' + i + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + a[3] + '"/><stop offset="1" stop-color="' + a[2] + '"/></linearGradient>').join("") + '<filter id="mcoSh" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0a2a70" flood-opacity=".25"/></filter></defs>';
                 const pt = (a, r) => [CX + r * Math.cos(a), CY + r * Math.sin(a)];
                 const tot = cnt.reduce((x, y) => x + y, 0);
@@ -662,14 +683,14 @@
                         if (cnt[i] === tot) svg += '<circle cx="100" cy="100" r="' + (R + r0) / 2 + '" fill="none" stroke="url(#mcoAg' + i + ')" stroke-width="' + (R - r0) + '"/>';
                         else {
                             const p1 = pt(a0, R), p2 = pt(a1, R), p3 = pt(a1, r0), p4 = pt(a0, r0), big = ang > Math.PI ? 1 : 0;
-                            svg += '<path d="M' + p1 + ' A' + R + ' ' + R + ' 0 ' + big + ' 1 ' + p2 + ' L' + p3 + ' A' + r0 + ' ' + r0 + ' 0 ' + big + ' 0 ' + p4 + 'Z" fill="url(#mcoAg' + i + ')" stroke="#fff" stroke-width="2"><title>' + a[0] + ' (' + a[1] + '): ' + cnt[i] + ' MC</title></path>'
+                            svg += '<path d="M' + p1 + ' A' + R + ' ' + R + ' 0 ' + big + ' 1 ' + p2 + ' L' + p3 + ' A' + r0 + ' ' + r0 + ' 0 ' + big + ' 0 ' + p4 + 'Z" fill="url(#mcoAg' + i + ')" stroke="#fff" stroke-width="2" data-ag="' + i + '"></path>'
                         }
                         const m = pt((a0 + a1) / 2, (R + r0) / 2); if (ang > .2 || cnt[i] === tot) svg += '<text x="' + m[0] + '" y="' + (m[1] + 6) + '" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">' + cnt[i] + '</text>';
                         a0 = a1
                     })
                 }
                 svg += '<circle cx="100" cy="100" r="' + (r0 - 3) + '" fill="#fff" filter="url(#mcoSh)"/><text x="100" y="104" text-anchor="middle" font-size="30" font-weight="800" fill="#0f2a5a">' + n.toLocaleString() + '</text><text x="100" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#3a4d73">Total MC</text></svg>';
-                const lg = '<div class="mco-al">' + AGC.map((a, i) => '<div><u style="background:radial-gradient(circle at 35% 30%,' + a[3] + ',' + a[2] + ')"></u><p><b>' + a[0] + ' (' + a[1] + ')</b><span>' + cnt[i].toLocaleString() + ' MC</span></p><em style="background:' + a[2] + '">' + (tot ? (cnt[i] / tot * 100).toFixed(1) : "0.0") + '%</em></div>').join("") + '</div>';
+                const lg = '<div class="mco-al">' + AGC.map((a, i) => '<div data-ag="' + i + '"><u style="background:radial-gradient(circle at 35% 30%,' + a[3] + ',' + a[2] + ')"></u><p><b>' + a[0] + ' (' + a[1] + ')</b><span>' + cnt[i].toLocaleString() + ' MC</span></p><em style="background:' + a[2] + '">' + (tot ? (cnt[i] / tot * 100).toFixed(1) : "0.0") + '%</em></div>').join("") + '</div>';
                 return '<div class="mco-dc">' + DH(ICO_PIE, "Machine Age Distribution") + '<div class="mco-db"><div class="mco-age">' + svg + lg + '</div></div></div>'
             }
 
@@ -692,9 +713,60 @@
                 });
                 return '<div class="mco-dc mco-ton">' + head + '<div class="mco-db">' + s + '</svg></div></div>'
             }
+            /* ---------- Bay wise Distribution (bars, Location) ---------- */
+            let BYL = [];
+            function bayHTML(L) {
+                BYL = L;
+                const by = {}; L.forEach(r => { if (!r.loc) return; by[r.loc] = (by[r.loc] || 0) + 1 });
+                const ks = Object.keys(by).sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
+                const head = DH(ICO_LAY, "Bay wise Machine Distribution");
+                if (!ks.length) return '<div class="mco-dc mco-bay">' + head + '<div class="mco-db"><div class="mco-no" style="padding:40px 10px">No machines match the selected filters.</div></div></div>';
+                const W = 900, ml = 20, mr = 20, base = 205, maxH = 150, top = Math.max(...ks.map(k => by[k])), bw = (W - ml - mr) / ks.length, w = Math.min(bw * .62, 62), rot = bw < 46, H = rot ? 285 : 245, fs = bw < 58 ? 11.5 : 13;
+                let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Bay wise machine distribution"><defs>' + TGC.map((c, i) => '<linearGradient id="mcoBy' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c[1] + '"/><stop offset="1" stop-color="' + c[0] + '"/></linearGradient>').join("") + '</defs>' +
+                    '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + base + '" y2="' + base + '" stroke="#c4d3e8" stroke-width="1.5"/>';
+                ks.forEach((k, i) => {
+                    const c = by[k], h = Math.max(6, c / top * maxH), cx = ml + bw * (i + .5), ci = i % TGC.length;
+                    s += '<rect data-bay="' + E(k) + '" data-c="' + TGC[ci][0] + '" x="' + (cx - w / 2) + '" y="' + (base - h) + '" width="' + w + '" height="' + h + '" rx="7" fill="url(#mcoBy' + ci + ')"></rect>' +
+                        '<rect x="' + (cx - w / 2 + 5) + '" y="' + (base - h + 4) + '" width="' + (w * .2) + '" height="' + Math.max(0, h - 10) + '" rx="3" fill="#fff" opacity=".22" pointer-events="none"/>' +
+                        '<text x="' + cx + '" y="' + (base - h - 8) + '" text-anchor="middle" font-size="19" font-weight="800" fill="#0f2a5a">' + c + '</text>' +
+                        (rot ? '<text transform="translate(' + (cx + 4) + ',' + (base + 16) + ') rotate(-40)" text-anchor="end" font-size="' + fs + '" font-weight="700" fill="#3a4d73">' + E(k) + '</text>'
+                            : '<text x="' + cx + '" y="' + (base + 24) + '" text-anchor="middle" font-size="' + fs + '" font-weight="700" fill="#3a4d73">' + E(k) + '</text>')
+                });
+                return '<div class="mco-dc mco-bay">' + head + '<div class="mco-db">' + s + '</svg></div></div>'
+            }
+            (function tip() {
+                if (window.__mcoTip) return; window.__mcoTip = 1;
+                const T = document.createElement("div"); T.id = "mco-tip"; document.body.appendChild(T);
+                let cur = -1;
+                const nat = (a, b) => String(a.mc).localeCompare(String(b.mc), undefined, { numeric: true, sensitivity: "base" });
+                function show(key, ttl, col, L0) {
+                    const L = L0.slice().sort(nat), MAX = 90;
+                    T.innerHTML = '<h5><u style="background:' + col + '"></u>' + ttl + ' · ' + L.length + ' MC</h5>' +
+                        (L.length ? '<div class="th"><span>MC No</span><span style="text-align:right">Tonnage Group</span></div><div class="tl">' +
+                            L.slice(0, MAX).map(r => '<div><b>' + E(r.mc) + '</b><span>' + E(r.tg || "—") + '</span></div>').join("") + '</div>' +
+                            (L.length > MAX ? '<div class="tm">+' + (L.length - MAX) + ' more</div>' : "") : '<div class="tm">No machine</div>');
+                    cur = key; T.style.display = "block"
+                }
+                function move(e) {
+                    const w = T.offsetWidth, h = T.offsetHeight, vw = innerWidth, vh = innerHeight;
+                    let x = e.clientX + 16, y = e.clientY + 16;
+                    if (x + w > vw - 8) x = Math.max(8, e.clientX - w - 16);
+                    if (y + h > vh - 8) y = Math.max(8, vh - h - 8);
+                    T.style.left = x + "px"; T.style.top = y + "px"
+                }
+                document.addEventListener("mousemove", e => {
+                    const t = e.target.closest && e.target.closest("[data-ag],[data-bay]");
+                    if (!t || !t.closest(".mco-age,.mco-bay")) { if (cur !== -1) { T.style.display = "none"; cur = -1 } return }
+                    if (t.dataset.bay != null) { const k = "b:" + t.dataset.bay; if (k !== cur) show(k, "Bay: " + E(t.dataset.bay), t.dataset.c, BYL.filter(r => r.loc === t.dataset.bay)) }
+                    else { const i = +t.dataset.ag, a = AGC[i], k = "a:" + i; if (k !== cur) show(k, a[0] + " (" + a[1] + ")", a[2], AGL.filter(r => r.ag === a[0])) }
+                    move(e)
+                });
+                document.addEventListener("mouseleave", () => { T.style.display = "none"; cur = -1 });
+                document.addEventListener("scroll", () => { T.style.display = "none"; cur = -1 }, true)
+            })();
             function draw() {
                 const L = rowsF(), b = Q("#mco-body"); if (!b) return;
-                b.innerHTML = cardsHTML(L) + chartHTML(L) + '<div class="mco-two">' + ageHTML(L) + tonHTML(L) + '</div>'
+                b.innerHTML = cardsHTML(L) + chartHTML(L) + '<div class="mco-two">' + ageHTML(L) + tonHTML(L) + '</div>' + bayHTML(L)
             }
 
             async function showMco() {
