@@ -270,6 +270,14 @@ const ERP = {
         "masterbatch", "rubber", "materials", "mctype"],
       upper: ["bayname", "shifttime", "mcno", "modelname", "colorname", "toolno", "group", "mctype"],
       meas: PP_SHOP_M, need: ["date", "mcno"], fix: ppFixShop
+    },
+    /* Scrap Analysis · Scrap.xlsx (এক সারি = এক machine × shift × দিন). Scrap % = Σ totalscrapqty ÷ Σ totalproduction */
+    scrap: {
+      match: /scrap/i,
+      dims: ["date", "bayname", "shifttime", "mcno", "modelname", "colorname", "toolno", "productcategory", "group", "materialtype", "mctype"],
+      upper: ["bayname", "shifttime", "mcno", "modelname", "colorname", "toolno", "productcategory", "group", "materialtype", "mctype"],
+      meas: ["goodproduction", "totalproduction", "totalscrapqty", ...PP_SCRAP, "materialconsumptioninkg", "materialrecycled"],
+      need: ["date", "totalscrapqty", "totalproduction"]
     }
   }
 };
