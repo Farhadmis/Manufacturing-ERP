@@ -253,7 +253,7 @@
             border: 2px solid rgba(255, 255, 255, .9);
             outline: 1.5px solid var(--bd);
             outline-offset: -1.5px;
-            box-shadow: 0 10px 24px color-mix(in srgb, var(--a1) 20%, transparent), inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 0 22px rgba(255, 255, 255, .35);
+            box-shadow: 0 8px 22px rgba(16, 44, 92, .08), inset 0 1px 0 rgba(255, 255, 255, .95);
             transition: .2s
         }
 
@@ -264,10 +264,10 @@
             right: 0;
             width: 26%;
             height: clamp(14px, 2.4vh, 24px);
-            background: linear-gradient(225deg, var(--a1), transparent 75%);
+            background: linear-gradient(225deg, var(--k, var(--a1)), transparent 75%);
             border-top-right-radius: 20px;
             border-bottom-left-radius: 100% 100%;
-            opacity: .85;
+            opacity: .6;
             pointer-events: none
         }
 
@@ -277,7 +277,7 @@
 
         .card.ok:hover {
             transform: translateY(-3px);
-            box-shadow: 0 16px 34px color-mix(in srgb, var(--a1) 32%, transparent), inset 0 1px 0 rgba(255, 255, 255, .95)
+            box-shadow: 0 16px 34px rgba(16, 44, 92, .16), inset 0 1px 0 rgba(255, 255, 255, .95)
         }
 
         .card.lock {
@@ -362,17 +362,24 @@
         }
 
         .btn {
-            border: 0;
+            border: 1px solid rgba(16, 44, 92, .14);
             border-radius: 99px;
-            padding: clamp(7px, 1.1vh, 11px) clamp(14px, 1.4vw, 22px);
+            padding: clamp(6px, 1vh, 10px) clamp(13px, 1.3vw, 21px);
             font-weight: 700;
             font-size: clamp(11px, .9vw, 15px);
-            color: #fff;
+            color: var(--a1);
             cursor: pointer;
             font-family: inherit;
             white-space: nowrap;
-            background: linear-gradient(180deg, var(--a2), var(--a1));
-            box-shadow: 0 6px 12px color-mix(in srgb, var(--a1) 40%, transparent), inset 0 1px 0 rgba(255, 255, 255, .35)
+            background: rgba(16, 44, 92, .06);
+            box-shadow: none;
+            transition: background .2s, color .2s
+        }
+
+        .card.ok:hover .btn {
+            background: var(--a1);
+            color: #fff;
+            border-color: var(--a1)
         }
 
         .no {
@@ -410,9 +417,9 @@
             width: 44cqw;
             max-width: 200px;
             aspect-ratio: 1;
-            opacity: .2;
+            opacity: .12;
             pointer-events: none;
-            color: var(--a1)
+            color: var(--k, var(--a1))
         }
 
         .wm svg {
@@ -797,13 +804,14 @@
         const nodeOk = m => can(m.id) || m.subs.some(s => can(s.id, "v", m.id));
         const out = () => ERP.signOut();
         const sn = n => n.replace(/^(\w+) – /, "");
+        const dn = n => /^report\s*&\s*analysis/i.test(n.trim()) ? "Executive Overview" : sn(n);
         (async () => {
             ME = await ERP.require(); if (!ME) return; mods = await ERP.tree(); setTimeout(() => ERP.prefetch(ME, mods), 1500);
             const nm = ME.name || ME.login_id; $("#un").textContent = nm; $("#av").textContent = nm.slice(0, 2).toUpperCase();
             const hr = new Date().getHours(); $("#gr").textContent = `Good ${hr < 12 ? "morning" : hr < 17 ? "afternoon" : "evening"}, ${nm.split(" ")[0]}. Here is your operation at a glance.`;
             if (ME.role === "admin") $("#adm").style.display = "block";
             $("#ub").onclick = e => { e.stopPropagation(); const m = $("#mn"); m.style.display = m.style.display === "block" ? "none" : "block" }; document.onclick = () => $("#mn").style.display = "none";
-            const P = [["#e8770c", "#ffa53a", "#fff3df", "#ffe4bd", "#ffd9a0"], ["#1558d6", "#3b8dff", "#e6f1ff", "#d3e5ff", "#b9d4ff"], ["#5b2fd1", "#8a5cf5", "#efe8ff", "#ded0ff", "#cdbaff"], ["#14903f", "#3fc46b", "#e5f8ea", "#cdf0d8", "#aee3bf"], ["#0b8a9c", "#2fc0d0", "#e0f7fa", "#c5eef3", "#a6e0e8"], ["#1f9d3a", "#52cc6a", "#e8f9e9", "#d2f1d6", "#b4e5bb"], ["#d41e5a", "#f2537f", "#ffe8ef", "#ffd3e0", "#ffbcd0"], ["#2f35c9", "#5a63f0", "#eaebff", "#d8dbff", "#c0c5ff"], ["#2b4a73", "#526f9a", "#e8eef6", "#d6e0ed", "#bccbde"], ["#ec8a0a", "#ffb23a", "#fff1da", "#ffe2b5", "#ffd391"], ["#0d8aa3", "#34bcd4", "#e0f6fb", "#c8edf5", "#a9e1ee"], ["#4a2bc2", "#7a5cf0", "#ece8ff", "#dbd2ff", "#c6b9ff"], ["#0f6e5a", "#2fa88c", "#e0f5ee", "#c8ebe0", "#a8dccd"]];
+            const P = [["#102C5C", "#1c4795", "#ffffff", "#f5f8fd", "#dfe8f5", "#d98a2b"], ["#102C5C", "#1c4795", "#ffffff", "#f5f8fd", "#dfe8f5", "#3b7ddd"], ["#102C5C", "#1c4795", "#ffffff", "#f5f8fd", "#dfe8f5", "#7c5cd6"], ["#102C5C", "#1c4795", "#ffffff", "#f5f8fd", "#dfe8f5", "#2f9e5e"], ["#102C5C", "#1c4795", "#ffffff", "#f5f8fd", "#dfe8f5", "#1d9bab"], ["#102C5C", "#1c4795", "#ffffff", "#f5f8fd", "#dfe8f5", "#3aa76d"], ["#102C5C", "#1c4795", "#ffffff", "#f5f8fd", "#dfe8f5", "#d6567c"], ["#102C5C", "#1c4795", "#ffffff", "#f5f8fd", "#dfe8f5", "#5560d6"], ["#102C5C", "#1c4795", "#ffffff", "#f5f8fd", "#dfe8f5", "#51709c"], ["#102C5C", "#1c4795", "#ffffff", "#f5f8fd", "#dfe8f5", "#e0902a"], ["#102C5C", "#1c4795", "#ffffff", "#f5f8fd", "#dfe8f5", "#2a9db3"], ["#102C5C", "#1c4795", "#ffffff", "#f5f8fd", "#dfe8f5", "#7a5fd0"], ["#102C5C", "#1c4795", "#ffffff", "#f5f8fd", "#dfe8f5", "#2b8f7a"]];
             const SOL = [
                 /*0 Order · cart*/ "<path d='M2 3.5h3.1l.7 2.5H21.5l-2.3 8.3a2 2 0 0 1-1.9 1.5H8.7a2 2 0 0 1-1.9-1.5L4.5 5.6 4 5H2z'/><circle cx='9' cy='19.3' r='1.8'/><circle cx='17' cy='19.3' r='1.8'/><path d='M8.2 8h1.8v4H8.2zM11.2 8H13v4h-1.8zM14.2 8H16v4h-1.8z' fill='rgba(0,0,0,.28)'/>",
                 /*1 RMS · warehouse*/ "<path d='M12 2.3 2 9.6V21.5h20V9.6zM9 21.5v-7h6v7zM10.6 9.4h2.8v2.8h-2.8z'/>",
@@ -822,12 +830,16 @@
                 /*14 chart + arrow (wm)*/ "<path d='M3.5 13h4.2v7.5H3.5zM9.9 9h4.2v11.5H9.9zM16.3 11h4.2v9.5h-4.2z'/><path d='M3.5 9.5 9 5l3.5 2.6L20 2.5M20 2.5h-4.2M20 2.5v4.2' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/>"
             ];
             const WMI = [13, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 14, 3];
-            const STATUS = `<div class="card st" style="--a1:#16a34a;--a2:#4ade80;--t1:#f4f9ff;--t2:#e3eefc;--bd:#cfe0f7"><div class="sh"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M12 14h2M16 14h.01M8 17.5h2M12 17.5h2"/></svg>System Status</div><div class="so" id="so"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>All Systems Online</div><div class="sl"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><small>Last Updated</small><b id="lu">…</b></div></div></div>`;
-            $("#g").innerHTML = mods.map((m, i) => {
-                const ok = nodeOk(m), [a1, a2, t1, t2, bd] = P[i % 13], ic = IC[i % 13];
-                return `<div class="card ${ok ? "ok" : "lock"}" ${ok ? `onclick="openM('${m.id}')"` : ""} style="--a1:${a1};--a2:${a2};--t1:${t1};--t2:${t2};--bd:${bd}"><div class="row"><div class="ic"><svg viewBox="0 0 24 24">${SOL[i % 13]}</svg></div><h3>${esc(sn(m.name))}</h3></div>
-  <p>${esc(DESC[i] || "Module data and records managed from the Admin Console.")}</p>${ok ? `<button class="btn">Open ${esc(sn(m.name))} →</button>` : `<span class="no">No access</span>`}
-  <div class="wm"><svg viewBox="0 0 24 24">${SOL[WMI[i % 13]]}</svg></div><span class="num">${String(i + 1).padStart(2, "0")}</span></div>`
+            const STATUS = `<div class="card st" style="--a1:#16a34a;--a2:#4ade80;--t1:#f4f9ff;--t2:#e3eefc;--bd:#cfe0f7;--k:#16a34a"><div class="sh"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M12 14h2M16 14h.01M8 17.5h2M12 17.5h2"/></svg>System Status</div><div class="so" id="so"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>All Systems Online</div><div class="sl"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><small>Last Updated</small><b id="lu">…</b></div></div></div>`;
+            /* কার্ডের ক্রম: Executive Overview > Order Management > Production & Planning > Finish Good > Delivery, তারপর বাকিগুলো আগের ক্রমে. আইকন/বর্ণনা/রং আগের index (i) ধরেই থাকে, শুধু দেখানোর position (pos) বদলায় */
+            const FIRST = [/^(report|executive)/i, /^order\b/i, /production/i, /finish/i, /deliver/i], base = mods.map((m, i) => ({ m, i })), pick = [];
+            FIRST.forEach(re => { const x = base.find(o => !pick.includes(o) && re.test(o.m.name.trim())); if (x) pick.push(x) });
+            const ord = [...pick, ...base.filter(o => !pick.includes(o))];
+            $("#g").innerHTML = ord.map(({ m, i }, pos) => {
+                const ok = nodeOk(m), [a1, a2, t1, t2, bd, k] = P[i % 13], ic = IC[i % 13];
+                return `<div class="card ${ok ? "ok" : "lock"}" ${ok ? `onclick="openM('${m.id}')"` : ""} style="--a1:${a1};--a2:${a2};--t1:${t1};--t2:${t2};--bd:${bd};--k:${k}"><div class="row"><div class="ic"><svg viewBox="0 0 24 24">${SOL[i % 13]}</svg></div><h3>${esc(dn(m.name))}</h3></div>
+  <p>${esc(DESC[i] || "Module data and records managed from the Admin Console.")}</p>${ok ? `<button class="btn">Open ${esc(dn(m.name))} →</button>` : `<span class="no">No access</span>`}
+  <div class="wm"><svg viewBox="0 0 24 24">${SOL[WMI[i % 13]]}</svg></div><span class="num">${String(pos + 1).padStart(2, "0")}</span></div>`
             }).join("") + STATUS;
             addEventListener("resize", layout); layout(); if (document.fonts) document.fonts.ready.then(layout);
             stamp();
@@ -864,13 +876,13 @@
 
         function openM(id) {
             cur = mods.find(m => m.id === id); if (/^order\b/i.test(cur.name.trim())) { location.href = "order.html"; return } if (/production/i.test(cur.name)) { location.href = "production.html"; return } if (/deliver/i.test(cur.name)) { location.href = "delivery.html"; return } if (/finish/i.test(cur.name)) { location.href = "fg.html"; return } if (/document/i.test(cur.name)) { location.href = "document.html"; return } if (/settings/i.test(cur.name)) { location.href = "settings.html"; return } const i = mods.indexOf(cur), [bg, ac] = CL[i % 13]; $("#ov").style.display = "grid";
-            $("#md").innerHTML = `<div class="mh" style="background:${ac}"><h3>${esc(cur.name)}</h3><button class="x" onclick="shut()">✕</button></div><div class="tabs" id="tb"></div><div class="body" id="bd"></div>`;
+            $("#md").innerHTML = `<div class="mh" style="background:${ac}"><h3>${esc(dn(cur.name))}</h3><button class="x" onclick="shut()">✕</button></div><div class="tabs" id="tb"></div><div class="body" id="bd"></div>`;
             const t = [cur, ...cur.subs].filter(n => can(n.id, "v", n === cur ? null : cur.id)); $("#tb").innerHTML = t.map((n, j) => `<div class="tab ${j ? "" : "on"}" onclick="tab('${n.id}',this)">${n === cur ? "Overview" : esc(n.name)}</div>`).join("");
             if (t[0]) tab(t[0].id); else $("#bd").innerHTML = '<div class="empty">No access.</div>'
         }
         async function tab(id, el) {
             if (el) { document.querySelectorAll(".tab").forEach(x => x.classList.remove("on")); el.classList.add("on") }
-            const sub = cur.subs.find(s => s.id === id), pid = sub ? cur.id : null, t = ++tk, head = `<div class="perm">${[["v", "View"], ["a", "Add"], ["e", "Edit"], ["d", "Delete"]].map(([k, n]) => `<span class="${can(id, k, pid) ? "" : "off"}">${n}</span>`).join("")}</div><h3 style="margin:0 0 10px">${esc(sub ? sub.name : cur.name)}</h3>`;
+            const sub = cur.subs.find(s => s.id === id), pid = sub ? cur.id : null, t = ++tk, head = `<div class="perm">${[["v", "View"], ["a", "Add"], ["e", "Edit"], ["d", "Delete"]].map(([k, n]) => `<span class="${can(id, k, pid) ? "" : "off"}">${n}</span>`).join("")}</div><h3 style="margin:0 0 10px">${esc(sub ? sub.name : dn(cur.name))}</h3>`;
             $("#bd").innerHTML = head + '<div class="empty">Loading…</div>';
             let d = DC[id]; if (d === undefined) { try { d = DC[id] = await ERP.dataset(id, 300) } catch (e) { d = null; console.error(e) } }
             let pm = null; if (!d && !sub) { const k = Object.keys(ERP.PACK).find(k => ERP.PACK[k].match.test(cur.name)); if (k) { try { pm = await (await ERP._fetchStorage(id + "/" + k + "_meta.json")).json() } catch (e) { } } }
