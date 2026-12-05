@@ -584,7 +584,7 @@
       try {
         await loadUsers(); const ids = sid ? [sid] : [mid, ...m.subs.map(s => s.id)];
         let r = await sb.from("datasets").delete().in("node_id", ids.concat(ids.map(i => "a_" + i))); if (r.error) throw r.error;
-        try { await sb.storage.from("erp-data").remove(ids.concat(ids.map(i => "a_" + i)).flatMap(i => Object.keys(ERP.PACK).concat(ERP.PLAN.map(x => x.file), ["plan_mnt", "plan_chg"]).flatMap(k => [i + "/" + k + ".json.gz", i + "/" + k + "_meta.json"]))) } catch (e) { }
+        try { await sb.storage.from("erp-data").remove(ids.concat(ids.map(i => "a_" + i)).flatMap(i => Object.keys(ERP.PACK).concat(ERP.PLAN.map(x => x.file), ["plan_mnt", "plan_chg", "plan_ppc", "plan_ppc_src"]).flatMap(k => [i + "/" + k + ".json.gz", i + "/" + k + "_meta.json"]))) } catch (e) { }
         for (const u of USERS) { const p = { ...(u.perm || {}) }; let ch = false; ids.forEach(i => { if (p[i]) { delete p[i]; ch = true } }); if (ch) { r = await sb.from("profiles").update({ perm: p }).eq("id", u.id); if (r.error) throw r.error } }
         r = sid ? await sb.from("submodules").delete().eq("id", sid) : await sb.from("modules").delete().eq("id", mid); if (r.error) throw r.error;
         sel = null; await mods(); toast("Deleted")
@@ -615,7 +615,7 @@
     /* ---------- DATA · Excel → Supabase Storage ---------- */
     const LIM_DB = 500 * 1048576, LIM_ST = 1024 * 1048576; let USE = null, LOG = "";
     const nodeOf = id => { id = String(id); const q = id.indexOf("~"); if (q > 0) { const b = nodeOf(id.slice(0, q)), k = ERP.PLAN.find(x => x.k === id.slice(q + 1)); return b && k && ERP.isPlanSub(b) ? { id: b.id, name: b.name + " › " + k.name, plan: k } : null } for (const m of MODS) { if (m.id === id) return m; const s = m.subs.find(x => x.id === id); if (s) return s } return null };
-    const cfgOf = m => { if (m.plan) return { key: m.plan.file, generic: true }; for (const [k, c] of Object.entries(ERP.PACK)) if (c.match.test(m.name)) return { key: k, ...c }; return null };
+    const cfgOf = m => { if (m.plan) return { key: m.plan.file, generic: true }; if (ERP.isPlanSub(m)) return { key: "plan_ppc_src", generic: true, ppc: true }; for (const [k, c] of Object.entries(ERP.PACK)) if (c.match.test(m.name)) return { key: k, ...c }; return null };
     const mbf = b => (b / 1048576).toFixed(1) + " MB", p2 = n => String(n).padStart(2, "0"), nrm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, ""), cln = s => String(s ?? "").replace(/\s+/g, " ").trim();
     function isoD(v, df) {
       if (v == null || v === "") return null;
@@ -645,8 +645,8 @@
       CUR = { m, c, meta };
       const kp = meta ? [["Packed rows", meta.n], ["Source rows", meta.raw ?? "—"], ["File size", meta.mb ? meta.mb + " MB" : "—"], ["Updated", meta.at ? meta.at.slice(0, 16).replace("T", " ") : "—"]] : [];
       $("#dm").innerHTML = `<div class="top" style="margin-bottom:12px"><h3>${esc(m.name)} <span class="tag">${DMM === "audit" ? "AUDIT" : "OFFICE"}</span> <span class="tag ${meta ? "on" : "off"}">${meta ? "Live" : "No data"}</span></h3><div style="display:flex;gap:8px;flex-wrap:wrap">
-  ${c ? `<label class="btn red" style="margin:0;color:#fff;font-size:14px;cursor:pointer">⬆ Upload Excel / CSV<input type="file" accept=".csv,.xlsx,.xls" hidden onchange="${c.generic ? 'packTable' : 'pack'}(this)"></label>` : ""}${meta ? `<button class="btn del" onclick="dClr()">Delete data</button>` : ""}</div></div>
-  ${c && c.generic ? `<div class="empty" style="padding:14px;text-align:left">Excel / CSV-এর <b>প্রথম sheet</b>, <b>প্রথম সারি = column-এর নাম</b>।${c.key === "plan_pi" ? " <b>Priority Intelligence</b>-এ Excel-এর <b>সব sheet</b> পড়া হয়: Outstanding · Delivery Date · Special Requirement।" : c.key === "plan_cap" ? " <b>Capacity</b>-এ Excel-এর <b>MODEL &amp; TOOL</b> ও <b>MACHINE</b> — দুটি sheet-ই জমা হয় (Mold Demand · Avg. Daily Output · Budget · Machine list)।" : c.key === "machine" ? " <b>Machine Overview</b>-এ Excel-এর <b>Machine</b> ও <b>Mold</b> দুটি sheet-ই জমা হয় (এখন পেজ শুধু Machine sheet দিয়ে চলে)।" : ""} নতুন Upload আগের ডেটা বদলে দেবে। ডেটা শুধু <b>${DMM === "audit" ? "Audit" : "Office"}</b> mode-এ জমা হবে।</div>` : c ? `<div style="max-width:320px"><label>তারিখ লেখা থাকলে (যেমন 05/03/2025)</label><select id="df"><option value="0">Month first (MM/DD/YYYY)</option><option value="1">Day first (DD/MM/YYYY)</option></select></div>` : `<div class="empty">${ERP.isPlanSub(m) ? "Planning-এর নিচের › section (Priority Intelligence, Annual Planning Calendar …) বেছে আলাদা আলাদা Upload করুন।" : m.subs && m.subs.length ? "এই module-এ সরাসরি Upload নেই — বাঁ দিকের ↳ sub-module বেছে সেখানে Upload করুন।" : "এই section-এর জন্য Storage প্যাক এখনো সেটআপ হয়নি।"}</div>`}
+  ${c ? `<label class="btn red" style="margin:0;color:#fff;font-size:14px;cursor:pointer">⬆ Upload Excel / CSV<input type="file" accept=".csv,.xlsx,.xls" hidden onchange="${c.ppc ? 'packPPC' : c.generic ? 'packTable' : 'pack'}(this)"></label>` : ""}${meta ? `<button class="btn del" onclick="dClr()">Delete data</button>` : ""}</div></div>
+  ${c && c.ppc ? `<div class="empty" style="padding:14px;text-align:left"><b>Planning Engine workbook (PPC.xlsx)</b> এখানে Upload করুন — Excel-এর <b>সব sheet</b> পড়া হয় (Shift Plan Calendar · Order · Special Requirement · LC &amp; Delivery Date · Machine List · Tool List · Model wise Tool &amp; Machine · Combined Tool · Today Running)। Upload শেষে <b>Planning</b> পেজ খুললেই নতুন ডেটা নিজে import হয়ে যাবে (Tool/Machine Maintenance ও Changeover Planning পেজ থেকেই দেওয়া হয়)। নতুন Upload আগের ডেটা বদলে দেবে। ডেটা শুধু <b>${DMM === "audit" ? "Audit" : "Office"}</b> mode-এ জমা হবে।</div>` : c && c.generic ? `<div class="empty" style="padding:14px;text-align:left">Excel / CSV-এর <b>প্রথম sheet</b>, <b>প্রথম সারি = column-এর নাম</b>।${c.key === "plan_pi" ? " <b>Priority Intelligence</b>-এ Excel-এর <b>সব sheet</b> পড়া হয়: Outstanding · Delivery Date · Special Requirement।" : c.key === "plan_cap" ? " <b>Capacity</b>-এ Excel-এর <b>MODEL &amp; TOOL</b> ও <b>MACHINE</b> — দুটি sheet-ই জমা হয় (Mold Demand · Avg. Daily Output · Budget · Machine list)।" : c.key === "machine" ? " <b>Machine Overview</b>-এ Excel-এর <b>Machine</b> ও <b>Mold</b> দুটি sheet-ই জমা হয় (এখন পেজ শুধু Machine sheet দিয়ে চলে)।" : ""} নতুন Upload আগের ডেটা বদলে দেবে। ডেটা শুধু <b>${DMM === "audit" ? "Audit" : "Office"}</b> mode-এ জমা হবে।</div>` : c ? `<div style="max-width:320px"><label>তারিখ লেখা থাকলে (যেমন 05/03/2025)</label><select id="df"><option value="0">Month first (MM/DD/YYYY)</option><option value="1">Day first (DD/MM/YYYY)</option></select></div>` : `<div class="empty">${ERP.isPlanSub(m) ? "Planning-এর নিচের › section (Priority Intelligence, Annual Planning Calendar …) বেছে আলাদা আলাদা Upload করুন।" : m.subs && m.subs.length ? "এই module-এ সরাসরি Upload নেই — বাঁ দিকের ↳ sub-module বেছে সেখানে Upload করুন।" : "এই section-এর জন্য Storage প্যাক এখনো সেটআপ হয়নি।"}</div>`}
   ${meta ? `<div class="kpis" style="margin-top:14px">${kp.map(k => `<div class="kpi"><b style="font-size:22px">${typeof k[1] === "number" ? k[1].toLocaleString() : k[1]}</b><span>${k[0]}</span></div>`).join("")}</div>${meta.totals ? `<p style="color:var(--mute);font-size:12px">Totals: ${Object.entries(meta.totals).map(([k, v]) => k + " = " + v.toLocaleString()).join(" | ")}</p>` : ""}` : ""}
   <pre class="lg" id="lg" style="display:${LOG ? "block" : "none"}">${esc(LOG)}</pre><div style="margin-top:6px">${use}</div>`
     }
@@ -770,9 +770,40 @@
       await data().catch(err)
     }
 
+    /* Planning (PPC.xlsx): সব sheet → <PlanningSubId>/plan_ppc_src.json.gz ; Planning পেজ খোলার সময় এটা নিজে import করে নেয় */
+    async function packPPC(inp) {
+      const f = inp.files[0]; inp.value = ""; if (!f) return;
+      if (f.size > 150 * 1048576) return alert("ফাইল ১৫০ MB-এর বেশি (" + mbf(f.size) + ")।");
+      const { m, c } = CUR, st = sb.storage.from("erp-data"), dm = $("#dm"), lg = $("#lg");
+      const log = t => { LOG += t + "\n"; lg.style.display = "block"; lg.textContent = LOG; lg.scrollTop = lg.scrollHeight }, tick = () => new Promise(r => setTimeout(r, 30));
+      LOG = ""; dm.style.pointerEvents = "none"; dm.style.opacity = ".75";
+      try {
+        log("1/4 ফাইল পড়া হচ্ছে…"); await tick();
+        const wb = XLSX.read(await f.arrayBuffer(), { type: "array", cellDates: true });
+        const tstr = d => { d = new Date(Math.round(d / 6e4) * 6e4); return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()) + (d.getHours() || d.getMinutes() ? " " + p2(d.getHours()) + ":" + p2(d.getMinutes()) : "") };
+        const known = ["shiftplancalendar", "order", "specialrequirement", "lcdeliverydate", "machinelist", "toollist", "modelwisetoolmachine", "combinedtool", "toolmaintenance", "machinemaintenance", "changeover", "todayrunning"];
+        const sheets = {}, cnt = {}; let n = 0, hit = 0;
+        for (const nm of wb.SheetNames) {
+          const rows = XLSX.utils.sheet_to_json(wb.Sheets[nm], { defval: "" }).map(r => { const o = {}; for (const k in r) o[k] = r[k] instanceof Date ? (isNaN(r[k]) ? "" : tstr(r[k])) : r[k]; return o }).filter(r => Object.values(r).some(x => x !== "" && x != null));
+          sheets[cln(nm)] = rows; cnt[cln(nm)] = rows.length; n += rows.length; const ok = known.includes(nrm(nm)); if (ok) hit++;
+          log("   " + (ok ? "✔" : "·") + " " + nm + " : " + rows.length.toLocaleString() + " row" + (ok ? "" : " (Planning-এ ব্যবহার হবে না)"));
+        }
+        if (!hit) throw new Error("Planning-এর কোনো পরিচিত sheet পাওয়া যায়নি (Order, Shift Plan Calendar, Machine List, Tool List …)। sheet-এর নাম: " + wb.SheetNames.join(", "));
+        log("2/4 সংকুচিত (gzip) করা হচ্ছে…"); await tick();
+        const ver = Date.now(), gz = await new Response(new Blob([JSON.stringify({ v: ver, file: f.name, sheets })]).stream().pipeThrough(new CompressionStream("gzip"))).blob(), mb = +(gz.size / 1048576).toFixed(2);
+        if (gz.size > 50 * 1048576) throw new Error("ফাইল ৫০ MB ছাড়িয়েছে (ফ্রি সীমা)।");
+        if (USE && USE.storage + gz.size > LIM_ST * .95) throw new Error("Storage ৯৫% পার হয়ে যাবে, তাই আপলোড বন্ধ।");
+        log("3/4 Storage-এ আপলোড হচ্ছে… (" + mb + " MB)"); await tick();
+        let r = await upRetry(st, ERP.spath(m.id + "/" + c.key + ".json.gz", DMM), gz, { upsert: true, contentType: "application/gzip", cacheControl: "0" }); if (r.error) throw r.error;
+        r = await upRetry(st, ERP.spath(m.id + "/" + c.key + "_meta.json", DMM), new Blob([JSON.stringify({ v: ver, n, raw: n, mb, at: new Date().toISOString(), file: f.name, sheets: cnt })], { type: "application/json" }), { upsert: true, contentType: "application/json", cacheControl: "0" }); if (r.error) throw new Error("ডেটা সেভ হয়েছে কিন্তু meta লেখা যায়নি — আবার Upload করুন: " + r.error.message);
+        log("4/4 ✔ সম্পন্ন! এখন Planning পেজ খুললে ডেটা নিজে import হবে।"); toast("Upload done")
+      } catch (e) { log("✖ ত্রুটি: " + String(e.message || JSON.stringify(e)) + "\n   (আগের ডেটা নষ্ট হয়নি)") }
+      await data().catch(err)
+    }
+
     async function dClr() {
       const { m, c } = CUR; if (!confirm("Delete ALL " + DMM.toUpperCase() + " data of " + m.name + "? (আপনার মূল Excel আলাদা জায়গায় আছে তো?)")) return;
-      const { error } = await sb.storage.from("erp-data").remove([ERP.spath(m.id + "/" + c.key + ".json.gz", DMM), ERP.spath(m.id + "/" + c.key + "_meta.json", DMM)].concat(c.key === "shopfloor" ? [ERP.spath(m.id + "/shopfloor_wip.json", DMM)] : [])); if (error) return err(error); LOG = ""; await data(); toast("Data deleted")
+      const { error } = await sb.storage.from("erp-data").remove([ERP.spath(m.id + "/" + c.key + ".json.gz", DMM), ERP.spath(m.id + "/" + c.key + "_meta.json", DMM)].concat(c.key === "shopfloor" ? [ERP.spath(m.id + "/shopfloor_wip.json", DMM)] : []).concat(c.ppc ? [ERP.spath(m.id + "/plan_ppc.json.gz", DMM), ERP.spath(m.id + "/plan_ppc_meta.json", DMM)] : [])); if (error) return err(error); LOG = ""; await data(); toast("Data deleted")
     }
 
     /* backup restore-এর জন্য পুরনো ফাংশন (রেখে দেওয়া হলো) */
