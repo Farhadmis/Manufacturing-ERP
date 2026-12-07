@@ -294,6 +294,19 @@ ERP.PLAN = [
   { k: "sch", name: "Automated Production Schedule", file: "plan_sch", sub: "Auto-generated production schedule" }
 ];
 ERP.isPlanSub = s => !!s && /^planning$/i.test(String(s.name).trim());
+/* ===== Planning sidebar pages (Admin → user-এর "Planning page access" এখান থেকে আসে) · নতুন page হলে এখানে এক লাইন যোগ করলেই Admin-এ নিজে আসবে ===== */
+ERP.PLAN_PAGES = [
+  { k: "gantt", name: "Gantt Chart" }, { k: "plan", name: "Planning Engine" }, { k: "prio", name: "Priority Analysis" },
+  { k: "lead", name: "Production Lead Time" }, { k: "feas", name: "Feasibility & Lock" }, { k: "spc", name: "Special Requirement" },
+  { k: "co", name: "Changeover" }, { k: "tm", name: "Tool Maintenance" }, { k: "mm", name: "Machine Maintenance" }, { k: "det", name: "Details" }
+];
+/* ===== Notification list (Admin → user-এর "Notifications" এখান থেকে আসে) · নতুন notification system বানালে এখানে এক লাইন যোগ করলেই Admin-এ নিজে আসবে ===== */
+ERP.NOTIFS = [
+  { k: "changeover", name: "Changeover Alert", desc: "Changeover শুরু হলে + ৪৫ মিনিট পর Status Update reminder (voice সহ)" }
+];
+/* perm-এ জমা হয়: "pg:<page>" (Planning page) ও "nt:<notification>" — কোনো pg: টিক না থাকলে সব page দেখা যাবে (আগের মতো) */
+ERP.pageOn = (p, k) => { if (!p) return false; if (p.role === "admin") return true; const P = p.perm || {}; return Object.keys(P).some(x => x.startsWith("pg:") && P[x] && P[x].v) ? !!(P["pg:" + k] && P["pg:" + k].v) : true; };
+ERP.notifOn = (p, k) => !!(p && p.perm && p.perm["nt:" + k] && p.perm["nt:" + k].v);
 ERP.packKey = n => Object.keys(ERP.PACK).find(k => ERP.PACK[k].match.test(String(n).trim()));
 
 
@@ -359,3 +372,6 @@ ERP.sideBanner = async function (ids, packs) {
   /* অন্য ট্যাবে নতুন upload হলে, এই ট্যাবে ফিরলেই ডেট নিজে বদলাবে */
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
 };
+
+/* Changeover Alert engine: প্রতিটি ERP page-এ নিজে লোড হয় (login page বাদে, co-alert.js নিজে চেক করে) */
+(() => { try { const s = document.createElement("script"); s.src = "co-alert.js?v=1"; (document.head || document.documentElement).appendChild(s); } catch (e) { console.error("co-alert load", e) } })();
