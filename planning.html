@@ -832,6 +832,128 @@
             background: #f1f5fc
         }
 
+        /* ===== notification bell ===== */
+        .nf {
+            position: relative
+        }
+
+        .nb {
+            position: relative;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: rgba(255, 255, 255, .14);
+            border: 1px solid rgba(255, 255, 255, .4);
+            cursor: pointer;
+            padding: 0
+        }
+
+        .nb:hover {
+            background: rgba(255, 255, 255, .25)
+        }
+
+        .nbg {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 4px;
+            border-radius: 9px;
+            background: #e53935;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 800;
+            place-items: center;
+            display: none;
+            border: 2px solid #0b3d94;
+            box-sizing: content-box
+        }
+
+        .np {
+            position: absolute;
+            right: -60px;
+            top: 46px;
+            width: 340px;
+            max-width: 92vw;
+            max-height: 70vh;
+            overflow: auto;
+            background: #fff;
+            color: #0b2a55;
+            border-radius: 12px;
+            box-shadow: 0 14px 34px rgba(16, 44, 92, .3);
+            display: none;
+            z-index: 40
+        }
+
+        .np.on {
+            display: block
+        }
+
+        .nph {
+            padding: 12px 16px;
+            font-weight: 800;
+            border-bottom: 1px solid #e3eaf5;
+            display: flex;
+            justify-content: space-between
+        }
+
+        .nph span {
+            background: #eaf1fc;
+            border-radius: 10px;
+            padding: 0 8px;
+            font-size: 12px;
+            line-height: 20px
+        }
+
+        .npi {
+            display: flex;
+            gap: 10px;
+            padding: 10px 16px;
+            cursor: pointer;
+            border-bottom: 1px solid #f0f3f9;
+            align-items: flex-start
+        }
+
+        .npi:hover {
+            background: #f1f5fc
+        }
+
+        .npi i {
+            flex: none;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            margin-top: 5px;
+            background: #2563eb
+        }
+
+        .npi.r i {
+            background: #dc2626
+        }
+
+        .npi.h i {
+            background: #f59e0b
+        }
+
+        .npi b {
+            display: block;
+            font-size: 13px
+        }
+
+        .npi small {
+            color: #6b7280;
+            font-size: 12px
+        }
+
+        .npe {
+            padding: 22px 16px;
+            text-align: center;
+            color: #6b7280
+        }
+
         /* ===== layout ===== */
         .bk {
             width: 36px;
@@ -1026,11 +1148,47 @@
         }
 
         /* frozen columns: Machine, Article, Model stay visible while scrolling right */
-        table.mt th:nth-child(1), table.mt td:nth-child(1) { position: sticky; left: 0; width: 78px; min-width: 78px; max-width: 78px; background: var(--sf); z-index: 2 }
-        table.mt th:nth-child(2), table.mt td:nth-child(2) { position: sticky; left: 78px; width: 114px; min-width: 114px; max-width: 114px; background: var(--sf); z-index: 2 }
-        table.mt th:nth-child(3), table.mt td:nth-child(3) { position: sticky; left: 192px; width: 128px; min-width: 128px; max-width: 128px; background: var(--sf); z-index: 2; box-shadow: 2px 0 0 var(--bd) }
-        table.mt td:nth-child(3) select { width: 108px }
-        table.mt th:nth-child(-n+3) { z-index: 4 }
+        table.mt th:nth-child(1),
+        table.mt td:nth-child(1) {
+            position: sticky;
+            left: 0;
+            width: 78px;
+            min-width: 78px;
+            max-width: 78px;
+            background: var(--sf);
+            z-index: 2
+        }
+
+        table.mt th:nth-child(2),
+        table.mt td:nth-child(2) {
+            position: sticky;
+            left: 78px;
+            width: 114px;
+            min-width: 114px;
+            max-width: 114px;
+            background: var(--sf);
+            z-index: 2
+        }
+
+        table.mt th:nth-child(3),
+        table.mt td:nth-child(3) {
+            position: sticky;
+            left: 192px;
+            width: 128px;
+            min-width: 128px;
+            max-width: 128px;
+            background: var(--sf);
+            z-index: 2;
+            box-shadow: 2px 0 0 var(--bd)
+        }
+
+        table.mt td:nth-child(3) select {
+            width: 108px
+        }
+
+        table.mt th:nth-child(-n+3) {
+            z-index: 4
+        }
 
         .mgo {
             cursor: pointer;
@@ -1181,6 +1339,13 @@
                 <path fill="#fff" opacity=".7" d="M16.2 1.5h2.6v2h-2.6z" />
             </svg>
             <div class="ht"><b>Planning</b><span>Annual Production Planning <em id="sv" class="sv"></em></span></div>
+            <div class="nf" id="nf" style="display:none"><button class="nb" id="nb" title="Notifications"
+                    onclick="nfToggle(event)"><svg viewBox="0 0 24 24" width="18" height="18">
+                        <path fill="#fff"
+                            d="M12 22a2.4 2.4 0 0 0 2.4-2.4H9.6A2.4 2.4 0 0 0 12 22zm7-6.4V11a7 7 0 0 0-5.5-6.8V3.5a1.5 1.5 0 0 0-3 0v.7A7 7 0 0 0 5 11v4.6L3 17.6v1h18v-1z" />
+                    </svg><span class="nbg" id="nbg"></span></button>
+                <div class="np" id="np" onclick="event.stopPropagation()"></div>
+            </div>
             <div class="user"><button class="ub" id="ub"><span class="av" id="av"></span><span id="un"></span>
                     ▾</button>
                 <div class="menu" id="mn">
@@ -1219,7 +1384,7 @@ map:['Model-wise Tool & Machine','article=Article|articlenumber;model=Model;tool
 cmb:['Combined Tool','tool=Tool No|toolnumber|toolid;article=Article;model=Model'],
 tm:['Tool Maintenance','tool=Tool No|toolnumber;from=Date & Time From|datetimefrom|from;to=Date & Time To|datetimeto|to;shift=Shift;dur=Maintenance Duration|duration;status=Maintenance Status|status;reason=Maintenance Reason|reason'],
 mm:['Machine Maintenance','mc=Machine No|machinenumber|mc;from=Date & Time From|datetimefrom|from;to=Date & Time To|datetimeto|to;shift=Shift;dur=Maintenance Duration|duration;status=Maintenance Status|status;reason=Maintenance Reason|reason'],
-co:['Changeover','mc=Machine No|machinenumber|mc;fart=From ART|fromarticle;tart=To ART|toarticle;fmodel=From Model;tmodel=To Model;from=From Date & Time|datetimefrom|from;to=To Date & Time|datetimeto|to;dur=Changeover Duration|duration;shift=Shift;status=Changeover Status|status;reason=Changeover Reason|reason;article=Article;model=Model;hours=Changeover Time|time|hours'],
+co:['Changeover','mc=Machine No|machinenumber|mc;fart=From ART|fromarticle;tart=To ART|toarticle;fmodel=From Model;tmodel=To Model;ttool=To Tool|Tool;tcav=To Cavity|Cavity;from=From Date & Time|datetimefrom|from;to=To Date & Time|datetimeto|to;dur=Changeover Duration|duration;shift=Shift;status=Changeover Status|status;reason=Changeover Reason|reason;article=Article;model=Model;hours=Changeover Time|time|hours'],
 run:['Today Running','mc=Machine No|machinenumber|mc;article=Article;model=Model;tool=Tool No|toolnumber']};
 const CO={};for(const id in M)CO[id]=M[id][1].split(';').map(s=>{const[k,r]=s.split('='),q=r.split('|');const a=[nk(k),nk(q[0]),...q.slice(1).map(nk)];({article:['art','artno'],model:['modelname'],tool:['toolid','toolno'],mc:['mcno','machineno'],grp:['tonnagegroup'],status:['mcstatus'],daily:['daycapacity']}[k]||[]).forEach(x=>a.push(x));return{k,l:q[0],a}});
 const NAV=['prio',...Object.keys(M),'gantt','plan','feas','lead'];
@@ -1287,7 +1452,7 @@ function coFill(r){if(r.from&&!r.to&&!/complete|done/i.test(r.status)){const a=d
 function toolsFor(a,m){const D=S.d,f=L=>{const o={};L.filter(r=>nk(r.article)==nk(a)&&(!m||nk(r.model)==nk(m))&&String(r.tool).trim()).forEach(r=>{const cv=num(r.cavity),dl=num(r.daily)||(num(r.cycle)?Math.floor(cv*86400/num(r.cycle)):0),t=String(r.tool).trim();if(!o[t]||dl>o[t].daily)o[t]={tool:t,cav:cv,daily:dl}});return Object.values(o).sort((x,y)=>y.cav-x.cav||y.daily-x.daily)};const t=f(D.tool||[]);return t.length?t:f(D.map||[])}
 function spLead(r){const T=toolsFor(r.article,r.model),t=T.find(x=>x.tool==r.tool)||T[0],q=num(r.qty);return t&&t.daily>0&&q>0?Math.ceil(q/t.daily):''}
 const MTM=(n,k,h,w,ty)=>({n,cols:[[k,h,ty||'t',w],['from','Date & Time From','dt'],['to','Date & Time To','dt'],['shift','Shift','sh'],['dur','Maintenance Duration','du'],['status','Maintenance Status','st'],['reason','Maintenance Reason','ta',220]]});
-const MT={tm:MTM('Tool Maintenance','tool','Tool No',110),mm:MTM('Machine Maintenance','mc','Machine No',110,'mc'),cal:{n:'Shift Plan Calendar',up:1,note:'Pick the Date; Month and Work Status fill automatically (Holiday when both shifts are Holiday). Weekly Off = Yes sets both shifts to Holiday. The Planning Engine workbook upload replaces this calendar.',cols:[['date','Date','d'],['month','Month','mo'],['woff','Weekly Off?','yn'],['wstatus','Work Status','ws'],['morning','Morning Shift','wd'],['night','Night Shift','wd']]},spc:{n:'Special Requirement',note:'Enter ART: Model and Tool fill automatically (Order and Tool List sheets, max-cavity tool first). Lead Time = working days needed to produce Qty at that tool\'s daily capacity. In Progress rows are planned first.',cols:[['article','ART','ar',90],['model','Model','md',110,'article'],['tool','Tool','tl',90],['qty','Qty','nm',110],['lead','Lead Time (Days)','lt'],['delivery','Required By','d'],['status','Status','st'],['remark','Remark','ta',240]]},co:{n:'Changeover',cols:[['mc','Machine No','mc',110],['fart','From ART','ar',90],['tart','To ART','ar',90],['fmodel','From Model','md',110,'fart'],['tmodel','To Model','md',110,'tart'],['from','From Date & Time','dt'],['to','To Date & Time','dt'],['dur','Changeover Duration','du'],['shift','Shift','sh'],['status','Changeover Status','st'],['reason','Changeover Reason','ta',240]]}};
+const MT={tm:MTM('Tool Maintenance','tool','Tool No',110),mm:MTM('Machine Maintenance','mc','Machine No',110,'mc'),cal:{n:'Shift Plan Calendar',up:1,note:'Pick the Date; Month and Work Status fill automatically (Holiday when both shifts are Holiday). Weekly Off = Yes sets both shifts to Holiday. The Planning Engine workbook upload replaces this calendar.',cols:[['date','Date','d'],['month','Month','mo'],['woff','Weekly Off?','yn'],['wstatus','Work Status','ws'],['morning','Morning Shift','wd'],['night','Night Shift','wd']]},spc:{n:'Special Requirement',note:'Enter ART: Model and Tool fill automatically (Order and Tool List sheets, max-cavity tool first). Lead Time = working days needed to produce Qty at that tool\'s daily capacity. In Progress rows are planned first.',cols:[['article','ART','ar',90],['model','Model','md',110,'article'],['tool','Tool','tl',90],['qty','Qty','nm',110],['lead','Lead Time (Days)','lt'],['delivery','Required By','d'],['status','Status','st'],['remark','Remark','ta',240]]},co:{n:'Changeover',cols:[['mc','Machine No','mc',110],['fart','From ART','ar',90],['tart','To ART','ar',90],['fmodel','From Model','md',110,'fart'],['tmodel','To Model','md',110,'tart'],['ttool','Tool','ctl',90],['tcav','Cavity','ccv',70],['from','From Date & Time','dt'],['to','To Date & Time','dt'],['dur','Changeover Duration','du'],['runv','Running (Day / Hrs)','rn',130],['shift','Shift','sh'],['status','Changeover Status','st'],['reason','Changeover Reason','ta',240],['appr','Approval Form','af',170],['pa','Planner Approval','pap',130],['pma','Production Manager Approval','pap',130],['ms','Maintenance Status','ms',130]]}};
 const NUMK=['ntp','order','stock','budget','lcqty','delqty','cavity','cycle','daily','ton'];
 ['ord','lc','mc','tool','map','cmb','run'].forEach(id=>{const sp={run:{mc:'mc',article:'ar',model:'md',tool:'tl'},lc:{article:'ar',model:'md',delivery:'d'}}[id]||{};
 MT[id]={n:M[id][0],up:1,note:'Edit cells directly or use + Add Row. The Planning Engine workbook upload replaces this data.',cols:CO[id].map(c=>{const k=c.k,t=sp[k]||(NUMK.includes(k)?'nm':k=='comp'?'ta':'t');return[k,c.l,t,t=='ta'?300:/^p\d+$/.test(k)?80:t=='nm'?100:t=='mc'?110:110].concat(t=='md'?['article']:[])})}});
@@ -1298,31 +1463,59 @@ const artSrc=()=>[S.d.ord,S.d.map,S.d.tool,S.d.run,S.d.lc,S.d.cmb].map(L=>L||[])
 const ordArts=()=>[...new Set(artSrc().flat().map(r=>String(r.article).trim()).filter(Boolean))];
 const ordModels=a=>{for(const L of artSrc()){const m=[...new Set(L.filter(r=>nk(r.article)==nk(a)&&String(r.model).trim()).map(r=>String(r.model).trim()))];if(m.length)return m}return[]};
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const tmVal=(c,r)=>{const t=c[2];if(t=='mo'){const d=dt(r.date);return d?MON[d.getMonth()]:(r.month||'')}if(t=='ws')return isw(r.morning)||isw(r.night)?'Working Day':'Holiday';return r[c[0]]||''};
+const tmVal=(c,r)=>{const t=c[2];if(t=='pap')return r[c[0]]||'Pending';if(t=='ms'){const v=r[c[0]]||'Scheduled';return v=='On Hold'&&r.msr?v+' - '+r.msr:v}if(t=='af')return r.af&&r.af.sub?'Submitted':r.af&&Object.keys(r.af).length?'Draft':'';if(t=='mo'){const d=dt(r.date);return d?MON[d.getMonth()]:(r.month||'')}if(t=='ws')return isw(r.morning)||isw(r.night)?'Working Day':'Holiday';return r[c[0]]||''};
 function tmCell(id,i,c,r,ro){const[k,l,t,w,ref]=c,d=ro?'disabled':'';
 if(t=='mc')return`<input style=\"width:${w}px\" list=\"mclist\" placeholder=\"Search MC\" value=\"${esc(r[k]||'')}\" ${d} onchange=\"tmSet('${id}',${i},'${k}',this.value)\">`;
 if(t=='mo'||t=='ws')return`<span>${esc(tmVal(c,r))}</span>`;
 if(t=='yn')return tmSel(id,i,k,['No','Yes'],r[k],ro);if(t=='wd')return tmSel(id,i,k,['Working Day','Holiday'],r[k],ro);
+if(t=='ctl'){const T=toolsFor(r.tart,r.tmodel);if(!T.length)return`<input style=\"width:${w}px\" value=\"${esc(r[k]||'')}\" ${d} onchange=\"tmSet('${id}',${i},'${k}',this.value)\">`;const cur=T.some(x=>x.tool==r[k])?r[k]:T[0].tool;r[k]=cur;r.tcav=T.find(x=>x.tool==cur).cav;if(T.length==1)return`<span>${esc(cur)}</span>`;return`<select style=\"width:${w}px\" ${d} onchange=\"tmSet('${id}',${i},'${k}',this.value)\">${T.map(x=>`<option ${x.tool==cur?'selected':''}>${esc(x.tool)}</option>`).join('')}</select>`}
+if(t=='ccv'){const T=toolsFor(r.tart,r.tmodel);if(!T.length)return`<input type=\"number\" min=\"0\" style=\"width:${w}px\" value=\"${esc(r[k]||'')}\" ${d} onchange=\"tmSet('${id}',${i},'${k}',this.value)\">`;return`<span>${esc(r.tcav||'')}</span>`}
 if(t=='tl'){const T=toolsFor(r.article,r.model);if(!T.length)return`<input style=\"width:${w}px\" value=\"${esc(r[k]||'')}\" ${d} onchange=\"tmSet('${id}',${i},'${k}',this.value)\">`;const o=T.some(x=>x.tool==r[k])||!r[k]?T.map(x=>x.tool):[...T.map(x=>x.tool),r[k]];return`<select ${d} onchange=\"tmSet('${id}',${i},'${k}',this.value)\">${o.map(x=>`<option ${x==r[k]?'selected':''}>${esc(x)}</option>`).join('')}</select>`}
 if(t=='nm')return`<input type=\"number\" min=\"0\" style=\"width:${w}px\" value=\"${esc(r[k]||'')}\" ${d} onchange=\"tmSet('${id}',${i},'${k}',this.value)\">`;
 if(t=='d'){const x=dt(r[k]);return`<input type=\"date\" value=\"${x?ymd(x):''}\" ${d} onchange=\"tmSet('${id}',${i},'${k}',this.value)\">`}
 if(t=='lt')return`<b id=\"tml${i}\">${esc(r[k]||'')}</b>`;
 if(t=='ar')return`<input style=\"width:${w}px\" list=\"ordarts\" value=\"${esc(r[k]||'')}\" ${d} onchange=\"tmSet('${id}',${i},'${k}',this.value)\">`;
 if(t=='md'){const ms=ordModels(r[ref]||'');if(!ms.length)return`<input style=\"width:${w}px\" value=\"${esc(r[k]||'')}\" ${d} onchange=\"tmSet('${id}',${i},'${k}',this.value)\">`;const o=ms.includes(r[k])||!r[k]?ms:[...ms,r[k]];return`<select ${d} onchange=\"tmSet('${id}',${i},'${k}',this.value)\"><option value=\"\"></option>${o.map(x=>`<option ${x==r[k]?'selected':''}>${esc(x)}</option>`).join('')}</select>`}
-if(t=='dt')return`<input type=\"datetime-local\" value=\"${tmV(r[k])}\" ${d} onchange=\"tmSet('${id}',${i},'${k}',this.value)\">`;
+if(t=='dt')return`<input type=\"datetime-local\" value=\"${tmV(r[k])}\" ${d||(id=='co'&&k=='to'&&S.role!='Admin'?'disabled':'')} onchange=\"tmSet('${id}',${i},'${k}',this.value)\">`;
 if(t=='sh')return tmSel(id,i,k,['Morning','Night'],r[k],ro);if(t=='st')return tmSel(id,i,k,['In Progress','Complete'],r[k],ro);
 if(t=='ta')return`<textarea rows=\"1\" ${d} style=\"width:${w||220}px;min-height:32px;resize:none;overflow:hidden;white-space:pre-wrap;word-wrap:break-word;font:inherit;color:var(--tx);background:var(--sf);border:1px solid var(--bd);border-radius:6px;padding:5px 10px\" oninput=\"this.style.height='auto';this.style.height=this.scrollHeight+'px'\" onchange=\"tmSet('${id}',${i},'${k}',this.value)\">${esc(r[k]||'')}</textarea>`;
+if(t=='pap')return tmSel(id,i,k,['Pending','Approved','Rejected'],r[k]||'Pending',ro);
+if(t=='ms'){const v=r[k]||'Scheduled';return tmSel(id,i,k,['Scheduled','In Progress','Completed','On Hold'],v,ro||(v=='Completed'&&S.role!='Admin'))+(v=='On Hold'?` <input style="width:200px" placeholder="Remark" value="${esc(r.msr||'')}" ${d} onchange="tmSet('${id}',${i},'msr',this.value)">`:'')}
+if(t=='af'){const a=r.af,s=a&&a.sub?'Submitted':a&&Object.keys(a).length?'Draft':'';return`<button class="${s=='Submitted'?'':'p'}" onclick="afOpen(${i})">${s?'Open Form':'Fill Form'}</button>${s?` <span class="tag ${s=='Submitted'?'ok':''}">${s}</span>`:''}${r.appr?` <span class="mu">${esc(r.appr)}</span>`:''}`}
+if(t=='rn')return`<input style=\"width:${w}px\" placeholder=\"e.g. 12\" value=\"${esc(r[k]||'')}\" ${d} onfocus=\"this.select()\" onchange=\"rnAsk('${id}',${i},'${k}',this)\">`;
 if(t=='du')return`<span id=\"tmd${i}\">${esc(r[k]||'')}</span>`;
 return`<input style=\"width:${w||110}px\" value=\"${esc(r[k]||'')}\" ${d} onchange=\"tmSet('${id}',${i},'${k}',this.value)\">`}
 function tmTbl(id){const T=MT[id],ro=S.role=='Viewer',q=(($('#q')||{}).value||'').toLowerCase(),L=S.d[id];
 const h=`<datalist id=\"mclist\">${[...new Set(S.d.mc.map(r=>String(r.mc).trim()).filter(Boolean))].map(a=>`<option value=\"${esc(a)}\">`).join('')}</datalist><datalist id=\"ordarts\">${ordArts().map(a=>`<option value=\"${esc(a)}\">`).join('')}</datalist><table><tr><th>#</th>${T.cols.map(c=>`<th>${esc(c[1])}</th>`).join('')}<th></th></tr>`+L.map((r,i)=>{if(q&&!T.cols.some(c=>String(r[c[0]]||'').toLowerCase().includes(q)))return'';
 return`<tr><td>${i+1}</td>${T.cols.map(c=>`<td>${tmCell(id,i,c,r,ro)}</td>`).join('')}<td><a style=\"cursor:pointer\" onclick=\"del('${id}',${i})\">✕</a></td></tr>`}).join('')+'</table>';
 setTimeout(()=>{const c=$('#tmc');if(c)c.textContent=L.length+' rows';document.querySelectorAll('#tw textarea').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'})});return h}
-function tmSet(id,i,k,v){if(S.role=='Viewer')return;const r=S.d[id][i];r[k]=(k=='from'||k=='to')?v.replace('T',' '):v;if(k=='from'||k=='to'){r.dur=tmDur(r.from,r.to);const c=$('#tmd'+i);if(c)c.textContent=r.dur}if(id=='cal'){if(k=='woff'&&v=='Yes'){r.morning='Holiday';r.night='Holiday'}r.month=tmVal(['month','','mo'],r);r.wstatus=tmVal(['wstatus','','ws'],r);save();$('#tw').innerHTML=tmTbl(id);return}
+function rnAsk(id,i,k,el){if(S.role=='Viewer')return;const r=S.d[id][i],old=r[k]||'',raw=String(el.value).trim(),n=parseFloat(raw.replace(/[^0-9.]/g,''));if(!raw){r[k]='';save();if(id=='co')coSync(i);return}if(!(n>0)){el.value=old;return}
+const bg=document.createElement('div');bg.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:9999;display:flex;align-items:center;justify-content:center';
+bg.innerHTML='<div style="background:var(--sf,#fff);color:var(--tx,#111);border:1px solid var(--bd,#ddd);border-radius:10px;padding:18px 22px;min-width:260px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)"><div style="font-size:22px;font-weight:700">'+n+'</div><div style="margin:4px 0 14px;font-size:13px">Day naki Hrs?</div><div style="display:flex;gap:10px;justify-content:center"><button class="p" data-u="Day" style="min-width:80px">Day</button><button class="p" data-u="Hrs" style="min-width:80px">Hrs</button></div><div style="margin-top:12px"><a data-u="" style="cursor:pointer;font-size:12px">Cancel</a></div></div>';
+const close=()=>{document.removeEventListener('keydown',esc_);bg.remove()},esc_=e=>{if(e.key=='Escape'){el.value=old;close()}};
+bg.onclick=e=>{const u=e.target.dataset?e.target.dataset.u:undefined;if(u&&u.length){r[k]=n+' '+u;el.value=r[k];save();if(id=='co')coSync(i);close()}else if(e.target===bg||u===''){el.value=old;close()}};
+document.addEventListener('keydown',esc_);document.body.appendChild(bg)}
+/* Changeover "Running (Day / Hrs)" -> Planning Engine (Manual): To ART row goes under the running model, Planned ON; the running row goes OFF; Finish From / To follow the Running Day / Hrs */
+function coSync(i){const r=S.d.co&&S.d.co[i];if(!r||S.role=='Viewer')return;if(!r.runv){coUnsync(r);return}
+const mt=/^\s*([\d.]+)\s*(day|hr)/i.exec(r.runv);if(!mt||!r.mc||!r.tart||!dt(r.from)||/complete|done/i.test(r.status||''))return;
+const mm=manMachines().find(x=>nk(x.id)==nk(r.mc));if(!mm)return;if(!r.cid)r.cid=manId();
+const hrs=+mt[1]*(/^day/i.test(mt[2])?24:1),st=+(dt(coFill(r).to)||dt(r.from)),A=manRows()[mm.id]||(manRows()[mm.id]=[]);
+let nr=A.find(x=>x&&x.co===r.cid),up=null;A.forEach(x=>{if(x&&!x.co&&nk(x.art)==nk(r.fart))up=x});
+if(!nr){nr={id:manId(),pl:0,co:r.cid};let u=up?A.indexOf(up):A.length-1;A.splice(u+1,0,nr)}
+if(nk(nr.art)!=nk(r.tart)||!nr.model){nr.art=String(r.tart).trim();const om=manOrdModel(nr.art),ms=manModels(nr.art);nr.model=om||(ms.includes(r.tmodel)?r.tmodel:(ms[0]||''));nr.tool=''}
+manFill(nr);nr.from=tstr(new Date(st));nr.to=tstr(new Date(st+hrs*36e5));
+if(up)up.sup=r.cid;nr.pl=1;const e=manChk(mm.id,A.indexOf(nr));
+if(e){nr.pl=0;if(up&&up.sup===r.cid)delete up.sup}else if(up)up.pl=0;
+manSave();save()}
+function coUnsync(r){if(!r||!r.cid)return;Object.keys(manRows()).forEach(k=>{const A=manRows()[k];for(let j=A.length-1;j>=0;j--){const x=A[j];if(x&&x.co===r.cid)A.splice(j,1);else if(x&&x.sup===r.cid)delete x.sup}});manSave();save()}
+(function(){const o=tmSet,d=del;tmSet=function(id,i,k,v){o(id,i,k,v);if(id=='co')coSync(i)};del=function(id,i){const r=id=='co'&&S.d.co?S.d.co[i]:null;d(id,i);if(r)coUnsync(r)}})();
+function tmSet(id,i,k,v){if(S.role=='Viewer')return;const r=S.d[id][i];if(id=='co'&&k=='to'&&S.role!='Admin'){$('#tw').innerHTML=tmTbl(id);return}if(id=='co'&&k=='ms'&&r.ms=='Completed'&&S.role!='Admin'){$('#tw').innerHTML=tmTbl(id);return}r[k]=(k=='from'||k=='to')?v.replace('T',' '):v;if(k=='from'||k=='to'){r.dur=tmDur(r.from,r.to);const c=$('#tmd'+i);if(c)c.textContent=r.dur}if(id=='co'&&k=='from')coAlertMake(r);if(id=='cal'){if(k=='woff'&&v=='Yes'){r.morning='Holiday';r.night='Holiday'}r.month=tmVal(['month','','mo'],r);r.wstatus=tmVal(['wstatus','','ws'],r);save();$('#tw').innerHTML=tmTbl(id);return}
 if((id=='lc'||id=='run')&&(k=='article'||id=='run'&&k=='model')){if(k=='article'){const ms=ordModels(v);r.model=ms.length==1?ms[0]:(ms.includes(r.model)?r.model:'')}if(id=='run'){const T=toolsFor(r.article,r.model);if(!T.some(x=>x.tool==r.tool))r.tool=T[0]?T[0].tool:''}save();$('#tw').innerHTML=tmTbl(id);return}
 if(id=='spc'){if(k=='article'){const ms=ordModels(v);r.model=ms.length==1?ms[0]:(ms.includes(r.model)?r.model:'')}if(k=='article'||k=='model'){const T=toolsFor(r.article,r.model);if(!T.some(x=>x.tool==r.tool))r.tool=T[0]?T[0].tool:''}r.lead=spLead(r);save();if(k=='qty'){const c=$('#tml'+i);if(c)c.textContent=r.lead}else $('#tw').innerHTML=tmTbl(id);return}
+if(id=='co'&&(k=='tart'||k=='tmodel'||k=='ttool')){if(k=='tart'){const ms=ordModels(v);r.tmodel=ms.length==1?ms[0]:(ms.includes(r.tmodel)?r.tmodel:'')}const T=toolsFor(r.tart,r.tmodel);if(k!='ttool'&&!T.some(x=>x.tool==r.ttool))r.ttool=T[0]?T[0].tool:'';const o=T.find(x=>x.tool==r.ttool);if(o)r.tcav=o.cav;save();$('#tw').innerHTML=tmTbl(id);return}
+if(id=='co'&&k=='ms'){r.ms=v;if(v!='On Hold')r.msr='';if(v=='Completed'){r.status='Complete';const n=new Date();r.to=ymd(n)+' '+p2(n.getHours())+':'+p2(n.getMinutes());r.dur=tmDur(r.from,r.to)}save();$('#tw').innerHTML=tmTbl(id);return}
 if(k=='fart'||k=='tart'){const mk=k=='fart'?'fmodel':'tmodel',ms=ordModels(v);r[mk]=ms.length==1?ms[0]:(ms.includes(r[mk])?r[mk]:'');save();$('#tw').innerHTML=tmTbl(id);return}save()}
-function tmAdd(id){if(S.role=='Viewer')return;const r={};MT[id].cols.forEach(c=>r[c[0]]='');if(['tm','mm','co','spc'].includes(id)){if(MT[id].cols.some(c=>c[0]=='shift'))r.shift='Morning';r.status='In Progress'}if(id=='cal'){r.woff='No';r.morning='Working Day';r.night='Working Day';r.wstatus='Working Day'}S.d[id].push(r);save();$('#tw').innerHTML=tmTbl(id)}
+function tmAdd(id){if(S.role=='Viewer')return;const r={};MT[id].cols.forEach(c=>r[c[0]]='');if(['tm','mm','co','spc'].includes(id)){if(MT[id].cols.some(c=>c[0]=='shift'))r.shift='Morning';r.status='In Progress'}if(id=='co'){r.pa='Pending';r.pma='Pending';r.ms='Scheduled'}if(id=='cal'){r.woff='No';r.morning='Working Day';r.night='Working Day';r.wstatus='Working Day'}S.d[id].push(r);save();$('#tw').innerHTML=tmTbl(id)}
 function tmXls(id){const T=MT[id],wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(S.d[id].map(r=>{const o={};T.cols.forEach(c=>o[c[1]]=tmVal(c,r));return o})),T.n);XLSX.writeFile(wb,T.n+'.xlsx')}
 function tmV2(id){const ro=S.role=='Viewer';return`<h2>${MT[id].n}</h2><div class=\"bar\"><input id=\"q\" placeholder=\"Search\" oninput=\"$('#tw').innerHTML=tmTbl('${id}')\"><button class=\"p\" onclick=\"tmAdd('${id}')\" ${ro?'disabled':''}>+ Add Row</button><button onclick=\"tmXls('${id}')\">Download Excel</button><span class=\"mu\" id=\"tmc\">${S.d[id].length} rows</span></div><p class=\"mu\">${MT[id].note||'Pick Date &amp; Time from the calendar; Duration is calculated automatically.'} This data is kept here and is not changed when the Planning Engine workbook is uploaded.</p><div class=\"tw\" id=\"tw\">${tmTbl(id)}</div>${id=='ord'?`<div class=\"card\" style=\"margin-top:12px\"><b>Upload History</b> <span class=\"mu\">(daily upload = latest demand; planning is recalculated)</span>${S.hist.length?'<table>'+S.hist.map(x=>`<tr><td>${esc(x.f)}</td><td>${x.at}</td><td>Total Need to Produce: ${x.n.toLocaleString()}</td></tr>`).join('')+'</table>':'<div class=\"mu\">No uploads yet</div>'}</div>`:''}`}
 function view(id){if(MT[id])return tmV2(id);const C=CO[id],ro=S.role=='Viewer';let h=`<h2>${M[id][0]}</h2><div class="bar"><input id="q" placeholder="Search" oninput="$('#tw').innerHTML=tbl('${id}')"><input type="file" accept=".xlsx,.xls,.csv" onchange="up('${id}',this)" ${ro?'disabled':''}><button onclick="clr('${id}')" ${ro?'disabled':''}>Clear</button><span class="mu">${S.d[id].length} rows (cells are editable)</span></div><p class="mu">Columns: ${C.map(c=>c.l).join(' · ')}</p><div class="tw" id="tw">${tbl(id)}</div>`;
@@ -1430,20 +1623,23 @@ const manBayOf=r=>{let b=String(r.bay||'Bay-01').trim();if(/^\d+$/.test(b))b='Ba
 function manMachines(){const seen={},L=[];(S.d.mc||[]).forEach(r=>{const id=String(r.mc).trim();if(!id||seen[id])return;seen[id]=1;L.push({id,bay:manBayOf(r),act:!/non|inact|disab|down|break|^off/i.test(r.status)})});return L}
 const manBays=()=>[...new Set(manMachines().map(m=>m.bay))].sort(manNat);
 const manSrc=()=>(S.d.tool&&S.d.tool.length?S.d.tool:S.d.map)||[];
-const manArts=()=>[...new Set(manSrc().map(r=>String(r.article).trim()).filter(Boolean))].sort(manNat);
+const manArts=()=>{const o=[...new Set((S.d.ord||[]).map(r=>String(r.article).trim()).filter(Boolean))];return(o.length?o:[...new Set(manSrc().map(r=>String(r.article).trim()).filter(Boolean))]).sort(manNat)};
+/* Model of an Article as written in the Order sheet */
+const manOrdModel=a=>{const x=(S.d.ord||[]).find(r=>nk(r.article)==nk(a)&&String(r.model).trim());return x?String(x.model).trim():''};
 const manModels=a=>[...new Set(manSrc().filter(r=>nk(r.article)==nk(a)&&String(r.model).trim()).map(r=>String(r.model).trim()))];
-function manToolList(a,m){const o={};manSrc().filter(r=>nk(r.article)==nk(a)&&(!m||nk(r.model)==nk(m))&&String(r.tool).trim()).forEach(r=>{const cav=num(r.cavity);let cyc=num(r.cycle),day=num(r.daily);if(!day&&cyc)day=Math.floor(cav*86400/cyc);if(!cyc&&day&&cav)cyc=Math.round(cav*86400/day);const t=String(r.tool).trim();if(!o[t]||day>o[t].daily)o[t]={tool:t,cav,cycle:cyc,daily:day}});return Object.values(o).sort((x,y)=>y.cav-x.cav||y.daily-x.daily)}
+function manToolList(a,m){let T=manToolList0(a,m);if(!T.length&&m)T=manToolList0(a,'');return T}
+function manToolList0(a,m){const o={};manSrc().filter(r=>nk(r.article)==nk(a)&&(!m||nk(r.model)==nk(m))&&String(r.tool).trim()).forEach(r=>{const cav=num(r.cavity);let cyc=num(r.cycle),day=num(r.daily);if(!day&&cyc)day=Math.floor(cav*86400/cyc);if(!cyc&&day&&cav)cyc=Math.round(cav*86400/day);const t=String(r.tool).trim();if(!o[t]||day>o[t].daily)o[t]={tool:t,cav,cycle:cyc,daily:day}});return Object.values(o).sort((x,y)=>y.cav-x.cav||y.daily-x.daily)}
 function manColor(a,m){const L=(S.d.ord||[]).filter(r=>nk(r.article)==nk(a)&&String(r.color).trim());const x=L.find(r=>nk(r.model)==nk(m))||L[0];return x?String(x.color).trim():''}
 /* Order-sheet attributes (Color, Hook, Print, Accessories, Other) - read live from the uploaded Order sheet */
-function manAttr(r){const L=(S.d.ord||[]).filter(x=>nk(x.article)==nk(r.art)),x=L.find(y=>nk(y.model)==nk(r.model))||L[0]||{},t=k=>String(x[k]==null?'':x[k]).trim();return{color:manColor(r.art,r.model)||r.color||'',hook:t('hook'),print:t('print'),acc:t('acc'),other:t('other')}}
+function manAttr(r){const L=(S.d.ord||[]).filter(x=>nk(x.article)==nk(r.art)),x=L.find(y=>nk(y.model)==nk(r.model))||L[0]||{},t=k=>String(x[k]==null?'':x[k]).trim();return{model:t('model'),color:manColor(r.art,r.model)||r.color||'',hook:t('hook'),print:t('print'),acc:t('acc'),other:t('other')}}
 /* working / holiday status of an hour (same shift rule as the Gantt: Shift Plan Calendar, Friday off when the date is missing) */
 function manOkh(){const T0=manT0(),cal={};if(!S.set.nocal)(S.d.cal||[]).forEach(r=>{const d=dt(r.date);if(d){const k=ymd(d);cal[k+'M']=r.morning;cal[k+'N']=r.night}});return h=>{const o=((h%24)+24)%24,m=o>=6&&o<18,d=new Date(T0+(Math.floor(h/24)-(o<6?1:0))*864e5),v=cal[ymd(d)+(m?'M':'N')];return{ok:(v===undefined||v==='')?(d.getDay()!==5?1:0):(isw(v)?1:0),k:ymd(d),m}}}
 /* holidays (date + shift) that fall inside a row's Finish From -> Finish To */
 function manHol(r,f){const a=dt(r.from),b=dt(r.to);if(!a||!b||b<=a)return[];const T0=manT0(),ha=Math.floor((a-T0)/36e5),hb=Math.ceil((b-T0)/36e5),D={};f=f||manOkh();for(let h=ha;h<hb&&h-ha<24*800;h++){const x=f(h);if(!x.ok){const e=D[x.k]||(D[x.k]={d:x.k,M:0,N:0});e[x.m?'M':'N']=1}}return Object.values(D).map(e=>new Date(e.d+'T00:00:00').toLocaleString('en-GB',{day:'2-digit',month:'short'})+(e.M&&e.N?'':e.M?' (Morning)':' (Night)'))}
 function manSplit(r,p){p=Math.max(0,Math.round(+p||0));r.pq=p;r.mq=Math.ceil(p/2);r.nq=p-r.mq}
-function manFill(r){const T=manToolList(r.art,r.model),t=T.find(x=>x.tool==r.tool)||T[0];if(t){r.tool=t.tool;r.cav=t.cav;r.cyc=t.cycle}else{r.tool='';r.cav='';r.cyc=''}r.color=manColor(r.art,r.model);manSplit(r,t?t.daily:0)}
+function manFill(r){const om=manOrdModel(r.art);if(om)r.model=om;const T=manToolList(r.art,r.model),t=T.find(x=>x.tool==r.tool)||T[0];if(t){r.tool=t.tool;r.cav=t.cav;r.cyc=t.cycle}else{r.tool='';r.cav='';r.cyc=''}r.color=manColor(r.art,r.model);manSplit(r,t?t.daily:0)}
 /* ---- validation ---- */
-function manBasic(r){if(!r||!r.art)return'Select Article';if(!manModels(r.art).length)return'Article not in Tool List';if(!(+r.pq>0))return'Planned Qty missing';const a=dt(r.from),b=dt(r.to);if(!a)return'Finish From missing';if(!b)return'Finish To missing';if(b<=a)return'Finish To must be after Finish From';return''}
+function manBasic(r){if(!r||!r.art)return'Select Article';if(!manToolList(r.art,r.model).length)return'Article not in Tool List';if(!(+r.pq>0))return'Planned Qty missing';const a=dt(r.from),b=dt(r.to);if(!a)return'Finish From missing';if(!b)return'Finish To missing';if(b<=a)return'Finish To must be after Finish From';return''}
 const manT0=()=>+new Date(S.set.start+'T00:00:00');
 const manKey=r=>nk(r.art)+'|'+nk(r.model);
 const manFmt=d=>new Date(d).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
@@ -1453,17 +1649,17 @@ function manHit(L,from,to,T0){const a=dt(from),b=dt(to);if(!a||!b)return null;co
 for(const x of L){const s0=dt(x.from),t0=dt(x.to);if(!s0||!t0)continue;const xs=Math.floor((s0-T0)/36e5),xe=(t0-T0)/36e5+(String(x.to).length<=10?24:0),sh=nk(x.shift);
 for(let h=Math.max(ha,xs);h<Math.min(hb,xe);h++){const o=((h%24)+24)%24,m=o>=6&&o<18;if(!sh||sh[0]=='b'||sh[0]=='a'||(sh[0]=='m'||sh[0]=='d')==m)return x}}return null}
 /* changeover blocks of a machine: after a planned row, if the next planned row is another article/model */
-function manCOs(mc,T0,extra,vis){const R=(manRows()[mc]||[]).filter(r=>r&&!manBasic(r)&&(!vis||r.hok||r.pl)).sort((p,q)=>dt(p.from)-dt(q.from)),out=[];
+function manCOs(mc,T0,extra,vis){const R=(manRows()[mc]||[]).filter(r=>r&&!r.sup&&!manBasic(r)&&(!vis||r.hok||r.pl)).sort((p,q)=>dt(p.from)-dt(q.from)),out=[];
 for(let i=1;i<R.length;i++){const p=R[i-1],n=R[i];if(manKey(p)==manKey(n))continue;const s0=(dt(p.to)-T0)/36e5;out.push({s:s0,e:s0+coHrs(mc,manKey(n)),art:n.art,model:n.model,next:n,prev:p})}return out}
 function manChk(mc,i){const A=manRows()[mc]||[],r=A[i],e=manBasic(r);if(e)return e;const a=dt(r.from),b=dt(r.to),T0=manT0();
 const mm=manHit((S.d.mm||[]).filter(x=>nk(x.mc)==nk(mc)&&manOpen(x)),r.from,r.to,T0);if(mm)return'Machine maintenance overlap ('+manFmt(dt(mm.from))+' → '+manFmt(dt(mm.to))+')';
 const tm=manHit((S.d.tm||[]).filter(x=>String(x.tool).trim()==String(r.tool).trim()&&manOpen(x)),r.from,r.to,T0);if(tm)return'Tool '+r.tool+' maintenance overlap ('+manFmt(dt(tm.from))+' → '+manFmt(dt(tm.to))+')';
-for(let j=0;j<A.length;j++){const o=A[j];if(j==i||!o||manBasic(o))continue;if(a<dt(o.to)&&dt(o.from)<b)return'Overlaps row '+(j+1)}
+for(let j=0;j<A.length;j++){const o=A[j];if(j==i||!o||o.sup||manBasic(o))continue;if(a<dt(o.to)&&dt(o.from)<b)return'Overlaps row '+(j+1)}
 const c=manCOs(mc,T0,r).find(x=>x.next===r&&(a-T0)/36e5<x.e-1e-6);if(c)return'Changeover needed: Finish From must be after '+manFmt(T0+c.e*36e5);return''}
 /* ---- editing ---- */
 function manSet(mc,i,k,v){if(S.role=='Viewer')return;const A=manRows()[mc]||(manRows()[mc]=[]);const r=A[i]||(A[i]={id:manId(),pl:0});
 if(k=='art'){v=String(v).trim();if(!v){if(i==0&&A.length==1)delete manRows()[mc];else A.splice(i,1);manSave();manRefresh();return}
-const same=nk(v)==nk(r.art||'');r.art=v;if(!same){const ms=manModels(v);r.model=ms.includes(r.model)?r.model:(ms[0]||'');r.tool='';manFill(r);if(!r.from){const p=A[i-1];if(p&&p.to){const co=manKey(p)!=manKey(r)?coHrs(mc,manKey(r)):0;r.from=tstr(new Date(+dt(p.to)+co*36e5))}else r.from=ymd(new Date())+' 06:00'}}}
+const same=nk(v)==nk(r.art||'');r.art=v;if(!same){const om=manOrdModel(v),ms=manModels(v);r.model=om||(ms.includes(r.model)?r.model:(ms[0]||''));r.tool='';manFill(r);if(!r.from){const p=A[i-1];if(p&&p.to){const co=manKey(p)!=manKey(r)?coHrs(mc,manKey(r)):0;r.from=tstr(new Date(+dt(p.to)+co*36e5))}else r.from=ymd(new Date())+' 06:00'}}}
 else if(k=='model'){r.model=v;r.tool='';manFill(r)}
 else if(k=='tool'){r.tool=v;manFill(r)}
 else if(k=='pq')manSplit(r,v);
@@ -1477,25 +1673,25 @@ manSave();manRefresh()}
 function manAdd(mc){if(S.role=='Viewer')return;const A=manRows()[mc]||(manRows()[mc]=[]);A.push({id:manId(),pl:0});manSave();manRefresh()}
 function manDel(mc,i){if(S.role=='Viewer')return;const A=manRows()[mc];if(!A||!A[i]||!confirm('Remove this planning row?'))return;A.splice(i,1);if(!A.length)delete manRows()[mc];manSave();manRefresh()}
 function manHok(mc,i){if(S.role=='Viewer')return;const r=(manRows()[mc]||[])[i];if(!r)return;if(!r.hok){const e=manChk(mc,i);if(e){alert('Cannot confirm: '+e);manRefresh();return}r.hok=1}else r.hok=0;manSave();manRefresh()}
-function manPl(mc,i,on){if(S.role=='Viewer')return;const r=(manRows()[mc]||[])[i];if(!r)return;if(on){const e=manChk(mc,i);if(e){alert('Cannot mark as Planned: '+e);manRefresh();return}r.pl=1;manSave();manGoGantt(mc,r)}else{r.pl=0;manSave();manRefresh()}}
+function manPl(mc,i,on){if(S.role=='Viewer')return;const r=(manRows()[mc]||[])[i];if(!r)return;if(on){const e=manChk(mc,i);if(e){alert('Cannot mark as Planned: '+e);manRefresh();return}r.pl=1;manSave();manRefresh()}else{r.pl=0;manSave();manRefresh()}}   /* stays on the Planning Engine page (use the 📅 icon to open the Gantt) */
 function manGoGantt(mc,r){const m=manMachines().find(x=>x.id==mc),a=dt(r&&r.from),T0=+new Date(S.set.start+'T00:00:00'),N=Math.min(800,+S.set.days||365);if(m)G.bay=m.bay;MAN_HL=mc;G.w0=Math.max(0,Math.min(N-7,a?Math.floor((a-T0)/864e5)-1:0));go('gantt')}
 function manBay(i){MAN_BAY=manBays()[i]||MAN_BAY;go('plan')}
 function manRefresh(){const e=$('#mtw');if(!e){go('plan');return}const x=e.scrollLeft,y=e.scrollTop;e.innerHTML=manTbl();e.scrollLeft=x;e.scrollTop=y}
 /* ---- Manual planning table ---- */
 function manV(){const bays=manBays();if(!bays.length)return'<div class="card">No machines yet. Upload the Machine List (Auto Mode → Upload full workbook, or Details → Machine List).</div>';if(!bays.includes(MAN_BAY))MAN_BAY=bays[0];
-return`<div class="mbays">${bays.map((b,i)=>`<button class="${b==MAN_BAY?'p':''}" onclick="manBay(${i})">${esc(b)}</button>`).join('')}</div>${S.role==='Admin'?`<div class="mu" style="margin-bottom:8px">Machines of the selected Bay in Machine serial order. Pick an Article: Model, Color, Cavity, Cycle Time and Planned (= Tool List Day Capacity, split half Morning / half Night) fill automatically; Planned, Morning and Night can be edited. Pick Finish From / Finish To, and confirm the row with the Holiday ✔ (all confirmed models of the machine show in the Gantt Chart). The <b>Planned</b> switch confirms the row, re-checks conflicts and jumps to the Gantt. Use ＋ to add the next model on the same machine. The <b>Holiday</b> column lists the holidays inside Finish From – Finish To and has a <b>✔</b> symbol: click it (OK) and the plan from Finish From to Finish To is drawn in the Gantt Chart, skipping the holiday days (the bar is cut at holidays and continues after them) (rows confirmed with the Planned switch are drawn too). Without ✔ only the holiday shading is shown. A row with a conflict in Status is never drawn. Holidays are only shaded; machine / tool maintenance and changeover time cannot be overlapped by a production row.</div>`:''}<div class="tw" id="mtw">${manTbl()}</div>`}
+return`<div class="mbays">${bays.map((b,i)=>`<button class="${b==MAN_BAY?'p':''}" onclick="manBay(${i})">${esc(b)}</button>`).join('')}</div>${S.role==='Admin'?`<div class="mu" style="margin-bottom:8px">Machines of the selected Bay in Machine serial order. Pick an Article (Article numbers come from the Order sheet): Model, Color, Hook, Print, Accessories and Other fill automatically from the Order sheet; Cavity, Cycle Time and Planned (= Tool List Day Capacity, split half Morning / half Night) fill automatically; Planned, Morning and Night can be edited. Pick Finish From / Finish To, and confirm the row with the <b>Planned</b> switch (it re-checks conflicts and stays on this page; use the 📅 icon to open the Gantt Chart; all confirmed models of the machine show in the Gantt Chart). Use ＋ to add the next model on the same machine. The <b>Holiday</b> column lists the holidays inside Finish From – Finish To and has a <b>✔</b> symbol: with ✔ the plan from Finish From to Finish To is drawn in the Gantt Chart <b>including</b> the holidays (holiday shifts are worked); without ✔ the plan skips the holiday days (the bar is cut at holidays and continues after them). Planned rows are drawn either way; a row with a conflict in Status is never drawn. Holidays are only shaded; machine / tool maintenance and changeover time cannot be overlapped by a production row.</div>`:''}<div class="tw" id="mtw">${manTbl()}</div>`}
 function manTbl(){const ro=S.role=='Viewer'?'disabled':'',rows=manRows(),ms=manMachines().filter(m=>m.bay==MAN_BAY).sort((a,b)=>manNat(a.id,b.id));
 const HF=manOkh();let h=`<datalist id="manarts">${manArts().map(a=>`<option value="${esc(a)}">`).join('')}</datalist><table class="mt"><tr>${['Machine','Article','Model','Color','Hook','Print','Accessories','Other','Cavity','Cycle Time','Planned','Morning Shift','Night Shift','Finish From','Finish To','Total Day','Status','Holiday','Remark'].map(x=>`<th>${x}</th>`).join('')}<th></th></tr>`;
 ms.forEach(m=>{const A=rows[m.id]&&rows[m.id].length?rows[m.id]:[null];A.forEach((r0,i)=>{const r=r0||{},id=m.id,ev=(k,x)=>`onchange="manSet('${id}',${i},'${k}',${x||'this.value'})"`;
-const at=r.art?manAttr(r):{},hs=r.art?manHol(r,HF):[],hc=r.art?`<a class="mgo" style="cursor:pointer;font-size:20px;line-height:1;color:${r.hok?'#1f6feb':'#b8c0cc'}" title="${r.hok?'OK - plan is shown in the Gantt Chart (click to remove)':'Click to confirm: show Finish From - Finish To in the Gantt Chart'}" ${ro?'':`onclick="manHok('${id}',${i})"`}>✔</a> `+(hs.length?`<span style="color:#b45309" title="${esc(hs.join(', '))}">${hs.length} day${hs.length>1?'s':''}<br><span class="mu">${esc(hs.slice(0,3).join(', '))}${hs.length>3?' …':''}</span></span>`:'<span class="mu">no holiday</span>'):'';
+const at=r.art?manAttr(r):{},hs=r.art?manHol(r,HF):[],hc=r.art?`<a class="mgo" style="cursor:pointer;font-size:20px;line-height:1;color:${r.hok?'#1f6feb':'#b8c0cc'}" title="${r.hok?'✔ Plan runs through the holidays too (click to skip holidays)':'Plan skips the holidays. Click ✔ to plan with the holidays included'}" ${ro?'':`onclick="manHok('${id}',${i})"`}>✔</a> `+(hs.length?`<span style="color:#b45309" title="${esc(hs.join(', '))}">${hs.length} day${hs.length>1?'s':''}<br><span class="mu">${esc(hs.slice(0,3).join(', '))}${hs.length>3?' …':''}</span></span>`:'<span class="mu">no holiday</span>'):'';
 const T=r.art?manToolList(r.art,r.model):[],MS=r.art?manModels(r.art):[],a=dt(r.from),b=dt(r.to),td=a&&b&&b>a?Math.round((b-a)/864e5*10)/10:'-',e=r.art?manChk(id,i):'';
 const num_=k=>`<input type="number" min="0" style="width:84px" value="${r[k]===undefined?'':r[k]}" ${ro} ${ev(k)}>`;
 const st=r.art?`<label class="sw sm"><input type="checkbox" ${r.pl?'checked':''} ${ro} onchange="manPl('${id}',${i},this.checked)"><i></i>Planned</label> ${r.pl?(e?`<span class="bad">${esc(e)}</span> `:`<span class="ok">Planned</span> <a class="mgo" title="Open in Gantt Chart" onclick="manGoGantt('${id}',manRows()['${id}'][${i}])">📅</a>`):`<span class="${e?'bad':'mu'}">${esc(e||'Ready')}</span>`}`:'';
 h+=`<tr class="${i?'':'mfirst'}"><td><b>${i?'↳':esc(id)}</b>${!i&&!m.act?' <span class="bad" title="Non-active machine">✕</span>':''}</td>`
 +`<td><input style="width:96px" list="manarts" value="${esc(r.art||'')}" placeholder="Article" ${ro} ${ev('art')}></td>`
-+`<td>${MS.length?`<select ${ro} ${ev('model')}>${MS.map(o=>`<option ${o==r.model?'selected':''}>${esc(o)}</option>`).join('')}</select>`:esc(r.model||'-')}</td>`
++`<td>${at.model?esc(at.model):MS.length?`<select ${ro} ${ev('model')}>${MS.map(o=>`<option ${o==r.model?'selected':''}>${esc(o)}</option>`).join('')}</select>`:esc(r.model||'-')}</td>`
 +`<td>${esc(at.color||'-')}</td><td>${esc(at.hook||'-')}</td><td>${esc(at.print||'-')}</td><td>${esc(at.acc||'-')}</td><td>${esc(at.other||'-')}</td>`
-+`<td>${T.length?`<select ${ro} title="Tool ${esc(r.tool||'')}" ${ev('tool')}>${T.map(o=>`<option value="${esc(o.tool)}" ${o.tool==r.tool?'selected':''}>${o.cav}</option>`).join('')}</select> <span class="mu">${esc(r.tool||'')}</span>`:'-'}</td>`
++`<td>${T.length?`<select ${ro} title="Tool ${esc(r.tool||'')}" ${ev('tool')}>${T.map(o=>`<option value="${esc(o.tool)}" ${o.tool==r.tool?'selected':''}>${T.length>1?`${o.cav} · ${esc(o.tool)} · ${o.cycle||'-'}s`:o.cav}</option>`).join('')}</select>${T.length>1?'':` <span class="mu">${esc(r.tool||'')}</span>`}`:'-'}</td>`
 +`<td>${r.cyc?r.cyc+' s':'-'}</td><td>${num_('pq')}</td><td>${num_('mq')}</td><td>${num_('nq')}</td>`
 +`<td><input type="datetime-local" value="${tmV(r.from)}" ${ro} ${ev('from')}></td><td><input type="datetime-local" value="${tmV(r.to)}" ${ro} ${ev('to')}></td>`
 +`<td>${td}</td><td style="white-space:normal;min-width:200px">${st}</td><td style="white-space:normal;min-width:110px">${hc}</td>`
@@ -1517,13 +1713,16 @@ const days=[...Array(W)].map((_,i)=>new Date(T0+(G.w0+i)*864e5)),weeks=[];days.f
 const hdr=`<div class="hd"><div class="gr" style="height:66px"><div class="gl gmc" style="height:66px">⚙ Machine</div><div class="gi" style="width:${W*dw}px;background-image:none"><div class="gh gwr" style="width:${W*dw}px">${weeks.map(x=>`<div style="width:${x.n*dw}px">${x.w}</div>`).join('')}</div><div class="gh gdr" style="width:${W*dw}px">${days.map(d=>`<div style="width:${dw}px"><span>${p2(d.getDate())}-${d.toLocaleString('en',{month:'short'})}</span><em>${d.toLocaleString('en',{weekday:'short'})}</em></div>`).join('')}</div></div></div></div>`;
 let hol='',s=-1;for(let h=lo;h<=hi;h++){const bad=h<hi&&h<H&&!okh(h);if(bad&&s<0)s=h;if(!bad&&s>=0){hol+=`<div class="ho" style="left:${(s-lo)*px}px;width:${(h-s)*px}px"></div>`;s=-1}}
 const HU=[212,232,252,190,172,222],hue=k=>{let x=0;for(const c of k)x=(x*31+c.charCodeAt(0))%360;return HU[x%HU.length]};   /* upcoming = blue/teal shades only: red, orange, green, purple are reserved for maintenance / changeover / running / tool maintenance */
-const OKF=manOkh();const body=mcs.map(m=>{let b='';const P_=(manRows()[m.id]||[]).filter((r,i)=>r&&(r.hok||r.pl)&&!manChk(m.id,i)).sort((p,q)=>dt(p.from)-dt(q.from)),G_=[];
-P_.forEach(r=>{const ds=manDays(r,T0,OKF),k=nk(r.art)+'|'+nk(r.model),l=G_[G_.length-1],a=(dt(r.from)-T0)/36e5;
-if(l&&l.k==k&&a<=l.e+.5){l.draft=l.draft&&!r.pl;l.ds.push(...ds);l.e=Math.max(l.e,(dt(r.to)-T0)/36e5)}else G_.push({draft:!r.pl,k,art:r.art,model:r.model,tool:r.tool,ds,e:(dt(r.to)-T0)/36e5})});   /* same model back-to-back = one continuous block; another model = a new block */
+const OKF=manOkh();const body=mcs.map(m=>{let b='';const cl=r=>{if(!r.sup)return r;const c=(S.d.co||[]).find(x=>x.cid===r.sup),a=c&&dt(c.from);if(!a||a<=dt(r.from))return null;return a>=dt(r.to)?r:Object.assign({},r,{to:tstr(a)})};   /* running model replaced by a changeover: drawn only up to the changeover start (past / completed) */
+const P_=(manRows()[m.id]||[]).map((r,i)=>{if(!r)return null;if(r.sup)return cl(r);if(manBasic(r))return null;return(r.hok||r.pl)&&!manChk(m.id,i)?r:Object.assign({},r,{_d:1})}).filter(Boolean).sort((p,q)=>dt(p.from)-dt(q.from)),G_=[];
+P_.forEach(r=>{const ds=manDays(r,T0,r.hok?null:OKF),k=nk(r.art)+'|'+nk(r.model),l=G_[G_.length-1],a=(dt(r.from)-T0)/36e5;
+if(l&&l.k==k&&a<=l.e+.5){l.draft=l.draft&&!!r._d;l.ds.push(...ds);l.e=Math.max(l.e,(dt(r.to)-T0)/36e5)}else G_.push({draft:!!r._d,k,art:r.art,model:r.model,tool:r.tool,ds,e:(dt(r.to)-T0)/36e5})});   /* same model back-to-back = one continuous block; another model = a new block */
 G_.forEach(g0=>{manRuns(g0.ds).forEach(ds=>{const g=Object.assign({},g0,{ds}),hu=hue(g.k),gs=g.ds[0].s,ge=g.ds[g.ds.length-1].e,s0=Math.max(gs,lo),e0=Math.min(ge,hi);if(!(e0>s0))return;const w=(e0-s0)*px,now=(Date.now()-T0)/36e5,run=now>=gs&&now<ge,past=ge<=now,tot=g0.ds.reduce((x,d)=>x+d.qty,0);
 const dq=g.ds.map(d=>{const x0=Math.max(d.s,lo),x1=Math.min(d.e,hi);return x1>x0&&(x1-x0)*px>=40?`<i class="dq" style="left:${(x0-s0)*px}px;width:${(x1-x0)*px}px">${d.qty.toLocaleString()}</i>`:''}).join('');
-b+=`<div class="b pl md${run?' mrun blink':past?' past':''}${g.draft?' draft':''}" style="left:${(s0-lo)*px}px;width:${Math.max(2,w)}px;${run||past?'':`background:linear-gradient(180deg,hsl(${hu},78%,58%),hsl(${hu},80%,38%))`}" title="${esc(`${run?'Running now\n':past?'Completed (past)\n':''}${g.draft?'Draft (not yet marked Planned)\n':''}Manual plan\nArticle ${g.art} / Model ${g.model}\nTool ${g.tool}\nTotal ${tot.toLocaleString()}\n${fmtm(gs)} → ${fmtm(ge)}\n`+g0.ds.map(d=>`${fmtm(d.s).slice(0,6)}: ${d.qty.toLocaleString()} (M ${d.m.toLocaleString()} / N ${d.n.toLocaleString()})`).join('\n'))}"><span class="ml">${w>=60?esc(g.art)+'/'+esc(g.model):''}</span>${dq}</div>`})});
-manCOs(m.id,T0,null,1).forEach(c=>{const s0=Math.max(c.s,lo),e0=Math.min(c.e,hi);if(e0>s0)b+=`<div class="b co" style="left:${(s0-lo)*px}px;width:${Math.max(2,(e0-s0)*px)}px" title="${esc(`Changeover → ${c.art}/${c.model}\n${fmtm(c.s)} → ${fmtm(c.e)} (${Math.round((c.e-c.s)*10)/10} h)`)}">${(e0-s0)*px>=44?'CO '+Math.round(c.e-c.s)+'h':''}</div>`});
+b+=`<div class="b pl md${run?' mrun blink':past?' past':''}${g.draft&&!past?' draft':''}" style="left:${(s0-lo)*px}px;width:${Math.max(2,w)}px;${run||past?'':`background:linear-gradient(180deg,hsl(${hu},78%,58%),hsl(${hu},80%,38%))`}" title="${esc(`${run?'Running now\n':past?'Completed (past)\n':''}${g.draft&&!past?'Draft (not Planned or has a conflict)\n':''}Manual plan\nArticle ${g.art} / Model ${g.model}\nTool ${g.tool}\nTotal ${tot.toLocaleString()}\n${fmtm(gs)} → ${fmtm(ge)}\n`+g0.ds.map(d=>`${fmtm(d.s).slice(0,6)}: ${d.qty.toLocaleString()} (M ${d.m.toLocaleString()} / N ${d.n.toLocaleString()})`).join('\n'))}"><span class="ml">${w>=60?esc(g.art)+'/'+esc(g.model):''}</span>${dq}</div>`})});
+manCOs(m.id,T0,null,1).forEach(c=>{const s0=Math.max(c.s,lo),e0=Math.min(c.e,hi);if(e0>s0)b+=`<div class="b co" style="z-index:3;left:${(s0-lo)*px}px;width:${Math.max(2,(e0-s0)*px)}px" title="${esc(`Changeover → ${c.art}/${c.model}\n${fmtm(c.s)} → ${fmtm(c.e)} (${Math.round((c.e-c.s)*10)/10} h)`)}">${(e0-s0)*px>=44?'CO '+Math.round(c.e-c.s)+'h':''}</div>`});
+/* Changeover entries added in the Changeover page (Machine No + From/To date) */
+(S.d.co||[]).forEach(r=>{if(!r.mc||nk(r.mc)!=nk(m.id))return;const g=coFill(r),a=dt(g.from),c=dt(g.to);if(!a||!c)return;const s0=Math.max((a-T0)/36e5,lo),e0=Math.min((c-T0)/36e5+(String(g.to).length<=10?24:0),hi);if(e0>s0)b+=`<div class="b co" style="z-index:3;left:${(s0-lo)*px}px;width:${Math.max(2,(e0-s0)*px)}px" title="${esc('Changeover '+(r.fart||'')+'/'+(r.fmodel||'')+' → '+(r.tart||'')+'/'+(r.tmodel||'')+(r.status?' ('+r.status+')':'')+'\n'+fmtm((a-T0)/36e5)+' → '+fmtm((c-T0)/36e5+(String(g.to).length<=10?24:0))+(r.to?'\nDuration '+tmDur(r.from,r.to):'\nTo Date pending - length is an estimate')+(r.reason?'\n'+r.reason:''))}">${(e0-s0)*px>=44?'CO '+(r.to?esc(tmDur(r.from,r.to)):esc(r.tart||'')):''}</div>`});
 const usedTools=new Set((manRows()[m.id]||[]).filter(r=>r&&!manBasic(r)).map(r=>String(r.tool).trim()));
 (S.d.tm||[]).forEach(r=>{if(usedTools.has(String(r.tool).trim())&&manOpen(r)){const a=dt(r.from),c=dt(r.to);if(!a||!c)return;const s0=Math.max((a-T0)/36e5,lo),e0=Math.min((c-T0)/36e5+(String(r.to).length<=10?24:0),hi);if(e0>s0)b+=`<div class="b tm" style="left:${(s0-lo)*px}px;width:${Math.max(2,(e0-s0)*px)}px" title="Tool maintenance ${esc(r.tool)}">${(e0-s0)*px>=90?'🔧 Tool '+esc(r.tool):''}</div>`}});
 (S.d.mm||[]).forEach(r=>{if(nk(r.mc)==nk(m.id)&&!/complete|done/i.test(r.status)){const a=dt(r.from),c=dt(r.to);if(!a||!c)return;const s0=Math.max((a-T0)/36e5,lo),e0=Math.min((c-T0)/36e5+(String(r.to).length<=10?24:0),hi);if(e0>s0)b+=`<div class="b mm" style="left:${(s0-lo)*px}px;width:${Math.max(2,(e0-s0)*px)}px" title="Machine maintenance ${esc(r.shift||'')}">${(e0-s0)*px>=90?'🔧 MC Maint':''}</div>`}});
@@ -1533,6 +1732,116 @@ return`<div class="gx" style="--dw:${dw}px"><div class="gtop"><div class="gic">�
 <div class="lg card"><span><i style="background:#1f6feb"></i>Upcoming (blue shades per model; number = planned qty of that day)</span><span><i style="background:#13892f"></i>Running now (blinking)</span><span><i style="background:#9aa3b0"></i>Completed / past</span><span><i style="background:var(--co)"></i>Changeover</span><span><i style="background:var(--mm)"></i>Machine maintenance</span><span><i style="background:var(--tm)"></i>Tool maintenance</span><span><i style="background:var(--ho)"></i>Holiday (shade only, planning allowed)</span></div><div class="g">${hdr}${body}</div></div>`}
 const PPC={};
 
+/* ===== Changeover Alert: From Date & Time bhorle popup + female voice, "Seen" press na kora porjonto ===== */
+const CO_ALERT_TO=[];   /* pore ekhane mention korar naam dibe, e.g. ['Rahim','Karim'] ; khali = shobai */
+const coMe=()=>{const e=document.getElementById('un');return e?e.textContent.trim():''};
+function coAlertMake(r){if(!r.from||r.al)return;const me=coMe();r.al={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:Date.now(),by:me,acks:{}};if(me)r.al.acks[me]=Date.now()}
+function coAlertRows(r){const m=manMachines().find(x=>nk(x.id)==nk(r.mc)),a=dt(r.from),h=a?a.getHours():0,f=a?p2(a.getDate())+'/'+p2(a.getMonth()+1)+'/'+a.getFullYear()+' '+(h%12||12)+':'+p2(a.getMinutes())+' '+(h<12?'AM':'PM'):'';
+return[['Bay / বে',m?m.bay:'-'],['Machine / মেশিন',r.mc||'-'],['From Model / পূর্বের মডেল',r.fmodel||'-'],['To Model / নতুন মডেল',r.tmodel||'-'],['Tool No. / টুল নম্বর',r.ttool||'-'],['Start Time / শুরুর সময়',f||'-'],['Status / অবস্থা',/complete|done/i.test(r.status||'')?'Completed':'Running']]}
+function coAlertPending(){const me=coMe().toLowerCase();if(!me)return null;if(CO_ALERT_TO.length&&!CO_ALERT_TO.some(x=>String(x).trim().toLowerCase()==me))return null;
+for(const r of(S.d.co||[])){const al=r.al;if(!al||Date.now()-al.at>864e5)continue;if(al.acks&&Object.keys(al.acks).some(k=>k.toLowerCase()==me))continue;try{if(localStorage.getItem('coack_'+al.id))continue}catch(e){}return r}return null}
+let coCur=null,coSig='',coSpk=0,coTm=null;
+function coVoice(){const f=(window.speechSynthesis?speechSynthesis.getVoices():[]).filter(x=>/^en/i.test(x.lang));return f.find(x=>/female|zira|aria|jenny|samantha|susan|hazel|libby/i.test(x.name))||f.find(x=>/google us english/i.test(x.name))||f[0]||null}
+function coSpeak(on){clearTimeout(coTm);coSpk=on?1:0;if(!window.speechSynthesis)return;if(!on){speechSynthesis.cancel();return}
+const go=()=>{if(!coSpk)return;const u=new SpeechSynthesisUtterance('Changeover alert');u.lang='en-US';u.pitch=1.15;u.rate=.95;const v=coVoice();if(v)u.voice=v;u.onend=()=>{if(coSpk)coTm=setTimeout(go,1500)};speechSynthesis.speak(u)};go()}
+function coAck(id){try{localStorage.setItem('coack_'+id,'1')}catch(e){}coCur=null;coSig='';coSpeak(0);coAlertTick()}
+function coAlertTick(){const r=coAlertPending(),old=document.getElementById('coalert');
+if(!r){if(old)old.remove();if(coCur){coCur=null;coSig='';coSpeak(0)}return}
+const rows=coAlertRows(r),sig=r.al.id+JSON.stringify(rows);if(old&&sig==coSig)return;if(old)old.remove();coSig=sig;
+const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.style.cssText=c;if(x!=null)e.textContent=x;return e};
+const bg=mk('div','position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px');bg.id='coalert';
+const cd=mk('div','background:var(--sf,#fff);color:var(--tx,#111);border:1px solid var(--bd,#ddd);border-top:6px solid #dc2626;border-radius:12px;max-width:520px;width:100%;padding:20px 24px;box-shadow:0 20px 50px rgba(0,0,0,.35)');
+cd.appendChild(mk('div','font-size:20px;font-weight:800;color:#dc2626;margin-bottom:10px','🔔 CHANGEOVER ALERT | মোল্ড পরিবর্তন বিজ্ঞপ্তি'));
+cd.appendChild(mk('div','font-size:13px;margin-bottom:6px','A mould changeover has been initiated. Please ensure proper coordination and timely completion.'));
+cd.appendChild(mk('div','font-size:13px;margin-bottom:14px','মোল্ড পরিবর্তনের কার্যক্রম শুরু হয়েছে। সংশ্লিষ্ট সকলকে যথাযথ সমন্বয়ের মাধ্যমে নির্ধারিত সময়ে কাজ সম্পন্ন করার জন্য অনুরোধ করা হচ্ছে।'));
+rows.forEach(x=>{const l=mk('div','display:flex;gap:8px;padding:5px 0;border-top:1px solid var(--bd,#eee);font-size:14px');l.appendChild(mk('b','min-width:200px',x[0]+':'));l.appendChild(mk('span',null,x[1]));cd.appendChild(l)});
+const b=mk('button','margin-top:16px;width:100%;padding:11px;font-size:15px;font-weight:700;background:#2563eb;color:#fff;border:0;border-radius:8px;cursor:pointer','✔ দেখেছি / Seen');b.onclick=()=>coAck(r.al.id);cd.appendChild(b);bg.appendChild(cd);document.body.appendChild(bg);
+if(coCur!==r.al.id){coCur=r.al.id;coSpeak(1)}}
+setInterval(coAlertTick,3000);
+/* ===== Changeover → Approval Form (MBPL-216) ===== */
+(function(){const s=document.createElement('style');s.textContent=`
+.afbg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9998;overflow:auto;padding:16px;display:flex;justify-content:center;align-items:flex-start}
+.afc{background:#eef5fc;color:#0b2a55;width:min(1060px,100%);border:2px solid #9cb9d8;border-radius:14px;padding:14px;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}
+.afc *{box-sizing:border-box}
+.afh{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.afh b{font-size:24px;color:#0d3b7a;display:block}.afh small{font-weight:700;color:#0d3b7a;font-size:13px}
+.afbx{background:#cfe3f6;border:1px solid #9cb9d8;border-radius:8px;padding:6px 16px;text-align:center;font-weight:700;color:#0d3b7a;margin-left:6px;display:inline-block}
+.afbx i{display:block;font-style:normal;font-size:12px}.afbx span{font-size:18px}
+.afi1{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0;background:#f6faff;border:1px solid #9cb9d8;border-radius:10px;padding:8px 14px;font-weight:700;justify-content:space-around}
+.afi1 span b{color:#0d3b7a;font-size:17px;margin-left:6px}
+.aft{background:#0d3b7a;color:#fff;text-align:center;font-size:26px;font-weight:800;letter-spacing:1px;border-radius:10px;padding:8px}
+.aft select{font:inherit;font-weight:800;font-size:24px;background:#fff;color:#0d3b7a;border:0;border-radius:8px;padding:2px 10px}
+.afm{text-align:center;font-size:22px;font-weight:800;margin:6px 0}
+.afp{margin:8px auto 0;width:200px;text-align:center;color:#fff;font-weight:800;font-size:20px;border-radius:20px;padding:2px 0}
+.afp.run{background:#1f9d3a}.afp.stop{background:#d32f2f}
+.afw{overflow-x:auto;margin-top:-4px}
+.afT{width:100%;min-width:760px;table-layout:fixed;border-collapse:collapse;text-align:center;font-weight:700}
+.afT th,.afT td{border:1px solid;padding:5px 6px;white-space:normal;word-break:break-word;vertical-align:middle}
+.afT th{color:#fff;position:static;font-size:13px}
+.afT.run th{background:#1f9d3a;border-color:#fff}.afT.run td{background:#e6f6e6;border-color:#9bd3a6}
+.afT.stop th{background:#d32f2f;border-color:#fff}.afT.stop td{background:#fdecec;border-color:#e6a0a0}
+.afT tr.sub td{font-size:13px}
+.afv{min-height:20px;white-space:pre-wrap;word-break:break-word}
+.afx,.afi,.afs{font:inherit;width:100%;color:#0b2a55;background:#fff;border:1px solid #7ea3c9;border-radius:6px;padding:4px 6px}
+.afx{resize:none;overflow:hidden;min-height:30px}
+.afg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.afg2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
+@media(max-width:700px){.afg{grid-template-columns:1fr 1fr}.afg2{grid-template-columns:1fr}}
+.afs1{background:#fff;border:1px solid #9cb9d8;border-radius:8px;overflow:hidden}
+.afs1 .hh{background:#0d3b7a;color:#fff;font-weight:700;text-align:center;padding:5px}
+.afs1 .bb{padding:6px 8px;display:flex;gap:6px;align-items:center;min-height:36px;font-weight:600}
+.afs1.pr .bb,.afs1.ap .bb{justify-content:center;text-align:center;font-weight:700;font-size:13px}
+.afft{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px;border-top:1px solid #9cb9d8;padding-top:10px}
+.afft button{border-radius:8px;padding:7px 18px;font-weight:700;cursor:pointer;border:1px solid #0d3b7a;background:#fff;color:#0d3b7a}
+.afft button.on{background:#0d3b7a;color:#fff}.afft button.sb{background:#1f9d3a;border-color:#1f9d3a;color:#fff}
+.afft .nt{font-size:12px;color:#456;margin-left:auto}
+`;document.head.appendChild(s)})();
+let AF=null;
+const afCan=r=>S.role!='Viewer'&&(!(r.af&&r.af.sub)||S.role=='Admin');
+function afInfo(art,model,pref){art=String(art||'').trim();const T=art?toolsFor(art,model):[],t=T.find(x=>x.tool==pref)||T[0]||{},L=(S.d.ord||[]).filter(x=>nk(x.article)==nk(art)),o=L.find(x=>nk(x.model)==nk(model))||L[0]||{},g=k=>String(o[k]==null?'':o[k]).trim();
+return{art,tool:t.tool||'',tools:T.map(x=>x.tool),model:String(model||'').trim()||g('model'),color:art?manColor(art,model||g('model')):'',cav:t.cav||'',buyer:g('buyer'),hook:g('hook'),print:g('print')}}
+function afAuto(r,i){const D=r.af||{},m=(S.d.mc||[]).find(x=>nk(x.mc)==nk(r.mc)),d=dt(r.from),h=d?d.getHours():0;
+return{date:d?d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear():'',time:d?(h%12||12)+'.'+p2(d.getMinutes())+' '+(h<12?'AM':'PM'):'',serial:i+1,bay:m?manBayOf(m):'',mc:String(r.mc||'').trim(),run:afInfo(r.tart,r.tmodel,D.rt),stop:afInfo(r.fart,r.fmodel,D.ft)}}
+function afSec(k,A,D,ro,sub){const I=A[k],c=k=='run'?'run':'stop',p=k=='run'?'r':'f',n=v=>esc(v)||'N/A';
+const T=key=>ro?`<div class="afv">${esc(D[key]||'')||'&nbsp;'}</div>`:`<textarea class="afx" rows="1" oninput="afIn('${key}',this)">${esc(D[key]||'')}</textarea>`;
+const tool=(!ro&&!sub&&I.tools.length>1)?`<select class="afs" onchange="afSet('${p=='r'?'rt':'ft'}',this.value)">${I.tools.map(x=>`<option${x==I.tool?' selected':''}>${esc(x)}</option>`).join('')}</select>`:n(I.tool);
+return`<div class="afp ${c}">${k=='run'?'▶ Run/Start':'■ From/Stop'}</div><div class="afw"><table class="afT ${c}"><tr><th style="width:14%">Model</th><th style="width:11%">Color</th><th style="width:24%">Material</th><th style="width:9%">CAVITY</th><th style="width:17%">M.B/PEGMENT</th><th style="width:13%">Buyer</th><th style="width:12%">TOOL NO.</th></tr><tr><td>${n(I.model)}</td><td>${n(I.color)}</td><td>${T(p+'mat')}</td><td>${n(I.cav)}</td><td>${T(p+'mb')}</td><td>${n(I.buyer)}</td><td>${tool}</td></tr><tr class="sub"><td>Print :-</td><td colspan="3">${n(I.print)}</td><td>HOOK :-</td><td colspan="2">${n(I.hook)}</td></tr></table></div>`}
+function afDraw(){const r=S.d.co[AF.i];if(!r){afClose();return}const D=r.af||{},sub=!!D.sub,A=sub&&D.snap?D.snap:afAuto(r,AF.i),can=afCan(r),ro=AF.ro||!can,old=$('#afm'),sc=old?old.scrollTop:0;if(old)old.remove();
+const V=(k,def)=>D[k]!=null?D[k]:def,I=(k,def,w)=>ro?`<span>${esc(V(k,def))}</span>`:`<input class="afi" ${w?'style="text-align:center"':''} value="${esc(V(k,def))}" oninput="afIn('${k}',this)">`;
+const sg=(k,l)=>`<div class="afs1"><div class="hh">${l}</div><div class="bb"><span>ID#</span>${I(k,'')}</div></div>`;
+const ty=V('type','Mould Change'),title=ro?esc(ty):`<select onchange="afSet('type',this.value)">${['Mould Change','Insert Change'].map(x=>`<option${x==ty?' selected':''}>${x}</option>`).join('')}</select>`;
+const st=sub?`Submitted ${esc(D.sat||'')}${D.eat?' · last edited '+esc(D.eat):''}`:(Object.keys(D).length?'Draft (not submitted)':'New form');
+const b=document.createElement('div');b.id='afm';b.className='afbg';b.onclick=e=>{if(e.target===b)afClose()};
+b.innerHTML=`<div class="afc"><div class="afh"><div><b>Mainetti (Bangladesh) Pvt Ltd</b><small>Plot#129-131, DEPZ, Ashulia, Savar, Dhaka-1349</small></div><div><span class="afbx"><i>FORM#</i><span>MBPL-216</span></span><span class="afbx"><i>REV.#</i><span>1.1</span></span></div></div>
+<div class="afi1"><span>Date: <b>${esc(A.date)}</b></span><span>Time: <b>${esc(A.time)}</b></span><span>Serial#: <b>${esc(A.serial)}</b></span></div>
+<div class="aft">${title}</div><div class="afm">${A.bay?esc(A.bay)+' ':''}M/C # ${esc(A.mc)}</div>
+${afSec('run',A,D,ro,sub)}<div style="height:10px"></div>${afSec('stop',A,D,ro,sub)}
+<div class="afg">${sg('lead','By Leader')}${sg('qa','Q.A')}${sg('mixer','Mixer Leader')}${sg('troom','Tool Room')}</div>
+<div class="afg2"><div class="afs1 pr"><div class="hh">Prepared By</div><div class="bb">${I('prep','Sr. Executive prod. Planning & Control',1)}</div></div><div class="afs1"><div class="hh" style="background:#e3eefa;color:#0d3b7a">TARGET :-</div><div class="bb" style="justify-content:center">${I('target','N/A',1)}</div></div><div class="afs1 ap"><div class="hh">Approved By</div><div class="bb">${I('appr','Production Manager',1)}</div></div></div>
+<div class="afft"><button class="${ro?'on':''}" onclick="afView()">View</button>${can?`<button class="${ro?'':'on'}" onclick="afEdit()">Edit</button>`:''}${can&&!sub?`<button class="sb" onclick="afSubmit()">Submit</button>`:''}<button onclick="afClose()">Close</button><span class="nt">${st}${sub&&S.role!='Admin'?' · locked: only Admin can edit':''}${S.role=='Viewer'?' · view only':''}</span></div></div>`;
+document.body.appendChild(b);b.scrollTop=sc;b.querySelectorAll('textarea.afx').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'})}
+function afOpen(i){if(!S.d.co[i])return;AF={i,ro:true};afDraw()}
+function afClose(){const e=$('#afm');if(e)e.remove();AF=null}
+function afView(){AF.ro=true;afDraw()}
+function afEdit(){if(!afCan(S.d.co[AF.i]))return;AF.ro=false;afDraw()}
+function afTouch(r){if(r.af&&r.af.sub)r.af.eat=new Date().toLocaleString()+' ('+S.role+')';save()}
+function afIn(k,el){const r=S.d.co[AF.i];if(!afCan(r))return;(r.af=r.af||{})[k]=el.value;if(el.tagName=='TEXTAREA'){el.style.height='auto';el.style.height=el.scrollHeight+'px'}afTouch(r)}
+function afSet(k,v){const r=S.d.co[AF.i];if(!afCan(r))return;(r.af=r.af||{})[k]=v;afTouch(r);afDraw()}
+function afSubmit(){const r=S.d.co[AF.i];if(!afCan(r)||(r.af&&r.af.sub))return;if(!confirm('Submit this form?\nAfter submit only Admin can edit it.'))return;const D=r.af=r.af||{};D.snap=afAuto(r,AF.i);D.sub=1;D.sat=new Date().toLocaleString()+' ('+S.role+')';AF.ro=true;save();afDraw();const t=$('#tw');if(t&&V=='co')t.innerHTML=tmTbl('co')}
+/* ===== Header notification bell (next to the user name) ===== */
+function nfItems(){const L=[];(S.d.co||[]).forEach((r,i)=>{const w='M/C '+(r.mc||'-')+' · '+(r.fart||'-')+' → '+(r.tart||'-'),sub=r.af&&r.af.sub,pa=r.pa||'Pending',pm=r.pma||'Pending';
+if(!sub)L.push({i,k:'w',t:'Approval Form not submitted',w});
+else if(pa=='Pending')L.push({i,k:'w',t:'Waiting for Planner Approval',w});
+else if(pa=='Approved'&&pm=='Pending')L.push({i,k:'w',t:'Waiting for Production Manager Approval',w});
+if(pa=='Rejected')L.push({i,k:'r',t:'Rejected by Planner',w});
+if(pm=='Rejected')L.push({i,k:'r',t:'Rejected by Production Manager',w});
+if((r.ms||'')=='On Hold')L.push({i,k:'h',t:'Maintenance On Hold'+(r.msr?': '+r.msr:''),w})});return L}
+function nfRefresh(){const b=document.getElementById('nbg'),p=document.getElementById('np');if(!b||!p)return;const L=nfItems();b.textContent=L.length>99?'99+':L.length;b.style.display=L.length?'grid':'none';
+p.innerHTML='<div class="nph">Notifications <span>'+L.length+'</span></div>'+(L.length?L.map(x=>`<div class="npi ${x.k}" onclick="nfGo(${x.i})"><i></i><div><b>${esc(x.t)}</b><small>${esc(x.w)}</small></div></div>`).join(''):'<div class="npe">No notifications</div>')}
+function nfToggle(e){if(e)e.stopPropagation();const p=document.getElementById('np');if(p){nfRefresh();p.classList.toggle('on')}}
+function nfGo(i){const p=document.getElementById('np');if(p)p.classList.remove('on');go('co');setTimeout(()=>{const tr=document.querySelectorAll('#tw tr')[i+1];if(tr){tr.scrollIntoView({block:'center'});tr.style.transition='background .4s';tr.style.background='#fff3c4';setTimeout(()=>tr.style.background='',1800)}},50)}
+(function(){const g=go;go=function(id){g(id);nfRefresh()}})();
+(function(){const n=document.getElementById('nf');if(!n)return;n.style.display='block';nfRefresh();setInterval(nfRefresh,4000);document.addEventListener('click',()=>{const p=document.getElementById('np');if(p)p.classList.remove('on')})})();
 </script>
     <script>
         /* ERP connection only (login, permission, header, sign-out). Old Planning sections removed; PPC engine runs below.
