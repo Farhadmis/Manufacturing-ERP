@@ -382,13 +382,17 @@
     }
 
     .pm td,
-    .pm th {
+    .pm th,
+    .pm2 td,
+    .pm2 th {
       padding: 6px 10px;
       text-align: center
     }
 
     .pm td:first-child,
-    .pm th:first-child {
+    .pm th:first-child,
+    .pm2 td:first-child,
+    .pm2 th:first-child {
       text-align: left
     }
 
@@ -521,18 +525,18 @@
       await Promise.all([loadMods(), loadUsers()]);
       $("#main").innerHTML = `<div class="top"><h2>Users & Access</h2><button class="btn red" onclick="uForm()">+ Create user</button></div><div class="card scroll"><table><tr><th>Login ID</th><th>Name</th><th>Role</th><th>Status</th><th>Access</th><th></th></tr>
  ${USERS.map(u => `<tr><td><b>${esc(u.login_id)}</b></td><td>${esc(u.name)}</td><td><span class="tag">${u.role}</span></td><td><span class="tag ${u.active ? "on" : "off"}">${u.active ? "Active" : "Disabled"}</span></td>
- <td>${u.role === "admin" ? "Full access" : Object.values(u.perm || {}).filter(p => p.v).length + " modules"}</td><td style="white-space:nowrap">${u.role === "admin" ? "" : `<button class="btn sm ghost" onclick="pForm('${u.login_id}')">Permissions</button> `}<button class="btn sm ghost" onclick="uForm('${u.login_id}')">Edit</button> ${u.id === me.id ? "" : `<button class="btn sm del" onclick="uDel('${u.login_id}')">Delete</button>`}</td></tr>`).join("")}</table></div>`
+ <td>${u.role === "admin" ? "Full access" : Object.entries(u.perm || {}).filter(([k, p]) => !k.includes(":") && p.v).length + " modules"}</td><td style="white-space:nowrap">${u.role === "admin" ? "" : `<button class="btn sm ghost" onclick="pForm('${u.login_id}')">Permissions</button> `}<button class="btn sm ghost" onclick="uForm('${u.login_id}')">Edit</button> ${u.id === me.id ? "" : `<button class="btn sm del" onclick="uDel('${u.login_id}')">Delete</button>`}</td></tr>`).join("")}</table></div>`
     }
     const getU = l => USERS.find(x => x.login_id === l);
     function uForm(id) {
       const u = getU(id) || { login_id: "", name: "", role: "user", active: true, perm: {} };
       open(`<h3>${id ? "Edit" : "Create"} user</h3><div class="grid2"><div><label>Login ID</label><input id="f1" value="${esc(u.login_id)}" ${id ? "disabled" : ""}></div><div><label>Full name</label><input id="f2" value="${esc(u.name)}"></div>
  <div><label>Password ${id ? "(leave blank to keep)" : ""}</label><input id="f3" type="password" autocomplete="new-password"></div><div><label>Role</label><select id="f4" onchange="$('#pw').style.display=this.value==='admin'?'none':''"><option value="user" ${u.role === "user" ? "selected" : ""}>User (module access)</option><option value="admin" ${u.role === "admin" ? "selected" : ""}>Admin (full access)</option></select></div>
- <div><label>Status</label><select id="f5"><option value="1" ${u.active ? "selected" : ""}>Active</option><option value="0" ${u.active ? "" : "selected"}>Disabled</option></select></div></div><div id="pw" style="${u.role === "admin" ? "display:none" : ""}"><label style="margin-top:18px">Module access — V view · A add · E edit · D delete</label><div class="scroll" style="max-height:36vh;border:1px solid var(--line);border-radius:12px">${permTable(u)}</div></div><div class="err" id="fe"></div>
+ <div><label>Status</label><select id="f5"><option value="1" ${u.active ? "selected" : ""}>Active</option><option value="0" ${u.active ? "" : "selected"}>Disabled</option></select></div></div><div id="pw" style="${u.role === "admin" ? "display:none" : ""}"><label style="margin-top:18px">Module access — V view · A add · E edit · D delete</label><div class="scroll" style="max-height:36vh;border:1px solid var(--line);border-radius:12px">${permTable(u)}</div></div>${ntTable(u)}<div class="err" id="fe"></div>
  <div class="acts"><button class="btn ghost" onclick="shut()">Cancel</button><button class="btn red" id="sv" onclick="uSave('${id || ""}')">Save</button></div>`)
     }
     async function uSave(lid) {
-      const v = n => $("#" + n).value.trim(), e = m => { $("#fe").textContent = m; $("#sv").disabled = false }, role = v("f4"), active = v("f5") === "1", name = v("f2"), pw = $("#f3").value, perm = role === "admin" ? {} : collectPerm();
+      const v = n => $("#" + n).value.trim(), e = m => { $("#fe").textContent = m; $("#sv").disabled = false }, role = v("f4"), active = v("f5") === "1", name = v("f2"), pw = $("#f3").value, perm = role === "admin" ? Object.fromEntries(Object.entries(collectPerm()).filter(([k]) => k.startsWith("nt:"))) : collectPerm();
       $("#sv").disabled = true;
       try {
         if (!lid) {
@@ -551,17 +555,28 @@
       } catch (x) { e(x.message || String(x)) }
     }
     async function uDel(l) { if (!confirm("Delete user " + l + "?")) return; const { error } = await sb.rpc("admin_delete_user", { uid: getU(l).id }); if (error) return err(error); await users(); toast("User deleted") }
-    function permTable(u) {
+    function permTable(u) { return permTable0(u) + pgTable(u) }
+    /* Planning sidebar page access: list ERP.PLAN_PAGES (erp.js) theke auto */
+    function pgTable(u) {
+      const P = k => u.perm && u.perm["pg:" + k] && u.perm["pg:" + k].v ? "checked" : "";
+      return `<table class="pm2 pgb" style="margin-top:14px;width:100%"><tr><th>Planning page access (sidebar)</th><th>V</th></tr>${ERP.PLAN_PAGES.map(p => `<tr><td>${esc(p.name)}</td><td><input type="checkbox" data-n="pg:${p.k}" data-k="v" ${P(p.k) }></td></tr>`).join("")}</table><div style="color:var(--mute);font-size:12px;margin:4px 0 0">কোনোটাই টিক না দিলে Planning-এর সব page দেখাবে।</div>`
+    }
+    /* Notification access: list ERP.NOTIFS (erp.js) theke auto — notun notification add korle ekhane nije ashbe */
+    function ntTable(u) {
+      const P = k => u.perm && u.perm["nt:" + k] && u.perm["nt:" + k].v ? "checked" : "";
+      return `<div style="margin-top:16px"><label>Notifications — কে কোন notification পাবে</label><table class="pm2 ntb" style="width:100%;border:1px solid var(--line);border-radius:12px"><tr><th>Notification</th><th>Receive</th></tr>${ERP.NOTIFS.map(n => `<tr><td>${esc(n.name)}<div style="color:var(--mute);font-size:12px">${esc(n.desc || "")}</div></td><td><input type="checkbox" data-n="nt:${n.k}" data-k="v" ${P(n.k)}></td></tr>`).join("")}</table></div>`
+    }
+    function permTable0(u) {
       const P = (n, k) => u.perm && u.perm[n] && u.perm[n][k] ? "checked" : "";
       return `<table class="pm"><tr><th>Module / Sub-module</th>${["v", "a", "e", "d"].map(k => `<th>${k.toUpperCase()}<br><input type="checkbox" onchange="ha('${k}',this)"></th>`).join("")}</tr>
  ${nodes().map(n => `<tr class="${n.sub ? "s" : ""}"><td>${esc(n.name)}</td>${["v", "a", "e", "d"].map(k => `<td><input type="checkbox" class="p-${k}" data-n="${n.id}" data-k="${k}" ${P(n.id, k)} onchange="pc(this)"></td>`).join("")}</tr>`).join("")}</table>`
     }
     function pc(c) { const r = c.closest("tr"); if (c.dataset.k === "v") { if (!c.checked) r.querySelectorAll("input").forEach(x => x.checked = false) } else if (c.checked) r.querySelector("[data-k=v]").checked = true }
     function ha(k, el) { document.querySelectorAll(".p-" + k).forEach(c => c.checked = el.checked); if (k === "v" && !el.checked) document.querySelectorAll(".pm input").forEach(c => c.checked = false); else if (el.checked) document.querySelectorAll(".p-v").forEach(c => c.checked = true) }
-    function collectPerm() { const o = {}; document.querySelectorAll(".pm input[data-n]").forEach(c => { if (c.checked) (o[c.dataset.n] ??= {})[c.dataset.k] = 1 }); return o }
+    function collectPerm() { const o = {}; document.querySelectorAll(".pm input[data-n], .pgb input[data-n], .ntb input[data-n]").forEach(c => { if (c.checked) (o[c.dataset.n] ??= {})[c.dataset.k] = 1 }); return o }
     function pForm(id) {
       const u = getU(id);
-      open(`<h3>Permissions · ${esc(u.name)}</h3><p style="color:var(--mute);margin:0 0 8px">V = view · A = add · E = edit · D = delete</p><div class="scroll">${permTable(u)}</div>
+      open(`<h3>Permissions · ${esc(u.name)}</h3><p style="color:var(--mute);margin:0 0 8px">V = view · A = add · E = edit · D = delete</p><div class="scroll">${permTable(u)}${ntTable(u)}</div>
  <div class="acts"><button class="btn ghost" onclick="shut()">Cancel</button><button class="btn red" onclick="pSave('${id}')">Save access</button></div>`)
     }
     async function pSave(id) { const { error } = await sb.from("profiles").update({ perm: collectPerm() }).eq("id", getU(id).id); if (error) return err(error); shut(); await users(); toast("Access saved") }
