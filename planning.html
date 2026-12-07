@@ -1416,14 +1416,14 @@ d.run.push({mc:'MC-01',article:'HG-101',model:'M1',tool:'T1'},{mc:'MC-07',articl
    Completely separate from the Auto engine: own data (S.man), own table, own Gantt view.
    Nothing here calls plan() or writes to S.d / S.pins / S.locks / S.set, so Auto results never change. */
 const MAN_LS='ppc_plan_mode';
-let MAN_BAY='',MAN_HL='';   /* the Auto/Manual choice now lives in S.pmode (saved with the plan), so every user sees the mode the Admin picked */
-const manOn=()=>S.pmode=='manual';   /* mode is chosen by the Admin only, but everyone sees it */
+let MAN_MODE=(()=>{try{return localStorage.getItem(MAN_LS)=='manual'?'manual':'auto'}catch(e){return'auto'}})(),MAN_BAY='',MAN_HL='';
+const manOn=()=>((S.man&&S.man.mode)||MAN_MODE)=='manual';   /* mode is set by the Admin and shared with everyone */
 const manRows=()=>{S.man=S.man||{rows:{}};return S.man.rows||(S.man.rows={})};
 const manSave=()=>{if(typeof PPC_CLOUD!=='undefined')PPC_CLOUD.touch(400)};   /* manual edits auto-save ~0.4 s after the change */
 const manNat=(a,b)=>String(a).localeCompare(String(b),undefined,{numeric:true});
 const manId=()=>'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-function manMode(m,on){if(S.role!='Admin')return;S.pmode=(on?m:(m=='manual'?'auto':'manual'));manSave();go('plan')}
-function manBar(){if(S.role!='Admin')return'';return`<div class="card mtg"><b>Planning Mode</b><label class="sw"><input type="checkbox" ${manOn()?'':'checked'} onchange="manMode('auto',this.checked)"><i></i>Auto Mode</label><label class="sw"><input type="checkbox" ${manOn()?'checked':''} onchange="manMode('manual',this.checked)"><i></i>Manual Mode</label><span class="mu" style="margin-left:14px">${manOn()?'Manual plan is stored separately. It never changes the Auto plan.':'Fully automatic planning (unchanged).'}</span></div>`}
+function manMode(m,on){if(S.role!=='Admin')return;MAN_MODE=on?m:(m=='manual'?'auto':'manual');try{localStorage.setItem(MAN_LS,MAN_MODE)}catch(e){}S.man=S.man||{rows:{}};S.man.mode=MAN_MODE;manSave();go('plan')}
+function manBar(){if(S.role!=='Admin')return'';return`<div class="card mtg"><b>Planning Mode</b><label class="sw"><input type="checkbox" ${manOn()?'':'checked'} onchange="manMode('auto',this.checked)"><i></i>Auto Mode</label><label class="sw"><input type="checkbox" ${manOn()?'checked':''} onchange="manMode('manual',this.checked)"><i></i>Manual Mode</label><span class="mu" style="margin-left:14px">${manOn()?'Manual plan is stored separately. It never changes the Auto plan.':'Fully automatic planning (unchanged).'}</span></div>`}
 function planX(){if(manOn())return'<h2>Planning Engine</h2>'+manBar()+manV();return planV().replace('<h2>Planning Engine</h2>','<h2>Planning Engine</h2>'+manBar())}
 /* ---- master data (read-only use of the uploaded sheets) ---- */
 const manBayOf=r=>{let b=String(r.bay||'Bay-01').trim();if(/^\d+$/.test(b))b='Bay-'+p2(b);return b};
@@ -1483,7 +1483,7 @@ function manBay(i){MAN_BAY=manBays()[i]||MAN_BAY;go('plan')}
 function manRefresh(){const e=$('#mtw');if(!e){go('plan');return}const x=e.scrollLeft,y=e.scrollTop;e.innerHTML=manTbl();e.scrollLeft=x;e.scrollTop=y}
 /* ---- Manual planning table ---- */
 function manV(){const bays=manBays();if(!bays.length)return'<div class="card">No machines yet. Upload the Machine List (Auto Mode → Upload full workbook, or Details → Machine List).</div>';if(!bays.includes(MAN_BAY))MAN_BAY=bays[0];
-return`<div class="mbays">${bays.map((b,i)=>`<button class="${b==MAN_BAY?'p':''}" onclick="manBay(${i})">${esc(b)}</button>`).join('')}</div><div class="mu" style="margin-bottom:8px">Machines of the selected Bay in Machine serial order. Pick an Article: Model, Color, Cavity, Cycle Time and Planned (= Tool List Day Capacity, split half Morning / half Night) fill automatically; Planned, Morning and Night can be edited. Pick Finish From / Finish To, and confirm the row with the Holiday ✔ (all confirmed models of the machine show in the Gantt Chart). The <b>Planned</b> switch confirms the row, re-checks conflicts and jumps to the Gantt. Use ＋ to add the next model on the same machine. The <b>Holiday</b> column lists the holidays inside Finish From – Finish To and has a <b>✔</b> symbol: click it (OK) and the plan from Finish From to Finish To is drawn in the Gantt Chart, skipping the holiday days (the bar is cut at holidays and continues after them) (rows confirmed with the Planned switch are drawn too). Without ✔ only the holiday shading is shown. A row with a conflict in Status is never drawn. Holidays are only shaded; machine / tool maintenance and changeover time cannot be overlapped by a production row.</div><div class="tw" id="mtw">${manTbl()}</div>`}
+return`<div class="mbays">${bays.map((b,i)=>`<button class="${b==MAN_BAY?'p':''}" onclick="manBay(${i})">${esc(b)}</button>`).join('')}</div>${S.role==='Admin'?`<div class="mu" style="margin-bottom:8px">Machines of the selected Bay in Machine serial order. Pick an Article: Model, Color, Cavity, Cycle Time and Planned (= Tool List Day Capacity, split half Morning / half Night) fill automatically; Planned, Morning and Night can be edited. Pick Finish From / Finish To, and confirm the row with the Holiday ✔ (all confirmed models of the machine show in the Gantt Chart). The <b>Planned</b> switch confirms the row, re-checks conflicts and jumps to the Gantt. Use ＋ to add the next model on the same machine. The <b>Holiday</b> column lists the holidays inside Finish From – Finish To and has a <b>✔</b> symbol: click it (OK) and the plan from Finish From to Finish To is drawn in the Gantt Chart, skipping the holiday days (the bar is cut at holidays and continues after them) (rows confirmed with the Planned switch are drawn too). Without ✔ only the holiday shading is shown. A row with a conflict in Status is never drawn. Holidays are only shaded; machine / tool maintenance and changeover time cannot be overlapped by a production row.</div>`:''}<div class="tw" id="mtw">${manTbl()}</div>`}
 function manTbl(){const ro=S.role=='Viewer'?'disabled':'',rows=manRows(),ms=manMachines().filter(m=>m.bay==MAN_BAY).sort((a,b)=>manNat(a.id,b.id));
 const HF=manOkh();let h=`<datalist id="manarts">${manArts().map(a=>`<option value="${esc(a)}">`).join('')}</datalist><table class="mt"><tr>${['Machine','Article','Model','Color','Hook','Print','Accessories','Other','Cavity','Cycle Time','Planned','Morning Shift','Night Shift','Finish From','Finish To','Total Day','Status','Holiday','Remark'].map(x=>`<th>${x}</th>`).join('')}<th></th></tr>`;
 ms.forEach(m=>{const A=rows[m.id]&&rows[m.id].length?rows[m.id]:[null];A.forEach((r0,i)=>{const r=r0||{},id=m.id,ev=(k,x)=>`onchange="manSet('${id}',${i},'${k}',${x||'this.value'})"`;
@@ -1570,7 +1570,7 @@ const PPC={};
                 mn.scrollTop = y; mn.scrollLeft = x; const m2 = $e("#mtw"); if (m2) { m2.scrollTop = my; m2.scrollLeft = mx }
             }
             function applyRemote(rem, rows) {
-                const role = S.role, pm = S.pmode; Object.assign(S, rem.state); S.role = role; if (rows && role === "Admin" && pm) S.pmode = pm;
+                const role = S.role; Object.assign(S, rem.state); S.role = role;
                 if (rows) S.man = Object.assign({}, rem.state.man || {}, { rows });
                 for (const id in M) if (!S.d[id]) S.d[id] = [];
                 S.pins = S.pins || {}; S.locks = S.locks || {}; S.hist = S.hist || []; S.man = S.man || { rows: {} };
@@ -1586,7 +1586,7 @@ const PPC={};
                         const lj = L[k] ? JSON.stringify(L[k]) : undefined;
                         if (lj !== baseMan[k]) { if (L[k]) merged[k] = L[k]; else delete merged[k] }
                     });
-                    applyRemote(rem, merged); redraw(); return true
+                    const lm = S.man && S.man.mode; applyRemote(rem, merged); if (S.role === "Admin" && lm) S.man.mode = lm; redraw(); return true
                 } catch (e) { console.error("Merge failed", e); return false }
             }
             async function push() {
@@ -1597,7 +1597,7 @@ const PPC={};
                     const m = await meta();
                     if ((m ? m.v : null) !== ver && !(await mergeRemote()) && !confirm("Someone else saved newer Planning data.\nOK = overwrite with my version\nCancel = reload their version")) { canWrite = false; location.reload(); return }
                     const v = Date.now(), at = new Date().toISOString(), by = ME.name || ME.login_id;
-                    const obj = { v, at, by, state: { d: S.d, locks: S.locks, set: S.set, pins: S.pins, hist: S.hist, man: S.man, pmode: S.pmode } };
+                    const obj = { v, at, by, state: { d: S.d, locks: S.locks, set: S.set, pins: S.pins, hist: S.hist, man: S.man } };
                     const gz = await new Response(new Blob([JSON.stringify(obj)]).stream().pipeThrough(new CompressionStream("gzip"))).blob();
                     const p = ERP.spath(base()), bk = ERP.sb.storage.from("erp-data");
                     let r = await bk.upload(p + ".json.gz", gz, { upsert: true, contentType: "application/gzip" }); if (r.error) throw r.error;
@@ -1658,8 +1658,6 @@ const PPC={};
                 for (const id in M) if (!S.d[id]) S.d[id] = [];
                 S.pins = S.pins || {}; S.locks = S.locks || {}; S.hist = S.hist || [];
                 PPC_CLOUD.init(PS.id, ME, w);   /* writes enabled only after a clean load */
-                /* one-time: an Admin who had picked Manual Mode in this browser before the mode became shared publishes it now */
-                if (role === "Admin" && !S.pmode) { try { if (localStorage.getItem(MAN_LS) == "manual") { S.pmode = "manual"; PPC_CLOUD.touch(400) } } catch (e) { } }
                 PPC_CLOUD.snap();
                 PPC_CLOUD.watch(10000);   /* auto-show other users' updates (no reload) */
                 /* Admin → Data Manager → Planning-এ নতুন PPC.xlsx upload হলে এখানে নিজে import হয় */
