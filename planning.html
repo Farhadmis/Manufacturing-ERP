@@ -1566,7 +1566,7 @@ const PPC={};
                     const p = ERP.spath(base()), bk = ERP.sb.storage.from("erp-data");
                     let r = await bk.upload(p + ".json.gz", gz, { upsert: true, contentType: "application/gzip" }); if (r.error) throw r.error;
                     r = await bk.upload(p + "_meta.json", new Blob([JSON.stringify({ v, at, by })], { type: "application/json" }), { upsert: true, contentType: "application/json" }); if (r.error) throw r.error;
-                    ver = v; await ERP._put(ck(), obj); st("Saved " + hm(), "ok");
+                    ver = v; await ERP._put(ck(), obj); st("Updated · " + new Date(at).toLocaleString() + " · " + by, "ok");
                 } catch (e) { console.error(e); st("Save failed", "bad") }
                 finally { busy = false; if (again) { again = false; touch() } }
             }
@@ -1576,7 +1576,33 @@ const PPC={};
             window.addEventListener("beforeunload", e => { if (timer || busy) { e.preventDefault(); e.returnValue = "" } });
             async function srcMeta() { try { return await (await ERP._fetchStorage(SUB + "/plan_ppc_src_meta.json")).json() } catch (e) { return null } }
             async function srcLoad() { const r = await ERP._fetchStorage(SUB + "/plan_ppc_src.json.gz"); return await new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json() }
-            return { touch, load, srcMeta, srcLoad, init(sub, me, w) { SUB = sub; ME = me; canWrite = w }, lock() { canWrite = false } };
+            /* Live update: when someone else saves, pull their version and redraw - no reload needed.
+               Skipped while this user has unsaved changes, is saving, or is typing in a field (retried on the next tick). */
+            async function check() {
+                if (!SUB || busy || timer || document.hidden) return;
+                const ae = document.activeElement;
+                if (ae && /^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName) && ae.closest("#main")) return;
+                try {
+                    const m = await meta();
+                    if (!m || m.v === ver || busy || timer) return;
+                    const obj = await load();
+                    if (!obj || !obj.state) return;
+                    const role = S.role; Object.assign(S, obj.state); S.role = role;
+                    for (const id in M) if (!S.d[id]) S.d[id] = [];
+                    S.pins = S.pins || {}; S.locks = S.locks || {}; S.hist = S.hist || []; S.man = S.man || { rows: {} };
+                    P = null; dirty = 1;
+                    const mn = $e("#main"), y = mn.scrollTop, x = mn.scrollLeft, mt = $e("#mtw"), my = mt ? mt.scrollTop : 0, mx = mt ? mt.scrollLeft : 0;
+                    go(V);
+                    mn.scrollTop = y; mn.scrollLeft = x; const mt2 = $e("#mtw"); if (mt2) { mt2.scrollTop = my; mt2.scrollLeft = mx }
+                    st("Updated · " + new Date(obj.at).toLocaleString() + (obj.by ? " · " + obj.by : ""), "ok");
+                } catch (e) { console.error("Live update check failed", e) }
+            }
+            let wt = null;
+            function watch(ms) {
+                if (wt) return; wt = setInterval(check, ms || 10000);
+                document.addEventListener("visibilitychange", () => { if (!document.hidden) check() });
+            }
+            return { touch, load, srcMeta, srcLoad, watch, check, init(sub, me, w) { SUB = sub; ME = me; canWrite = w }, lock() { canWrite = false } };
         })();
         (async () => {
             try {
@@ -1596,12 +1622,13 @@ const PPC={};
                 S.role = role; let w = role !== "Viewer"; PPC_CLOUD.init(PS.id, ME, false);
                 try {
                     const o = await PPC_CLOUD.load();
-                    if (o && o.state) { Object.assign(S, o.state); S.role = role; st0("Loaded · " + new Date(o.at).toLocaleString() + " · " + (o.by || "")) }
+                    if (o && o.state) { Object.assign(S, o.state); S.role = role; st0("Last updated · " + new Date(o.at).toLocaleString() + (o.by ? " · " + o.by : "")) }
                     else st0(w ? "New · nothing saved yet" : "Nothing saved yet")
                 } catch (e) { console.error(e); w = false; $e("#sv").textContent = "Could not load saved plan — read-only"; $e("#sv").className = "sv bad" }
                 for (const id in M) if (!S.d[id]) S.d[id] = [];
                 S.pins = S.pins || {}; S.locks = S.locks || {}; S.hist = S.hist || [];
                 PPC_CLOUD.init(PS.id, ME, w);   /* writes enabled only after a clean load */
+                PPC_CLOUD.watch(10000);   /* auto-show other users' updates (no reload) */
                 /* Admin → Data Manager → Planning-এ নতুন PPC.xlsx upload হলে এখানে নিজে import হয় */
                 try {
                     const sm = await PPC_CLOUD.srcMeta();
