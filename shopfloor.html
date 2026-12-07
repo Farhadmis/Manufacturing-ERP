@@ -4035,9 +4035,9 @@
                     <path
                         d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 11a2.5 2.5 0 1 0 0-5M17 14c2.5 0 4 2 4 5" />
                 </svg><span>Manpower Performance</span></div>
-            <div class="nv" data-p="mat" onclick="show('mat')"><svg viewBox="0 0 24 24">
+            <div class="nv" data-p="mat" onclick="location.href='scrap-analysis.html'"><svg viewBox="0 0 24 24">
                     <path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5" />
-                </svg><span>Machine-wise Material Allocation</span></div>
+                </svg><span>Scrap Analysis</span></div>
             <div class="nv" data-p="mco" onclick="show('mco')"><svg viewBox="0 0 24 24">
                     <path d="M3 5h18v11H3zM8 20h8M12 16v4" />
                 </svg><span>Machine Overview</span></div>
@@ -4059,7 +4059,7 @@
             prod: ["Production Performance", "Output against target"],
             down: ["Downtime Analysis", "Where and why machines stop"],
             man: ["Manpower Performance", "Headcount and output per shift"],
-            mat: ["Machine-wise Material Allocation", "Material loaded on each machine"],
+            mat: ["Scrap Analysis", "Scrap quantity, scrap % and target tracking"],
             mco: ["Machine Overview", "Status of every machine on the floor"]
         };
         /* ---------- helpers ---------- */
@@ -5494,7 +5494,7 @@ ${sel(".ft")}{padding:7px 12px;font-size:11.5px;font-weight:600;color:#6d7c99;ba
             if (!M || !(ERP.can(ME, M.id) || M.subs.some(s => ERP.can(ME, s.id, "v", M.id)))) { location.replace("portal.html"); return }
             SUB = M.subs.find(s => ERP.packKey(s.name) === "shopfloor") || null;
             ERP.sideBanner([M.id, ...M.subs.map(s => s.id)], SUB ? [[SUB.id, "shopfloor"]] : []);
-            const h = location.hash.slice(1); if (h === "down") { location.replace("downtime.html"); return } show(PG[h] ? h : "oee")
+            const h = location.hash.slice(1); if (h === "down") { location.replace("downtime.html"); return } if (h === "mat") { location.replace("scrap-analysis.html"); return } show(PG[h] ? h : "oee")
         })().catch(e => console.error(e));
     </script>
     <script id="oee-v1-js">
