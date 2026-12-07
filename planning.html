@@ -1026,11 +1026,47 @@
         }
 
         /* frozen columns: Machine, Article, Model stay visible while scrolling right */
-        table.mt th:nth-child(1), table.mt td:nth-child(1) { position: sticky; left: 0; width: 78px; min-width: 78px; max-width: 78px; background: var(--sf); z-index: 2 }
-        table.mt th:nth-child(2), table.mt td:nth-child(2) { position: sticky; left: 78px; width: 114px; min-width: 114px; max-width: 114px; background: var(--sf); z-index: 2 }
-        table.mt th:nth-child(3), table.mt td:nth-child(3) { position: sticky; left: 192px; width: 128px; min-width: 128px; max-width: 128px; background: var(--sf); z-index: 2; box-shadow: 2px 0 0 var(--bd) }
-        table.mt td:nth-child(3) select { width: 108px }
-        table.mt th:nth-child(-n+3) { z-index: 4 }
+        table.mt th:nth-child(1),
+        table.mt td:nth-child(1) {
+            position: sticky;
+            left: 0;
+            width: 78px;
+            min-width: 78px;
+            max-width: 78px;
+            background: var(--sf);
+            z-index: 2
+        }
+
+        table.mt th:nth-child(2),
+        table.mt td:nth-child(2) {
+            position: sticky;
+            left: 78px;
+            width: 114px;
+            min-width: 114px;
+            max-width: 114px;
+            background: var(--sf);
+            z-index: 2
+        }
+
+        table.mt th:nth-child(3),
+        table.mt td:nth-child(3) {
+            position: sticky;
+            left: 192px;
+            width: 128px;
+            min-width: 128px;
+            max-width: 128px;
+            background: var(--sf);
+            z-index: 2;
+            box-shadow: 2px 0 0 var(--bd)
+        }
+
+        table.mt td:nth-child(3) select {
+            width: 108px
+        }
+
+        table.mt th:nth-child(-n+3) {
+            z-index: 4
+        }
 
         .mgo {
             cursor: pointer;
@@ -1417,13 +1453,13 @@ d.run.push({mc:'MC-01',article:'HG-101',model:'M1',tool:'T1'},{mc:'MC-07',articl
    Nothing here calls plan() or writes to S.d / S.pins / S.locks / S.set, so Auto results never change. */
 const MAN_LS='ppc_plan_mode';
 let MAN_MODE=(()=>{try{return localStorage.getItem(MAN_LS)=='manual'?'manual':'auto'}catch(e){return'auto'}})(),MAN_BAY='',MAN_HL='';
-const manOn=()=>MAN_MODE=='manual';
+const manOn=()=>MAN_MODE=='manual'&&S.role=='Admin';   /* Manual Mode is Admin-only; everyone else always sees the Auto plan */
 const manRows=()=>{S.man=S.man||{rows:{}};return S.man.rows||(S.man.rows={})};
 const manSave=()=>{if(typeof PPC_CLOUD!=='undefined')PPC_CLOUD.touch(400)};   /* manual edits auto-save ~0.4 s after the change */
 const manNat=(a,b)=>String(a).localeCompare(String(b),undefined,{numeric:true});
 const manId=()=>'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function manMode(m,on){MAN_MODE=on?m:(m=='manual'?'auto':'manual');try{localStorage.setItem(MAN_LS,MAN_MODE)}catch(e){}go('plan')}
-function manBar(){return`<div class="card mtg"><b>Planning Mode</b><label class="sw"><input type="checkbox" ${manOn()?'':'checked'} onchange="manMode('auto',this.checked)"><i></i>Auto Mode</label><label class="sw"><input type="checkbox" ${manOn()?'checked':''} onchange="manMode('manual',this.checked)"><i></i>Manual Mode</label><span class="mu" style="margin-left:14px">${manOn()?'Manual plan is stored separately. It never changes the Auto plan.':'Fully automatic planning (unchanged).'}</span></div>`}
+function manBar(){if(S.role!='Admin')return'';return`<div class="card mtg"><b>Planning Mode</b><label class="sw"><input type="checkbox" ${manOn()?'':'checked'} onchange="manMode('auto',this.checked)"><i></i>Auto Mode</label><label class="sw"><input type="checkbox" ${manOn()?'checked':''} onchange="manMode('manual',this.checked)"><i></i>Manual Mode</label><span class="mu" style="margin-left:14px">${manOn()?'Manual plan is stored separately. It never changes the Auto plan.':'Fully automatic planning (unchanged).'}</span></div>`}
 function planX(){if(manOn())return'<h2>Planning Engine</h2>'+manBar()+manV();return planV().replace('<h2>Planning Engine</h2>','<h2>Planning Engine</h2>'+manBar())}
 /* ---- master data (read-only use of the uploaded sheets) ---- */
 const manBayOf=r=>{let b=String(r.bay||'Bay-01').trim();if(/^\d+$/.test(b))b='Bay-'+p2(b);return b};
