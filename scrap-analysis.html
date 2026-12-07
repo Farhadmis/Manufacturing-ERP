@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Mainetti · Scrap Analysis</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0f2a5a;
+            --red: #a61935;
+            --mute: #6d7c99;
+            --line: #dbe4f2;
+            --gold: #e0b24a
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, sans-serif;
+            color: var(--navy);
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: #f1f5fb;
+            font-size: 13px
+        }
+
+        /* ===== header ===== */
+        header {
+            flex: none;
+            position: relative;
+            z-index: 60;
+            display: flex;
+            align-items: stretch;
+            height: clamp(66px, 9vh, 88px);
+            background: linear-gradient(90deg, #f8fbff, #e8f0fc);
+            box-shadow: 0 4px 18px rgba(16, 44, 92, .12)
+        }
+
+        .hl {
+            display: flex;
+            align-items: center;
+            gap: clamp(12px, 1.5vw, 24px);
+            padding: 0 clamp(14px, 1.8vw, 30px);
+            position: relative;
+            z-index: 2;
+            flex: none
+        }
+
+        .hl img {
+            height: clamp(40px, 6.2vh, 58px);
+            display: block
+        }
+
+        .logo {
+            font-weight: 800;
+            letter-spacing: .06em;
+            font-size: 20px;
+            line-height: 1;
+            color: var(--navy)
+        }
+
+        .logo small {
+            display: block;
+            font-size: 9px;
+            letter-spacing: .2em;
+            margin-top: 3px;
+            color: #12408f
+        }
+
+        .sep {
+            width: 1px;
+            height: 46px;
+            background: #9fb3d3;
+            flex: none
+        }
+
+        .tag {
+            font-style: italic;
+            font-weight: 600;
+            color: #12408f;
+            font-size: clamp(12px, 1.15vw, 18px);
+            white-space: nowrap
+        }
+
+        .tag i {
+            font-style: normal;
+            margin: 0 .7em;
+            opacity: .55
+        }
+
+        .gr {
+            font-size: 11.5px;
+            color: var(--mute);
+            margin-top: 3px;
+            white-space: nowrap
+        }
+
+        .hp {
+            flex: 1;
+            min-width: 0;
+            position: relative;
+            overflow: hidden
+        }
+
+        .hp::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: url(assets/header-photo.jpg) right center/cover no-repeat;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%);
+            mask-image: linear-gradient(90deg, transparent, #000 40%)
+        }
+
+        .hr {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: clamp(10px, 1.2vw, 18px);
+            padding: 0 clamp(14px, 1.6vw, 26px) 0 clamp(54px, 5vw, 84px);
+            color: #fff;
+            flex: none
+        }
+
+        .hr::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(100deg, #0a2a70, #0b3d94);
+            clip-path: polygon(44px 0, 100% 0, 100% 100%, 0 100%);
+            z-index: -1
+        }
+
+        .hr svg.fy {
+            width: clamp(30px, 2.6vw, 42px);
+            height: clamp(30px, 2.6vw, 42px);
+            flex: none
+        }
+
+        .ht b {
+            display: block;
+            font-size: clamp(15px, 1.5vw, 23px);
+            font-weight: 800;
+            white-space: nowrap
+        }
+
+        .ht span {
+            display: block;
+            font-size: clamp(9.5px, .8vw, 12px);
+            opacity: .92;
+            margin-top: 2px;
+            white-space: nowrap
+        }
+
+        .user {
+            position: relative
+        }
+
+        .ub {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, .14);
+            border: 1px solid rgba(255, 255, 255, .4);
+            color: #fff;
+            border-radius: 999px;
+            padding: 4px 14px 4px 4px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+            font-family: inherit
+        }
+
+        .av {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #fff;
+            color: #0b3d94;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 12px
+        }
+
+        .menu {
+            position: absolute;
+            right: 0;
+            top: 46px;
+            background: #fff;
+            color: var(--navy);
+            border-radius: 12px;
+            box-shadow: 0 14px 34px rgba(16, 44, 92, .25);
+            min-width: 170px;
+            display: none;
+            overflow: hidden;
+            z-index: 30
+        }
+
+        .menu div {
+            padding: 12px 16px;
+            cursor: pointer;
+            font-weight: 600
+        }
+
+        .menu div:hover {
+            background: #f1f5fc
+        }
+
+        /* ===== layout ===== */
+        .bk {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid #9fb3d3;
+            background: #fff;
+            color: var(--navy);
+            font-size: 18px;
+            cursor: pointer;
+            flex: none
+        }
+
+        .lay {
+            flex: 1;
+            min-height: 0;
+            display: flex
+        }
+
+        aside {
+            flex: none;
+            width: 250px;
+            background: #fff;
+            border-right: 1px solid var(--line);
+            padding: 10px 0;
+            transition: .2s;
+            overflow: hidden
+        }
+
+        aside.col {
+            width: 62px
+        }
+
+        .nv {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #3a4d73;
+            border-left: 3px solid transparent
+        }
+
+        .nv span {
+            line-height: 1.25
+        }
+
+        aside.col .nv span {
+            white-space: nowrap
+        }
+
+        .nv svg {
+            width: 20px;
+            height: 20px;
+            flex: none;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.9;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+
+        .nv:hover {
+            background: #f5f8fd
+        }
+
+        .nv.on {
+            color: var(--red);
+            background: #fdeff2;
+            border-left-color: var(--red)
+        }
+
+        .nv.t {
+            color: var(--mute);
+            margin-bottom: 6px
+        }
+
+        main {
+            flex: 1;
+            min-width: 0;
+            overflow: auto;
+            padding: 0 22px 30px
+        }
+
+        .ttl {
+            font-size: 20px;
+            font-weight: 800;
+            margin: 18px 0 2px
+        }
+
+        .sub {
+            color: var(--mute);
+            margin: 0 0 14px
+        }
+
+        .empty {
+            background: #fff;
+            border-radius: 16px;
+            padding: 60px 20px;
+            text-align: center;
+            color: var(--mute)
+        }
+
+        .empty b {
+            display: block;
+            color: var(--navy);
+            font-size: 17px;
+            margin-bottom: 6px
+        }
+
+        @media(max-width:900px) {
+            body {
+                height: 100dvh;
+                overflow: hidden
+            }
+
+            aside {
+                width: 62px
+            }
+
+            .nv span {
+                display: none
+            }
+
+            .hl {
+                padding: 8px 12px
+            }
+        }
+
+        .sk-wrap {
+            padding: 8px 0
+        }
+
+        .sk-wrap i,
+        .sk-bar {
+            display: block;
+            border-radius: 14px;
+            background: linear-gradient(90deg, #e6ecf7 25%, #f5f8fd 50%, #e6ecf7 75%);
+            background-size: 200% 100%;
+            animation: skm 1.1s linear infinite
+        }
+
+        .sk-bar {
+            height: 46px;
+            margin-bottom: 14px;
+            border-radius: 12px
+        }
+
+        .sk-kpis {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 14px
+        }
+
+        .sk-kpis i {
+            height: 110px
+        }
+
+        .sk-charts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px
+        }
+
+        .sk-charts i {
+            height: 320px
+        }
+
+        @keyframes skm {
+            0% {
+                background-position: 200% 0
+            }
+
+            100% {
+                background-position: -200% 0
+            }
+        }
+
+        @media(max-width:767px) {
+            .sk-kpis {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .sk-charts {
+                grid-template-columns: 1fr
+            }
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%
+        }
+
+        @media(max-width:767px) {
+            main {
+                padding-left: 12px !important;
+                padding-right: 12px !important;
+                padding-bottom: 24px !important
+            }
+
+            .kp,
+            .rkp {
+                scroll-snap-type: x proximity
+            }
+        }
+
+        @media(min-width:2000px) {
+            main>* {
+                max-width: 2100px;
+                margin-left: auto;
+                margin-right: auto
+            }
+        }
+
+        #sa .sb {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: #f1f5fb;
+            margin: 0 -22px;
+            padding: 10px 22px 8px
+        }
+
+        #sa .fb2 {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 10px;
+            border-radius: 18px;
+            border: 1px solid #dbe4f2;
+            white-space: nowrap;
+            overflow-x: auto;
+            scrollbar-width: thin;
+            background: #fff
+        }
+
+        #sa .fp2 {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex: none;
+            border: 1px solid #e3eaf6;
+            background: #fff;
+            border-radius: 999px;
+            padding: 6px 10px;
+            font: 600 12px Inter, sans-serif;
+            color: #0f2a5a;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(16, 44, 92, .08)
+        }
+
+        #sa .fp2:hover {
+            border-color: #b9c9e6
+        }
+
+        #sa .fp2 svg {
+            width: 15px;
+            height: 15px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.9;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex: none
+        }
+
+        #sa .fp2 .fl {
+            max-width: 150px;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        #sa .fp2 svg.cv {
+            width: 9px;
+            height: 9px;
+            opacity: .7
+        }
+
+        #sa .fp2.on {
+            background: #0f2a5a;
+            color: #fff;
+            border-color: #0f2a5a
+        }
+
+        #sa .fp2.dis {
+            opacity: .45;
+            cursor: not-allowed
+        }
+
+        #sa .fp2 .ct {
+            background: #a61935;
+            color: #fff;
+            border-radius: 99px;
+            font-size: 10px;
+            padding: 1px 6px;
+            line-height: 1.4
+        }
+
+        #sa .fd2 {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex: none;
+            font: 700 11.5px Inter, sans-serif;
+            color: #6d7c99
+        }
+
+        #sa .fd2 input {
+            border: 1px solid #e3eaf6;
+            border-radius: 999px;
+            padding: 5px 8px;
+            font: 600 12px Inter, sans-serif;
+            color: #0f2a5a;
+            width: 124px;
+            background: #fff
+        }
+
+        #sa .sep2 {
+            width: 1px;
+            height: 24px;
+            background: #cfd9ec;
+            flex: none;
+            margin: 0 2px
+        }
+
+        #sa .rs2 {
+            margin-left: auto;
+            flex: none;
+            background: #0f2a5a;
+            color: #fff;
+            border: 2px solid #e0b24a;
+            border-radius: 999px;
+            padding: 6px 16px;
+            font: 700 13px Inter, sans-serif;
+            cursor: pointer;
+            display: flex;
+            gap: 6px;
+            align-items: center
+        }
+
+        #sa .rs2 svg {
+            width: 15px;
+            height: 15px;
+            stroke: #fff;
+            fill: none;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+
+        #sa-pop {
+            position: fixed;
+            z-index: 300;
+            width: 230px;
+            background: #fff;
+            border-radius: 14px;
+            border: 1px solid #dbe4f2;
+            box-shadow: 0 16px 38px rgba(16, 44, 92, .28);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            color: #0f2a5a
+        }
+
+        #sa-pop.on {
+            display: flex
+        }
+
+        #sa-pop input[type=text] {
+            margin: 10px 10px 6px;
+            border: 1px solid #dbe4f2;
+            border-radius: 9px;
+            padding: 7px 9px;
+            font: 500 12.5px Inter, sans-serif;
+            color: #0f2a5a;
+            outline: none
+        }
+
+        #sa-pop .ls {
+            max-height: 250px;
+            overflow: auto;
+            padding: 2px 6px
+        }
+
+        #sa-pop label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12.5px
+        }
+
+        #sa-pop label:hover {
+            background: #f1f5fc
+        }
+
+        #sa-pop label input {
+            margin: 0;
+            width: 15px;
+            height: 15px;
+            accent-color: #0f2a5a
+        }
+
+        #sa-pop .ft {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 12px;
+            border-top: 1px solid #eef2f9;
+            font-size: 12px;
+            font-weight: 700
+        }
+
+        #sa-pop .ft a {
+            cursor: pointer;
+            color: #12408f
+        }
+
+        #sa-pop .nt {
+            padding: 6px 12px;
+            color: #6d7c99;
+            font-size: 11.5px
+        }
+
+        #sa .per {
+            color: #6d7c99;
+            font-size: 12px;
+            margin: 10px 2px 0
+        }
+
+        #sa .kcs2 {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 10px
+        }
+
+        #sa .kc2 {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 20px;
+            border-radius: 18px;
+            border: 1px solid #d6e3f8;
+            background: linear-gradient(135deg, #fff, #eef4ff);
+            box-shadow: 0 6px 18px rgba(16, 44, 92, .08)
+        }
+
+        #sa .ic2 {
+            flex: none;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #1d5fe0;
+            color: #fff;
+            font: 800 26px Inter;
+            line-height: 1
+        }
+
+        #sa .ic2.g {
+            background: #1f9d55
+        }
+
+        #sa .ic2.r {
+            background: #c62839
+        }
+
+        #sa .ic2 svg {
+            width: 30px;
+            height: 30px;
+            stroke: #fff;
+            fill: none;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+
+        #sa .kc2 .l {
+            font-size: 15px;
+            font-weight: 700
+        }
+
+        #sa .kc2 .v {
+            font-size: 36px;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -.5px
+        }
+
+        #sa .kc2 .d {
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: 2px
+        }
+
+        #sa .d.good {
+            color: #1f9d55
+        }
+
+        #sa .d.bad {
+            color: #c62839
+        }
+
+        #sa .d.na {
+            color: #6d7c99
+        }
+
+        #sa .pill2 {
+            display: inline-block;
+            margin-top: 6px;
+            padding: 3px 26px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 13px
+        }
+
+        #sa .pill2.on {
+            background: #d9f3e2;
+            color: #17803f
+        }
+
+        #sa .pill2.off {
+            background: #fbdde1;
+            color: #b3202f
+        }
+
+        @media(max-width:1200px) {
+            #sa .kcs2 {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+        }
+
+        @media(max-width:700px) {
+            #sa .kcs2 {
+                grid-template-columns: 1fr
+            }
+        }
+
+        #sa .r2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+            align-items: stretch
+        }
+
+        #sa .r2 .tc {
+            margin-top: 0;
+            display: flex;
+            flex-direction: column
+        }
+
+        #sa .r2 .tf {
+            margin-top: auto
+        }
+
+        #sa .lg {
+            display: flex;
+            justify-content: center;
+            gap: 22px;
+            padding: 12px 14px 0;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #12408f
+        }
+
+        #sa .lg i {
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 6px
+        }
+
+        @media(max-width:1100px) {
+            #sa .r2 {
+                grid-template-columns: 1fr
+            }
+        }
+
+        #sa .hit {
+            fill: transparent;
+            cursor: pointer
+        }
+
+        #sa .hit:hover {
+            fill: rgba(29, 95, 224, .08)
+        }
+
+        #sa-pie {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 42, 90, .45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 300;
+            font-family: Inter, system-ui, sans-serif;
+            color: #0f2a5a
+        }
+
+        #sa-pie.on {
+            display: flex
+        }
+
+        #sa-pie .pb {
+            width: min(600px, 94vw);
+            max-height: 92vh;
+            overflow: auto;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(10, 30, 70, .35)
+        }
+
+        #sa-pie .ph {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 20px;
+            background: #0f2a5a;
+            color: #fff;
+            border-radius: 20px 20px 0 0
+        }
+
+        #sa-pie .ph b {
+            font-size: 17px;
+            font-weight: 800
+        }
+
+        #sa-pie .ph span {
+            font-size: 13px;
+            opacity: .85
+        }
+
+        #sa-pie .ph button {
+            margin-left: auto;
+            border: 0;
+            background: rgba(255, 255, 255, .15);
+            color: #fff;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer
+        }
+
+        #sa-pie .pc {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            padding: 18px 20px 22px;
+            flex-wrap: wrap;
+            justify-content: center
+        }
+
+        #sa-pie .pc svg {
+            width: 250px;
+            height: 250px;
+            flex: none
+        }
+
+        #sa-pie .pl {
+            flex: 1;
+            min-width: 200px;
+            display: grid;
+            gap: 7px;
+            font-size: 13px
+        }
+
+        #sa-pie .pl div {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600
+        }
+
+        #sa-pie .pl i {
+            width: 11px;
+            height: 11px;
+            border-radius: 3px;
+            flex: none
+        }
+
+        #sa-pie .pl em {
+            margin-left: auto;
+            font-style: normal;
+            font-weight: 800
+        }
+
+        #sa-pie .pl small {
+            color: #6d7c99;
+            font-weight: 700;
+            width: 40px;
+            text-align: right
+        }
+
+        #sa .bt {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin: 14px 16px 0;
+            padding: 10px 14px;
+            border: 1px solid #d6e3f8;
+            border-radius: 14px;
+            background: #f4f8ff
+        }
+
+        #sa .bt b {
+            font-size: 13px;
+            margin-right: 4px
+        }
+
+        #sa .bb {
+            border: 1px solid #c7d6ef;
+            background: #fff;
+            color: #0f2a5a;
+            font: 700 13px Inter, sans-serif;
+            padding: 7px 20px;
+            border-radius: 999px;
+            cursor: pointer
+        }
+
+        #sa .bb.on {
+            background: #1d4fd0;
+            border-color: #1d4fd0;
+            color: #fff;
+            box-shadow: 0 3px 8px rgba(29, 79, 208, .35)
+        }
+
+        #sa .chs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 12px 16px 0
+        }
+
+        #sa .chs span {
+            background: #e4eefc;
+            border-radius: 10px;
+            padding: 6px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #12408f
+        }
+
+        #sa .chs span:first-child {
+            background: #0f2a5a;
+            color: #fff
+        }
+
+        #sa .ib {
+            margin: 12px 16px 0;
+            padding: 10px 14px;
+            border-left: 3px solid #1d4fd0;
+            background: #f4f8ff;
+            border-radius: 0 10px 10px 0;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.6
+        }
+
+        #sa .ib b {
+            font-weight: 800
+        }
+
+        #sa .mlg {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 26px;
+            margin: 6px 16px 16px;
+            padding: 10px 14px;
+            border: 1px solid #d6e3f8;
+            border-radius: 14px;
+            background: #f4f8ff;
+            font-size: 13px;
+            font-weight: 700
+        }
+
+        #sa .mlg i {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 7px;
+            vertical-align: -1px
+        }
+
+        #sa .mx {
+            overflow-x: auto
+        }
+
+        #sa .mh {
+            background: #0f2a5a;
+            color: #fff;
+            padding-bottom: 16px
+        }
+
+        #sa .mh .th {
+            background: none
+        }
+
+        #sa .mh .bt {
+            margin: 0 20px;
+            background: rgba(255, 255, 255, .1);
+            border-color: rgba(255, 255, 255, .22)
+        }
+
+        #sa .mh .bt b {
+            color: #fff
+        }
+
+        #sa .mh .bb {
+            border-color: transparent
+        }
+
+        #sa .mh .bb.on {
+            background: #2f7bff;
+            border-color: #fff;
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, .25)
+        }
+
+        #sa .mh .chs {
+            margin: 12px 20px 0
+        }
+
+        #sa .mh .chs span {
+            background: rgba(255, 255, 255, .14);
+            color: #fff
+        }
+
+        #sa .mh .chs span:first-child {
+            background: #fff;
+            color: #0f2a5a
+        }
+
+        #sa .mh {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px 16px;
+            padding: 12px 20px
+        }
+
+        #sa .mh .th {
+            padding: 0;
+            flex: none
+        }
+
+        #sa .mh .th b {
+            font-size: 17px;
+            white-space: nowrap
+        }
+
+        #sa .mh .th i,
+        #sa .mh .th span {
+            display: none
+        }
+
+        #sa .mh .bt {
+            margin: 0;
+            padding: 0;
+            border: 0;
+            background: none;
+            gap: 6px;
+            flex: 0 1 auto
+        }
+
+        #sa .mh .bt b {
+            font-size: 12px
+        }
+
+        #sa .mh .bb {
+            padding: 5px 13px;
+            font-size: 12px
+        }
+
+        #sa .mh .chs {
+            margin: 0 0 0 auto;
+            gap: 6px;
+            flex: 0 1 auto
+        }
+
+        #sa .mh .chs span {
+            padding: 5px 10px;
+            font-size: 12px;
+            white-space: nowrap
+        }
+
+        #sa .kc2 {
+            padding: 11px 16px;
+            gap: 12px;
+            border-radius: 16px
+        }
+
+        #sa .kc2 .ic2 {
+            width: 44px;
+            height: 44px;
+            font-size: 21px
+        }
+
+        #sa .kc2 .ic2 svg {
+            width: 24px;
+            height: 24px
+        }
+
+        #sa .kc2 .l {
+            font-size: 13px
+        }
+
+        #sa .kc2 .v {
+            font-size: 28px
+        }
+
+        #sa .kc2 .d {
+            font-size: 12px;
+            margin-top: 0
+        }
+
+        #sa .th {
+            padding: 9px 18px
+        }
+
+        #sa .th b {
+            font-size: 17px
+        }
+
+        #sa .tf {
+            padding: 7px 14px;
+            margin: 4px 14px 12px
+        }
+
+        #sa .tf .ic2 {
+            width: 36px;
+            height: 36px
+        }
+
+        #sa .tf em {
+            font-size: 18px;
+            padding: 4px 20px
+        }
+
+        #sa .rtw {
+            max-height: 460px;
+            overflow: auto;
+            border-top: 1px solid #d6e3f8
+        }
+
+        #sa .rt {
+            border-collapse: separate;
+            border-spacing: 0;
+            width: max-content;
+            min-width: 100%;
+            font-size: 12.5px;
+            font-weight: 600
+        }
+
+        #sa .rt th,
+        #sa .rt td {
+            padding: 0 10px;
+            height: 34px;
+            white-space: nowrap;
+            text-align: center;
+            border-right: 1px solid #e1eaf7;
+            border-bottom: 1px solid #e1eaf7
+        }
+
+        #sa .rt thead th {
+            position: sticky;
+            background: linear-gradient(180deg, #0f2a5a, #12408f);
+            color: #fff;
+            font-weight: 800;
+            z-index: 3;
+            border-color: rgba(255, 255, 255, .18)
+        }
+
+        #sa .rt thead th.yh,
+        #sa .rt thead th.xm {
+            background: #1d4fd0;
+            cursor: pointer
+        }
+
+        #sa .rt thead th.xm {
+            background: #2f6be0
+        }
+
+        #sa .rt thead th.xd {
+            background: #4a82ea
+        }
+
+        #sa .rt thead th.gt {
+            background: #1d5fe0
+        }
+
+        #sa .rt td.dm {
+            text-align: left;
+            font-weight: 800
+        }
+
+        #sa .rt td.dm span {
+            display: block;
+            max-width: 130px;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        #sa .rt td.n {
+            text-align: right
+        }
+
+        #sa .rt td.b b {
+            display: inline-block;
+            min-width: 90px;
+            padding: 3px 8px;
+            border-radius: 8px;
+            font-weight: 700
+        }
+
+        #sa .rt tbody tr:nth-child(even) td {
+            background: #f7faff
+        }
+
+        #sa .rt tbody tr:hover td {
+            background: #eaf2ff
+        }
+
+        #sa .rt tfoot td {
+            position: sticky;
+            bottom: 0;
+            z-index: 3;
+            background: linear-gradient(180deg, #0f2a5a, #12408f);
+            color: #fff;
+            font-weight: 800;
+            font-size: 13px;
+            text-align: right;
+            border-color: rgba(255, 255, 255, .15)
+        }
+
+        #sa .rt tfoot td.lb {
+            text-align: left
+        }
+
+        #sa .rt tfoot td.gt {
+            background: #1d5fe0
+        }
+
+        #sa .rt .f {
+            position: sticky;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        #sa .rt .f0 {
+            left: 0;
+            min-width: 92px;
+            max-width: 92px
+        }
+
+        #sa .rt .f1 {
+            left: 92px;
+            min-width: 76px;
+            max-width: 76px
+        }
+
+        #sa .rt .f2 {
+            left: 168px;
+            min-width: 110px;
+            max-width: 110px
+        }
+
+        #sa .rt .f3 {
+            left: 278px;
+            min-width: 130px;
+            max-width: 130px;
+            box-shadow: 3px 0 5px rgba(15, 42, 90, .18)
+        }
+
+        #sa .rt thead th.f {
+            z-index: 6
+        }
+
+        #sa .rt tbody td.f {
+            z-index: 2;
+            background: #fff
+        }
+
+        #sa .rt td.dm span {
+            max-width: 100%
+        }
+
+        #sa .rt tfoot td.lf {
+            left: 0;
+            z-index: 6;
+            box-shadow: 3px 0 5px rgba(15, 42, 90, .18)
+        }
+
+        #sa .rt thead th[data-s] {
+            cursor: pointer
+        }
+
+        #sa .rt thead .so {
+            text-decoration: none;
+            margin-left: 4px;
+            opacity: .85;
+            cursor: pointer;
+            font-size: 11px
+        }
+
+        #sa .xbar {
+            display: flex;
+            gap: 10px;
+            margin-left: auto
+        }
+
+        #sa .xbar button {
+            border: 0;
+            border-radius: 999px;
+            padding: 8px 18px;
+            font: 800 13px Inter, sans-serif;
+            background: #fff;
+            color: #0f2a5a;
+            cursor: pointer
+        }
+
+        #sa .xbar button.dl {
+            background: #0a1d44;
+            color: #fff;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25)
+        }
+
+        #sa .xbar button:disabled {
+            opacity: .45;
+            cursor: default
+        }
+
+        #sa .xbar small {
+            align-self: center;
+            font-size: 12px;
+            font-weight: 700;
+            opacity: .85
+        }
+
+        /* ===== Rejection Trend card ===== */
+        #sa .tc {
+            margin-top: 16px;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid #d6e3f8;
+            box-shadow: 0 6px 18px rgba(16, 44, 92, .08)
+        }
+
+        #sa .th {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 20px;
+            background: #0f2a5a;
+            color: #fff
+        }
+
+        #sa .th svg {
+            width: 30px;
+            height: 30px;
+            stroke: #fff;
+            fill: none;
+            stroke-width: 1.9;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex: none
+        }
+
+        #sa .th b {
+            font-size: 20px;
+            font-weight: 800
+        }
+
+        #sa .th i {
+            width: 1px;
+            height: 24px;
+            background: rgba(255, 255, 255, .5)
+        }
+
+        #sa .th span {
+            font-size: 15px;
+            opacity: .9
+        }
+
+        #sa .tk {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding: 14px 20px;
+            background: #eef4ff
+        }
+
+        #sa .tk>div {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding-left: 14px;
+            border-left: 1px solid #b9c9e6
+        }
+
+        #sa .tk>div:first-child {
+            border-left: 0;
+            padding-left: 0
+        }
+
+        #sa .tk .ic2 {
+            width: 50px;
+            height: 50px
+        }
+
+        #sa .tk .ic2 svg {
+            width: 26px;
+            height: 26px
+        }
+
+        #sa .tk .v {
+            font-size: 30px;
+            font-weight: 800;
+            line-height: 1
+        }
+
+        #sa .tk .l {
+            font-size: 13px;
+            font-weight: 700;
+            color: #12408f;
+            margin-top: 3px
+        }
+
+        #sa .tcs {
+            padding: 6px 14px 0
+        }
+
+        #sa .tcs svg {
+            width: 100%;
+            height: auto;
+            display: block
+        }
+
+        #sa .tf {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 6px 14px 14px;
+            padding: 10px 16px;
+            border-radius: 16px;
+            background: #e4eefc;
+            font-weight: 800;
+            font-size: 16px
+        }
+
+        #sa .tf .ic2 {
+            width: 44px;
+            height: 44px;
+            background: #0f2a5a
+        }
+
+        #sa .tf .ic2 svg {
+            width: 24px;
+            height: 24px
+        }
+
+        #sa .tf em {
+            margin-left: auto;
+            font-style: normal;
+            background: #1d5fe0;
+            color: #fff;
+            border-radius: 999px;
+            padding: 6px 26px;
+            font-size: 22px
+        }
+
+        @media(max-width:700px) {
+            #sa .tk {
+                grid-template-columns: 1fr
+            }
+
+            #sa .tk>div {
+                border-left: 0;
+                padding-left: 0
+            }
+
+            #sa .th b {
+                font-size: 16px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="hl"><button class="bk" onclick="location.href='production.html'" title="Back">←</button>
+            <img src="assets/logo.png" style="cursor:pointer" onclick="location.href='portal.html'"
+                alt="Mainetti Bangladesh"
+                onerror="this.outerHTML='<div class=&quot;logo&quot;>MAINETTI<small>BANGLADESH PVT. LTD.</small></div>'">
+            <div class="sep"></div>
+            <div>
+                <div class="tag">Drive Efficiency<i>/</i>Ensure Quality<i>/</i>Grow Together</div>
+                <div class="gr" id="gr"></div>
+            </div>
+        </div>
+        <div class="hp"></div>
+        <div class="hr"><svg class="fy" viewBox="0 0 24 24">
+                <path fill="#fff" d="M2 21V10l6 3.6V10l6 3.6V4h3.4v9.6H22V21z" />
+                <path fill="rgba(11,61,148,.55)" d="M5 17h2.2v2.2H5zM10 17h2.2v2.2H10zM15 17h2.2v2.2H15z" />
+                <path fill="#fff" opacity=".7" d="M16.2 1.5h2.6v2h-2.6z" />
+            </svg>
+            <div class="ht"><b>Production-Shop floor</b><span>Shop floor performance &amp; analytics</span></div>
+            <div class="user"><button class="ub" id="ub"><span class="av" id="av"></span><span id="un"></span>
+                    ▾</button>
+                <div class="menu" id="mn">
+                    <div onclick="location.href='portal.html'">Portal</div>
+                    <div onclick="location.href='production.html'">Production &amp; Planning</div>
+                    <div id="adm" style="display:none" onclick="location.href='admin.html'">Admin Console</div>
+                    <div onclick="out()">Sign out</div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="lay">
+        <aside id="sd">
+            <div class="nv t" onclick="$('#sd').classList.toggle('col')"><svg viewBox="0 0 24 24">
+                    <path d="M4 6h16M4 12h16M4 18h16" />
+                </svg><span>Menu</span></div>
+            <div class="nv" data-p="oee" onclick="location.href='shopfloor-oee.html'"><svg viewBox="0 0 24 24">
+                    <path d="M4 17a8 8 0 1 1 16 0M12 17l4-5M6.5 17h1M16.5 17h1" />
+                </svg><span>OEE Performance Overview</span></div>
+            <div class="nv" data-p="prod" onclick="location.href='shopfloor-production.html'"><svg viewBox="0 0 24 24">
+                    <path d="M5 20V11M11 20V5M17 20v-6M3 20h18" />
+                </svg><span>Production Performance</span></div>
+            <div class="nv" data-p="down" onclick="location.href='downtime.html'"><svg viewBox="0 0 24 24">
+                    <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2" />
+                </svg><span>Downtime Analysis</span></div>
+            <div class="nv" data-p="man" onclick="location.href='shopfloor.html#man'"><svg viewBox="0 0 24 24">
+                    <path
+                        d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 11a2.5 2.5 0 1 0 0-5M17 14c2.5 0 4 2 4 5" />
+                </svg><span>Manpower Performance</span></div>
+            <div class="nv on" data-p="mat" onclick="location.href='scrap-analysis.html'"><svg viewBox="0 0 24 24">
+                    <path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5" />
+                </svg><span>Scrap Analysis</span></div>
+            <div class="nv" data-p="mco" onclick="location.href='machine-overview.html'"><svg viewBox="0 0 24 24">
+                    <path d="M3 5h18v11H3zM8 20h8M12 16v4" />
+                </svg><span>Machine Overview</span></div>
+        </aside>
+        <main>
+            <h1 class="ttl" id="pt"></h1>
+            <p class="sub" id="ps"></p>
+            <div id="pgc">
+                <div class="sk-wrap">
+                    <div class="sk-bar"></div>
+                    <div class="sk-kpis"><i></i><i></i><i></i><i></i></div>
+                    <div class="sk-charts"><i></i><i></i></div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <div id="sa-pop"></div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script src="erp.js"></script>
+    <script>
+        const $ = s => document.querySelector(s), out = () => ERP.signOut();
+        (function () {
+            var TARGET = 1.6;                       /* Scrap % target (≤) — এখানে বদলান */
+            var NAME = "Scrap Analysis", SUBT = "Scrap quantity, scrap % and target tracking";
+            var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            var $s = function (s) { return document.querySelector(s) };
+            var E = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] }) };
+            var nz = function (a, b) { return String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: "base" }) };
+            var IC = {
+                cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>',
+                bay: '<path d="M3 21V9l9-5 9 5v12M9 21v-6h6v6"/>',
+                shift: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5M16 5a3 3 0 0 1 0 6M18 15c2 .5 3 2.2 3 5"/>',
+                mc: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
+                model: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
+                tool: '<path d="M14.7 6.3a4 4 0 0 0-5 5L3 18l3 3 6.7-6.7a4 4 0 0 0 5-5l-2.4 2.4-2.6-.6-.6-2.6z"/>',
+                cat: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+                rsn: '<path d="M4 6h16M4 12h10M4 18h6"/>',
+                mct: '<path d="M12 2l8.5 5v10L12 22l-8.5-5V7z"/><circle cx="12" cy="12" r="3"/>',
+                rs: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>', cv: '<path d="M6 9l6 6 6-6"/>'
+            };
+            var ic = function (k, c) { return '<svg viewBox="0 0 24 24"' + (c ? ' class="' + c + '"' : '') + '>' + IC[k] + '</svg>' };
+            var FD = [["year", "Year", null, "cal"], ["month", "Month", null, "cal"], "date", ["bay", "Bay Name", "bayname", "bay"], ["shift", "Shift", "shifttime", "shift"],
+            ["mc", "M/C No", "mcno", "mc"], ["model", "Model", "modelname", "model"], ["tool", "Tool No", "toolno", "tool"], ["cat", "Category", "productcategory", "cat"], ["mct", "MC Type", "mctype", "mct"], ["reason", "Reason", null, "rsn"]];
+            var F = { year: new Set(), month: new Set(), from: "", to: "", bay: new Set(), shift: new Set(), mc: new Set(), model: new Set(), tool: new Set(), cat: new Set(), mct: new Set(), reason: new Set() };
+            var SSUB = null, TRIED = false, PKS = null, SP = null, LOAD = null, ERR = "", POPK = null;
+
+            /* ---------- data ---------- */
+            async function findSub() {
+                if (TRIED) return SSUB; TRIED = true;
+                try { var mods = await ERP.tree(), M = mods.find(function (x) { return /production/i.test(String(x.name)) }); SSUB = M ? (M.subs.find(function (s) { return ERP.packKey(s.name) === "scrap" }) || null) : null } catch (e) { console.error(e) }
+                return SSUB;
+            }
+            function loadPK() {
+                if (SP) return Promise.resolve(); if (LOAD) return LOAD;
+                LOAD = (async function () {
+                    try { PKS = await ERP.packed(SSUB.id, "scrap"); if (!PKS || !PKS.m || !PKS.m.totalscrapqty || !PKS.m.totalproduction) { PKS = null; ERR = "empty" } else prep(PKS) }
+                    catch (e) { console.error(e); PKS = null; ERR = "err" }
+                    LOAD = null;
+                })(); return LOAD;
+            }
+            function prep(pk) {
+                var D = pk.dict, dd = D.date.map(function (s) { return { s: s, y: +s.slice(0, 4), mo: +s.slice(5, 7) } }), last = "";
+                dd.forEach(function (x) { if (x.s > last) last = x.s });
+                var nx = dd.map(function (x) {   /* প্রতিটি তারিখ ১ মাস এগিয়ে (LM মেলানোর জন্য) */
+                    var y = x.mo === 12 ? x.y + 1 : x.y, m = x.mo === 12 ? 1 : x.mo + 1, d = Math.min(+x.s.slice(8, 10), new Date(y, m, 0).getDate());
+                    return { s: y + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0"), y: y, mo: m }
+                });
+                var opts = {}; FD.forEach(function (f) { if (f === "date" || !f[2]) return; var o = []; (D[f[2]] || []).forEach(function (v, i) { if (String(v) !== "") o.push({ c: i, l: String(v) }) }); o.sort(function (a, b) { return nz(a.l, b.l) }); opts[f[0]] = o });
+                SP = { D: D, C: pk.c, M: pk.m, n: pk.c.date.length, dd: dd, nx: nx, lastYM: last.slice(0, 7), opts: opts, years: Array.from(new Set(dd.map(function (x) { return x.y }))).sort(function (a, b) { return a - b }) };
+            }
+            var hasDate = function () { return F.year.size || F.month.size || F.from || F.to };
+            function dTest(x) {
+                if (!hasDate()) return x.s.slice(0, 7) === SP.lastYM;          /* date filter না দিলে = সর্বশেষ মাস */
+                return (!F.year.size || F.year.has(String(x.y))) && (!F.month.size || F.month.has(String(x.mo))) && (!F.from || x.s >= F.from) && (!F.to || x.s <= F.to);
+            }
+            function sums(lm) {
+                var D = SP.D, C = SP.C, M = SP.M, n = SP.n, ok = SP.dd.map(function (x, i) { return lm ? dTest(SP.nx[i]) : dTest(x) }), act = [];
+                FD.forEach(function (f) { if (f === "date" || !f[2] || !F[f[0]].size || !C[f[2]]) return; var a = new Uint8Array(D[f[2]].length); F[f[0]].forEach(function (c) { a[c] = 1 }); act.push([a, C[f[2]]]) });
+                var S = sqf(), T = M.totalproduction, s = 0, t = 0, r = 0;
+                for (var i = 0; i < n; i++) { if (!ok[C.date[i]]) continue; var g = true; for (var k = 0; k < act.length; k++) if (!act[k][0][act[k][1][i]]) { g = false; break } if (!g) continue; s += S(i); t += T[i] || 0; r++ }
+                return { s: s, t: t, r: r, p: t > 0 ? s / t * 100 : null };
+            }
+
+            /* ---------- filter UI ---------- */
+            function barHTML() {
+                return '<div class="sb"><div class="fb2" id="sa-fb">' + FD.map(function (f) {
+                    return f === "date" ? '<div class="sep2"></div><label class="fd2">From<input type="date" id="sa-from"></label><label class="fd2">To<input type="date" id="sa-to"></label><div class="sep2"></div>'
+                        : '<button class="fp2" data-f="' + f[0] + '" type="button">' + ic(f[3]) + '<span class="fl">' + f[1] + '</span><span class="ct" style="display:none"></span>' + ic("cv", "cv") + '</button>'
+                }).join("")
+                    + '<button class="rs2" id="sa-rs" type="button">' + ic("rs") + 'Reset</button></div></div>';
+            }
+            function optsFor(k) { if (k === "year") return SP.years.map(function (y) { return { c: String(y), l: String(y) } }); if (k === "month") return MON.map(function (m, i) { return { c: String(i + 1), l: m } }); if (k === "reason") return reasonKeys().map(function (r) { return { c: r, l: rLabel(r) } }); return SP.opts[k] || [] }
+            function sync() {
+                document.querySelectorAll("#sa-fb .fp2").forEach(function (b) {
+                    var k = b.dataset.f, n = F[k].size, ct = b.querySelector(".ct"), lb = b.querySelector(".fl"); if (!b.dataset.l) b.dataset.l = lb.textContent;
+                    var nm = b.dataset.l; if (n === 1) { var v = Array.from(F[k])[0], o = optsFor(k).find(function (x) { return String(x.c) === v }); if (o) nm = o.l }
+                    lb.textContent = nm; b.classList.toggle("on", n > 0); ct.style.display = n > 1 ? "" : "none"; ct.textContent = n; b.classList.toggle("dis", !optsFor(k).length);
+                });
+            }
+            function openPop(btn) {
+                var k = btn.dataset.f, pop = $s("#sa-pop"), o = optsFor(k);
+                if (POPK === k && pop.classList.contains("on")) { closePop(); return } if (!o.length) return; POPK = k;
+                pop.innerHTML = '<input type="text" placeholder="Search ' + E(btn.dataset.l) + '..." id="sa-psr"><div class="ls" id="sa-pls"></div><div class="ft"><a id="sa-all">All</a><a id="sa-clr">Clear</a></div>';
+                var draw = function (q) {
+                    q = (q || "").toLowerCase(); var it = o.filter(function (x) { return !q || x.l.toLowerCase().indexOf(q) >= 0 }), sh = it.slice(0, 300);
+                    $s("#sa-pls").innerHTML = sh.map(function (x) { return '<label><input type="checkbox" value="' + E(x.c) + '"' + (F[k].has(String(x.c)) ? " checked" : "") + '>' + E(x.l) + '</label>' }).join("") + (it.length > 300 ? '<div class="nt">' + (it.length - 300) + ' more — type to search</div>' : "") + (!it.length ? '<div class="nt">No match</div>' : "")
+                };
+                draw("");
+                $s("#sa-psr").oninput = function (e) { draw(e.target.value) };
+                $s("#sa-pls").onchange = function (e) { var v = e.target.value; e.target.checked ? F[k].add(v) : F[k].delete(v); changed() };
+                $s("#sa-all").onclick = function () { optsFor(k).forEach(function (x) { F[k].add(String(x.c)) }); draw($s("#sa-psr").value); changed() };
+                $s("#sa-clr").onclick = function () { F[k].clear(); draw($s("#sa-psr").value); changed() };
+                var r = btn.getBoundingClientRect(); pop.classList.add("on");
+                pop.style.left = Math.max(8, Math.min(r.left, innerWidth - 238)) + "px"; pop.style.top = (r.bottom + 6) + "px"; setTimeout(function () { var i = $s("#sa-psr"); i && i.focus() }, 0);
+            }
+            function closePop() { var p = $s("#sa-pop"); if (p) p.classList.remove("on"); POPK = null }
+            function changed() { sync(); cards() }
+            function bind() {
+                document.querySelectorAll("#sa-fb .fp2").forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); openPop(b) } });
+                $s("#sa-from").onchange = function (e) { F.from = e.target.value; changed() }; $s("#sa-to").onchange = function (e) { F.to = e.target.value; changed() };
+                $s("#sa-rs").onclick = function () { Object.keys(F).forEach(function (k) { if (F[k] instanceof Set) F[k].clear(); else F[k] = "" }); $s("#sa-from").value = ""; $s("#sa-to").value = ""; closePop(); changed() };
+                sync();
+            }
+            document.addEventListener("click", function (e) { if (!e.target.closest("#sa-pop") && !e.target.closest("#sa-fb")) closePop() });
+            addEventListener("resize", closePop);
+
+            /* ---------- cards ---------- */
+            var fq = function (v) { var a = Math.abs(v); return a >= 1e6 ? +(v / 1e6).toFixed(2) + "M" : a >= 1e5 ? Math.round(v / 1e3) + "K" : a >= 1e3 ? +(v / 1e3).toFixed(1) + "K" : String(Math.round(v)) };
+            var dH = function (d, u) { return d == null || !isFinite(d) ? '<div class="d na">— vs LM</div>' : '<div class="d ' + (d <= 0 ? "good" : "bad") + '">' + (d <= 0 ? "▼" : "▲") + ' ' + (d > 0 ? "+" : "") + d.toFixed(1) + u + ' vs LM</div>' };
+            function period() {
+                if (F.from || F.to) return (F.from || "start") + " → " + (F.to || "latest");
+                if (F.year.size || F.month.size) { var y = F.year.size ? Array.from(F.year).sort().join(", ") : "all years", m = F.month.size ? Array.from(F.month).map(Number).sort(function (a, b) { return a - b }).map(function (i) { return MON[i - 1] }).join(", ") : "all months"; return m + " · " + y }
+                return MON[+SP.lastYM.slice(5) - 1] + " " + SP.lastYM.slice(0, 4) + " (latest month)";
+            }
+            /* ---------- Last Day (selection-এর শেষ তারিখ) ---------- */
+            function lastDay() {
+                var D = SP.D, C = SP.C, M = SP.M, n = SP.n, act = [], best = "", s = 0, t = 0, i, j, sf = sqf();
+                FD.forEach(function (f) { if (f === "date" || !f[2] || !F[f[0]].size || !C[f[2]]) return; var a = new Uint8Array(D[f[2]].length); F[f[0]].forEach(function (c) { a[c] = 1 }); act.push([a, C[f[2]]]) });
+                var okR = function (i) { var x = SP.dd[C.date[i]]; if (hasDate() ? !dTest(x) : x.s.slice(0, 7) !== SP.lastYM) return false; for (var j = 0; j < act.length; j++) if (!act[j][0][act[j][1][i]]) return false; return true };
+                for (i = 0; i < n; i++) { if (!okR(i)) continue; var d = SP.dd[C.date[i]].s; if (d > best) best = d }
+                if (!best) return null;
+                for (i = 0; i < n; i++) { if (SP.dd[C.date[i]].s !== best || !okR(i)) continue; s += sf(i); t += M.totalproduction[i] || 0 }
+                return { s: s, p: t > 0 ? s / t * 100 : null, lab: +best.slice(8, 10) + " " + MON[+best.slice(5, 7) - 1] };
+            }
+            function cards() {
+                var c = sums(false), l = sums(true), dq = l.s > 0 ? (c.s - l.s) / l.s * 100 : null, dp = (c.p != null && l.p != null) ? c.p - l.p : null, ok = c.p != null && c.p <= TARGET, ld = lastDay();
+                $s("#sa-per").textContent = "Showing: " + period() + " · LM = same selection, one month earlier";
+                $s("#sa-k").innerHTML =
+                    '<div class="kc2"><div class="ic2"><svg viewBox="0 0 24 24"><path d="M7 19H4.5a2 2 0 0 1-1.7-3L5 12.5M7 19l2-2.5M7 19l2.5 2M10 4.5l1.8-.5a2 2 0 0 1 2.2 1l3 5M10 4.5L9 7M10 4.5l-3 1.2M17 19h2.5a2 2 0 0 0 1.7-3L20 14M17 19l-2.2 2.5M17 19l-2-2.5"/></svg></div><div><div class="l">Total Scrap Qty</div><div class="v" title="' + Math.round(c.s).toLocaleString() + ' pcs">' + (c.r ? fq(c.s) : "—") + '</div>' + dH(dq, "%") + '</div></div>'
+                    + '<div class="kc2"><div class="ic2">%</div><div><div class="l">Scrap %</div><div class="v">' + (c.p != null ? c.p.toFixed(1) + "%" : "—") + '</div>' + dH(dp, "%") + '</div></div>'
+                    + '<div class="kc2"><div class="ic2 ' + (c.p == null || ok ? "g" : "r") + '"><svg viewBox="0 0 24 24"><path d="' + (c.p == null || ok ? "M5 12.5l4.5 4.5L19 7.5" : "M6 6l12 12M18 6L6 18") + '"/></svg></div><div><div class="l">Target</div><div class="v">≤ ' + TARGET.toFixed(1) + '%</div>' + (c.p == null ? '<div class="d na">No data</div>' : '<span class="pill2 ' + (ok ? "on" : "off") + '">' + (ok ? "On Track" : "Off Track") + '</span>') + '</div></div>'
+                    + '<div class="kc2"><div class="ic2" style="background:#1d7fe8"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></div><div><div class="l">Last Day</div><div class="v">' + (ld ? fq(ld.s) : "—") + '</div>' + (ld ? '<div class="d na">' + ld.lab + (ld.p != null ? ' · ' + ld.p.toFixed(1) + '%' : '') + '</div>' : '<div class="d na">No data</div>') + '</div></div>';
+                trend(); reasons(); mcChart(); rawBuild();
+            }
+
+            /* ---------- Shopfloor Rejection Trend ---------- */
+            /* ফিল্টার নেই = last 12 months | একাধিক মাস = month-wise | একটাই মাস = day-wise */
+            function trend() {
+                var el = $s("#sa-t"); if (!el) return;
+                var D = SP.D, C = SP.C, S = sqf(), T = SP.M.totalproduction, n = SP.n, act = [], i, j;
+                FD.forEach(function (f) { if (f === "date" || !f[2] || !F[f[0]].size || !C[f[2]]) return; var a = new Uint8Array(D[f[2]].length); F[f[0]].forEach(function (c) { a[c] = 1 }); act.push([a, C[f[2]]]) });
+                var ly = +SP.lastYM.slice(0, 4), lm = +SP.lastYM.slice(5, 7), endK = ly * 12 + lm - 1, df = hasDate(), rows = [], keys = {};
+                for (i = 0; i < n; i++) {
+                    var x = SP.dd[C.date[i]], kk = x.y * 12 + x.mo - 1;
+                    if (df ? !dTest(x) : (kk > endK || kk < endK - 11)) continue;
+                    var g = true; for (j = 0; j < act.length; j++) if (!act[j][0][act[j][1][i]]) { g = false; break } if (!g) continue;
+                    rows.push([kk, +x.s.slice(8, 10), S(i), x.s, T[i] || 0]); keys[kk] = 1;
+                }
+                var ks = Object.keys(keys).map(Number).sort(function (a, b) { return a - b });
+                if (!rows.length) { el.innerHTML = msg("No data", "এই filter-এ কোনো ডেটা নেই।"); return }
+                var daily = df && ks.length === 1, B = [], span;
+                var ml = function (k) { return MON[k % 12] + " " + Math.floor(k / 12) };
+                if (daily) {
+                    var k0 = ks[0], dim = new Date(Math.floor(k0 / 12), k0 % 12 + 1, 0).getDate();
+                    for (i = 1; i <= dim; i++) B.push({ s: 0, t: 0, d: new Set(), l: String(i) });
+                    rows.forEach(function (r) { var b = B[r[1] - 1]; b.s += r[2]; b.t += r[4]; b.d.add(r[3]) });
+                    span = ml(k0) + " · Day wise";
+                } else {
+                    var k1 = df ? ks[0] : endK - 11, k2 = df ? ks[ks.length - 1] : endK;
+                    for (var k = k1; k <= k2; k++) B.push({ k: k, s: 0, t: 0, d: new Set(), l: MON[k % 12] + (k % 12 === 0 || k === k1 ? "'" + String(Math.floor(k / 12)).slice(2) : "") });
+                    rows.forEach(function (r) { var b = B[r[0] - k1]; b.s += r[2]; b.t += r[4]; b.d.add(r[3]) });
+                    span = ml(k1) + (k2 > k1 ? " – " + ml(k2) : "");
+                }
+                var N = B.length, dense = N > 16;
+                var P = B.map(function (b) { return b.d.size ? (daily ? b.s : b.s / b.d.size) : null }), vals = P.filter(function (v) { return v != null });
+                var avg = vals.length ? vals.reduce(function (a, b) { return a + b }, 0) / vals.length : 0;
+                var W = 800, H = 290, pl = 54, pr = 20, pt = 52, pb = 36, mx = Math.max.apply(null, vals.concat([1]));
+                var raw = mx / 4, mg = Math.pow(10, Math.floor(Math.log10(raw))), st = [1, 2, 2.5, 5, 10].find(function (m) { return m * mg >= raw }) * mg, top = Math.ceil(mx * 1.1 / st) * st;
+                var X = function (i) { return N === 1 ? W / 2 : pl + 30 + i * (W - pl - pr - 60) / (N - 1) }, Y = function (v) { return pt + (1 - v / top) * (H - pt - pb) };
+                var pts = []; P.forEach(function (v, i) { if (v != null) pts.push([X(i), Y(v), v, i]) });
+                var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '"><defs><linearGradient id="sag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5303c" stop-opacity=".25"/><stop offset="1" stop-color="#e5303c" stop-opacity=".02"/></linearGradient></defs>';
+                for (var t = 0; t * st <= top + 1e-9; t++) { var yy = Y(t * st); svg += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + yy + '" y2="' + yy + '" stroke="#e8eef8"/><text x="' + (pl - 8) + '" y="' + (yy + 4) + '" text-anchor="end" font-size="13" font-weight="700" fill="#0f2a5a">' + fq(t * st) + '</text>' }
+                B.forEach(function (b, i) { svg += '<text x="' + X(i) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="' + (dense ? 11 : 13) + '" font-weight="700" fill="#0f2a5a">' + b.l + '</text>' });
+                if (pts.length > 1) {
+                    var d = "M" + pts[0][0] + "," + pts[0][1];
+                    for (i = 0; i < pts.length - 1; i++) {
+                        var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+                        d += " C" + (p1[0] + (p2[0] - p0[0]) / 6) + "," + (p1[1] + (p2[1] - p0[1]) / 6) + " " + (p2[0] - (p3[0] - p1[0]) / 6) + "," + (p2[1] - (p3[1] - p1[1]) / 6) + " " + p2[0] + "," + p2[1]
+                    }
+                    var base = H - pb;
+                    svg += '<path d="' + d + ' L' + pts[pts.length - 1][0] + ',' + base + ' L' + pts[0][0] + ',' + base + ' Z" fill="url(#sag)"/><path d="' + d + '" fill="none" stroke="#e5303c" stroke-width="3"/>';
+                }
+                var PC = B.map(function (b) { return b.t > 0 ? b.s / b.t * 100 : null });
+                var peak = P.indexOf(Math.max.apply(null, vals));
+                pts.forEach(function (p, pi) {
+                    svg += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (dense ? 4 : 5.5) + '" fill="#c4161c"/>';
+                    if (dense && p[3] !== peak && pi !== pts.length - 1) return;   /* daily: শুধু peak ও শেষ দিনের label */
+                    var tx = fq(p[2]), pc = PC[p[3]] != null ? PC[p[3]].toFixed(1) + "%" : "", w = Math.max(tx.length * 7, pc.length * 6.5) + 12;
+                    svg += '<rect x="' + (p[0] - w / 2) + '" y="' + (p[1] - 46) + '" width="' + w + '" height="35" rx="8" fill="#fde4e6"/><text x="' + p[0] + '" y="' + (p[1] - 31) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#8f1018">' + tx + '</text>' + (pc ? '<text x="' + p[0] + '" y="' + (p[1] - 17) + '" text-anchor="middle" font-size="11" font-weight="700" fill="' + (PC[p[3]] <= TARGET ? "#15803d" : "#b3202f") + '">' + pc + '</text>' : '')
+                });
+                var slot = N > 1 ? (W - pl - pr - 60) / (N - 1) : 240;
+                P.forEach(function (v, i) { if (v == null) return; svg += '<rect class="hit" data-k="' + (daily ? k0 : B[i].k) + '" data-d="' + (daily ? i + 1 : 0) + '" x="' + (X(i) - slot / 2) + '" y="' + (pt - 12) + '" width="' + slot + '" height="' + (H - pt - pb + 12) + '"><title>Click → Reason wise split</title></rect>' });
+                svg += '</svg>';
+                var I = {
+                    aw: '<circle cx="12" cy="9" r="6"/><path d="M9.5 9l2 2 3.5-3.5M8 14l-2 7 6-3 6 3-2-7"/>',
+                    up: '<path d="M5 20v-6M11 20V10M17 20v-9M4 8l5-4 4 3 6-5"/>'
+                }, sv = function (k) { return '<svg viewBox="0 0 24 24">' + I[k] + '</svg>' };
+                el.innerHTML = '<div class="th">' + sv("aw") + '<b>Shopfloor Rejection Trend</b><i></i><span>' + span + '</span></div>'
+                    + '<div class="tcs">' + svg + '</div>'
+                    + '<div class="tf"><div class="ic2">' + sv("up") + '</div>AVG Rejection PCS/Day' + (daily ? '' : ', On Each Months') + '<em>~ ' + fq(avg) + '</em></div>';
+            }
+
+            /* ---------- Scrap by Reason (Pareto) ---------- */
+            /* reason column auto-detect; নির্দিষ্ট করতে REASON_KEYS = ["shortmold","colorchange",...] দিন */
+            var REASON_KEYS = null;
+            var RN = { shortmold: "Short Mold", colorchange: "Color Change", flowmark: "Flow Mark", otherscrap: "Other Scrap", oilgrease: "Oil/Grease", excessflash: "Excess Flash", moldclean: "Mold Clean", startup: "Startup", burnpinmark: "Burn/Pin Mark" };
+            var rNorm = function (k) { var z = String(k).toLowerCase().replace(/[^a-z0-9]/g, ""); return z.indexOf("scrap") === 0 ? z.slice(5) : z };
+            var REASON_LABELS = {};
+            var REASON_SKIP = /^(totalscrapqty|totalproduction)$|pct|percent|rate|target|^prod|ratio|^scrap(qty)?$/i;
+            var RCOL = ["#1d5fe0", "#2a79ee", "#3b9bf5", "#2fb6e8", "#16b5ae", "#f08a24", "#d9302c", "#5a4fd0", "#4a56d6", "#6b6fd8"];
+            function reasonKeys() { var M = SP.M; return Object.keys(M).filter(function (k) { return RN[rNorm(k)] && M[k] && M[k].length && !/^total/i.test(k) }).sort(function (a, b) { return Object.keys(RN).indexOf(rNorm(a)) - Object.keys(RN).indexOf(rNorm(b)) }) }
+            function sqf() {   /* Reason filter থাকলে শুধু নির্বাচিত reason-এর scrap, নইলে total scrap */
+                var sel = Array.from(F.reason).map(function (k) { return SP.M[k] }).filter(Boolean), S = SP.M.totalscrapqty;
+                if (!sel.length) return function (i) { return S[i] || 0 };
+                return function (i) { var v = 0; for (var q = 0; q < sel.length; q++) v += +sel[q][i] || 0; return v };
+            }
+            function rLabel(k) {
+                if (REASON_LABELS[k]) return REASON_LABELS[k]; if (RN[rNorm(k)]) return RN[rNorm(k)];
+                return String(k).replace(/_+/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2").replace(/\b\w/g, function (c) { return c.toUpperCase() });
+            }
+            function reasons() {
+                var el = $s("#sa-r"); if (!el) return;
+                var D = SP.D, C = SP.C, M = SP.M, n = SP.n, act = [], i, j;
+                var keys = REASON_KEYS || Object.keys(M).filter(function (k) { return RN[rNorm(k)] && M[k] && M[k].length && !/^total/i.test(k) && (!F.reason.size || F.reason.has(k)) });
+                FD.forEach(function (f) { if (f === "date" || !f[2] || !F[f[0]].size || !C[f[2]]) return; var a = new Uint8Array(D[f[2]].length); F[f[0]].forEach(function (c) { a[c] = 1 }); act.push([a, C[f[2]]]) });
+                var tot = {}; keys.forEach(function (k) { tot[k] = 0 });
+                for (i = 0; i < n; i++) {
+                    var x = SP.dd[C.date[i]]; if (hasDate() ? !dTest(x) : x.s.slice(0, 7) !== SP.lastYM) continue;
+                    var g = true; for (j = 0; j < act.length; j++) if (!act[j][0][act[j][1][i]]) { g = false; break } if (!g) continue;
+                    keys.forEach(function (k) { tot[k] += +M[k][i] || 0 });
+                }
+                var L = keys.map(function (k) { return { k: k, l: rLabel(k), v: tot[k] } }).filter(function (o) { return o.v > 0 }).sort(function (a, b) { return b.v - a.v });
+                var head = '<div class="th"><svg viewBox="0 0 24 24"><path d="M5 20v-6M11 20V10M17 20v-9M4 8l5-4 4 3 6-5"/></svg><b>Scrap by Reason</b><i></i><span>' + E(period().replace(/ \(latest month\)/, "")) + '</span></div>';
+                if (!L.length) { el.innerHTML = head + msg("Reason data পাওয়া যায়নি", "Detected columns: " + E(Object.keys(M).join(", ")) + ". REASON_KEYS-এ reason column-গুলোর নাম দিন।"); return }
+                var all = L.reduce(function (a, o) { return a + o.v }, 0); L = L.slice(0, 10);
+                var N = L.length, W = 800, H = 290, pl = 54, pr = 46, pt = 46, pb = 52, cw = W - pl - pr, sl = cw / N;
+                var mx = L[0].v, raw = mx / 4, mg = Math.pow(10, Math.floor(Math.log10(raw))), st = [1, 2, 2.5, 5, 10].find(function (m) { return m * mg >= raw }) * mg, top = Math.ceil(mx * 1.1 / st) * st;
+                var Y = function (v) { return pt + (1 - v / top) * (H - pt - pb) }, YP = function (p) { return pt + (1 - p / 100) * (H - pt - pb) }, X = function (i) { return pl + sl * (i + .5) };
+                var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '">', t, yy;
+                for (t = 0; t * st <= top + 1e-9; t++) { yy = Y(t * st); svg += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + yy + '" y2="' + yy + '" stroke="#e8eef8"/><text x="' + (pl - 8) + '" y="' + (yy + 4) + '" text-anchor="end" font-size="12" font-weight="700" fill="#0f2a5a">' + fq(t * st) + '</text>' }
+                for (t = 0; t <= 100; t += 20) svg += '<text x="' + (W - pr + 8) + '" y="' + (YP(t) + 4) + '" font-size="12" font-weight="700" fill="#0f2a5a">' + t + '%</text>';
+                var cum = 0, pts = [];
+                L.forEach(function (o, i) {
+                    cum += o.v; var pc = cum / all * 100, bw = sl * .62, bx = X(i) - bw / 2, by = Y(o.v), bh = H - pb - by;
+                    pts.push([X(i), YP(pc), pc]);
+                    svg += '<path d="M' + bx + ',' + (H - pb) + ' V' + (by + 5) + ' Q' + bx + ',' + by + ' ' + (bx + 5) + ',' + by + ' H' + (bx + bw - 5) + ' Q' + (bx + bw) + ',' + by + ' ' + (bx + bw) + ',' + (by + 5) + ' V' + (H - pb) + ' Z" fill="' + RCOL[i % RCOL.length] + '"/>';
+                    var tx = fq(o.v), w = tx.length * 7 + 12;
+                    svg += '<rect x="' + (X(i) - w / 2) + '" y="' + (by - 24) + '" width="' + w + '" height="18" rx="7" fill="#eef4ff"/><text x="' + X(i) + '" y="' + (by - 11) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#0f2a5a">' + tx + '</text>';
+                    var wd = o.l.split(" "), l1 = wd.length > 1 ? wd.slice(0, Math.ceil(wd.length / 2)).join(" ") : o.l, l2 = wd.length > 1 ? wd.slice(Math.ceil(wd.length / 2)).join(" ") : "";
+                    svg += '<text x="' + X(i) + '" y="' + (H - pb + 17) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#0f2a5a">' + E(l1) + '</text>' + (l2 ? '<text x="' + X(i) + '" y="' + (H - pb + 30) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#0f2a5a">' + E(l2) + '</text>' : '');
+                });
+                svg += '<polyline points="' + pts.map(function (p) { return p[0] + "," + p[1] }).join(" ") + '" fill="none" stroke="#1d7fe8" stroke-width="2.5"/>';
+                pts.forEach(function (p) {
+                    var tx = Math.round(p[2]) + "%", w = tx.length * 7 + 10;
+                    svg += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4.5" fill="#fff" stroke="#1d7fe8" stroke-width="2.5"/><rect x="' + (p[0] - w / 2) + '" y="' + (p[1] - 25) + '" width="' + w + '" height="17" rx="7" fill="#e4eefc"/><text x="' + p[0] + '" y="' + (p[1] - 12.5) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#12408f">' + tx + '</text>';
+                });
+                svg += '</svg>';
+                el.innerHTML = head
+                    + '<div class="lg"><span><i style="width:12px;height:12px;border-radius:3px;background:#1d5fe0"></i>Scrap Qty</span><span><i style="width:22px;height:3px;border-radius:2px;background:#1d7fe8"></i>Cumulative %</span></div>'
+                    + '<div class="tcs">' + svg + '</div>'
+                    + '<div class="tf"><div class="ic2"><svg viewBox="0 0 24 24"><path d="M5 20v-6M11 20V10M17 20v-9M4 8l5-4 4 3 6-5"/></svg></div>Top: ' + E(L[0].l) + ' = ' + (L[0].v / all * 100).toFixed(0) + '% of reason scrap<em>' + fq(all) + '</em></div>';
+            }
+
+            /* ---------- click → Reason-wise pie ---------- */
+            function showPie(kk, day) {
+                var D = SP.D, C = SP.C, M = SP.M, n = SP.n, act = [], i, j;
+                var keys = reasonKeys().filter(function (k) { return !F.reason.size || F.reason.has(k) });
+                FD.forEach(function (f) { if (f === "date" || !f[2] || !F[f[0]].size || !C[f[2]]) return; var a = new Uint8Array(D[f[2]].length); F[f[0]].forEach(function (c) { a[c] = 1 }); act.push([a, C[f[2]]]) });
+                var tot = {}; keys.forEach(function (k) { tot[k] = 0 });
+                for (i = 0; i < n; i++) {
+                    var x = SP.dd[C.date[i]]; if (x.y * 12 + x.mo - 1 !== kk || (day && +x.s.slice(8, 10) !== day)) continue;
+                    if (hasDate() && !dTest(x)) continue;
+                    var g = true; for (j = 0; j < act.length; j++) if (!act[j][0][act[j][1][i]]) { g = false; break } if (!g) continue;
+                    keys.forEach(function (k) { tot[k] += +M[k][i] || 0 });
+                }
+                var L = keys.map(function (k) { return { l: rLabel(k), v: tot[k], c: RCOL[Math.max(0, Object.keys(RN).indexOf(rNorm(k)))] } }).filter(function (o) { return o.v > 0 }).sort(function (a, b) { return b.v - a.v });
+                pieBox((day ? day + " " : "") + MON[kk % 12] + " " + Math.floor(kk / 12), L);
+            }
+            function pieBox(ttl, L) {
+                var all = L.reduce(function (a, o) { return a + o.v }, 0);
+                var box = $s("#sa-pie"); if (!box) { box = document.createElement("div"); box.id = "sa-pie"; document.body.appendChild(box); box.onclick = function (e) { if (e.target === box || e.target.closest(".cl")) box.classList.remove("on") }; document.addEventListener("keydown", function (e) { if (e.key === "Escape") box.classList.remove("on") }) }
+                var body;
+                if (!all) body = '<div class="pc"><div class="pl">এই সময়ে reason-wise scrap নেই।</div></div>';
+                else {
+                    var cx = 125, cy = 125, r = 110, ang = -Math.PI / 2, sv = '<svg viewBox="0 0 250 250">';
+                    L.forEach(function (o) {
+                        var fr = o.v / all, a2 = ang + fr * 2 * Math.PI;
+                        if (fr > .9999) sv += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + o.c + '"/>';
+                        else sv += '<path d="M' + cx + ',' + cy + ' L' + (cx + r * Math.cos(ang)) + ',' + (cy + r * Math.sin(ang)) + ' A' + r + ',' + r + ' 0 ' + (fr > .5 ? 1 : 0) + ' 1 ' + (cx + r * Math.cos(a2)) + ',' + (cy + r * Math.sin(a2)) + ' Z" fill="' + o.c + '" stroke="#fff" stroke-width="2"/>';
+                        if (fr >= .06) { var m = (ang + a2) / 2; sv += '<text x="' + (cx + r * .66 * Math.cos(m)) + '" y="' + (cy + r * .66 * Math.sin(m) + 4) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">' + Math.round(fr * 100) + '%</text>' }
+                        ang = a2;
+                    });
+                    sv += '</svg>';
+                    body = '<div class="pc">' + sv + '<div class="pl">' + L.map(function (o) { return '<div><i style="background:' + o.c + '"></i>' + E(o.l) + '<em>' + fq(o.v) + '</em><small>' + (o.v / all * 100).toFixed(1) + '%</small></div>' }).join("") + '</div></div>';
+                }
+                box.innerHTML = '<div class="pb"><div class="ph"><b>Scrap by Reason</b><span>' + ttl + (all ? ' · Total ' + fq(all) : '') + '</span><button class="cl" type="button">×</button></div>' + body + '</div>';
+                box.classList.add("on");
+            }
+            document.addEventListener("click", function (e) { var h = e.target.closest && e.target.closest("#sa-t .hit"); if (h && SP) showPie(+h.dataset.k, +h.dataset.d) });
+
+            /* ---------- Reason wise MC Scrap Analysis (100% stacked, bay-wise) ---------- */
+            var MCBAY = "", MCD = null;
+            function mcChart() {
+                var el = $s("#sa-m"); if (!el) return;
+                var D = SP.D, C = SP.C, M = SP.M, n = SP.n, act = [], i, j;
+                var hd = '<div class="th"><svg viewBox="0 0 24 24">' + IC.mc + '</svg><b>Reason wise MC Scrap Analysis</b><i></i><span>' + E(period().replace(/ \(latest month\)/, "")) + '</span></div>', head = '<div class="mh">' + hd + '</div>';
+                if (!C.bayname || !C.mcno) { el.innerHTML = head + msg("Bay / M/C data নেই", "Bay Name ও M/C No column দরকার।"); return }
+                var keys = reasonKeys().filter(function (k) { return !F.reason.size || F.reason.has(k) });
+                FD.forEach(function (f) { if (f === "date" || !f[2] || !F[f[0]].size || !C[f[2]]) return; var a = new Uint8Array(D[f[2]].length); F[f[0]].forEach(function (c) { a[c] = 1 }); act.push([a, C[f[2]]]) });
+                var B = {};
+                for (i = 0; i < n; i++) {
+                    var x = SP.dd[C.date[i]]; if (hasDate() ? !dTest(x) : x.s.slice(0, 7) !== SP.lastYM) continue;
+                    var g = true; for (j = 0; j < act.length; j++) if (!act[j][0][act[j][1][i]]) { g = false; break } if (!g) continue;
+                    var bn = D.bayname[C.bayname[i]], mn = D.mcno[C.mcno[i]]; if (bn == null || bn === "" || mn == null || mn === "") continue;
+                    var bb = B[bn] || (B[bn] = {}), mm = bb[mn] || (bb[mn] = { t: 0, r: {} });
+                    keys.forEach(function (k) { var v = +M[k][i] || 0; mm.r[k] = (mm.r[k] || 0) + v; mm.t += v });
+                }
+                var bays = Object.keys(B).filter(function (b) { return Object.keys(B[b]).some(function (m) { return B[b][m].t > 0 }) }).sort(nz);
+                if (!bays.length) { el.innerHTML = head + msg("No data", "এই filter-এ কোনো reason-wise scrap নেই।"); return }
+                if (bays.indexOf(MCBAY) < 0) MCBAY = bays[0];
+                var mcs = Object.keys(B[MCBAY]).filter(function (m) { return B[MCBAY][m].t > 0 }).sort(nz), rt = {}, tot = 0;
+                keys.forEach(function (k) { rt[k] = 0 });
+                mcs.forEach(function (m) { keys.forEach(function (k) { var v = B[MCBAY][m].r[k] || 0; rt[k] += v; tot += v }) });
+                var order = Object.keys(RN), ks = keys.filter(function (k) { return rt[k] > 0 }).sort(function (a, b) { return order.indexOf(rNorm(a)) - order.indexOf(rNorm(b)) });
+                var rk = ks.slice().sort(function (a, b) { return rt[b] - rt[a] }), colr = function (k) { return RCOL[Math.max(0, order.indexOf(rNorm(k)))] };
+                var tabs = '<div class="bt"><b>Bay</b>' + bays.map(function (b) { return '<button type="button" class="bb' + (b === MCBAY ? " on" : "") + '" data-b="' + E(b) + '">' + E(b) + '</button>' }).join("") + '</div>';
+                var chips = '<div class="chs"><span>' + E(MCBAY) + '</span><span>' + mcs.length + ' M/C</span><span>Total ' + fq(tot) + ' pcs</span><span>Top reason: ' + E(rLabel(rk[0])) + ' ' + (rt[rk[0]] / tot * 100).toFixed(1) + '%</span></div>';
+                var info = '<div class="ib"><b>Total MC-' + mcs.length + '</b><br>' + rk.map(function (k) { return E(rLabel(k)) + '-' + fq(rt[k]) }).join(", ") + '</div>';
+                var N = mcs.length, W = Math.max(1000, N * 58 + 90), H = 340, pl = 46, pr = 16, pt = 44, pb = 70, sl = (W - pl - pr) / N, bw = Math.min(46, sl * .66);
+                var Y = function (p) { return pt + (1 - p / 100) * (H - pt - pb) }, svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;min-width:' + Math.min(W, N * 44 + 90) + 'px;height:auto;display:block">', t;
+                for (t = 0; t <= 100; t += 25) svg += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(t) + '" y2="' + Y(t) + '" stroke="#e8eef8" stroke-dasharray="3 3"/><text x="' + (pl - 6) + '" y="' + (Y(t) + 4) + '" text-anchor="end" font-size="11" font-weight="700" fill="#6d7c99">' + t + '%</text>';
+                mcs.forEach(function (m, ci) {
+                    var cx = pl + sl * (ci + .5), d = B[MCBAY][m], acc = 0;
+                    svg += '<g class="mcol" data-m="' + E(m) + '" style="cursor:pointer"><rect class="hit" x="' + (cx - sl / 2) + '" y="' + (pt - 32) + '" width="' + sl + '" height="' + (H - pt - pb + 32) + '"/>';
+                    ks.forEach(function (k) {
+                        var v = d.r[k] || 0; if (v <= 0) return;
+                        var pc = v / d.t * 100, y1 = Y(acc + pc), h = Y(acc) - y1; acc += pc;
+                        svg += '<rect x="' + (cx - bw / 2) + '" y="' + y1 + '" width="' + bw + '" height="' + h + '" fill="' + colr(k) + '" stroke="#fff" stroke-width="1"><title>' + E(m) + ' · ' + E(rLabel(k)) + ': ' + fq(v) + ' (' + pc.toFixed(1) + '%)</title></rect>';
+                        if (h >= 14 && bw >= 30) svg += '<text x="' + cx + '" y="' + (y1 + h / 2 + 4) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff" pointer-events="none">' + pc.toFixed(1) + '%</text>';
+                    });
+                    var tx = fq(d.t), w = tx.length * 7 + 14;
+                    svg += '<rect x="' + (cx - w / 2) + '" y="' + (pt - 30) + '" width="' + w + '" height="19" rx="8" fill="#eef4ff" stroke="#d6e3f8"/><text x="' + cx + '" y="' + (pt - 17) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#0f2a5a">' + tx + '</text>';
+                    svg += '<text transform="translate(' + cx + ',' + (H - pb + 16) + ') rotate(-35)" text-anchor="end" font-size="11" font-weight="700" fill="#0f2a5a">' + E(m) + '</text></g>';
+                });
+                MCD = { B: B, ks: ks, colr: colr };
+                svg += '</svg>';
+                var lg = '<div class="mlg">' + ks.map(function (k) { return '<span><i style="background:' + colr(k) + '"></i>' + E(rLabel(k)) + '</span>' }).join("") + '</div>';
+                el.innerHTML = '<div class="mh">' + hd + tabs + chips + '</div>' + info + '<div class="tcs mx">' + svg + '</div>' + lg;
+            }
+            document.addEventListener("click", function (e) {
+                var g = e.target.closest && e.target.closest("#sa-m .mcol");
+                if (g && SP && MCD && MCD.B[MCBAY] && MCD.B[MCBAY][g.dataset.m]) {
+                    var d = MCD.B[MCBAY][g.dataset.m];
+                    pieBox(MCBAY + " · " + g.dataset.m, MCD.ks.map(function (k) { return { l: rLabel(k), v: d.r[k] || 0, c: MCD.colr(k) } }).filter(function (o) { return o.v > 0 }).sort(function (a, b) { return b.v - a.v }));
+                    return;
+                }
+                var b = e.target.closest && e.target.closest("#sa-m .bb"); if (b && SP) { MCBAY = b.dataset.b; mcChart() }
+            });
+
+            /* ---------- Scrap Raw Data (pivot table: Year → Month → Day) ---------- */
+            var RT = { A: null, page: 0, per: 25, ey: new Set(), em: new Set(), sort: null };
+            function rawBuild() {
+                var el = $s("#sa-tb"); if (!el) return;
+                var D = SP.D, C = SP.C, M = SP.M, n = SP.n, act = [], i, j;
+                var keys = reasonKeys().filter(function (k) { return !F.reason.size || F.reason.has(k) });
+                var ck = Object.keys(C).find(function (k) { return /colou?r/i.test(k) });
+                var dk = ["bayname", "mcno", "modelname", ck, "toolno"];
+                FD.forEach(function (f) { if (f === "date" || !f[2] || !F[f[0]].size || !C[f[2]]) return; var a = new Uint8Array(D[f[2]].length); F[f[0]].forEach(function (c) { a[c] = 1 }); act.push([a, C[f[2]]]) });
+                var R = {}, list = [];
+                for (i = 0; i < n; i++) {
+                    var x = SP.dd[C.date[i]]; if (hasDate() && !dTest(x)) continue;
+                    var g = true; for (j = 0; j < act.length; j++) if (!act[j][0][act[j][1][i]]) { g = false; break } if (!g) continue;
+                    var tot = 0, vs = keys.map(function (k) { var v = +M[k][i] || 0; tot += v; return v }); if (!tot) continue;
+                    var nm = dk.map(function (k) { return k && C[k] && D[k] ? String(D[k][C[k][i]] == null ? "—" : D[k][C[k][i]]) : "—" }), key = nm.join("\u0001"), r = R[key];
+                    if (!r) { r = R[key] = { d: nm, r: {}, y: {}, m: {}, dy: {}, t: 0 }; list.push(r) }
+                    keys.forEach(function (k, q) { r.r[k] = (r.r[k] || 0) + vs[q] }); r.t += tot;
+                    var mk = x.y + "-" + String(x.mo).padStart(2, "0");
+                    r.y[x.y] = (r.y[x.y] || 0) + tot; r.m[mk] = (r.m[mk] || 0) + tot; r.dy[x.s] = (r.dy[x.s] || 0) + tot;
+                }
+                list.sort(function (a, b) { return b.t - a.t });
+                var ct = { r: {}, y: {}, m: {}, dy: {}, t: 0 }, ys = {}, ms = {}, ds = {};
+                list.forEach(function (r) {
+                    ct.t += r.t; keys.forEach(function (k) { ct.r[k] = (ct.r[k] || 0) + (r.r[k] || 0) });
+                    Object.keys(r.y).forEach(function (y) { ct.y[y] = (ct.y[y] || 0) + r.y[y]; ys[y] = 1 });
+                    Object.keys(r.m).forEach(function (m) { ct.m[m] = (ct.m[m] || 0) + r.m[m]; ms[m] = 1 });
+                    Object.keys(r.dy).forEach(function (d) { ct.dy[d] = (ct.dy[d] || 0) + r.dy[d]; ds[d] = 1 });
+                });
+                RT.A = { list: list, ct: ct, keys: keys, ys: Object.keys(ys).sort(), ms: Object.keys(ms).sort(), ds: Object.keys(ds).sort() };
+                RT.page = 0; rawDraw();
+            }
+            function rawCols() {   /* expand state অনুযায়ী column tree */
+                var A = RT.A, depth = 1;
+                var tree = A.ys.map(function (y) {
+                    if (!RT.ey.has(y)) return { l: y, t: "y", id: y, leaf: true, g: function (o) { return o.y[y] || 0 }, ct: function (c) { return c.y[y] || 0 } };
+                    var kids = A.ms.filter(function (m) { return m.slice(0, 4) === y }).map(function (m) {
+                        var ml = MON[+m.slice(5) - 1];
+                        if (!RT.em.has(m)) return { l: ml, t: "m", id: m, leaf: true, g: function (o) { return o.m[m] || 0 }, ct: function (c) { return c.m[m] || 0 } };
+                        var dd = A.ds.filter(function (d) { return d.slice(0, 7) === m }).map(function (d) { return { l: String(+d.slice(8)), t: "d", id: d, leaf: true, g: function (o) { return o.dy[d] || 0 }, ct: function (c) { return c.dy[d] || 0 } } });
+                        depth = Math.max(depth, 3); return { l: ml, t: "m", id: m, leaf: false, kids: dd };
+                    });
+                    depth = Math.max(depth, 2); return { l: y, t: "y", id: y, leaf: false, kids: kids };
+                });
+                var leaves = []; (function walk(a) { a.forEach(function (nd) { if (nd.leaf) leaves.push(nd); else walk(nd.kids) }) })(tree);
+                return { tree: tree, leaves: leaves, depth: depth };
+            }
+            function rawSorted(cm) {   /* A→Z / Z→A */
+                var L = RT.A.list.slice(), so = RT.sort; if (!so) return L;
+                var id = so.id, c0 = id.charAt(0), lf = null;
+                if (c0 === "t") { lf = cm.leaves.filter(function (l) { return "t:" + l.id === id })[0]; if (!lf) return L }
+                var gv = function (o) { return c0 === "d" ? o.d[+id.slice(1)] : id === "gt" ? o.t : c0 === "r" ? (o.r[id.slice(2)] || 0) : lf.g(o) };
+                L.sort(function (a, b) { var x = gv(a), y = gv(b), c = c0 === "d" ? nz(x, y) : x - y; return c ? c * so.dir : b.t - a.t });
+                return L;
+            }
+            function rawDraw() {
+                var el = $s("#sa-tb"), A = RT.A; if (!el) return;
+                var head = '<div class="th"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M10 5v14"/></svg><b>Scrap Raw Data</b><i></i><span>' + (hasDate() ? E(period()) : "All periods") + '</span>';
+                if (!A.list.length) { el.innerHTML = head + '</div>' + msg("No data", "এই filter-এ কোনো scrap data নেই।"); return }
+                var K = A.keys, cm = rawCols(), H = 34, rows = [], i, L = rawSorted(cm);
+                var ar = function (id) { return RT.sort && RT.sort.id === id ? (RT.sort.dir > 0 ? " ▲" : " ▼") : " ⇅" };
+                for (i = 0; i < cm.depth; i++) rows.push([]);
+                var th = function (lv, txt, cls, rs, cs, att) { return '<th class="' + cls + '" style="top:' + lv * H + 'px" rowspan="' + rs + '" colspan="' + cs + '"' + (att || "") + '>' + txt + '</th>' };
+                ["Bay Name", "MC No", "Model", "Color", "Tool No"].concat(K.map(function (k) { return rLabel(k) })).forEach(function (t, q) { var id = q < 5 ? "d" + q : "r:" + K[q - 5]; rows[0].push(th(0, E(t) + ar(id), q < 4 ? "f f" + q : "", cm.depth, 1, ' data-s="' + id + '"')) });
+                var cnt = function (nd) { return nd.leaf ? 1 : nd.kids.reduce(function (a, k) { return a + cnt(k) }, 0) };
+                (function place(nodes, lv) {
+                    nodes.forEach(function (nd) {
+                        var cls = nd.t === "y" ? "yh" : nd.t === "m" ? "xm" : "xd", att = nd.t === "y" ? ' data-y="' + nd.id + '"' : nd.t === "m" ? ' data-ym="' + nd.id + '"' : "";
+                        var mark = nd.t === "d" ? "" : (nd.leaf ? " ▸" : " ▾");
+                        rows[lv].push(th(lv, nd.l + mark + (nd.leaf ? '<u class="so" data-s="t:' + nd.id + '">' + ar("t:" + nd.id) + '</u>' : ""), cls, nd.leaf ? cm.depth - lv : 1, cnt(nd), att));
+                        if (!nd.leaf) place(nd.kids, lv + 1);
+                    });
+                })(cm.tree, 0);
+                rows[0].push(th(0, "Grand Total" + ar("gt"), "gt", cm.depth, 1, ' data-s="gt"'));
+                var f = function (v) { return Math.round(v).toLocaleString("en-US") };
+                var bar = function (v, tot, qOnly) { if (!v) return '<td class="n" style="color:#9aa8c2">-</td>'; var p = tot > 0 ? v / tot * 100 : 0; return '<td class="b n"><b style="background:linear-gradient(90deg,#57cf86,#c9f3d8) 0/' + p.toFixed(1) + '% 100% no-repeat,#f1f6fd">' + f(v) + (qOnly ? "" : ' | ' + p.toFixed(1) + '%') + '</b></td>' };
+                var st = RT.page * RT.per, pg = L.slice(st, st + RT.per), body = "";
+                pg.forEach(function (o) {
+                    body += '<tr>' + o.d.map(function (t, q) { return '<td class="dm' + (q < 4 ? " f f" + q : "") + '"><span title="' + E(t) + '">' + E(t) + '</span></td>' }).join("")
+                        + K.map(function (k) { return '<td class="n">' + (o.r[k] ? f(o.r[k]) : '<span style="color:#9aa8c2">-</span>') + '</td>' }).join("")
+                        + cm.leaves.map(function (lf) { return bar(lf.g(o), o.t, lf.t === "d") }).join("")
+                        + '<td class="b n"><b style="background:linear-gradient(90deg,#57cf86,#c9f3d8) 0/' + Math.min(100, o.t / A.ct.t * 100 * 8).toFixed(1) + '% 100% no-repeat,#f1f6fd">' + f(o.t) + '</b> <span style="color:#6d7c99">' + (o.t / A.ct.t * 100).toFixed(1) + '%</span></td></tr>';
+                });
+                var foot = '<tr><td class="lb lf" colspan="4">Total Scrap</td><td></td>' + K.map(function (k) { return '<td>' + f(A.ct.r[k] || 0) + '</td>' }).join("") + cm.leaves.map(function (lf) { return '<td>' + f(lf.ct(A.ct)) + '</td>' }).join("") + '<td class="gt">' + f(A.ct.t) + '</td></tr>';
+                var tp = Math.ceil(A.list.length / RT.per);
+                el.innerHTML = head + '<div class="xbar"><small>' + (st + 1) + '–' + Math.min(st + RT.per, A.list.length) + ' of ' + A.list.length + '</small><button type="button" data-x="prev"' + (RT.page <= 0 ? " disabled" : "") + '>‹ Prev</button><button type="button" data-x="next"' + (RT.page >= tp - 1 ? " disabled" : "") + '>Next ›</button><button type="button" class="dl" data-x="xls">⤓ Download Excel</button></div></div>'
+                    + '<div class="rtw"><table class="rt"><thead>' + rows.map(function (r) { return '<tr>' + r.join("") + '</tr>' }).join("") + '</thead><tbody>' + body + '</tbody><tfoot>' + foot + '</tfoot></table></div>';
+            }
+            function rawXls() {
+                var A = RT.A; if (!A || !A.list.length) return;
+                var cm = rawCols(), K = A.keys, lab = function (lf) { return lf.t === "y" ? lf.id : lf.t === "m" ? lf.id.slice(0, 4) + " " + MON[+lf.id.slice(5) - 1] : lf.id };
+                var h = '<tr>' + ["Bay Name", "MC No", "Model", "Color", "Tool No"].concat(K.map(rLabel)).concat(cm.leaves.map(lab)).concat(["Grand Total"]).map(function (t) { return '<th>' + E(t) + '</th>' }).join("") + '</tr>';
+                var rw = rawSorted(cm).map(function (o) { return '<tr>' + o.d.map(function (t) { return '<td>' + E(t) + '</td>' }).join("") + K.map(function (k) { return '<td>' + Math.round(o.r[k] || 0) + '</td>' }).join("") + cm.leaves.map(function (lf) { return '<td>' + Math.round(lf.g(o)) + '</td>' }).join("") + '<td>' + Math.round(o.t) + '</td></tr>' }).join("");
+                var ft = '<tr><td colspan="5"><b>Total Scrap</b></td>' + K.map(function (k) { return '<td><b>' + Math.round(A.ct.r[k] || 0) + '</b></td>' }).join("") + cm.leaves.map(function (lf) { return '<td><b>' + Math.round(lf.ct(A.ct)) + '</b></td>' }).join("") + '<td><b>' + Math.round(A.ct.t) + '</b></td></tr>';
+                var html = '<html><head><meta charset="utf-8"></head><body><table border="1">' + h + rw + ft + '</table></body></html>';
+                var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff", html], { type: "application/vnd.ms-excel" })); a.download = "Scrap-Raw-Data.xls"; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove() }, 500);
+            }
+            document.addEventListener("click", function (e) {
+                if (!SP || !RT.A || !e.target.closest) return;
+                var so = e.target.closest("#sa-tb [data-s]");
+                if (so) { var sid = so.dataset.s; if (RT.sort && RT.sort.id === sid) { if (RT.sort.dir === 1) RT.sort.dir = -1; else RT.sort = null } else RT.sort = { id: sid, dir: 1 }; RT.page = 0; rawDraw(); return }
+                var t = e.target.closest("#sa-tb th[data-y], #sa-tb th[data-ym], #sa-tb button[data-x]"); if (!t) return;
+                if (t.dataset.y) { RT.ey.has(t.dataset.y) ? RT.ey.delete(t.dataset.y) : RT.ey.add(t.dataset.y); if (!RT.ey.has(t.dataset.y)) RT.em.forEach(function (m) { if (m.slice(0, 4) === t.dataset.y) RT.em.delete(m) }) }
+                else if (t.dataset.ym) { RT.em.has(t.dataset.ym) ? RT.em.delete(t.dataset.ym) : RT.em.add(t.dataset.ym) }
+                else if (t.dataset.x === "prev") RT.page = Math.max(0, RT.page - 1);
+                else if (t.dataset.x === "next") RT.page++;
+                else if (t.dataset.x === "xls") { rawXls(); return }
+                rawDraw();
+            });
+
+            var msg = function (t, d) { return '<div class="empty"><b>' + t + '</b>' + d + '</div>' };
+            async function showSA() {
+                var c = $s("#pgc"); $s("#pt").textContent = NAME; $s("#ps").textContent = SUBT;
+                await findSub();
+                if (!SSUB) { c.innerHTML = msg("Scrap Analysis sub-module পাওয়া যায়নি", "Admin Console → Modules → Production &amp; Planning-এর নিচে “Scrap Analysis” নামে sub-module বানান।"); return }
+                await loadPK();
+                if (!SP) { c.innerHTML = ERR === "err" ? msg("ডেটা লোড হয়নি", "ইন্টারনেট চেক করে পেজ রিফ্রেশ করুন।") : msg("No data connected yet", "Admin Console → Data Manager → Production &amp; Planning → Scrap Analysis-এ Excel upload করুন।"); return }
+                c.innerHTML = '<div id="sa">' + barHTML() + '<div class="per" id="sa-per"></div><div class="kcs2" id="sa-k"></div><div class="r2"><div class="tc" id="sa-t"></div><div class="tc" id="sa-r"></div></div><div class="tc" id="sa-m"></div><div class="tc" id="sa-tb"></div></div>'; bind(); cards();
+            }
+            window.showSA = showSA;
+
+        })();
+        (async () => {
+            const ME = await ERP.require(); if (!ME) return;
+            const nm = ME.name || ME.login_id; $("#un").textContent = nm; $("#av").textContent = nm.slice(0, 2).toUpperCase();
+            const hr = new Date().getHours(); $("#gr").textContent = `Good ${hr < 12 ? "morning" : hr < 17 ? "afternoon" : "evening"}, ${nm.split(" ")[0]}. Here is your operation at a glance.`;
+            if (ME.role === "admin") $("#adm").style.display = "block";
+            $("#ub").onclick = e => { e.stopPropagation(); const m = $("#mn"); m.style.display = m.style.display === "block" ? "none" : "block" }; document.onclick = () => $("#mn").style.display = "none";
+            const mods = await ERP.tree(), M = mods.find(x => /production/i.test(String(x.name)));
+            if (!M || !(ERP.can(ME, M.id) || M.subs.some(s => ERP.can(ME, s.id, "v", M.id)))) { location.replace("portal.html"); return }
+            const SB = M.subs.find(s => ERP.packKey(s.name) === "scrap") || null;
+            ERP.sideBanner([M.id, ...M.subs.map(s => s.id)], SB ? [[SB.id, "scrap"]] : []);
+            await window.showSA();
+        })().catch(e => console.error(e));
+    </script>
+</body>
+
+</html>
