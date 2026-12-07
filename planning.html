@@ -1658,6 +1658,8 @@ const PPC={};
                 for (const id in M) if (!S.d[id]) S.d[id] = [];
                 S.pins = S.pins || {}; S.locks = S.locks || {}; S.hist = S.hist || [];
                 PPC_CLOUD.init(PS.id, ME, w);   /* writes enabled only after a clean load */
+                /* one-time: an Admin who had picked Manual Mode in this browser before the mode became shared publishes it now */
+                if (role === "Admin" && !S.pmode) { try { if (localStorage.getItem(MAN_LS) == "manual") { S.pmode = "manual"; PPC_CLOUD.touch(400) } } catch (e) { } }
                 PPC_CLOUD.snap();
                 PPC_CLOUD.watch(10000);   /* auto-show other users' updates (no reload) */
                 /* Admin → Data Manager → Planning-এ নতুন PPC.xlsx upload হলে এখানে নিজে import হয় */
