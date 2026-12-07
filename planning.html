@@ -1025,6 +1025,13 @@
             vertical-align: middle
         }
 
+        /* frozen columns: Machine, Article, Model stay visible while scrolling right */
+        table.mt th:nth-child(1), table.mt td:nth-child(1) { position: sticky; left: 0; width: 78px; min-width: 78px; max-width: 78px; background: var(--sf); z-index: 2 }
+        table.mt th:nth-child(2), table.mt td:nth-child(2) { position: sticky; left: 78px; width: 114px; min-width: 114px; max-width: 114px; background: var(--sf); z-index: 2 }
+        table.mt th:nth-child(3), table.mt td:nth-child(3) { position: sticky; left: 192px; width: 128px; min-width: 128px; max-width: 128px; background: var(--sf); z-index: 2; box-shadow: 2px 0 0 var(--bd) }
+        table.mt td:nth-child(3) select { width: 108px }
+        table.mt th:nth-child(-n+3) { z-index: 4 }
+
         .mgo {
             cursor: pointer;
             font-weight: 700;
@@ -1412,7 +1419,7 @@ const MAN_LS='ppc_plan_mode';
 let MAN_MODE=(()=>{try{return localStorage.getItem(MAN_LS)=='manual'?'manual':'auto'}catch(e){return'auto'}})(),MAN_BAY='',MAN_HL='';
 const manOn=()=>MAN_MODE=='manual';
 const manRows=()=>{S.man=S.man||{rows:{}};return S.man.rows||(S.man.rows={})};
-const manSave=()=>{if(typeof PPC_CLOUD!=='undefined')PPC_CLOUD.touch()};
+const manSave=()=>{if(typeof PPC_CLOUD!=='undefined')PPC_CLOUD.touch(400)};   /* manual edits auto-save ~0.4 s after the change */
 const manNat=(a,b)=>String(a).localeCompare(String(b),undefined,{numeric:true});
 const manId=()=>'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function manMode(m,on){MAN_MODE=on?m:(m=='manual'?'auto':'manual');try{localStorage.setItem(MAN_LS,MAN_MODE)}catch(e){}go('plan')}
@@ -1553,24 +1560,53 @@ const PPC={};
                 }
                 ver = m.v; return obj;
             }
+            /* baseline of what this browser last synced: lets a save merge another user's changes (per machine) instead of asking to overwrite */
+            let baseMan = null, baseOth = null;
+            const other = () => JSON.stringify({ d: S.d, locks: S.locks, set: S.set, pins: S.pins, hist: S.hist });
+            function snap() { const R = (S.man && S.man.rows) || {}; baseMan = {}; for (const k in R) baseMan[k] = JSON.stringify(R[k]); baseOth = other() }
+            function redraw() {
+                const mn = $e("#main"), y = mn.scrollTop, x = mn.scrollLeft, mt = $e("#mtw"), my = mt ? mt.scrollTop : 0, mx = mt ? mt.scrollLeft : 0;
+                go(V);
+                mn.scrollTop = y; mn.scrollLeft = x; const m2 = $e("#mtw"); if (m2) { m2.scrollTop = my; m2.scrollLeft = mx }
+            }
+            function applyRemote(rem, rows) {
+                const role = S.role; Object.assign(S, rem.state); S.role = role;
+                if (rows) S.man = Object.assign({}, rem.state.man || {}, { rows });
+                for (const id in M) if (!S.d[id]) S.d[id] = [];
+                S.pins = S.pins || {}; S.locks = S.locks || {}; S.hist = S.hist || []; S.man = S.man || { rows: {} };
+                P = null; dirty = 1;
+            }
+            /* someone else saved first: keep their data, and put back only the machines this user changed */
+            async function mergeRemote() {
+                if (!baseMan || baseOth !== other()) return false;
+                try {
+                    const rem = await load(); if (!rem || !rem.state) return false;
+                    const L = (S.man && S.man.rows) || {}, merged = Object.assign({}, (rem.state.man && rem.state.man.rows) || {});
+                    new Set([...Object.keys(L), ...Object.keys(baseMan)]).forEach(k => {
+                        const lj = L[k] ? JSON.stringify(L[k]) : undefined;
+                        if (lj !== baseMan[k]) { if (L[k]) merged[k] = L[k]; else delete merged[k] }
+                    });
+                    applyRemote(rem, merged); redraw(); return true
+                } catch (e) { console.error("Merge failed", e); return false }
+            }
             async function push() {
                 if (!canWrite) return;
                 if (busy) { again = true; return }
                 busy = true; st("Saving…", "w");
                 try {
                     const m = await meta();
-                    if ((m ? m.v : null) !== ver && !confirm("Someone else saved newer Planning data.\nOK = overwrite with my version\nCancel = reload their version")) { canWrite = false; location.reload(); return }
+                    if ((m ? m.v : null) !== ver && !(await mergeRemote()) && !confirm("Someone else saved newer Planning data.\nOK = overwrite with my version\nCancel = reload their version")) { canWrite = false; location.reload(); return }
                     const v = Date.now(), at = new Date().toISOString(), by = ME.name || ME.login_id;
                     const obj = { v, at, by, state: { d: S.d, locks: S.locks, set: S.set, pins: S.pins, hist: S.hist, man: S.man } };
                     const gz = await new Response(new Blob([JSON.stringify(obj)]).stream().pipeThrough(new CompressionStream("gzip"))).blob();
                     const p = ERP.spath(base()), bk = ERP.sb.storage.from("erp-data");
                     let r = await bk.upload(p + ".json.gz", gz, { upsert: true, contentType: "application/gzip" }); if (r.error) throw r.error;
                     r = await bk.upload(p + "_meta.json", new Blob([JSON.stringify({ v, at, by })], { type: "application/json" }), { upsert: true, contentType: "application/json" }); if (r.error) throw r.error;
-                    ver = v; await ERP._put(ck(), obj); st("Updated · " + new Date(at).toLocaleString() + " · " + by, "ok");
+                    ver = v; await ERP._put(ck(), obj); snap(); st("Updated · " + new Date(at).toLocaleString() + " · " + by, "ok");
                 } catch (e) { console.error(e); st("Save failed", "bad") }
                 finally { busy = false; if (again) { again = false; touch() } }
             }
-            function touch() { if (!canWrite) return; st("Unsaved…", "w"); clearTimeout(timer); timer = setTimeout(push, 2500) }
+            function touch(ms) { if (!canWrite) return; st("Unsaved…", "w"); clearTimeout(timer); timer = setTimeout(push, ms || 2500) }
             const flush = () => { if (timer) { clearTimeout(timer); timer = null; push() } };
             document.addEventListener("visibilitychange", () => { if (document.hidden) flush() });
             window.addEventListener("beforeunload", e => { if (timer || busy) { e.preventDefault(); e.returnValue = "" } });
@@ -1587,13 +1623,7 @@ const PPC={};
                     if (!m || m.v === ver || busy || timer) return;
                     const obj = await load();
                     if (!obj || !obj.state) return;
-                    const role = S.role; Object.assign(S, obj.state); S.role = role;
-                    for (const id in M) if (!S.d[id]) S.d[id] = [];
-                    S.pins = S.pins || {}; S.locks = S.locks || {}; S.hist = S.hist || []; S.man = S.man || { rows: {} };
-                    P = null; dirty = 1;
-                    const mn = $e("#main"), y = mn.scrollTop, x = mn.scrollLeft, mt = $e("#mtw"), my = mt ? mt.scrollTop : 0, mx = mt ? mt.scrollLeft : 0;
-                    go(V);
-                    mn.scrollTop = y; mn.scrollLeft = x; const mt2 = $e("#mtw"); if (mt2) { mt2.scrollTop = my; mt2.scrollLeft = mx }
+                    applyRemote(obj); snap(); redraw();
                     st("Updated · " + new Date(obj.at).toLocaleString() + (obj.by ? " · " + obj.by : ""), "ok");
                 } catch (e) { console.error("Live update check failed", e) }
             }
@@ -1602,7 +1632,7 @@ const PPC={};
                 if (wt) return; wt = setInterval(check, ms || 10000);
                 document.addEventListener("visibilitychange", () => { if (!document.hidden) check() });
             }
-            return { touch, load, srcMeta, srcLoad, watch, check, init(sub, me, w) { SUB = sub; ME = me; canWrite = w }, lock() { canWrite = false } };
+            return { touch, load, srcMeta, srcLoad, watch, check, snap, init(sub, me, w) { SUB = sub; ME = me; canWrite = w }, lock() { canWrite = false } };
         })();
         (async () => {
             try {
@@ -1628,6 +1658,7 @@ const PPC={};
                 for (const id in M) if (!S.d[id]) S.d[id] = [];
                 S.pins = S.pins || {}; S.locks = S.locks || {}; S.hist = S.hist || [];
                 PPC_CLOUD.init(PS.id, ME, w);   /* writes enabled only after a clean load */
+                PPC_CLOUD.snap();
                 PPC_CLOUD.watch(10000);   /* auto-show other users' updates (no reload) */
                 /* Admin → Data Manager → Planning-এ নতুন PPC.xlsx upload হলে এখানে নিজে import হয় */
                 try {
