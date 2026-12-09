@@ -63,21 +63,22 @@ const ERP = {
   /* ===== DUAL MODE · centralized data resolver =====
      mode: "office" (default, existing behaviour) | "audit" (data under "a_<id>", only enabled modules visible)
      Every data read below goes through nid()/spath(), so pages need no mode logic. */
-  mode: "office", auditIds: null, _force: null,
+  mode: "office", auditIds: null, hiddenIds: [], _force: null,
   nid(id, m) { m = m || this._force || this.mode; id = String(id); return m === "audit" && !id.startsWith("a_") ? "a_" + id : id; },
   spath(path, m) { m = m || this._force || this.mode; return m === "audit" && !path.startsWith("a_") ? "a_" + path : path; },
   modeReady() {
     return this._mr || (this._mr = (async () => {
-      try { const c = JSON.parse(sessionStorage.getItem("erp:mode") || "null"); if (c && Date.now() - c.at < 60000) { this.mode = c.mode; this.auditIds = c.auditIds; return } } catch (x) { }
+      try { const c = JSON.parse(sessionStorage.getItem("erp:mode") || "null"); if (c && Date.now() - c.at < 60000) { this.mode = c.mode; this.auditIds = c.auditIds; this.hiddenIds = c.hiddenIds || []; return } } catch (x) { }
       try {
         const { data } = await sb.from("app_settings").select("key,value");
-        (data || []).forEach(r => { if (r.key === "mode") this.mode = r.value && r.value.active === "audit" ? "audit" : "office"; if (r.key === "audit_modules") this.auditIds = (r.value && r.value.ids) || []; });
-        try { sessionStorage.setItem("erp:mode", JSON.stringify({ at: Date.now(), mode: this.mode, auditIds: this.auditIds })) } catch (x) { }
+        (data || []).forEach(r => { if (r.key === "mode") this.mode = r.value && r.value.active === "audit" ? "audit" : "office"; if (r.key === "audit_modules") this.auditIds = (r.value && r.value.ids) || []; if (r.key === "hidden_modules") this.hiddenIds = (r.value && r.value.ids) || []; });
+        try { sessionStorage.setItem("erp:mode", JSON.stringify({ at: Date.now(), mode: this.mode, auditIds: this.auditIds, hiddenIds: this.hiddenIds })) } catch (x) { }
       } catch (e) { console.error("mode load failed → office", e); }
     })());
   },
   async setMode(m) { const { error } = await sb.from("app_settings").upsert({ key: "mode", value: { active: m }, updated_at: new Date().toISOString() }); if (error) throw error; this.mode = m; try { sessionStorage.removeItem("erp:mode") } catch (x) { } },
   async setAuditIds(ids) { const { error } = await sb.from("app_settings").upsert({ key: "audit_modules", value: { ids }, updated_at: new Date().toISOString() }); if (error) throw error; this.auditIds = ids; try { sessionStorage.removeItem("erp:mode") } catch (x) { } },
+  async setHiddenIds(ids) { const { error } = await sb.from("app_settings").upsert({ key: "hidden_modules", value: { ids }, updated_at: new Date().toISOString() }); if (error) throw error; this.hiddenIds = ids; try { sessionStorage.removeItem("erp:mode") } catch (x) { } },
   sb,
   email: id => { id = String(id).trim().toLowerCase(); return id.includes("@") ? id : id + "@mainetti.app"; },
   /* session + profile guard. ERP.require() → profile | null (redirects when not allowed) */
@@ -245,6 +246,7 @@ const ERP = {
     },
     /* Machine Overview · Machine-Final.xlsx (sheet: Machine + Mold) — table হিসেবে জমা (generic), দৈনিক production pack নয় */
     machine: { match: /machine\s*overview/i, generic: true },
+    stock: { match: /stock\s*management/i, generic: true },
     manpower: {
       match: /manpower/i,
       dims: ["date", "bayname", "criteria", "shifttime", "mcno", "modelname", "tool", "unitname", "mctype"],
