@@ -5,7 +5,9 @@
     <meta charset="utf-8">
     <title>Mainetti · Production-Shop floor</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Abril+Fatface&display=swap"
+        rel="stylesheet">
     <style>
         :root {
             --navy: #0f2a5a;
@@ -628,6 +630,78 @@
             flex: none;
             background: linear-gradient(135deg, #0f2a5a, #17479a);
             color: #fff
+        }
+
+        /* Month-wise Trend : full width · classic burgundy & gold header */
+        .cd.mw {
+            grid-column: 1 / -1
+        }
+
+        .cd.mw .ch {
+            background: linear-gradient(100deg, #a23049 0%, #b9435b 50%, #d0627a 100%);
+            border-bottom: 3px solid #e0b24a;
+            min-height: 72px;
+            padding-top: 8px;
+            padding-bottom: 8px
+        }
+
+        .cd.mw .ch::after {
+            border-bottom-color: #f0cf7a;
+            opacity: .9
+        }
+
+        .cd.mw .ic {
+            background: rgba(255, 255, 255, .12);
+            box-shadow: inset 0 0 0 1px rgba(240, 207, 122, .6)
+        }
+
+        .cd.mw .tt {
+            border-left-color: rgba(240, 207, 122, .55)
+        }
+
+        .cd.mw .tt h3 {
+            font-family: "Abril Fatface", Inter, serif;
+            font-weight: 400;
+            font-size: 24px;
+            letter-spacing: .02em
+        }
+
+        .cd.mw .tt p {
+            color: #fff1cf;
+            opacity: 1
+        }
+
+        .cd.mw .lg {
+            color: #fff1cf
+        }
+
+        .cd.mw .tg button {
+            border-color: #e9d29a;
+            color: #5a0f24
+        }
+
+        .cd.mw .tg button.on {
+            background: #e0b24a;
+            color: #3f0a1a;
+            border-color: #fff3cf;
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, .35)
+        }
+
+        .cd.mw .kp .ki {
+            background: linear-gradient(135deg, #a23049, #c9506a)
+        }
+
+        .cd.mw .kp {
+            border-color: #ecd9dd;
+            background: linear-gradient(180deg, #fff, #fbf5f6)
+        }
+
+        .cd.mw .kps {
+            padding: 10px 16px 2px
+        }
+
+        .cd.mw .cvw {
+            padding: 2px 16px 8px
         }
 
         .cd.dk .lg {
@@ -3407,6 +3481,204 @@
                 grid-template-columns: 1fr
             }
         }
+
+        /* ===== KPI cards · executive white style (matches summary strip) ===== */
+        .kcs .kc,
+        .kcs .kc.fk {
+            background: #fff;
+            color: #5b5f66;
+            border: 1px solid #e2e4e8;
+            border-top: 3px solid #c8102e;
+            border-radius: 3px;
+            padding: 12px 18px 13px;
+            gap: 4px;
+            box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 6px 18px rgba(16, 24, 40, .05)
+        }
+
+        .kcs .kc:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 2px 4px rgba(16, 24, 40, .06), 0 12px 26px rgba(16, 24, 40, .10)
+        }
+
+        .kcs .kc::before,
+        .kcs .kc::after {
+            display: none
+        }
+
+        .kcs .kc .kn {
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            text-align: left;
+            color: #4b4f56;
+            text-shadow: none
+        }
+
+        .kcs .kc .kv2 {
+            width: auto;
+            margin: 0;
+            text-align: left;
+            font-family: 'Abril Fatface', 'Playfair Display', Georgia, serif;
+            font-weight: 400;
+            font-size: clamp(26px, 10.5cqw, 44px);
+            line-height: 1.05;
+            letter-spacing: 0;
+            color: #0b2a6b;
+            text-shadow: none
+        }
+
+        .kcs .kc .ksub {
+            justify-content: flex-start;
+            flex-wrap: wrap;
+            margin: 0;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0;
+            text-transform: none;
+            color: #5b5f66;
+            opacity: 1
+        }
+
+        .kcs .kc .ksub.kmcs {
+            display: block;
+            font-size: 13.5px;
+            line-height: 1.55;
+            margin-top: 4px
+        }
+
+        .kml {
+            white-space: nowrap
+        }
+
+        .kml span {
+            font-weight: 700;
+            color: #4b4f56
+        }
+
+        .kml b {
+            font-weight: 800;
+            color: #0b2a6b
+        }
+
+        .kml.idl b {
+            color: #a61935
+        }
+
+        .kml.run b {
+            color: #0f7d3e
+        }
+
+        .kcs .kc .ly {
+            padding: 0;
+            border: 0;
+            background: none;
+            backdrop-filter: none;
+            font-size: 14px;
+            font-weight: 500;
+            color: #5b5f66
+        }
+
+        .kcs .kc .ly.g {
+            color: #14803c
+        }
+
+        .kcs .kc .ly.b {
+            color: #c8102e
+        }
+
+        .kcs .kc .ly.na {
+            opacity: 1
+        }
+
+        .kcs .kc .ksub {
+            column-gap: 12px
+        }
+
+        .kcs .kc.fk .fkb {
+            padding: 0;
+            gap: 0
+        }
+
+        .kcs .kc.fk .fkp>svg {
+            flex: 0 0 34%;
+            width: 34%
+        }
+
+        .kcs .kc.fk .fkl {
+            gap: 2px
+        }
+
+        .kcs .kc.fk .fkr .n {
+            color: #4b4f56;
+            font-size: 12px;
+            font-weight: 600
+        }
+
+        .kcs .kc.fk .fkr .pc {
+            padding: 0;
+            margin-top: 2px;
+            background: none;
+            text-align: left;
+            font-family: 'Abril Fatface', Georgia, serif;
+            font-weight: 400;
+            font-size: 22px;
+            line-height: 1.1;
+            color: #0b2a6b
+        }
+
+        /* ===== 5 KPI cards grid ===== */
+        .kcs {
+            grid-template-columns: repeat(3, minmax(0, 1fr))
+        }
+
+        @media(min-width:1750px) {
+            .kcs {
+                grid-template-columns: repeat(6, minmax(0, 1fr))
+            }
+        }
+
+        @media(max-width:899px) {
+            .kcs {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+        }
+
+        /* ===== Production page : title hidden, Filter + KPI cards frozen while charts scroll ===== */
+        main:has(#kcs) .ttl,
+        main:has(#kcs) .sub {
+            display: none
+        }
+
+        .stk {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            margin: 0 -22px;
+            padding: 0 22px 10px;
+            background: #f1f5fb
+        }
+
+        .stk .fbw {
+            position: static;
+            margin: 0;
+            padding: 10px 0 0;
+            background: none
+        }
+
+        .stk .kcs {
+            margin-top: 10px
+        }
+
+        @media(max-width:1100px),
+        (max-height:700px) {
+            .stk {
+                position: static;
+                margin: 0;
+                padding: 0;
+                background: none
+            }
+        }
     </style>
     <style id="rsp-v1">
         /* ===================== RESPONSIVE v1 · Mobile collapsible filter ===================== */
@@ -3762,9 +4034,9 @@
                     <path
                         d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 11a2.5 2.5 0 1 0 0-5M17 14c2.5 0 4 2 4 5" />
                 </svg><span>Manpower Performance</span></div>
-            <div class="nv" data-p="mat" onclick="location.href='scrap-analysis.html'"><svg viewBox="0 0 24 24">
+            <div class="nv" data-p="mat" onclick="show('mat')"><svg viewBox="0 0 24 24">
                     <path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5" />
-                </svg><span>Scrap Analysis</span></div>
+                </svg><span>Machine-wise Material Allocation</span></div>
             <div class="nv" data-p="mco" onclick="location.href='machine-overview.html'"><svg viewBox="0 0 24 24">
                     <path d="M3 5h18v11H3zM8 20h8M12 16v4" />
                 </svg><span>Machine Overview</span></div>
@@ -3792,7 +4064,7 @@
             prod: ["Production Performance", "Output against target"],
             down: ["Downtime Analysis", "Where and why machines stop"],
             man: ["Manpower Performance", "Headcount and output per shift"],
-            mat: ["Scrap Analysis", "Scrap quantity, scrap % and target tracking"],
+            mat: ["Machine-wise Material Allocation", "Material loaded on each machine"],
             mco: ["Machine Overview", "Status of every machine on the floor"]
         };
         /* ---------- helpers ---------- */
@@ -3835,12 +4107,65 @@
         let F = { year: new Set(), month: new Set(), from: "", to: "", bay: new Set(), shift: new Set(), mc: new Set(), model: new Set(), tool: new Set(), cat: new Set(), group: new Set(), mct: new Set() };
         const ST = { mm: "fg", ym: "fg", hm: "fg" };
 
-        let WIPD = null;
+        let WIPD = null, FGMOD = null, FGD = null, FGA = null;
+        /* ---------- Finish Goods : Admin → Data Manager → FG – Finish Good upload (Total Qty, day-wise) ---------- */
+        const SGR = v => { v = String(v ?? "").trim(); return v === "" ? -1 : /night|evening|^n$|^b$|^2|second|pm/i.test(v) ? 1 : 0 };   // Shopfloor P.shg-এর মতোই
+        const NK = v => String(v ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        async function loadFGD() {
+            if (!FGMOD) return null;
+            try {
+                const pk = await ERP.packed(FGMOD.id, "fg"); if (!pk || !pk.q || !pk.dict || !pk.dict.date) return null;
+                const D = pk.dict.date, dc = pk.c.date, q = pk.q, m = new Map();
+                const shD = pk.dict.shift, shC = pk.c.shift, ptD = pk.dict.prodtype, ptC = pk.c.prodtype;
+                const sgOf = shD ? shD.map(SGR) : null, ptOf = ptD ? ptD.map(NK) : null;   // Shift → Morning/Night, Prod. Type → Category
+                for (let i = 0; i < q.length; i++) {
+                    const s = D[dc[i]]; if (!s) continue;
+                    const key = (sgOf && shC ? sgOf[shC[i]] : -1) + "|" + (ptOf && ptC ? ptOf[ptC[i]] : "");
+                    let d = m.get(s); if (!d) m.set(s, d = new Map()); d.set(key, (d.get(key) || 0) + (+q[i] || 0))
+                }
+                return m
+            } catch (e) { console.error(e); return null }
+        }
+        /* Production-Shopfloor file-এ যে দিনে production আছে */
+        function prodDays() {
+            if (P._pd) return P._pd;
+            const s = new Set(), c = P.C.date, g = P.M.goodproduction || [], f = P.M.finishproduct || [];
+            for (let i = 0; i < c.length; i++) if ((+g[i] || 0) > 0 || (+f[i] || 0) > 0) s.add(P.D.date[c[i]]);
+            return P._pd = s
+        }
+        /* বৃহস্পতিবারের FG qty : শুক্রবারে Shopfloor production থাকলে ১/২ বৃহস্পতি + ১/২ শুক্র, না থাকলে ভাগ নেই */
+        function fgAdj() {
+            if (FGA) return FGA;
+            const pd = prodDays(), m = new Map(), add = (s, k, v) => { let d = m.get(s); if (!d) m.set(s, d = new Map()); d.set(k, (d.get(k) || 0) + v) };
+            FGD.forEach((km, s) => {
+                const thu = new Date(s + "T00:00:00Z").getUTCDay() === 4, f = thu ? new Date(Date.parse(s + "T00:00:00Z") + 864e5).toISOString().slice(0, 10) : "", split = thu && pd.has(f);
+                km.forEach((q, k) => { if (split && q > 0) { add(s, k, q / 2); add(f, k, q / 2) } else add(s, k, q) })
+            });
+            return FGA = m
+        }
+        /* Date + Shift + Category filter অনুযায়ী Finish Goods; বাকি filter (Bay/M-C/Model…) FG file-এ নেই, তাই থাকলে null */
+        function fgTotal() {
+            if (!FGD || !P) return null;
+            if (F.bay.size || F.mc.size || F.model.size || F.tool.size || F.group.size || F.mct.size) return null;
+            if (!P._lo) P._lo = P.dd.reduce((a, x) => x.s < a ? x.s : a, "9999-99-99");
+            const sgA = F.shift.size ? new Set([...F.shift].map(c => P.shg[+c])) : null, ptA = F.cat.size ? new Set([...F.cat].map(c => NK((P.D.productcategory || [])[+c]))) : null;
+            let t = 0;
+            fgAdj().forEach((km, s) => {
+                if (s < P._lo || s > P.last) return;
+                const y = s.slice(0, 4), mo = String(+s.slice(5, 7));
+                if (!((!F.year.size || F.year.has(y)) && (!F.month.size || F.month.has(mo)) && (!F.from || s >= F.from) && (!F.to || s <= F.to))) return;
+                km.forEach((q, k) => {
+                    if (sgA || ptA) { const x = k.indexOf("|"); if (sgA && !sgA.has(+k.slice(0, x))) return; if (ptA && !ptA.has(k.slice(x + 1))) return }
+                    t += q
+                })
+            });
+            return t
+        }
         async function loadPK() {
             if (PK || LOADING) return; LOADING = true;
             try {
                 PK = await Promise.race([ERP.packed(SUB.id, "shopfloor"), new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 10000))]);
-                if (!PK || !PK.m) { PK = null; PKERR = "empty" } else { prep(PK); WIPD = await ERP._fetchStorage(SUB.id + "/shopfloor_wip.json").then(r => r.json()).catch(() => null) }
+                if (!PK || !PK.m) { PK = null; PKERR = "empty" } else { prep(PK); WIPD = await ERP._fetchStorage(SUB.id + "/shopfloor_wip.json").then(r => r.json()).catch(() => null); loadFGD().then(m => { FGD = m; FGA = null; if (LASTR && $("#kcs")) $("#kcs").innerHTML = kpiHTML(LASTR) }) }
             } catch (e) { console.error(e); PK = null; PKERR = "err" }
             LOADING = false
         }
@@ -3851,13 +4176,14 @@
             const dd = D.date.map(s => { const y = +s.slice(0, 4), mo = +s.slice(5, 7); return { s, y, mo, mi: y * 12 + mo - 1 } });
             let mi0 = 1e9, mi1 = -1, last = ""; dd.forEach(x => { if (x.mi < mi0) mi0 = x.mi; if (x.mi > mi1) mi1 = x.mi; if (x.s > last) last = x.s });
             const lm = +last.slice(5, 7), ly = +last.slice(0, 4), ldays = new Date(ly, lm, 0).getDate();
-            let pid = null, npair = 0; const pbay = [], pmc = [];
+            let pid = null, npair = 0; const pbay = [], pmc = [], pty = [];
+            const tcl = i => { const cc = pk.c.mctype; if (!cc || !D.mctype) return 3; const t = String(D.mctype[cc[i]] ?? "").toLowerCase(); return /co.?inj/.test(t) ? 1 : /vert/.test(t) ? 2 : /imm|inject|mou?ld/.test(t) ? 0 : 3 };
             if (pk.c.mcno) {
                 const mm = new Map(), cm = pk.c.mcno, cb = pk.c.bayname; pid = new Uint32Array(pk.c.date.length);
-                for (let i = 0; i < pid.length; i++) { const bb = cb ? cb[i] : 0, key = cm[i] * 65536 + bb; let id = mm.get(key); if (id === undefined) { id = npair++; mm.set(key, id); pbay.push(bb); pmc.push(cm[i]) } pid[i] = id }
+                for (let i = 0; i < pid.length; i++) { const bb = cb ? cb[i] : 0, key = cm[i] * 65536 + bb; let id = mm.get(key); if (id === undefined) { id = npair++; mm.set(key, id); pbay.push(bb); pmc.push(cm[i]); pty.push(tcl(i)) } pid[i] = id }
             }
             P = {
-                pid, npair, pbay, pmc,
+                pid, npair, pbay, pmc, pty,
                 D, C: pk.c, M: pk.m, n: pk.c.date.length, dd, mi0, mi1, last,
                 lastMi: ly * 12 + lm - 1, running: +last.slice(8, 10) < ldays,
                 dix: new Map(D.date.map((t, i) => [t, i])),
@@ -3917,10 +4243,10 @@
                 if (shc) { const sg = P.shg[shc[i]]; if (sg >= 0) { const q = (sg * nb + (bc ? bc[i] : 0)) * 3; sb[q] += a; sb[q + 1] += b; sb[q + 2] += g; const z = (sg * ncat + (cc ? cc[i] : 0)) * 3; sct[z] += a; sct[z + 1] += b; sct[z + 2] += g } }
             }
             const idleStat = (pp, gg) => {
-                if (!pp) return null; let days = 0, sm = 0, sn = 0; const bm = new Float64Array(nb), bn = new Float64Array(nb), mmB = Array.from({ length: nb }, () => new Map()), mnB = Array.from({ length: nb }, () => new Map());
-                for (let d = 0; d < nd; d++) { let has = false, cm = 0, cn = 0; for (let sg = 0; sg < 2; sg++) { const base = (d * 2 + sg) * nmc; for (let m = 0; m < nmc; m++) if (pp[base + m]) { has = true; if (gg[base + m] <= 0) { const bb = P.pbay[m], mp = (sg ? mnB : mmB)[bb]; mp.set(P.pmc[m], (mp.get(P.pmc[m]) || 0) + 1); if (sg) { cn++; bn[bb]++ } else { cm++; bm[bb]++ } } } } if (has) { days++; sm += cm; sn += cn } }
+                if (!pp) return null; let days = 0, sm = 0, sn = 0, rm = 0, rn = 0; const TI = [[0, 0, 0, 0], [0, 0, 0, 0]], TR = [[0, 0, 0, 0], [0, 0, 0, 0]]; const bm = new Float64Array(nb), bn = new Float64Array(nb), mmB = Array.from({ length: nb }, () => new Map()), mnB = Array.from({ length: nb }, () => new Map());
+                for (let d = 0; d < nd; d++) { let has = false, cm = 0, cn = 0, crm = 0, crn = 0; for (let sg = 0; sg < 2; sg++) { const base = (d * 2 + sg) * nmc; for (let m = 0; m < nmc; m++) if (pp[base + m]) { has = true; const ty0 = P.pty[m] == null ? 3 : P.pty[m]; if (gg[base + m] <= 0) { const bb = P.pbay[m], mp = (sg ? mnB : mmB)[bb]; mp.set(P.pmc[m], (mp.get(P.pmc[m]) || 0) + 1); if (sg) { cn++; bn[bb]++ } else { cm++; bm[bb]++ } TI[sg][ty0]++ } else { TR[sg][ty0]++; if (sg) crn++; else crm++ } } } if (has) { days++; sm += cm; sn += cn; rm += crm; rn += crn } }
                 if (!days) return null; for (let b = 0; b < nb; b++) { bm[b] /= days; bn[b] /= days }
-                return { days, m: sm / days, n: sn / days, t: (sm + sn) / days, bm, bn, mmB, mnB }
+                return { days, m: sm / days, n: sn / days, t: (sm + sn) / days, rm: rm / days, rn: rn / days, TI: TI.map(a => a.map(x => x / days)), TR: TR.map(a => a.map(x => x / days)), bm, bn, mmB, mnB }
             };
             const tot3 = [0, 1, 2].map(q => mv[["fg", "wip", "good"][q]].reduce((p, c) => p + c, 0));
             return { nm, mv, mcnt, dg, dbc, dbm, dtg, dtb, yb, ymb, ymc, ncat, catD, dmc: dmcA, dmcT, dmcM, nmc, ycnt, sb, sct, ncat, catD, nb, bayD, ny, y0, rows, tot3, lyT, lyOk, idle: idleStat(idp, idg), idleL: idleStat(idpL, idgL) }
@@ -4009,8 +4335,8 @@
             px = Math.max(o.minX || 0, Math.min(px, (o.maxX || 600) - w)); const py = Math.max(o.minY || 0, Math.min(y, (o.maxY || 330) - h));
             return `<g><rect x="${px}" y="${py}" width="${w}" height="${h}" rx="11" fill="#0f2a5a"/><text x="${px + w / 2}" y="${py + 15}" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">${esc(t)}</text></g>`
         }
-        function monthSeries(R, met) {
-            const v = R.mv[met]; let a = 0, b = R.nm - 1; while (a <= b && !R.mcnt[a]) a++; while (b >= a && !R.mcnt[b]) b--;
+        function monthSeries(R, met, ovr) {
+            const v = ovr || R.mv[met]; let a = 0, b = R.nm - 1; while (a <= b && !R.mcnt[a]) a++; while (b >= a && !R.mcnt[b]) b--;
             if (b < a) return null; const partial = P.running && P.mi0 + b === P.lastMi; return { v, a, b, partial, bc: partial ? b - 1 : b }
         }
         function delta12(S) {
@@ -4018,45 +4344,111 @@
             const avg = s / 12; if (bc - a + 1 < 24) return { avg, pct: null };
             let p = 0; for (let i = bc - 23; i <= bc - 12; i++) p += v[i]; p /= 12; return { avg, pct: p > 0 ? (avg / p - 1) * 100 : null }
         }
-        function drawMonth(R, met) {
-            const S = monthSeries(R, met); if (!S) return `<div class="ld">No data for the selected filters</div>`;
-            const W = 600, H = 400, L = 48, RR = 14, T = 34, B = 30, pw = W - L - RR, ph = H - T - B, { v, a, b, partial, bc } = S, cnt = b - a + 1;
-            let max = 0; for (let i = a; i <= b; i++) if (v[i] > max) max = v[i];
-            const sc = niceScale(max * 1.04), X = i => L + (cnt > 1 ? (i - a) / (cnt - 1) * pw : pw / 2), Y = x => T + ph - x / sc.top * ph, y0 = T + ph;
-            let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Month-wise trend"><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d8de6" stop-opacity=".42"/><stop offset="1" stop-color="#4d8de6" stop-opacity=".03"/></linearGradient></defs>`;
-            sc.ticks.forEach(t => { const y = Y(t); s += `<line x1="${L}" x2="${W - RR}" y1="${y}" y2="${y}" stroke="#dbe4f2" stroke-width="1"/><text x="${L - 8}" y="${y + 4}" text-anchor="end" font-size="12" font-weight="700" fill="#0f2a5a">${tick(t)}</text>` });
-            const k12 = bc >= a ? Math.min(12, bc - a + 1) : 0;
-            if (k12 >= 3) { const i0 = bc - k12 + 1; s += `<rect x="${X(i0)}" y="${T}" width="${Math.max(2, X(bc) - X(i0))}" height="${ph}" fill="#4d8de6" opacity=".16"/>` }
-            for (let i = a; i <= b; i++) {
-                const m = (P.mi0 + i) % 12, yy = Math.floor((P.mi0 + i) / 12);
-                if (cnt > 30) { if (m === 0) { s += `<line x1="${X(i)}" x2="${X(i)}" y1="${T}" y2="${y0}" stroke="#dbe4f2"/><text x="${X(i)}" y="${y0 + 20}" text-anchor="middle" font-size="12" font-weight="800" fill="#0f2a5a">${yy}</text>` } }
-                else { const st = cnt > 14 ? 2 : 1; if ((i - a) % st === 0) s += `<text x="${X(i)}" y="${y0 + 18}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f2a5a">${MON[m]}${m === 0 || i === a ? " '" + String(yy).slice(2) : ""}</text>` }
+        /* ---------- Month-wise Trend v2 : red line style · no peak marker · value labels · WIP Finish = FG − Shopfloor FG ---------- */
+        const fv2 = v => { const a = Math.abs(v), s = v < 0 ? "-" : ""; return s + (a >= 1e9 ? +(a / 1e9).toFixed(2) + "B" : a >= 999500 ? +(a / 1e6).toFixed(2) + "M" : a >= 1e3 ? Math.round(a / 1e3) + "K" : String(Math.round(a))) };
+        const tickS = v => { if (v === 0) return "0"; const a = Math.abs(v), s = v < 0 ? "-" : ""; return s + (a >= 1e9 ? +(a / 1e9).toFixed(2) + "B" : a >= 1e6 ? +(a / 1e6).toFixed(2) + "M" : a >= 1e3 ? +(a / 1e3).toFixed(1) + "K" : String(+a.toFixed(1))) };
+        function niceRange(lo, hi) {
+            lo = Math.min(lo, 0); hi = Math.max(hi, 0); if (hi - lo <= 0) hi = lo + 4;
+            const r = (hi - lo) / 4, p = Math.pow(10, Math.floor(Math.log10(r))), s = [1, 2, 2.5, 5, 10].find(n => n * p >= r - 1e-9) * p;
+            const bot = Math.floor(lo / s + 1e-9) * s, top = Math.ceil(hi / s - 1e-9) * s, ticks = [];
+            for (let k = 0, v = bot; v <= top + s / 1e6; k++, v = bot + k * s) ticks.push(v);
+            return { bot, top, ticks }
+        }
+        /* WIP Finish (day / month) = Finish Goods (FG upload, same Date·Shift·Category filters as the KPI card) − Shopfloor FG.  null = FG data / filter not supported */
+        function wipCtx() {
+            if (!FGD || !P) return null;
+            if (F.bay.size || F.mc.size || F.model.size || F.tool.size || F.group.size || F.mct.size) return null;
+            if (!P._lo) P._lo = P.dd.reduce((a, x) => x.s < a ? x.s : a, "9999-99-99");
+            const sgA = F.shift.size ? new Set([...F.shift].map(c => P.shg[+c])) : null, ptA = F.cat.size ? new Set([...F.cat].map(c => NK((P.D.productcategory || [])[+c]))) : null;
+            const day = new Map(), mon = new Map();
+            fgAdj().forEach((km, s) => {
+                if (s < P._lo || s > P.last) return;
+                const y = s.slice(0, 4), mo = String(+s.slice(5, 7));
+                if (!((!F.year.size || F.year.has(y)) && (!F.month.size || F.month.has(mo)) && (!F.from || s >= F.from) && (!F.to || s <= F.to))) return;
+                let t = 0;
+                km.forEach((q, k) => {
+                    if (sgA || ptA) { const x = k.indexOf("|"); if (sgA && !sgA.has(+k.slice(0, x))) return; if (ptA && !ptA.has(k.slice(x + 1))) return }
+                    t += q
+                });
+                day.set(s, t); const mi = +y * 12 + (+mo) - 1; mon.set(mi, (mon.get(mi) || 0) + t)
+            });
+            return { day, mon }
+        }
+        const wipNA = () => `<div class="ld">WIP Finish = Finish Goods − Shopfloor FG<br>${FGD ? "Only Date · Shift · Category filters are supported" : "FG data not available"}</div>`;
+        function trendSVG(vals, o) {
+            const n = vals.length, nums = vals.filter(v => v != null);
+            if (!nums.length) return `<div class="ld">No data for the selected filters</div>`;
+            ensureTrTip();
+            const W = 1100, H = 250, L = 58, RR = 18, B = 28, RED = "#a61935", nl = nums.length, lbl = nl <= 31, rot = lbl && nl > 20;
+            const T = lbl ? (rot ? 58 : 42) : 30, ph = H - T - B, y0 = T + ph, pw = W - L - RR;
+            const mx = Math.max(...nums), mn = Math.min(...nums), sc = niceRange(mn, mx > 0 ? mx * 1.04 : mx);
+            const X = i => L + (n > 1 ? i / (n - 1) * pw : pw / 2), Y = x => T + ph - (x - sc.bot) / (sc.top - sc.bot) * ph, yz = Y(0);
+            const vf = o.vf || fv2, pt = o.partial != null ? o.partial : -1;
+            let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria}"><defs><linearGradient id="trg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${RED}" stop-opacity=".20"/><stop offset="1" stop-color="${RED}" stop-opacity=".02"/></linearGradient></defs>`;
+            sc.ticks.forEach(t => { const y = Y(t); s += `<line x1="${L}" x2="${W - RR}" y1="${y}" y2="${y}" stroke="#e3e8f2" stroke-width="1"/><text x="${L - 8}" y="${y + 4}" text-anchor="end" font-size="12" font-weight="700" fill="#0f2a5a">${tickS(t)}</text>` });
+            if (o.band) s += `<rect x="${X(o.band[0])}" y="${T}" width="${Math.max(2, X(o.band[1]) - X(o.band[0]))}" height="${ph}" fill="${RED}" opacity=".08"/>`;
+            for (let i = 0; i < n; i++) {
+                if (o.grid && o.grid(i)) s += `<line x1="${X(i)}" x2="${X(i)}" y1="${T}" y2="${y0}" stroke="#e3e8f2"/>`;
+                const t = o.lab(i); if (t != null) s += `<text x="${X(i)}" y="${y0 + 18}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f2a5a">${t}</text>`
             }
             s += `<line x1="${L}" x2="${W - RR}" y1="${y0}" y2="${y0}" stroke="#c3d0e8"/>`;
-            if (bc >= a) {
-                let d = ""; for (let i = a; i <= bc; i++) d += (i === a ? "M" : "L") + X(i).toFixed(1) + " " + Y(v[i]).toFixed(1) + " ";
-                s += `<path d="${d}L${X(bc).toFixed(1)} ${y0} L${X(a).toFixed(1)} ${y0} Z" fill="url(#mg)"/><path d="${d}" fill="none" stroke="#0f2a5a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`
+            if (sc.bot < 0) s += `<line x1="${L}" x2="${W - RR}" y1="${yz}" y2="${yz}" stroke="#9fb3d3" stroke-width="1.2"/>`;
+            /* solid line + area (up to the last full point) */
+            const sv = vals.map((v, i) => pt >= 0 && i >= pt ? null : v), runs = []; let cur = [];
+            sv.forEach((v, i) => { if (v == null) { if (cur.length) runs.push(cur); cur = [] } else cur.push(i) }); if (cur.length) runs.push(cur);
+            let d = "", area = "";
+            runs.forEach(r => { let p = `M${X(r[0]).toFixed(1)} ${Y(vals[r[0]]).toFixed(1)} `; for (let k = 1; k < r.length; k++) p += `L${X(r[k]).toFixed(1)} ${Y(vals[r[k]]).toFixed(1)} `; d += p; area += p + `L${X(r[r.length - 1]).toFixed(1)} ${yz} L${X(r[0]).toFixed(1)} ${yz} Z ` });
+            s += `<path d="${area}" fill="url(#trg)"/><path d="${d}" fill="none" stroke="${RED}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`;
+            if (pt >= 0 && vals[pt] != null) { let pv = pt - 1; while (pv >= 0 && vals[pv] == null) pv--; if (pv >= 0) s += `<line x1="${X(pv)}" y1="${Y(vals[pv])}" x2="${X(pt)}" y2="${Y(vals[pt])}" stroke="${RED}" stroke-width="2.4" stroke-dasharray="5 4"/>` }
+            if (lbl) vals.forEach((v, i) => { if (v != null && i !== pt) s += `<circle cx="${X(i)}" cy="${Y(v)}" r="2.6" fill="${RED}"/>` });
+            /* average (dashed grey) */
+            if (o.avg && o.avg.i1 > o.avg.i0) {
+                s += `<line x1="${X(o.avg.i0)}" x2="${X(o.avg.i1)}" y1="${Y(o.avg.val)}" y2="${Y(o.avg.val)}" stroke="#7d879c" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+                s += pill(W - RR, 4, o.avg.text, { anchor: "end", minX: L, maxX: W - RR, minY: 2, maxY: H })
             }
-            if (k12 >= 3) {
-                const i0 = bc - k12 + 1; let sm = 0; for (let i = i0; i <= bc; i++) sm += v[i]; const avg = sm / k12;
-                s += `<line x1="${X(i0)}" x2="${X(bc)}" y1="${Y(avg)}" y2="${Y(avg)}" stroke="#0f2a5a" stroke-width="1.5" stroke-dasharray="5 4"/>`;
-                s += pill(W - RR, 4, `Last ${k12}M avg ≈${fm(avg)}`, { anchor: "end", minX: L, maxX: W - RR, minY: 2, maxY: H })
-            }
-            if (partial) {
-                if (bc >= a) s += `<line x1="${X(bc)}" y1="${Y(v[bc])}" x2="${X(b)}" y2="${Y(v[b])}" stroke="#0f2a5a" stroke-width="2.2" stroke-dasharray="5 4"/>`;
-                s += `<circle cx="${X(b)}" cy="${Y(v[b])}" r="6" fill="#f4b400" stroke="#fff" stroke-width="2"/>`;
-                s += pill(X(b) + 4, Y(v[b]) + 10, `${MON[(P.mi0 + b) % 12]} MTD · ${fm(v[b])} · partial`, { anchor: "end", minX: L, maxX: W - RR, minY: T, maxY: y0 })
-            }
-            if (bc >= a) {
-                let pk = a, lo = a; for (let i = a; i <= bc; i++) { if (v[i] > v[pk]) pk = i; if (R.mcnt[i] && v[i] < v[lo]) lo = i }
-                if (bc > a) {
-                    s += `<line x1="${X(pk)}" x2="${X(pk)}" y1="${Y(v[pk])}" y2="${y0}" stroke="#0f2a5a" stroke-width="1.2" stroke-dasharray="3 3" opacity=".6"/><circle cx="${X(pk)}" cy="${Y(v[pk])}" r="6" fill="#f4b400" stroke="#fff" stroke-width="2"/>`;
-                    s += pill(X(pk) + 10, Y(v[pk]) - 30, `Peak ${fm(v[pk])} · ${mlab(P.mi0 + pk)}`, { minX: L, maxX: W - RR, minY: T - 6, maxY: y0 });
-                    if (lo !== pk) { s += `<circle cx="${X(lo)}" cy="${Y(v[lo])}" r="6" fill="#fff" stroke="#0f2a5a" stroke-width="2"/>` + pill(X(lo) + 10, Y(v[lo]) + 6, `${mlab(P.mi0 + lo)} · ${fm(v[lo])}`, { minX: L, maxX: W - RR, minY: T, maxY: y0 }) }
+            /* lowest full month (no peak on purpose) */
+            if (o.low && !lbl) {
+                let lo = -1; vals.forEach((v, i) => { if (v != null && i !== pt && (lo < 0 || v < vals[lo])) lo = i });
+                if (lo >= 0 && nl > 2) {
+                    const tx = `${o.lowName(lo)} · ${fm(vals[lo])}`, w = tx.length * 6.3, x = X(lo), right = x + 10 + w <= W - RR;
+                    s += `<circle cx="${x}" cy="${Y(vals[lo])}" r="5.5" fill="#fff" stroke="#0f2a5a" stroke-width="2"/><text x="${right ? x + 10 : x - 10}" y="${Y(vals[lo]) + 4}" text-anchor="${right ? "start" : "end"}" font-size="11" font-weight="600" fill="#6d7c99">${esc(tx)}</text>`
                 }
             }
-            for (let i = a; i <= b; i++) s += `<circle cx="${X(i)}" cy="${Y(v[i])}" r="7" fill="transparent"><title>${mlab(P.mi0 + i)} · ${fc(v[i])}${partial && i === b ? " (partial)" : ""}</title></circle>`;
+            /* running point (month-to-date / latest day) */
+            const ei = pt >= 0 ? pt : (o.endMark ? vals.reduce((b, v, i) => v != null ? i : b, -1) : -1);
+            if (ei >= 0 && vals[ei] != null) {
+                s += `<circle cx="${X(ei)}" cy="${Y(vals[ei])}" r="5.5" fill="#fff" stroke="${RED}" stroke-width="2.5"/>`;
+                if (o.partialPill) s += pill(X(ei) + 4, Y(vals[ei]) + 10, o.partialPill, { anchor: "end", minX: L, maxX: W - RR, minY: T, maxY: y0 })
+            }
+            /* value labels : 1.52M · 222K */
+            if (lbl) {
+                const lt = (attr, t) => `<text ${attr} fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" font-weight="700">${t}</text><text ${attr} fill="#0f2a5a" font-weight="700">${t}</text>`;
+                vals.forEach((v, i) => {
+                    if (v == null || (i === pt && o.partialPill) || (o.skipZero && v === 0)) return;
+                    const x = X(i), y = Y(v), t = vf(v), neg = v < 0;
+                    if (rot) s += lt(`transform="translate(${(x + 3.5).toFixed(1)} ${(neg ? y + 8 : y - 8).toFixed(1)}) rotate(-90)" text-anchor="${neg ? "end" : "start"}" font-size="10"`, t);
+                    else s += lt(`x="${x}" y="${neg ? y + 17 : y - 10}" text-anchor="middle" font-size="11"`, t)
+                })
+            }
+            vals.forEach((v, i) => { if (v != null) s += `<circle class="trp" data-h="${esc(o.tip(i) + (i === pt ? " (MTD)" : ""))}" data-v="${fc(v)}" data-s="${esc(o.sub ? o.sub(i) || "" : "")}" cx="${X(i)}" cy="${Y(v)}" r="8" fill="transparent"/>` });
             return s + "</svg>"
+        }
+        function drawMonth(R, met, S, W) {
+            if (!S) return `<div class="ld">No data for the selected filters</div>`;
+            const { v, a, b, partial, bc } = S, cnt = b - a + 1, vals = [];
+            for (let i = a; i <= b; i++) vals.push(R.mcnt[i] ? v[i] : null);
+            const k12 = bc >= a ? Math.min(12, bc - a + 1) : 0, bcR = bc - a; let band = null, avg = null;
+            if (k12 >= 3) {
+                const i0 = bcR - k12 + 1; let sm = 0, c = 0; for (let i = i0; i <= bcR; i++) if (vals[i] != null) { sm += vals[i]; c++ }
+                if (c) { band = [i0, partial ? b - a : bcR]; avg = { i0, i1: bcR, val: sm / c, text: `Last ${k12}M avg ≈${fm(sm / c)}` } }
+            }
+            return trendSVG(vals, {
+                aria: "Month-wise trend", partial: partial ? b - a : -1, partialPill: partial ? `${MON[(P.mi0 + b) % 12]} MTD · ${fm(v[b])} · partial` : "", band, avg, low: true, lowName: i => mlab(P.mi0 + a + i), vf: fv2,
+                lab: i => { const mi = P.mi0 + a + i, m = mi % 12, yy = Math.floor(mi / 12); if (cnt > 30) return m === 0 ? String(yy) : null; const st = cnt > 14 ? 2 : 1; return i % st === 0 ? MON[m] + (m === 0 || i === 0 ? " '" + String(yy).slice(2) : "") : null },
+                grid: i => cnt > 30 && (P.mi0 + a + i) % 12 === 0,
+                tip: i => mlab(P.mi0 + a + i),
+                sub: i => W ? `FG ${fc(W.mon.get(P.mi0 + a + i) || 0)} − Shopfloor FG ${fc(R.mv.fg[a + i])}` : ""
+            })
         }
         function kp(icon, label, val, sub, cls, badge) {
             return `<div class="kp ${cls || ""}">${badge ? `<span class="bd">★ ${badge}</span>` : ""}<div class="ki">${ic(icon)}</div><div class="kb"><div class="kl">${label}</div><div class="kv">${val}</div><div class="ks">${sub}</div></div></div>`
@@ -4071,7 +4463,7 @@
             st.textContent = `#trtip{position:fixed;z-index:10000;pointer-events:none;display:none;background:#2b2e36;color:#fff;border-radius:6px;padding:8px 12px;font-family:Inter,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.28);white-space:nowrap}
 #trtip b{display:block;font-size:12.5px;font-weight:700;margin-bottom:6px}
 #trtip .sw{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
-#trtip .sw i{width:12px;height:12px;border-radius:2px;background:#0f2a5a;border:1px solid #fff;display:inline-block}`;
+#trtip .sw i{width:12px;height:12px;border-radius:2px;background:#a61935;border:1px solid #fff;display:inline-block}`;
             document.head.appendChild(st);
             const t = document.createElement("div"); t.id = "trtip"; document.body.appendChild(t);
             const pos = e => {
@@ -4083,10 +4475,10 @@
             };
             document.addEventListener("mouseover", e => {
                 const c = e.target.closest && e.target.closest("circle.trp"); if (!c) return;
-                t.innerHTML = `<b>${c.dataset.h}</b><div class="sw"><i></i>${c.dataset.v}</div>`;
+                t.innerHTML = `<b>${c.dataset.h}</b><div class="sw"><i></i>${c.dataset.v}</div>${c.dataset.s ? `<div style="font-size:11px;font-weight:500;opacity:.8;margin-top:5px">${c.dataset.s}</div>` : ""}`;
                 t.style.display = "block"; pos(e);
                 const svg = c.ownerSVGElement; let rg = svg.querySelector("circle.trh");
-                if (!rg) { rg = document.createElementNS("http://www.w3.org/2000/svg", "circle"); rg.setAttribute("class", "trh"); rg.setAttribute("r", "6"); rg.setAttribute("fill", "#fff"); rg.setAttribute("stroke", "#0f2a5a"); rg.setAttribute("stroke-width", "2.5"); rg.style.pointerEvents = "none"; svg.appendChild(rg) }
+                if (!rg) { rg = document.createElementNS("http://www.w3.org/2000/svg", "circle"); rg.setAttribute("class", "trh"); rg.setAttribute("r", "6"); rg.setAttribute("fill", "#fff"); rg.setAttribute("stroke", "#a61935"); rg.setAttribute("stroke-width", "2.5"); rg.style.pointerEvents = "none"; svg.appendChild(rg) }
                 rg.setAttribute("cx", c.getAttribute("cx")); rg.setAttribute("cy", c.getAttribute("cy")); rg.style.display = "";
             });
             document.addEventListener("mousemove", e => { if (t.style.display === "block") pos(e) });
@@ -4095,101 +4487,85 @@
                 t.style.display = "none"; const rg = c.ownerSVGElement.querySelector("circle.trh"); if (rg) rg.style.display = "none";
             });
         }
-        function drawSeries(lab, vals, o) {
-            const W = 600, H = 400, L = 48, RR = 14, T = 34, B = 30, pw = W - L - RR, ph = H - T - B, n = vals.length, y0 = T + ph;
-            const nums = vals.filter(v => v != null);
-            if (!nums.length) return `<div class="ld">No data for the selected filters</div>`;
-            ensureTrTip();
-            const max = Math.max(...nums), sc = niceScale(max * 1.04);
-            const X = i => L + (n > 1 ? i / (n - 1) * pw : pw / 2), Y = x => T + ph - x / sc.top * ph;
-            let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria}"><defs><linearGradient id="mg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d8de6" stop-opacity=".42"/><stop offset="1" stop-color="#4d8de6" stop-opacity=".03"/></linearGradient></defs>`;
-            sc.ticks.forEach(t => { const y = Y(t); s += `<line x1="${L}" x2="${W - RR}" y1="${y}" y2="${y}" stroke="#dbe4f2" stroke-width="1"/><text x="${L - 8}" y="${y + 4}" text-anchor="end" font-size="12" font-weight="700" fill="#0f2a5a">${tick(t)}</text>` });
-            const st = n > 20 ? 2 : 1;
-            lab.forEach((t, i) => { if (i % st === 0) s += `<text x="${X(i)}" y="${y0 + 18}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f2a5a">${t}</text>` });
-            s += `<line x1="${L}" x2="${W - RR}" y1="${y0}" y2="${y0}" stroke="#c3d0e8"/>`;
-            const runs = []; let cur = [];
-            vals.forEach((v, i) => { if (v == null) { if (cur.length) runs.push(cur); cur = [] } else cur.push(i) });
-            if (cur.length) runs.push(cur);
-            let d = "", area = "";
-            runs.forEach(r => { let p = `M${X(r[0]).toFixed(1)} ${Y(vals[r[0]]).toFixed(1)} `; for (let k = 1; k < r.length; k++) p += `L${X(r[k]).toFixed(1)} ${Y(vals[r[k]]).toFixed(1)} `; d += p; area += p + `L${X(r[r.length - 1]).toFixed(1)} ${y0} L${X(r[0]).toFixed(1)} ${y0} Z ` });
-            s += `<path d="${area}" fill="url(#mg2)"/><path d="${d}" fill="none" stroke="#0f2a5a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
-            const first = vals.findIndex(v => v != null), last = vals.length - 1 - [...vals].reverse().findIndex(v => v != null);
-            const avg = nums.reduce((a, b) => a + b, 0) / nums.length;
-            if (last > first) s += `<line x1="${X(first)}" x2="${X(last)}" y1="${Y(avg)}" y2="${Y(avg)}" stroke="#0f2a5a" stroke-width="1.5" stroke-dasharray="5 4"/>`;
-            s += pill(W - RR, 4, `${o.avgLabel} ≈${fm(avg)}`, { anchor: "end", minX: L, maxX: W - RR, minY: 2, maxY: H });
-            const pk = vals.indexOf(max);
-            s += `<line x1="${X(pk)}" x2="${X(pk)}" y1="${Y(max)}" y2="${y0}" stroke="#0f2a5a" stroke-width="1.2" stroke-dasharray="3 3" opacity=".6"/><circle cx="${X(pk)}" cy="${Y(max)}" r="6" fill="#f4b400" stroke="#fff" stroke-width="2"/>`;
-            s += pill(X(pk) + 10, Y(max) - 30, `Peak ${fm(max)} · ${o.peakLabel(pk)}`, { minX: L, maxX: W - RR, minY: T - 6, maxY: y0 });
-            if (o.partial >= 0 && vals[o.partial] != null) {
-                s += `<circle cx="${X(o.partial)}" cy="${Y(vals[o.partial])}" r="6" fill="#f4b400" stroke="#fff" stroke-width="2"/>`;
-                s += pill(X(o.partial) + 4, Y(vals[o.partial]) + 10, `${o.partialLabel} · ${fm(vals[o.partial])} · partial`, { anchor: "end", minX: L, maxX: W - RR, minY: T, maxY: y0 });
-            }
-            vals.forEach((v, i) => { if (v != null) s += `<circle class="trp" data-h="${o.tips[i]}" data-v="${fc(v)}" cx="${X(i)}" cy="${Y(v)}" r="7" fill="transparent"/>` });
-            return s + "</svg>";
-        }
         function periodView(R, met) {
-            const q = MK.indexOf(met), yrs = [...F.year].map(Number).sort((a, b) => a - b), mons = [...F.month].map(Number).sort((a, b) => a - b);
-            const pd2 = n => String(n).padStart(2, "0");
-            if (mons.length === 1) {
-                const mo = mons[0], cand = P.years.filter(y => (!yrs.length || yrs.includes(y)) && P.dd.some(x => x.y === y && x.mo === mo));
-                const Y = cand.length ? cand[cand.length - 1] : (yrs[yrs.length - 1] || P.years[P.years.length - 1]);
-                const dim = new Date(Date.UTC(Y, mo, 0)).getUTCDate(), vals = [], lab = [], tips = [];
-                for (let d = 1; d <= dim; d++) {
-                    const ds = `${Y}-${pd2(mo)}-${pd2(d)}`, j = P.dix.get(ds);
-                    let v = null;
-                    if (ds <= P.last) { v = 0; if (j !== undefined) for (let b = 0; b < R.nb; b++) v += R.dbm[(j * R.nb + b) * 3 + q] }
-                    vals.push(v); lab.push(String(d)); tips.push(`${d} ${MON[mo - 1]} ${Y}`);
-                }
+            const q = MK.indexOf(met), isW = met === "wip", W = isW ? wipCtx() : null, TT = isW ? "WIP Finish Total" : "Grand Total";
+            const yrs = [...F.year].map(Number).sort((a, b) => a - b), mons = [...F.month].map(Number).sort((a, b) => a - b);
+            const pd2 = n => String(n).padStart(2, "0"), noF = !yrs.length && !mons.length && !F.from && !F.to;
+            if (mons.length === 1 || noF) {          /* default (no filter) = running month, day-wise */
+                let mo, Y;
+                if (noF) { Y = Math.floor(P.lastMi / 12); mo = P.lastMi % 12 + 1 }
+                else { mo = mons[0]; const cand = P.years.filter(y => (!yrs.length || yrs.includes(y)) && P.dd.some(x => x.y === y && x.mo === mo)); Y = cand.length ? cand[cand.length - 1] : (yrs[yrs.length - 1] || P.years[P.years.length - 1]) }
                 const running = P.running && Y * 12 + mo - 1 === P.lastMi;
-                const grand = vals.reduce((a, v) => a + (v || 0), 0), active = vals.filter(v => v > 0).length;
+                const sub = `${isW ? "Daily WIP Finish (FG − Shopfloor FG)" : "Daily volume"} · ${MON[mo - 1]} ${Y}${running ? " (month is still running)" : ""}`;
+                if (isW && !W) return { sub, kps: "", body: wipNA() };
+                const dim = new Date(Date.UTC(Y, mo, 0)).getUTCDate(), vals = [], tips = [], subs = [];
+                for (let d = 1; d <= dim; d++) {
+                    const ds = `${Y}-${pd2(mo)}-${pd2(d)}`, j = P.dix.get(ds); let v = null, sb = "";
+                    if (ds <= P.last) {
+                        let s0 = 0, sq = 0; if (j !== undefined) for (let b = 0; b < R.nb; b++) { s0 += R.dbm[(j * R.nb + b) * 3]; sq += R.dbm[(j * R.nb + b) * 3 + q] }
+                        if (isW) { const fg = W.day.get(ds) || 0; v = fg - s0; sb = `FG ${fc(fg)} − Shopfloor FG ${fc(s0)}` } else v = sq
+                    }
+                    vals.push(v); tips.push(`${d} ${MON[mo - 1]} ${Y}`); subs.push(sb)
+                }
+                const grand = vals.reduce((a, v) => a + (v || 0), 0), active = vals.filter(v => v != null && v !== 0).length;
                 const pk = vals.reduce((best, v, i) => (v != null && (best < 0 || v > vals[best])) ? i : best, -1);
-                const kps = kp("trend", "Grand Total", fc(grand), `${MON[mo - 1]} ${Y}${running ? " MTD" : ""}`) +
+                const f0 = vals.findIndex(v => v != null), l0 = vals.length - 1 - [...vals].reverse().findIndex(v => v != null);
+                const kps = kp("trend", TT, fc(grand), `${MON[mo - 1]} ${Y}${running ? " MTD" : ""}`) +
                     kp("peak", "Peak Day", pk >= 0 ? fm(vals[pk]) : "—", pk >= 0 ? `${MON[mo - 1]} ${pk + 1}, ${Y}` : "") +
                     kp("trend", "Avg / Day", active ? "≈" + fm(grand / active) : "—", `over ${active} production day${active === 1 ? "" : "s"}`);
                 return {
-                    sub: `Daily volume · ${MON[mo - 1]} ${Y}${running ? " (month is still running)" : ""}`, kps,
-                    body: drawSeries(lab, vals, { aria: "Day-wise trend", tips, avgLabel: "Avg", partial: -1, partialLabel: "", peakLabel: i => `${MON[mo - 1]} ${i + 1}` })
+                    sub, kps, body: trendSVG(vals, {
+                        aria: "Day-wise trend", tip: i => tips[i], sub: i => subs[i], skipZero: true, endMark: true, vf: fv2,
+                        avg: active && f0 >= 0 ? { i0: f0, i1: l0, val: grand / active, text: `Avg ≈${fv2(grand / active)}` } : null,
+                        lab: i => (i + 1) % (dim > 20 ? 2 : 1) === 0 || i === 0 ? String(i + 1) : null
+                    })
                 };
             }
             if (yrs.length === 1) {
-                const Y = yrs[0], vals = [], tips = [];
-                let partial = -1;
+                const Y = yrs[0], vals = [], tips = [], subs = []; let partial = -1;
+                const sub = `${isW ? "Monthly WIP Finish (FG − Shopfloor FG)" : "Monthly volume"} · Jan ${Y} – Dec ${Y}`;
+                if (isW && !W) return { sub, kps: "", body: wipNA() };
                 for (let m = 0; m < 12; m++) {
-                    const mi = Y * 12 + m, k = mi - P.mi0;
-                    let v = null;
-                    if (k >= 0 && k < R.nm && R.mcnt[k] > 0) v = R.mv[met][k];
-                    vals.push(v); tips.push(`${MON[m]} ${Y}`);
-                    if (P.running && mi === P.lastMi && v != null) partial = m;
+                    const mi = Y * 12 + m, k = mi - P.mi0; let v = null, sb = "";
+                    if (k >= 0 && k < R.nm && R.mcnt[k] > 0) { if (isW) { const fg = W.mon.get(mi) || 0; v = fg - R.mv.fg[k]; sb = `FG ${fc(fg)} − Shopfloor FG ${fc(R.mv.fg[k])}` } else v = R.mv[met][k] }
+                    vals.push(v); tips.push(`${MON[m]} ${Y}`); subs.push(sb);
+                    if (P.running && mi === P.lastMi && v != null) partial = m
                 }
                 const grand = vals.reduce((a, v) => a + (v || 0), 0), months = vals.filter(v => v != null).length;
                 const pk = vals.reduce((best, v, i) => (v != null && (best < 0 || v > vals[best])) ? i : best, -1);
-                const kps = kp("trend", "Grand Total", fc(grand), `Jan ${Y} – Dec ${Y}${partial >= 0 ? " MTD" : ""}`) +
+                const f0 = vals.findIndex(v => v != null), l0 = vals.length - 1 - [...vals].reverse().findIndex(v => v != null);
+                const kps = kp("trend", TT, fc(grand), `Jan ${Y} – Dec ${Y}${partial >= 0 ? " MTD" : ""}`) +
                     kp("peak", "Peak Month", pk >= 0 ? fm(vals[pk]) : "—", pk >= 0 ? `${MON[pk]} ${Y}` : "") +
                     kp("trend", "Avg / Month", months ? "≈" + fm(grand / months) : "—", `over ${months} month${months === 1 ? "" : "s"} with data`);
                 return {
-                    sub: `Monthly volume · Jan ${Y} – Dec ${Y}${partial >= 0 ? ` (${MONF[partial]} is still running)` : ""}`, kps,
-                    body: drawSeries(MON.slice(), vals, { aria: "Monthly trend of the year", tips, avgLabel: "Avg", partial, partialLabel: `${MON[partial]} MTD`, peakLabel: i => `${MON[i]} ${Y}` })
+                    sub: sub + (partial >= 0 ? ` (${MONF[partial]} is still running)` : ""), kps, body: trendSVG(vals, {
+                        aria: "Monthly trend of the year", tip: i => tips[i], sub: i => subs[i], partial, partialPill: partial >= 0 ? `${MON[partial]} MTD · ${fm(vals[partial])} · partial` : "", vf: fv2,
+                        avg: months > 1 ? { i0: f0, i1: l0, val: grand / months, text: `Avg ≈${fm(grand / months)}` } : null, lab: i => MON[i]
+                    })
                 };
             }
             return null;
         }
         function periodCard(R, met, PV) {
-            return `<section class="cd dk"><div class="ch"><div class="ic">${ic("chart")}</div><div class="tt"><h3>Month-wise Trend</h3><p>${esc(PV.sub)}</p></div><div class="lg"><span><i></i>Actual</span><span><i class="d"></i>Month to date</span></div>${tgl("mm", met)}</div><div class="kps">${PV.kps}</div><div class="cvw">${PV.body}</div></section>`;
+            return `<section class="cd dk mw"><div class="ch"><div class="ic">${ic("chart")}</div><div class="tt"><h3>Month-wise Trend</h3><p>${esc(PV.sub)}</p></div><div class="lg"><span><i></i>Actual</span><span><i class="d"></i>Month to date</span></div>${tgl("mm", met)}</div><div class="kps">${PV.kps}</div><div class="cvw">${PV.body}</div></section>`;
         }
         function monthCard(R) {
             const met = ST.mm, PV = periodView(R, met); if (PV) return periodCard(R, met, PV);
-            const S = monthSeries(R, met);
-            let sub = "Monthly volume", kps = "";
+            const isW = met === "wip", W = isW ? wipCtx() : null;
+            if (isW && !W) return periodCard(R, met, { sub: "Monthly WIP Finish (FG − Shopfloor FG)", kps: "", body: wipNA() });
+            const ovr = isW ? Array.from(R.mv.fg, (x, k) => R.mcnt[k] ? (W.mon.get(P.mi0 + k) || 0) - x : 0) : null;
+            const S = monthSeries(R, met, ovr);
+            let sub = isW ? "Monthly WIP Finish (FG − Shopfloor FG)" : "Monthly volume", kps = "";
             if (S) {
-                const { v, a, b, partial, bc } = S; let tot = 0; for (let i = a; i <= b; i++) tot += v[i];
-                sub = `Monthly volume · ${mlab(P.mi0 + a)} – ${mlab(P.mi0 + b)}${partial ? ` (${MONF[(P.mi0 + b) % 12]} is still running)` : ""}`;
-                let pk = -1; for (let i = a; i <= bc; i++) if (pk < 0 || v[i] > v[pk]) pk = i;
+                const { v, a, b, partial, bc } = S; let tot = 0; for (let i = a; i <= b; i++) tot += R.mcnt[i] ? v[i] : 0;
+                sub += ` · ${mlab(P.mi0 + a)} – ${mlab(P.mi0 + b)}${partial ? ` (${MONF[(P.mi0 + b) % 12]} is still running)` : ""}`;
+                let pk = -1; for (let i = a; i <= bc; i++) if (R.mcnt[i] && (pk < 0 || v[i] > v[pk])) pk = i;
                 const d = delta12(S);
-                kps = kp("trend", "Grand Total", fc(tot), `${mlab(P.mi0 + a)} – ${mlab(P.mi0 + b)}${partial ? " MTD" : ""}`) +
+                kps = kp("trend", isW ? "WIP Finish Total" : "Grand Total", fc(tot), `${mlab(P.mi0 + a)} – ${mlab(P.mi0 + b)}${partial ? " MTD" : ""}`) +
                     kp("peak", "Peak Month", pk >= 0 ? fm(v[pk]) : "—", pk >= 0 ? mlab(P.mi0 + pk) : "") +
                     kp("trend", "Avg / Month · Last 12M", d ? "≈" + fm(d.avg) : "—", d ? chip(d.pct) || "&nbsp;" : "<small>needs 12 full months</small>")
             }
-            return `<section class="cd dk"><div class="ch"><div class="ic">${ic("chart")}</div><div class="tt"><h3>Month-wise Trend</h3><p>${esc(sub)}</p></div><div class="lg"><span><i></i>Actual</span><span><i class="d"></i>Month to date</span></div>${tgl("mm", met)}</div><div class="kps">${kps}</div><div class="cvw">${drawMonth(R, met)}</div></section>`
+            return periodCard(R, met, { sub, kps, body: drawMonth(R, met, S, W) })
         }
         /* ---------- Heatmap tooltip: Month hover → Day wise · Day click → Bay wise · Bay click → M/C No. & Model wise ---------- */
         let HMS = null, HMPIN = false, HMT = 0; const HMCACHE = new Map();
@@ -5183,26 +5559,10 @@ ${sel(".ft")}{padding:7px 12px;font-size:11.5px;font-weight:600;color:#6d7c99;ba
             });
             return { a, b, T: a + b }
         }
-        function finishStatusKPI() {
-            const head = `<div class="fkh"><span class="fkc">${ic("ck")}</span><span>FINISH STATUS</span><span class="fkg">${ic("chart")}</span></div>`;
-            const cur = fkSplit();
-            if (!(cur.T > 0)) return `<div class="kc fk">${head}<div class="fkb"><div class="fkno">${WIPD ? "No WIP data for this filter" : "WIP sheet not uploaded"}</div></div></div>`;
-            /* duti % mile thik 100.0 (largest remainder) */
-            let pa = Math.floor(cur.a / cur.T * 1000), pb = Math.floor(cur.b / cur.T * 1000); const rem = 1000 - pa - pb;
-            if (rem > 0) { if ((cur.a / cur.T * 1000 - pa) >= (cur.b / cur.T * 1000 - pb)) pa += rem; else pb += rem }
-            const A = pa / 10, B = pb / 10;
-            /* vs Previous : selected period-er ager same-length period */
-            const rows = (WIPD && WIPD.rows) || []; let lo = "", hi = "", prevA = null;
-            if (F.from || F.to) { lo = F.from || (rows.length ? String(rows[0][0]) : ""); hi = F.to || P.last }
-            else if (F.year.size || F.month.size) {
-                rows.forEach(r => { const s = String(r[0]), y = s.slice(0, 4), mo = String(+s.slice(5, 7)); if ((!F.year.size || F.year.has(y)) && (!F.month.size || F.month.has(mo))) { if (!lo || s < lo) lo = s; if (!hi || s > hi) hi = s } })
-            }
-            if (lo && hi) {
-                const d0 = Date.UTC(+lo.slice(0, 4), +lo.slice(5, 7) - 1, +lo.slice(8, 10)), d1 = Date.UTC(+hi.slice(0, 4), +hi.slice(5, 7) - 1, +hi.slice(8, 10)), len = Math.round((d1 - d0) / 864e5) + 1;
-                const iso = ms => new Date(ms).toISOString().slice(0, 10), pv = fkSplit(iso(d0 - len * 864e5), iso(d0 - 864e5));
-                if (pv.T > 0) prevA = Math.round(pv.a / pv.T * 1000) / 10
-            }
-            /* pie */
+        function finishStatusKPI(fgT, sf) {
+            const head = `<div class="kn">Finish Status</div>`;
+            if (!(fgT > 0)) return `<div class="kc fk">${head}<div class="fkb"><div class="fkno">${fgT == null ? (FGD ? "Date · Shift · Category filters only" : "FG data not available") : "No Finish Goods data"}</div></div></div>`;
+            const A = Math.round(sf / fgT * 1000) / 10, B = Math.round((100 - A) * 10) / 10, a = Math.min(100, Math.max(0, A));
             const R0 = 56, cx = 70, cy = 60, g0 = -Math.PI / 2;
             const arc = (p0, p1, fill) => {
                 const a0 = g0 + p0 / 100 * 2 * Math.PI, a1 = g0 + p1 / 100 * 2 * Math.PI;
@@ -5210,45 +5570,27 @@ ${sel(".ft")}{padding:7px 12px;font-size:11.5px;font-weight:600;color:#6d7c99;ba
             };
             const lab = (p0, p1, t, col) => { const m = g0 + (p0 + p1) / 2 / 100 * 2 * Math.PI; return `<text x="${(cx + R0 * .58 * Math.cos(m)).toFixed(1)}" y="${(cy + R0 * .58 * Math.sin(m) + 4.5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="${col}">${t}</text>` };
             let sv;
-            if (A >= 100 || B >= 100) { const k = A >= 100; sv = `<circle cx="${cx}" cy="${cy}" r="${R0}" fill="${k ? "#0b3d91" : "#ffd21f"}" stroke="#fff" stroke-width="2.5"/><text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="15" font-weight="800" fill="${k ? "#fff" : "#4a3000"}">100%</text>` }
-            else sv = arc(0, A, "#0b3d91") + arc(A, 100, "#ffd21f") + (A >= 8 ? lab(0, A, A.toFixed(1) + "%", "#fff") : "") + (B >= 8 ? lab(A, 100, B.toFixed(1) + "%", "#3b2a00") : "");
+            if (a >= 100 || a <= 0) { const k = a >= 100; sv = `<circle cx="${cx}" cy="${cy}" r="${R0}" fill="${k ? "#0b3d91" : "#ffd21f"}" stroke="#fff" stroke-width="2.5"/><text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="15" font-weight="800" fill="${k ? "#fff" : "#4a3000"}">${(k ? A : B).toFixed(1)}%</text>` }
+            else sv = arc(0, a, "#0b3d91") + arc(a, 100, "#ffd21f") + (a >= 8 ? lab(0, a, A.toFixed(1) + "%", "#fff") : "") + (100 - a >= 8 ? lab(a, 100, B.toFixed(1) + "%", "#3b2a00") : "");
             const pie = `<svg viewBox="0 0 140 130" role="img" aria-label="Finish status"><ellipse cx="${cx}" cy="${cy + 9}" rx="${R0}" ry="${R0 - 1}" fill="#072a70"/>${sv}</svg>`;
-            const UP = '<svg viewBox="0 0 24 24"><path d="M4 20v-5M10 20v-9M16 20v-6M3 14l5-4 4 3 8-8M15 5h5v5"/></svg>';
-            let vs;
-            if (prevA == null) vs = `<div class="fkv na">${UP}<span class="t">vs Previous</span><span class="sp"></span><span class="v">n/a</span></div>`;
-            else { const d = Math.round((A - prevA) * 10) / 10, up = d >= 0; vs = `<div class="fkv${up ? "" : " dn"}">${UP}<span class="t">vs Previous</span><span class="sp"></span><span class="v">${up ? "+" : ""}${d.toFixed(1)} ${up ? "▲" : "▼"}</span></div>` }
-            return `<div class="kc fk">${head}<div class="fkb"><div class="fkp">${pie}<div class="fkl"><div class="fkr a"><div class="n"><i></i>Direct Finish</div><div class="pc">${A.toFixed(1)}%</div></div><div class="fkr b"><div class="n"><i></i>WIP Finish</div><div class="pc">${B.toFixed(1)}%</div></div></div></div>${vs}</div></div>`
+            return `<div class="kc fk">${head}<div class="fkb"><div class="fkp">${pie}<div class="fkl"><div class="fkr a"><div class="n"><i></i>Shopfloor FG</div><div class="pc">${A.toFixed(1)}%</div></div><div class="fkr b"><div class="n"><i></i>WIP Finish</div><div class="pc">${B.toFixed(1)}%</div></div></div></div></div></div>`
         }
         function kpiHTML(R) {
-            const nb = R.nb, defs = [["fg", "Finish Product", "fg", "k1"], ["wip", "WIP Product", "wip", "k2"], ["good", "Good Production", "good", "k3"]];
-            const bays = []; for (let bi = 0; bi < nb; bi++) { let t = 0; for (let yi = 0; yi < R.ny; yi++) for (let q = 0; q < 3; q++) t += R.yb[(yi * nb + bi) * 3 + q]; if (t > 0) bays.push(bi) }
-            bays.sort((x, y) => nat(R.bayD[x], R.bayD[y]));
-            const cols = bays.length > 6 ? 3 : 2, dv = `<div class="kdiv">BAY-WISE</div>`;
-            const chips = f => `<div class="kbay" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${bays.map((bi, i) => f(bi, i)).join("") || '<span><span>No data</span></span>'}</div>`;
-            const dot = i => `<i style="background:${PAL[i % PAL.length]}"></i>`;
-            let h = defs.map(([k, label, icon, cls], mi) => {
-                if (k === "wip") return finishStatusKPI();   // WIP Product card-er bodole Finish Status
-                const tot = R.tot3[mi];
-                return `<div class="kc ${cls}"><div class="kt"><div class="kic">${ic(icon)}</div><div class="kn">${label}</div></div><div class="kv2" data-tip="${fv(tot)}">${fc(tot)}</div><div class="ksub">${lyChip(tot, R.lyT[mi], R.lyOk)}</div>${dv}${chips((bi, i) => { let t = 0; for (let yi = 0; yi < R.ny; yi++) t += R.yb[(yi * nb + bi) * 3 + mi]; return `<span data-tip="${fc(t)}"><span>${dot(i)}${esc(R.bayD[bi] || "All")}</span><b>${fv(t)}</b></span>` })}</div>`
-            }).join("");
+            const fgT = fgTotal(), sf = R.tot3[0], wip = fgT == null ? null : fgT - sf;
+            const na = FGD ? "Date · Shift · Category filters only" : "FG data not available";
+            const card = (cls, label, val, tip, sub) => `<div class="kc ${cls}"><div class="kn">${label}</div><div class="kv2"${tip ? ` data-tip="${tip}"` : ""}>${val}</div><div class="ksub">${sub}</div></div>`;
+            const h = card("k1", "Finish Goods", fgT == null ? "—" : fc(fgT), fgT == null ? "" : fv(fgT), fgT == null ? na : "FG upload · Total Qty")
+                + card("k2", "Shopfloor FG", fc(sf), fv(sf), lyChip(sf, R.lyT[0], R.lyOk))
+                + card("k3", "WIP Finish", wip == null ? "—" : fc(wip), wip == null ? "" : fv(wip), wip == null ? na : "Finish Goods − Shopfloor FG")
+                + card("k3", "Good Production", fc(R.tot3[2]), fv(R.tot3[2]), lyChip(R.tot3[2], R.lyT[2], R.lyOk))
+                + finishStatusKPI(fgT, sf);
             const I = R.idle, L = R.idleL, rd = Math.round;
-            const lrr = (a, target) => { const f = a.map(Math.floor); let r = target - f.reduce((p, c) => p + c, 0); const ix = a.map((v, i) => [v - f[i], i]).sort((x, y) => y[0] - x[0]); for (let k = 0; r > 0 && k < ix.length; k++, r--) f[ix[k][1]]++; return f };
-            let idleHTML;
-            if (!I) idleHTML = `<div class="kc k4"><div class="kt"><div class="kic">${ic("idle")}</div><div class="kn">Idle Machine</div></div><div class="kv2">—</div><div class="ksub">No machine / shift data</div></div>`;
-            else {
-                const ib = []; for (let bi = 0; bi < nb; bi++) if (bays.includes(bi) || I.bm[bi] + I.bn[bi] > 0) ib.push(bi);
-                ib.sort((x, y) => nat(R.bayD[x], R.bayD[y]));
-                const tm = rd(I.m), tn = rd(I.n), vm = lrr(ib.map(b => I.bm[b]), tm), vn = lrr(ib.map(b => I.bn[b]), tn), dec = I.days > 1 ? 1 : 0;
-                const tot2 = (name, icon, tot) => `<div class="ksh">${icon}<span>${name}</span><u>|</u><b>${tot}</b></div>`;
-                const mcN = c => String((P.D.mcno || [])[c] ?? "").trim();
-                const mcList = mp => { const a = [...mp].map(([c, n]) => [mcN(c), n]).filter(x => x[0]).sort((x, y) => nat(x[0], y[0])).map(([nm, n]) => I.days > 1 ? nm + " (" + n + "d)" : nm); return a.length ? (a.length > 12 ? a.slice(0, 12).join(", ") + " +" + (a.length - 12) + " more" : a.join(", ")) : "—" };
-                const tipOf = bi => esc((R.bayD[bi] || "All") + (I.days > 1 ? " · idle machines (days)" : " · idle machines") + "\n☀ Morning: " + mcList(I.mmB[bi]) + "\n☾ Night: " + mcList(I.mnB[bi]));
-                const rows = ib.map((bi, k) => (I.bm[bi] + I.bn[bi] > 0) ? `<span data-tip="${tipOf(bi)}"><span>${dot(bays.includes(bi) ? bays.indexOf(bi) : k)}${esc(R.bayD[bi] || "All")}</span><u>|</u><em class="kmn">M <b>${vm[k]}</b> · N <b>${vn[k]}</b></em></span>` : "").join("") || '<span class="kno"><span>No idle machine</span></span>';
-                const CAL = '<svg class="kcal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>';
-                idleHTML = `<div class="kc k4"><div class="kt"><div class="kic">${ic("idle")}</div><div class="kn">Idle Machine</div></div><div class="kv2" data-tip="${I.t.toFixed(1)}${I.days > 1 ? " machines / day (avg)" : " machines (day total)"}">${tm + tn}</div><div class="ksub"><span class="kdt">${CAL}${I.days > 1 ? "Daily avg · " + I.days + " days" : "Day total"}</span>${lyChip(I.t, L ? L.t : 0, R.lyOk, true)}</div>${dv}<div class="ksh2">${tot2("Morning", SUNW, tm)}${tot2("Night", MOONW, tn)}</div><div class="kbay kbay2">${rows}</div><div class="klg"><b>M</b> = Morning <i></i> <b>N</b> = Night</div></div>`
-            }
-            h += idleHTML;
-            return h
+            if (!I) return h + `<div class="kc k4"><div class="kn">Idle MC</div><div class="kv2">—</div><div class="ksub">No machine / shift data</div></div>`;
+            const CAL = '<svg class="kcal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>';
+            const A2 = (X, k) => rd((X[0][k] + X[1][k]) / 2), hasT = [0, 1, 2].some(k => A2(I.TI, k) + A2(I.TR, k) > 0);
+            const brk = X => hasT ? ` &gt; I=${A2(X, 0)}, C=${A2(X, 1)}, V=${A2(X, 2)}` : "";
+            const runT = rd((I.rm + I.rn) / 2), idT = rd((I.m + I.n) / 2);
+            return h + `<div class="kc k4"><div class="kn">Idle MC</div><div class="kv2" data-tip="Average of 2 shifts${I.days > 1 ? " · daily avg of " + I.days + " days" : ""}">${idT}</div><div class="ksub kmcs" data-tip="I = IMM · C = Co-Injection · V = Vertical · average of 2 shifts${I.days > 1 ? " · daily avg of " + I.days + " days" : ""}"><div class="kml idl"><span>Idle MC</span> <b>${idT}</b>${brk(I.TI)}</div><div class="kml run"><span>Running MC</span> <b>${runT}</b>${brk(I.TR)}</div></div></div>`
         }
         {
             const ct = document.createElement("div"); ct.id = "ctip"; document.body.appendChild(ct);
@@ -5317,7 +5659,7 @@ ${sel(".ft")}{padding:7px 12px;font-size:11.5px;font-weight:600;color:#6d7c99;ba
         }
         function drawCards() {
             const R = LASTR; if (!R) return;
-            $("#cards").innerHTML = monthCard(R) + yearCard(R) + shiftCard(R) + catCard(R) + heatCard(R) + achCard(R) + cavCard() + calCard(R) + rawCard();
+            $("#cards").innerHTML = monthCard(R) + shiftCard(R) + catCard(R) + heatCard(R) + achCard(R) + cavCard() + calCard(R) + rawCard();
             document.querySelectorAll("#cards .tg button").forEach(b => b.onclick = () => { ST[b.dataset.c] = b.dataset.m; drawCards() });
             document.querySelectorAll("#cards .achs").forEach(s => s.onchange = () => { ST.am = s.value; drawCards() });
             document.querySelectorAll("#cards .achbay").forEach(s => s.onclick = () => { const b = +s.dataset.b; ST.achOff.has(b) ? ST.achOff.delete(b) : ST.achOff.add(b); drawCards() });
@@ -5333,7 +5675,7 @@ ${sel(".ft")}{padding:7px 12px;font-size:11.5px;font-weight:600;color:#6d7c99;ba
             if (!PK) c.innerHTML = `<div class="sk-wrap"><div class="sk-bar"></div><div class="sk-kpis"><i></i><i></i><i></i><i></i></div><div class="sk-charts"><i></i><i></i></div></div>`;
             await loadPK(); if (CUR !== "prod") return;
             if (!PK) { c.innerHTML = PKERR === "err" ? msg("Could not load data", "Check your connection or your access to Production-Shopfloor, then reload.") : msg("No data connected yet", "Upload the Production Excel in Admin Console → Data Manager → Production &amp; Planning → Production-Shopfloor."); return }
-            c.innerHTML = filterBarHTML() + `<div class="kcs" id="kcs"></div><div class="cards" id="cards"></div>`; bindFilters(); renderCards()
+            c.innerHTML = `<div class="stk">` + filterBarHTML() + `<div class="kcs" id="kcs"></div></div><div class="cards" id="cards"></div>`; bindFilters(); renderCards()
         }
         function show(p) {
             CUR = p; closePop();
@@ -5352,8 +5694,9 @@ ${sel(".ft")}{padding:7px 12px;font-size:11.5px;font-weight:600;color:#6d7c99;ba
             const mods = await ERP.tree(), M = mods.find(x => /production/i.test(String(x.name)));
             if (!M || !(ERP.can(ME, M.id) || M.subs.some(s => ERP.can(ME, s.id, "v", M.id)))) { location.replace("portal.html"); return }
             SUB = M.subs.find(s => ERP.packKey(s.name) === "shopfloor") || null;
+            FGMOD = mods.find(x => /finish|\bfg\b/i.test(String(x.name))) || null;
             ERP.sideBanner([M.id, ...M.subs.map(s => s.id)], SUB ? [[SUB.id, "shopfloor"]] : []);
-            const h = location.hash.slice(1); if (h === "down") { location.replace("downtime.html"); return } if (h === "mat") { location.replace("scrap-analysis.html"); return } if (h === "oee") { location.replace("shopfloor-oee.html"); return } if (h === "mco") { location.replace("machine-overview.html"); return } show(PG[h] ? h : "prod")
+            const h = location.hash.slice(1); if (h === "down") { location.replace("downtime.html"); return } if (h === "oee") { location.replace("shopfloor-oee.html"); return } if (h === "mco") { location.replace("machine-overview.html"); return } show(PG[h] ? h : "prod")
         })().catch(e => console.error(e));
     </script>
     <script id="rsp-v1-js">
