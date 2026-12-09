@@ -743,7 +743,7 @@
    plan_pi  = সব sheet (Outstanding · Delivery Date · Special Requirement …)
    plan_cap = "MODEL & TOOL" + "MACHINE" — এই দুটি sheet (Mold Demand · Avg. Daily Output · Budget এখান থেকে আসবে) */
     function multiSheets(wb, key) {
-      if (key !== "plan_pi" && key !== "plan_cap" && key !== "machine") return null;
+      if (key !== "plan_pi" && key !== "plan_cap" && key !== "machine" && key !== "stock") return null;
       const cl = v => v instanceof Date ? (isNaN(v) ? "" : (d => d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()))(new Date(v.getTime() + 43200000))) : typeof v === "number" ? v : cln(v), out = {};
       for (const nm of wb.SheetNames) {
         if (key === "machine" && !/^\s*machines?\s*$/i.test(nm) && !/^\s*molds?\s*$/i.test(nm)) continue;
