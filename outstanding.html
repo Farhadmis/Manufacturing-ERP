@@ -2878,6 +2878,254 @@
         margin-right: auto
       }
     }
+
+    /* ===== KPI cards: light card style (same as FG Opening/Inward cards) ===== */
+    .rk {
+      --a: #2b5bb8;
+      --t: #e6eefc;
+      --p: #d6e3fa;
+      background: linear-gradient(135deg, var(--t) 0%, #fff 65%) !important;
+      color: var(--navy) !important;
+      border: 1px solid var(--p);
+      border-bottom: 3px solid var(--a);
+      border-radius: 14px !important;
+      box-shadow: 0 4px 14px rgba(16, 44, 92, .08) !important;
+      min-height: 88px;
+      align-items: center
+    }
+
+    .rk:before,
+    .rk-bars {
+      display: none !important
+    }
+
+    .rk-1 {
+      --a: #2b5bb8;
+      --t: #e6eefc;
+      --p: #d3e1fa
+    }
+
+    .rk-2 {
+      --a: #0e9fb8;
+      --t: #e0f5f9;
+      --p: #c6ebf2
+    }
+
+    .rk-t {
+      --a: #3b4cc0;
+      --t: #e8eafa;
+      --p: #d5d9f5
+    }
+
+    .rk-3 {
+      --a: #16a34a;
+      --t: #e1f5e8;
+      --p: #c8ecd5
+    }
+
+    .rk-5 {
+      --a: #7c4dff;
+      --t: #efe9ff;
+      --p: #ddd1ff
+    }
+
+    .rk-ic {
+      background: var(--a) !important;
+      box-shadow: 0 4px 10px rgba(16, 44, 92, .18) !important
+    }
+
+    .rk-ic svg {
+      filter: none !important
+    }
+
+    .rk-tx small {
+      color: #3a4d73 !important;
+      font-weight: 600 !important;
+      text-align: left !important
+    }
+
+    .rk-tx b {
+      color: var(--navy) !important;
+      text-shadow: none !important;
+      font-weight: 800 !important
+    }
+
+    .rk-g,
+    .rk-g.na {
+      display: inline-block !important;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: var(--p);
+      color: var(--a) !important;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700 !important;
+      opacity: 1 !important
+    }
+
+    .rk-oo i {
+      color: var(--mute) !important;
+      opacity: 1 !important
+    }
+
+    .rk-tx .rk-oo b {
+      color: var(--navy) !important
+    }
+
+    /* ===== Unified card header: every Outstanding card uses the same banner ===== */
+    .bq .bh,
+    .pwh {
+      display: flex !important;
+      align-items: center !important;
+      flex-wrap: nowrap !important;
+      gap: 12px !important;
+      min-height: 52px;
+      padding: 10px 18px !important;
+      color: #fff !important;
+      font-weight: 800 !important;
+      background: linear-gradient(90deg, #0a3a8f, #1259c4 60%, #1b7fe0) !important
+    }
+
+    .bq .bh svg,
+    .pwh svg,
+    .agc .bh svg,
+    .dgc .bh svg {
+      width: 24px !important;
+      height: 24px !important;
+      flex: none
+    }
+
+    .bq .bh #ag-t,
+    .bq .bh #sd-t,
+    .bq .bh #dg-t,
+    .pwh .pwtt {
+      flex: 1 1 0 !important;
+      min-width: 0;
+      white-space: normal !important;
+      overflow: visible !important;
+      line-height: 1.2 !important;
+      font-weight: 800 !important;
+      font-size: clamp(14px, 1.2vw, 17px) !important
+    }
+
+    .bq .bh .agt,
+    .pwh .agt,
+    .bq .bh .dgt {
+      margin-left: auto;
+      flex: none !important;
+      display: inline-flex;
+      flex-wrap: nowrap !important;
+      gap: 8px !important
+    }
+
+    .bq .bh .agt button,
+    .pwh .agt button,
+    .bq .bh .dgt button {
+      padding: 5px 14px !important;
+      font-size: 12px !important
+    }
+
+    /* ===== Light header style (same as FG "FG Inward – by Tr. Type" card header) ===== */
+    .bq .bh,
+    .pwh {
+      background: linear-gradient(135deg, #e6ecfa 0%, #fff 75%) !important;
+      color: #0f2a5a !important;
+      border-bottom: 3px solid #2b5bb8 !important
+    }
+
+    .bq .bh svg path,
+    .pwh svg path {
+      fill: #2b5bb8 !important
+    }
+
+    .bq .bh i {
+      background: #c9d6f2 !important
+    }
+
+    .bq .bh em,
+    .pwh .pwtt em,
+    .bq .bh .ts {
+      color: #2b5bb8 !important;
+      font-style: normal !important;
+      font-weight: 600 !important
+    }
+
+    /* list-table headers (Stock Status / Process Wise Status) */
+    .sdh,
+    .pwl .h,
+    .cg .pwc .pwl .h {
+      background: linear-gradient(135deg, #e6ecfa 0%, #fff 80%) !important;
+      color: #0f2a5a !important;
+      border-bottom: 3px solid #2b5bb8
+    }
+
+    /* raw data table headers */
+    .pv2 th {
+      color: #0f2a5a !important
+    }
+
+    .pv2 th.mh {
+      background: linear-gradient(180deg, #eaf0fc, #dde7f9) !important;
+      border-bottom: 3px solid #2b5bb8
+    }
+
+    .pv2 th.yh {
+      background: linear-gradient(180deg, #eaf0fc, #dde7f9) !important;
+      border-left: 1px solid #c9d6f2 !important;
+      color: #0f2a5a !important
+    }
+
+    .pv2 th.sh {
+      background: #f3f6fd !important;
+      color: #2b5bb8 !important;
+      border-top: 1px solid #c9d6f2 !important;
+      border-bottom: 3px solid #2b5bb8
+    }
+
+    .pv2 th.ys {
+      border-left: 1px solid #c9d6f2 !important
+    }
+
+    .pv2 th .so i.u {
+      border-bottom-color: #0f2a5a
+    }
+
+    .pv2 th .so i.d {
+      border-top-color: #0f2a5a
+    }
+
+    .pv2 th .so i.on {
+      border-bottom-color: #2b5bb8;
+      border-top-color: #2b5bb8
+    }
+
+    /* ===== Table footer (Total row): light header style ===== */
+    .pv2 tfoot td,
+    .pv2 tfoot td.ss {
+      background: linear-gradient(180deg, #eaf0fc, #dde7f9) !important;
+      color: #0f2a5a !important;
+      border-top: 3px solid #2b5bb8 !important;
+      border-left: 1px solid #c9d6f2 !important
+    }
+
+    .pv2 tfoot td.gt {
+      background: linear-gradient(180deg, #dbe6fb, #cddcf7) !important
+    }
+
+    .pv2 tfoot td.f1 svg {
+      stroke: #2b5bb8 !important
+    }
+
+    /* ===== KPI cards stay fixed (sticky) under the filter bar ===== */
+    .rkp {
+      position: sticky !important;
+      top: var(--fbh, 58px);
+      z-index: 3;
+      background: var(--bg);
+      margin: 0 0 10px !important;
+      padding: 8px 0 10px
+    }
   </style>
 </head>
 
@@ -3006,7 +3254,7 @@
     };
     function kcard(a, cls, k) {
       const v = sum(a, k), t = grp(a, r => r.buyer).sort((x, y) => y[k] - x[k])[0], sub = t && t[k] > 0 && v ? `Top: ${esc(t.k)} · ${(t[k] / v * 100).toFixed(1)}%` : "–";
-      return `<div class="rk ${cls}"><div class="rk-ic">${IC[k]}</div><div class="rk-tx"><small>${CL[k]}</small><b>${n0(v)}</b><span class="rk-g na">${sub}</span></div></div>`
+      return `<div class="rk ${cls}"><div class="rk-ic">${IC[k]}</div><div class="rk-tx"><small>${CL[k]}</small><b>${n0(v)}</b></div></div>`
     }
     const stn = s => String(s || "").toLowerCase().replace(/[^a-z]/g, "");
     const stq = (a, s, k) => a.reduce((t, r) => t + (stn(r.st) === s ? r[k] : 0), 0);
@@ -3437,6 +3685,16 @@
         if (!MQ.matches) { isOpen = false; sync() }
       });
       ensure();
+    })();
+  </script>
+
+  <script>
+    /* keep KPI cards just below the sticky filter bar, whatever its height */
+    (function () {
+      var fb = document.getElementById("fb"); if (!fb) return;
+      function set() { document.documentElement.style.setProperty("--fbh", fb.offsetHeight + "px") }
+      set(); addEventListener("resize", set);
+      if (window.ResizeObserver) new ResizeObserver(set).observe(fb)
     })();
   </script>
 </body>
