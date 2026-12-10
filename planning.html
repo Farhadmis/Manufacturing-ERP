@@ -1112,6 +1112,31 @@
             background: #f59e0b
         }
 
+        .npi.a i {
+            background: #dc2626
+        }
+
+        .npi.rd {
+            opacity: .62
+        }
+
+        .npi.rd i {
+            background: #9ca3af
+        }
+
+        .npi.rd b {
+            font-weight: 600
+        }
+
+        .npg {
+            padding: 6px 16px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .05em;
+            color: #6b7280;
+            background: #f6f9fe
+        }
+
         .npi b {
             display: block;
             font-size: 13px
@@ -1633,7 +1658,7 @@ function coHrs(mc,k){const K=(a,m)=>nk(a)+'|'+nk(m),dh=r=>{const a=dt(r.from),b=
 function coFill(r){if(r.from&&!r.to&&!/complete|done/i.test(r.status)){const a=dt(r.from);if(a)return Object.assign({},r,{to:tstr(new Date(+a+coHrs(r.mc,nk(r.tart)+'|'+nk(r.tmodel))*36e5))})}return r}
 function toolsFor(a,m){const D=S.d,f=L=>{const o={};L.filter(r=>nk(r.article)==nk(a)&&(!m||nk(r.model)==nk(m))&&String(r.tool).trim()).forEach(r=>{const cv=num(r.cavity),dl=num(r.daily)||(num(r.cycle)?Math.floor(cv*86400/num(r.cycle)):0),t=String(r.tool).trim();if(!o[t]||dl>o[t].daily)o[t]={tool:t,cav:cv,daily:dl}});return Object.values(o).sort((x,y)=>y.cav-x.cav||y.daily-x.daily)};const t=f(D.tool||[]);return t.length?t:f(D.map||[])}
 function spLead(r){const T=toolsFor(r.article,r.model),t=T.find(x=>x.tool==r.tool)||T[0],q=num(r.qty);return t&&t.daily>0&&q>0?Math.ceil(q/t.daily):''}
-const MTM=(n,k,h,w,ty)=>({n,cols:[[k,h,ty||'t',w],['from','Date & Time From','dt'],['to','Date & Time To','dt'],['shift','Shift','sh'],['dur','Maintenance Duration','du'],['status','Maintenance Status','st'],['reason','Maintenance Reason','ta',220]]});
+const MTM=(n,k,h,w,ty)=>({n,cols:[[k,h,ty||'t',w],...(k=='tool'?[['cav','Cavity','tcv',90]]:[]),['from','Date & Time From','dt'],['to','Date & Time To','dt'],['shift','Shift','sh'],['dur','Maintenance Duration','du'],['status','Maintenance Status','st'],['reason','Maintenance Reason','ta',220],['appr','Approval Form','bf',170],['tpa','Approved By Technical Department','pap',200]]});
 const MT={tm:MTM('Tool Maintenance','tool','Tool No',110),mm:MTM('Machine Maintenance','mc','Machine No',110,'mc'),cal:{n:'Shift Plan Calendar',up:1,note:'Pick the Date; Month and Work Status fill automatically (Holiday when both shifts are Holiday). Weekly Off = Yes sets both shifts to Holiday. The Planning Engine workbook upload replaces this calendar.',cols:[['date','Date','d'],['month','Month','mo'],['woff','Weekly Off?','yn'],['wstatus','Work Status','ws'],['morning','Morning Shift','wd'],['night','Night Shift','wd']]},spc:{n:'Special Requirement',note:'Enter ART: Model and Tool fill automatically (Order and Tool List sheets, max-cavity tool first). Lead Time = working days needed to produce Qty at that tool\'s daily capacity. In Progress rows are planned first.',cols:[['article','ART','ar',90],['model','Model','md',110,'article'],['tool','Tool','tl',90],['qty','Qty','nm',110],['lead','Lead Time (Days)','lt'],['delivery','Required By','d'],['status','Status','st'],['remark','Remark','ta',240]]},co:{n:'Changeover',cols:[['mc','Machine No','mc',110],['fart','From ART','ar',90],['tart','To ART','ar',90],['fmodel','From Model','md',110,'fart'],['tmodel','To Model','md',110,'tart'],['ttool','Tool','ctl',90],['tcav','Cavity','ccv',70],['from','From Date & Time','dt'],['to','To Date & Time','dt'],['dur','Changeover Duration','du'],['runv','Running (Day / Hrs)','rn',130],['shift','Shift','sh'],['status','Changeover Status','st'],['reason','Changeover Reason','ta',240],['mn','Mention (Name / Login ID, comma separated)','t',200],['appr','Approval Form','af',170],['pa','Planner Approval','pap',130],['pma','Production Manager Approval','pap',130],['ms','Maintenance Status','ms',130]]}};
 const NUMK=['ntp','order','stock','budget','lcqty','delqty','cavity','cycle','daily','ton'];
 ['ord','lc','mc','tool','map','cmb','run'].forEach(id=>{const sp={run:{mc:'mc',article:'ar',model:'md',tool:'tl'},lc:{article:'ar',model:'md',delivery:'d'}}[id]||{};
@@ -1645,7 +1670,8 @@ const artSrc=()=>[S.d.ord,S.d.map,S.d.tool,S.d.run,S.d.lc,S.d.cmb].map(L=>L||[])
 const ordArts=()=>[...new Set(artSrc().flat().map(r=>String(r.article).trim()).filter(Boolean))];
 const ordModels=a=>{for(const L of artSrc()){const m=[...new Set(L.filter(r=>nk(r.article)==nk(a)&&String(r.model).trim()).map(r=>String(r.model).trim()))];if(m.length)return m}return[]};
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const tmVal=(c,r)=>{const t=c[2];if(t=='pap')return r[c[0]]||'Pending';if(t=='ms'){const v=r[c[0]]||'Scheduled';return v=='On Hold'&&r.msr?v+' - '+r.msr:v}if(t=='af')return r.af&&r.af.sub?'Submitted':r.af&&Object.keys(r.af).length?'Draft':'';if(t=='mo'){const d=dt(r.date);return d?MON[d.getMonth()]:(r.month||'')}if(t=='ws')return isw(r.morning)||isw(r.night)?'Working Day':'Holiday';return r[c[0]]||''};
+function durOf(r){const a=dt(r.from),b=dt(r.to);if(a&&b&&+a==+b&&!('fart' in r))return'0 m';return tmDur(r.from,r.to)}
+const tmVal=(c,r)=>{const t=c[2];if(t=='bf')return r.bq&&r.bq.sub?'Submitted':r.bq&&Object.keys(r.bq).length?'Draft':'';if(t=='du')return('fart' in r)?(r[c[0]]||''):(durOf(r)||r[c[0]]||'');if(t=='pap')return r[c[0]]||'Pending';if(t=='ms'){const v=r[c[0]]||'Scheduled';return v=='On Hold'&&r.msr?v+' - '+r.msr:v}if(t=='af')return r.af&&r.af.sub?'Submitted':r.af&&Object.keys(r.af).length?'Draft':'';if(t=='mo'){const d=dt(r.date);return d?MON[d.getMonth()]:(r.month||'')}if(t=='ws')return isw(r.morning)||isw(r.night)?'Working Day':'Holiday';return r[c[0]]||''};
 function tmCell(id,i,c,r,ro){const[k,l,t,w,ref]=c,d=ro?'disabled':'';
 if(t=='mc')return`<input style=\"width:${w}px\" list=\"mclist\" placeholder=\"Search MC\" value=\"${esc(r[k]||'')}\" ${d} onchange=\"tmSet('${id}',${i},'${k}',this.value)\">`;
 if(t=='mo'||t=='ws')return`<span>${esc(tmVal(c,r))}</span>`;
@@ -1661,11 +1687,13 @@ if(t=='md'){const ms=ordModels(r[ref]||'');if(!ms.length)return`<input style=\"w
 if(t=='dt')return`<input type=\"datetime-local\" value=\"${tmV(r[k])}\" ${d||(id=='co'&&k=='to'&&S.role!='Admin'?'disabled':'')} onchange=\"tmSet('${id}',${i},'${k}',this.value)\">`;
 if(t=='sh')return tmSel(id,i,k,['Morning','Night'],r[k],ro);if(t=='st')return tmSel(id,i,k,['In Progress','Complete'],r[k],ro);
 if(t=='ta')return`<textarea rows=\"1\" ${d} style=\"width:${w||220}px;min-height:32px;resize:none;overflow:hidden;white-space:pre-wrap;word-wrap:break-word;font:inherit;color:var(--tx);background:var(--sf);border:1px solid var(--bd);border-radius:6px;padding:5px 10px\" oninput=\"this.style.height='auto';this.style.height=this.scrollHeight+'px'\" onchange=\"tmSet('${id}',${i},'${k}',this.value)\">${esc(r[k]||'')}</textarea>`;
-if(t=='pap')return tmSel(id,i,k,['Pending','Approved','Rejected'],r[k]||'Pending',ro);
+if(t=='pap')return tmSel(id,i,k,['Pending','Approved','Rejected'],r[k]||'Pending',ro)+(k=='tpa'&&r.tpby&&(r[k]=='Approved'||r[k]=='Rejected')?`<div class="mu" style="font-size:11px;margin-top:3px">${esc(r.tpby)}${r.tpid?' · ID: '+esc(r.tpid):''}</div>`:'');
 if(t=='ms'){const v=r[k]||'Scheduled';return tmSel(id,i,k,['Scheduled','In Progress','Completed','On Hold'],v,ro||(v=='Completed'&&S.role!='Admin'))+(v=='On Hold'?` <input style="width:200px" placeholder="Remark" value="${esc(r.msr||'')}" ${d} onchange="tmSet('${id}',${i},'msr',this.value)">`:'')}
+if(t=='bf'){const a=r.bq,s=a&&a.sub?'Submitted':a&&Object.keys(a).length?'Draft':'';return`<button class="${s=='Submitted'?'':'p'}" onclick="bqOpen('${id}',${i})">${s?'Open Form':'Fill Form'}</button>${s?` <span class="tag ${s=='Submitted'?'ok':''}">${s}</span>`:''}`}
+if(t=='tcv'){const O=tcvOpts(r.tool),d2=ro?'disabled':'';if(!O.length)return`<input type="number" min="0" style="width:${w}px" placeholder="Cavity" value="${esc(r[k]||'')}" ${d2} onchange="tmSet('${id}',${i},'${k}',this.value)">`;const cur=r[k]!=null&&r[k]!==''?String(r[k]):String(O[0]);r[k]=cur;if(O.length==1)return`<span>${esc(cur)}</span>`;const o2=O.map(String);if(!o2.includes(cur))o2.push(cur);return`<select style="width:${w}px" ${d2} onchange="tmSet('${id}',${i},'${k}',this.value)">${o2.map(x=>`<option ${x==cur?'selected':''}>${esc(x)}</option>`).join('')}</select>`}
 if(t=='af'){const a=r.af,s=a&&a.sub?'Submitted':a&&Object.keys(a).length?'Draft':'';return`<button class="${s=='Submitted'?'':'p'}" onclick="afOpen(${i})">${s?'Open Form':'Fill Form'}</button>${s?` <span class="tag ${s=='Submitted'?'ok':''}">${s}</span>`:''}${r.appr?` <span class="mu">${esc(r.appr)}</span>`:''}`}
 if(t=='rn')return`<input style=\"width:${w}px\" placeholder=\"e.g. 12\" value=\"${esc(r[k]||'')}\" ${d} onfocus=\"this.select()\" onchange=\"rnAsk('${id}',${i},'${k}',this)\">`;
-if(t=='du')return`<span id=\"tmd${i}\">${esc(r[k]||'')}</span>`;
+if(t=='du')return`<span id=\"tmd${i}\">${esc(id=='co'?(r[k]||''):(durOf(r)||r[k]||''))}</span>`;
 return`<input style=\"width:${w||110}px\" value=\"${esc(r[k]||'')}\" ${d} onchange=\"tmSet('${id}',${i},'${k}',this.value)\">`}
 function tmTbl(id){const T=MT[id],ro=S.role=='Viewer',q=(($('#q')||{}).value||'').toLowerCase(),L=S.d[id];
 const h=`<datalist id=\"mclist\">${[...new Set(S.d.mc.map(r=>String(r.mc).trim()).filter(Boolean))].map(a=>`<option value=\"${esc(a)}\">`).join('')}</datalist><datalist id=\"ordarts\">${ordArts().map(a=>`<option value=\"${esc(a)}\">`).join('')}</datalist><table><tr><th>#</th>${T.cols.map(c=>`<th>${esc(c[1])}</th>`).join('')}<th></th></tr>`+L.map((r,i)=>{if(q&&!T.cols.some(c=>String(r[c[0]]||'').toLowerCase().includes(q)))return'';
@@ -1690,14 +1718,14 @@ if(up)up.sup=r.cid;nr.pl=1;const e=manChk(mm.id,A.indexOf(nr));
 if(e){nr.pl=0;if(up&&up.sup===r.cid)delete up.sup}else if(up)up.pl=0;
 manSave();save()}
 function coUnsync(r){if(!r||!r.cid)return;Object.keys(manRows()).forEach(k=>{const A=manRows()[k];for(let j=A.length-1;j>=0;j--){const x=A[j];if(x&&x.co===r.cid)A.splice(j,1);else if(x&&x.sup===r.cid)delete x.sup}});manSave();save()}
-(function(){const o=tmSet,d=del;tmSet=function(id,i,k,v){o(id,i,k,v);if(id=='co')coSync(i)};del=function(id,i){const r=id=='co'&&S.d.co?S.d.co[i]:null;d(id,i);if(r)coUnsync(r)}})();
-function tmSet(id,i,k,v){if(S.role=='Viewer')return;const r=S.d[id][i];if(id=='co'&&k=='to'&&S.role!='Admin'){$('#tw').innerHTML=tmTbl(id);return}if(id=='co'&&k=='ms'&&r.ms=='Completed'&&S.role!='Admin'){$('#tw').innerHTML=tmTbl(id);return}r[k]=(k=='from'||k=='to')?v.replace('T',' '):v;if(k=='from'||k=='to'){r.dur=tmDur(r.from,r.to);const c=$('#tmd'+i);if(c)c.textContent=r.dur}if(id=='co'&&k=='from')coAlertMake(r);if(id=='cal'){if(k=='woff'&&v=='Yes'){r.morning='Holiday';r.night='Holiday'}r.month=tmVal(['month','','mo'],r);r.wstatus=tmVal(['wstatus','','ws'],r);save();$('#tw').innerHTML=tmTbl(id);return}
+(function(){const o=tmSet,d=del;tmSet=function(id,i,k,v){o(id,i,k,v);if(id=='co')coSync(i);if(k=='tpa'&&(id=='tm'||id=='mm'))tpaMark(id,i);if(id=='tm'&&k=='tool')tcvSync(id,i)};del=function(id,i){const r=id=='co'&&S.d.co?S.d.co[i]:null;d(id,i);if(r)coUnsync(r)}})();
+function tmSet(id,i,k,v){if(S.role=='Viewer')return;const r=S.d[id][i];if(id=='co'&&k=='to'&&S.role!='Admin'){$('#tw').innerHTML=tmTbl(id);return}if(id=='co'&&k=='ms'&&r.ms=='Completed'&&S.role!='Admin'){$('#tw').innerHTML=tmTbl(id);return}r[k]=(k=='from'||k=='to')?v.replace('T',' '):v;if(k=='from'||k=='to'){r.dur=durOf(r);const c=$('#tmd'+i);if(c)c.textContent=r.dur}if(id=='co'&&k=='from')coAlertMake(r);if(id=='cal'){if(k=='woff'&&v=='Yes'){r.morning='Holiday';r.night='Holiday'}r.month=tmVal(['month','','mo'],r);r.wstatus=tmVal(['wstatus','','ws'],r);save();$('#tw').innerHTML=tmTbl(id);return}
 if((id=='lc'||id=='run')&&(k=='article'||id=='run'&&k=='model')){if(k=='article'){const ms=ordModels(v);r.model=ms.length==1?ms[0]:(ms.includes(r.model)?r.model:'')}if(id=='run'){const T=toolsFor(r.article,r.model);if(!T.some(x=>x.tool==r.tool))r.tool=T[0]?T[0].tool:''}save();$('#tw').innerHTML=tmTbl(id);return}
 if(id=='spc'){if(k=='article'){const ms=ordModels(v);r.model=ms.length==1?ms[0]:(ms.includes(r.model)?r.model:'')}if(k=='article'||k=='model'){const T=toolsFor(r.article,r.model);if(!T.some(x=>x.tool==r.tool))r.tool=T[0]?T[0].tool:''}r.lead=spLead(r);save();if(k=='qty'){const c=$('#tml'+i);if(c)c.textContent=r.lead}else $('#tw').innerHTML=tmTbl(id);return}
 if(id=='co'&&(k=='tart'||k=='tmodel'||k=='ttool')){if(k=='tart'){const ms=ordModels(v);r.tmodel=ms.length==1?ms[0]:(ms.includes(r.tmodel)?r.tmodel:'')}const T=toolsFor(r.tart,r.tmodel);if(k!='ttool'&&!T.some(x=>x.tool==r.ttool))r.ttool=T[0]?T[0].tool:'';const o=T.find(x=>x.tool==r.ttool);if(o)r.tcav=o.cav;save();$('#tw').innerHTML=tmTbl(id);return}
 if(id=='co'&&k=='ms'){r.ms=v;if(v!='On Hold')r.msr='';if(v=='Completed'){r.status='Complete';const n=new Date();r.to=ymd(n)+' '+p2(n.getHours())+':'+p2(n.getMinutes());r.dur=tmDur(r.from,r.to)}save();$('#tw').innerHTML=tmTbl(id);return}
 if(k=='fart'||k=='tart'){const mk=k=='fart'?'fmodel':'tmodel',ms=ordModels(v);r[mk]=ms.length==1?ms[0]:(ms.includes(r[mk])?r[mk]:'');save();$('#tw').innerHTML=tmTbl(id);return}save()}
-function tmAdd(id){if(S.role=='Viewer')return;const r={};MT[id].cols.forEach(c=>r[c[0]]='');if(['tm','mm','co','spc'].includes(id)){if(MT[id].cols.some(c=>c[0]=='shift'))r.shift='Morning';r.status='In Progress'}if(id=='co'){r.pa='Pending';r.pma='Pending';r.ms='Scheduled'}if(id=='cal'){r.woff='No';r.morning='Working Day';r.night='Working Day';r.wstatus='Working Day'}S.d[id].push(r);save();$('#tw').innerHTML=tmTbl(id)}
+function tmAdd(id){if(S.role=='Viewer')return;const r={};MT[id].cols.forEach(c=>r[c[0]]='');if(['tm','mm','co','spc'].includes(id)){if(MT[id].cols.some(c=>c[0]=='shift'))r.shift='Morning';r.status='In Progress'}if(id=='tm'||id=='mm')r.tpa='Pending';if(id=='co'){r.pa='Pending';r.pma='Pending';r.ms='Scheduled'}if(id=='cal'){r.woff='No';r.morning='Working Day';r.night='Working Day';r.wstatus='Working Day'}S.d[id].push(r);save();$('#tw').innerHTML=tmTbl(id)}
 function tmXls(id){const T=MT[id],wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(S.d[id].map(r=>{const o={};T.cols.forEach(c=>o[c[1]]=tmVal(c,r));return o})),T.n);XLSX.writeFile(wb,T.n+'.xlsx')}
 function tmV2(id){const ro=S.role=='Viewer';return`<h2>${MT[id].n}</h2><div class=\"bar\"><input id=\"q\" placeholder=\"Search\" oninput=\"$('#tw').innerHTML=tmTbl('${id}')\"><button class=\"p\" onclick=\"tmAdd('${id}')\" ${ro?'disabled':''}>+ Add Row</button><button onclick=\"tmXls('${id}')\">Download Excel</button><span class=\"mu\" id=\"tmc\">${S.d[id].length} rows</span></div><p class=\"mu\">${MT[id].note||'Pick Date &amp; Time from the calendar; Duration is calculated automatically.'} This data is kept here and is not changed when the Planning Engine workbook is uploaded.</p><div class=\"tw\" id=\"tw\">${tmTbl(id)}</div>${id=='ord'?`<div class=\"card\" style=\"margin-top:12px\"><b>Upload History</b> <span class=\"mu\">(daily upload = latest demand; planning is recalculated)</span>${S.hist.length?'<table>'+S.hist.map(x=>`<tr><td>${esc(x.f)}</td><td>${x.at}</td><td>Total Need to Produce: ${x.n.toLocaleString()}</td></tr>`).join('')+'</table>':'<div class=\"mu\">No uploads yet</div>'}</div>`:''}`}
 function view(id){if(MT[id])return tmV2(id);const C=CO[id],ro=S.role=='Viewer';let h=`<h2>${M[id][0]}</h2><div class="bar"><input id="q" placeholder="Search" oninput="$('#tw').innerHTML=tbl('${id}')"><input type="file" accept=".xlsx,.xls,.csv" onchange="up('${id}',this)" ${ro?'disabled':''}><button onclick="clr('${id}')" ${ro?'disabled':''}>Clear</button><span class="mu">${S.d[id].length} rows (cells are editable)</span></div><p class="mu">Columns: ${C.map(c=>c.l).join(' · ')}</p><div class="tw" id="tw">${tbl(id)}</div>`;
@@ -1955,6 +1983,11 @@ function coAlertRow(r){const m=manMachines().find(x=>nk(x.id)==nk(r.mc));return{
 .afft button{border-radius:8px;padding:7px 18px;font-weight:700;cursor:pointer;border:1px solid #0d3b7a;background:#fff;color:#0d3b7a}
 .afft button.on{background:#0d3b7a;color:#fff}.afft button.sb{background:#1f9d3a;border-color:#1f9d3a;color:#fff}
 .afft .nt{font-size:12px;color:#456;margin-left:auto}
+.afdl{position:relative;display:inline-block}
+.afdm{display:none;position:absolute;bottom:100%;left:0;margin-bottom:6px;background:#fff;border:1px solid #9cb9d8;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.2);min-width:140px;z-index:5;overflow:hidden}
+.afdm.show{display:block}
+.afdm a{display:block;padding:9px 14px;cursor:pointer;font-weight:700;color:#0d3b7a;white-space:nowrap}
+.afdm a:hover{background:#e3eefa}
 `;document.head.appendChild(s)})();
 let AF=null;
 const afCan=r=>S.role!='Viewer'&&(!(r.af&&r.af.sub)||S.role=='Admin');
@@ -1978,16 +2011,154 @@ b.innerHTML=`<div class="afc"><div class="afh"><div><b>Mainetti (Bangladesh) Pvt
 ${afSec('run',A,D,ro,sub)}<div style="height:10px"></div>${afSec('stop',A,D,ro,sub)}
 <div class="afg">${sg('lead','By Leader')}${sg('qa','Q.A')}${sg('mixer','Mixer Leader')}${sg('troom','Tool Room')}</div>
 <div class="afg2"><div class="afs1 pr"><div class="hh">Prepared By</div><div class="bb">${I('prep','Sr. Executive prod. Planning & Control',1)}</div></div><div class="afs1"><div class="hh" style="background:#e3eefa;color:#0d3b7a">TARGET :-</div><div class="bb" style="justify-content:center">${I('target','N/A',1)}</div></div><div class="afs1 ap"><div class="hh">Approved By</div><div class="bb">${I('appr','Production Manager',1)}</div></div></div>
-<div class="afft"><button class="${ro?'on':''}" onclick="afView()">View</button>${can?`<button class="${ro?'':'on'}" onclick="afEdit()">Edit</button>`:''}${can&&!sub?`<button class="sb" onclick="afSubmit()">Submit</button>`:''}<button onclick="afClose()">Close</button><span class="nt">${st}${sub&&S.role!='Admin'?' · locked: only Admin can edit':''}${S.role=='Viewer'?' · view only':''}</span></div></div>`;
+<div class="afft"><button class="${ro?'on':''}" onclick="afView()">View</button>${can?`<button class="${ro?'':'on'}" onclick="afEdit()">Edit</button>`:''}${can&&!sub?`<button class="sb" onclick="afSubmit()">Submit</button>`:''}<button onclick="afClose()">Close</button><span class="afdl"><button onclick="afDlMenu()">⬇ Download ▾</button><div class="afdm" id="afdm"><a onclick="afDl('png')">🖼 PNG</a><a onclick="afDl('pdf')">📄 PDF</a></div></span><span class="nt">${st}${sub&&S.role!='Admin'?' · locked: only Admin can edit':''}${S.role=='Viewer'?' · view only':''}</span></div></div>`;
 document.body.appendChild(b);b.scrollTop=sc;b.querySelectorAll('textarea.afx').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'})}
 function afOpen(i){if(!S.d.co[i])return;AF={i,ro:true};afDraw()}
 function afClose(){const e=$('#afm');if(e)e.remove();AF=null}
+function afDlMenu(){const m=$('#afdm');if(m)m.classList.toggle('show')}
+document.addEventListener('click',e=>{const m=$('#afdm');if(m&&!e.target.closest('.afdl'))m.classList.remove('show')});
+const _afL={};function afJS(u){return _afL[u]||(_afL[u]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{delete _afL[u];no(new Error('Library load failed (internet?)'))};document.head.appendChild(s)}))}
+const afLib=k=>Promise.all([afJS('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),k=='pdf'?afJS('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'):0]);
+async function afDl(kind){const m=$('#afdm');if(m)m.classList.remove('show');const src=$('#afm .afc');if(!src||!AF)return;const r=S.d.co[AF.i]||{};document.body.style.cursor='progress';let host=null;
+try{await afLib(kind);
+const W=src.offsetWidth;host=document.createElement('div');host.style.cssText='position:fixed;left:-99999px;top:0;width:'+W+'px';const c=src.cloneNode(true);
+const o=[...src.querySelectorAll('input,textarea,select')],n=[...c.querySelectorAll('input,textarea,select')];
+n.forEach((e,i)=>{const q=o[i],v=document.createElement('div');v.className='afv';v.textContent=q.tagName=='SELECT'?((q.selectedOptions[0]||{}).text||''):q.value;v.style.cssText='font:inherit;font-weight:700';e.replaceWith(v)});
+const ft=c.querySelector('.afft');if(ft)ft.remove();c.style.width=W+'px';host.appendChild(c);document.body.appendChild(host);
+const cv=await html2canvas(c,{scale:2,backgroundColor:'#eef5fc',useCORS:true,scrollX:0,scrollY:0});
+const nm=('MBPL-216_'+(r.mc||'form')+'_'+new Date().toISOString().slice(0,10)).replace(/[^\w.-]+/g,'_');
+if(kind=='png'){cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nm+'.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)},'image/png')}
+else{const{jsPDF}=window.jspdf,land=cv.width>=cv.height,pdf=new jsPDF({orientation:land?'l':'p',unit:'mm',format:'a4'}),pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight(),mg=8,k=Math.min((pw-2*mg)/cv.width,(ph-2*mg)/cv.height),w=cv.width*k,h=cv.height*k;pdf.addImage(cv.toDataURL('image/png'),'PNG',(pw-w)/2,mg,w,h);pdf.save(nm+'.pdf')}
+}catch(e){console.error(e);alert('Download failed: '+(e.message||e))}finally{if(host)host.remove();document.body.style.cursor=''}}
 function afView(){AF.ro=true;afDraw()}
 function afEdit(){if(!afCan(S.d.co[AF.i]))return;AF.ro=false;afDraw()}
 function afTouch(r){if(r.af&&r.af.sub)r.af.eat=new Date().toLocaleString()+' ('+S.role+')';save()}
 function afIn(k,el){const r=S.d.co[AF.i];if(!afCan(r))return;(r.af=r.af||{})[k]=el.value;if(el.tagName=='TEXTAREA'){el.style.height='auto';el.style.height=el.scrollHeight+'px'}afTouch(r)}
 function afSet(k,v){const r=S.d.co[AF.i];if(!afCan(r))return;(r.af=r.af||{})[k]=v;afTouch(r);afDraw()}
 function afSubmit(){const r=S.d.co[AF.i];if(!afCan(r)||(r.af&&r.af.sub))return;if(!confirm('Submit this form?\nAfter submit only Admin can edit it.'))return;const D=r.af=r.af||{};D.snap=afAuto(r,AF.i);D.sub=1;D.sat=new Date().toLocaleString()+' ('+S.role+')';AF.ro=true;save();afDraw();const t=$('#tw');if(t&&V=='co')t.innerHTML=tmTbl('co')}
+/* ===== Tool / Machine Maintenance → Breakdown Requisition (MBPL-103) ===== */
+(function(){const s=document.createElement('style');s.textContent=`
+.bqc{background:#fff;color:#0b2a55;width:min(1500px,100%);border:2px solid #0d3b7a;border-radius:16px;padding:22px 26px;font:14px/1.45 system-ui,-apple-system,"Segoe UI","Noto Sans Bengali",sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.bqc *{box-sizing:border-box}
+.bqc td,.bqc th,.bqc div,.bqc span{white-space:normal;overflow-wrap:anywhere;word-break:normal}
+.bqtop{display:grid;grid-template-columns:1fr 340px;gap:16px;align-items:stretch}
+.bqlogo{display:flex;flex-direction:column;justify-content:center}.bqlogo b{font-size:32px;letter-spacing:1.5px;color:#0d3b7a;line-height:1.1}.bqlogo small{font-weight:700;color:#0d3b7a;font-size:12px}
+.bqtit{background:linear-gradient(135deg,#f6f3ff,#e3e7ff);color:#0b1f4d;display:flex;align-items:center;gap:18px;padding:16px 22px;border-radius:16px;border:1px solid #d9d3f7;border-bottom:4px solid #7c4dff;box-shadow:0 6px 18px rgba(124,77,255,.15);text-align:left}
+.bqic{flex:none;width:58px;height:58px;border-radius:50%;background:#7c4dff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(124,77,255,.4)}
+.bqco{font-size:30px;font-weight:900;letter-spacing:.5px;line-height:1.15;color:#0b1f4d}
+.bqtt{display:inline-block;margin-top:10px;background:#e4dcff;border-radius:18px;padding:6px 18px;font-size:16px;font-weight:800;line-height:1.5;color:#3b2a8f}
+.bqmeta{border-collapse:separate;border-spacing:0;width:100%;border:1px solid #9cb9d8;border-radius:10px;overflow:hidden}.bqmeta td{border-bottom:1px solid #cfe0f1;padding:6px 10px;font-size:13px;background:#f6faff}.bqmeta tr:last-child td{border-bottom:0}.bqmeta td+td{text-align:center;font-weight:800;background:#fff;color:#0d3b7a;border-left:1px solid #cfe0f1}
+.bqbar{background:linear-gradient(90deg,#0d3b7a,#2468b8);color:#fff;font-weight:800;text-align:center;padding:9px 12px;margin:20px 0 14px;border-radius:10px;font-size:15px;letter-spacing:.3px}
+.bqcols{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+@media(max-width:1000px){.bqtop,.bqcols{grid-template-columns:1fr}}
+.bqt{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;border:1px solid #9cb9d8;border-radius:10px;overflow:hidden}
+.bqt td{border-bottom:1px solid #cfe0f1;border-right:1px solid #cfe0f1;padding:7px 10px;vertical-align:middle}
+.bqt tr:last-child td{border-bottom:0}.bqt td:last-child{border-right:0}
+.bqt td.l{background:#e3eefa;font-weight:600;font-size:13px;color:#0d3b7a}
+.bqt td.ty{font-weight:700;font-size:13px}.bqt td.ty.on{background:#cfe3f6;color:#0d3b7a}
+.bqt td.ty .ck{cursor:pointer;font-size:17px;margin-right:4px;user-select:none}
+.bqb{border:1px solid #9cb9d8;border-left:5px solid #0d3b7a;border-radius:10px;margin-top:14px;overflow:hidden;background:#fff}
+.bqb .h{background:#e3eefa;font-weight:700;padding:8px 12px;font-size:13px;color:#0d3b7a}.bqb .v{padding:8px 12px;min-height:46px}
+.bqx{font:inherit;display:block;width:100%;color:#0b2a55;background:#fff;border:1px solid #9cb9d8;border-radius:6px;padding:6px 9px;resize:none;overflow:hidden;min-height:34px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bqx:focus{outline:2px solid #2468b8;border-color:#2468b8}
+.bqv{min-height:22px;white-space:pre-wrap!important;overflow-wrap:anywhere;font-weight:600}
+.bqsp{display:grid;grid-template-columns:2fr 1fr 1fr;border:1px solid #9cb9d8;border-top:0;border-left:5px solid #0d3b7a;border-radius:0 0 10px 10px;margin-top:-1px}.bqsp>div{padding:8px 12px;border-right:1px solid #cfe0f1}.bqsp>div:last-child{border-right:0}
+.bqsp+.sg,.bqsp~.sg{margin-top:14px}
+.bqrc{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px}
+@media(max-width:1300px){.bqrc{grid-template-columns:1fr}}
+.bqrc>div{background:#f6faff;border:1px solid #cfe0f1;border-radius:8px;padding:8px}.bqrc .lb{font-size:12.5px;font-weight:700;margin-bottom:5px;color:#0d3b7a}
+.bqwy{display:grid;grid-template-columns:90px 1fr 190px;border:1px solid #9cb9d8;border-radius:10px;margin-top:12px;overflow:hidden}.bqwy>div{padding:8px 10px;border-right:1px solid #cfe0f1}.bqwy>div:last-child{border-right:0}.bqwy>.l{background:#e3eefa;font-weight:800;font-size:13px;color:#0d3b7a;display:flex;flex-direction:column;justify-content:center}
+.bqc .sg{display:grid;grid-template-columns:1fr 240px;border:1px solid #9cb9d8;border-left:5px solid #0d3b7a;border-radius:10px;margin-top:14px;min-height:110px;overflow:hidden}.bqc .sg>div{padding:10px 12px}.bqc .sg>div:first-child{border-right:1px solid #cfe0f1}
+.bqc .sg b{display:block;margin-bottom:6px;color:#0d3b7a;font-size:13px}
+.bqe{outline:1px dashed transparent;border-radius:3px;cursor:text}
+.bqe:hover{outline-color:#2468b8;background:rgba(36,104,184,.1)}.bqe:focus{outline:2px solid #2468b8;background:#fff;color:#0b2a55}
+.bqbar .bqe:focus{color:#0b2a55}
+.bqadm{background:#fff7e0;border:1px dashed #e0a800;color:#7a5600;border-radius:8px;padding:6px 12px;margin-bottom:12px;font-size:12px;font-weight:600}
+`;document.head.appendChild(s)})();
+let BQ=null;
+const bqRow=()=>BQ&&S.d[BQ.id]&&S.d[BQ.id][BQ.i];
+const bqCan=r=>S.role!='Viewer'&&(!(r.bq&&r.bq.sub)||S.role=='Admin');
+function bqAuto(r,i){const d=dt(r.from),h=d?d.getHours():0,tool=BQ&&BQ.id=='tm';
+return{date:d?p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear():'',time:d?p2(h%12||12)+':'+p2(d.getMinutes())+' '+(h<12?'AM':'PM'):'',shift:r.shift||'',eq:String(tool?r.tool:r.mc||'').trim(),name:tool?'Mould / Tool':'Machine',type:tool?'Mould':'IMM',serial:i+1,reason:r.reason||''}}
+function bqDraw(){const r=bqRow();if(!r){bqClose();return}const D=r.bq||{},sub=!!D.sub,A=sub&&D.snap?D.snap:bqAuto(r,BQ.i),can=bqCan(r),ro=BQ.ro||!can,old=$('#bqm'),sc=old?old.scrollTop:0;if(old)old.remove();
+const adm=!ro&&S.role=='Admin',LB=(sub&&D.snap&&D.snap.lb)?D.snap.lb:bqLbs();
+const L=(k,def)=>{const t=LB[k]!=null?LB[k]:def,h=esc(t).replace(/\n/g,'<br>');return adm?`<span class="bqe" contenteditable="true" spellcheck="false" onblur="bqLb('${k}',this)">${h}</span>`:h};
+const V=(k,def)=>D[k]!=null?D[k]:(def==null?'':def);
+const T=(k,def)=>ro?`<div class="bqv">${esc(V(k,def))||'&nbsp;'}</div>`:`<textarea class="bqx" rows="1" oninput="bqIn('${k}',this)">${esc(V(k,def))}</textarea>`;
+const ty=V('type',A.type),types=['IMM','Automation','Mould','Electrical','Utility','Auxillary'];
+const lab=[['Slip No. / স্লিপ নম্বর :','slip',A.serial],['Date / তারিখ :','rdate',A.date],['Shift / শিফট :','shift',A.shift],['Report Time / রিপোর্টের সময় :','rtime',A.time],['Reported By / রিপোর্টকারী :','rby',''],['Received By / গ্রহণকারী :','recby','']];
+const trs=types.map((x,j)=>`<tr>${j?'':`<td class="l" rowspan="6">${L('l_bde','Breakdown in Equipment\n(ব্রেকডাউনের কারণ):')}</td>`}<td class="ty ${x==ty?'on':''}"><span class="ck" ${ro?'':`onclick="bqSet('type','${x}')"`}>${x==ty?'☑':'☐'}</span>${L('t_'+x,x)}</td><td class="l">${L('lb_'+lab[j][1],lab[j][0])}</td><td>${T(lab[j][1],lab[j][2])}</td></tr>`).join('');
+const blk=(h,hk,k,def)=>`<div class="bqb"><div class="h">${L(hk,h)}</div><div class="v">${T(k,def)}</div></div>`;
+const rcs=['Poor Basic Condition / যন্ত্রাংশের দুর্বল অবস্থা:','Poor Operating Condition / যন্ত্রের চালনা পদ্ধতি:','Deterioration / মেশিন/যন্ত্রাংশের ক্ষয় /কর্মক্ষমতা:','Weak Design / দুর্বল নকশা :','Poor Skill / দক্ষতার অভাব :'];
+const why=[1,2,3,4,5].map(n=>`<div class="bqwy"><div class="l"><span>${L('why'+n,'Why '+n+'\nকারণ-'+n)}</span></div><div>${T('w'+n,'')}</div><div>${T('wd'+n,'')}</div></div>`).join('');
+const eqr=[['Equipment Name / মেশিন নম্বর:','e1','eqname',A.name+' '+A.eq],['Equipment ID / মেশিন আইডি নম্বর:','e2','eqid2',A.eq],['Breakdown Physical Phenomenon / বাস্তবিক বিকলতার (লক্ষণ) :','e3','phen',''],['What is the Final Action? (1 to start Equipment) / সর্বশেষ মেশিনের কি ধরনের ব্যবস্থা নেওয়া হয়েছে:','e4','final',''],['Spare Replace Details / নতুন পরিবর্তন :','e5','sprd',''],['Describe Counter Measure / প্রতি ব্যবস্থা বর্ণনা :','e6','cm','']];
+const tp=r.tpa||'Pending',apv=(tp=='Approved'||tp=='Rejected')&&r.tpby?`<div style="font-size:20px;font-weight:800;color:${tp=='Approved'?'#13692b':'#b3261e'}">${esc(r.tpby)}</div><div style="margin-top:4px;font-size:12.5px;font-weight:600;color:#456">${tp} ${r.tpid?'· ID: '+esc(r.tpid)+' ':''}${r.tpat?'· '+esc(r.tpat):''}</div>`:`<div style="color:#789;font-weight:600">Pending — Technical Department approval বাকি</div>`;
+const st=sub?`Submitted ${esc(D.sat||'')}${D.eat?' · last edited '+esc(D.eat):''}`:(Object.keys(D).length?'Draft (not submitted)':'New form');
+const mt=[['Form No.','m1','MBPL-103'],['Date :','m2',A.date],['Rev No. :','m3','1.0'],['Revision Date :','m4','01-01-2024']];
+const b=document.createElement('div');b.id='bqm';b.className='afbg';b.onclick=e=>{if(e.target===b)bqClose()};
+b.innerHTML=`<div class="bqc">${adm?'<div class="bqadm">Admin mode: যেকোনো লেখা (title, label, heading) সরাসরি click করে edit করা যাবে। নিচে Save চাপলে পরের সব ফর্মে এই লেখা দেখাবে।</div>':''}
+<div class="bqtop"><div class="bqtit"><div class="bqic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></div><div><div class="bqco">${L('co_line','Mainetti Bangladesh Pvt.Ltd.')}</div><div class="bqtt">${L('title','Breakdown Requisition\nব্রেকডাউন রিকুইজিশন')}</div></div></div><table class="bqmeta">${mt.map(x=>`<tr><td>${L('ml_'+x[1],x[0])}</td><td>${x[1]=='m2'?esc(A.date):L('mv_'+x[1],x[2])}</td></tr>`).join('')}</table></div>
+<div class="bqcols"><div>
+<div class="bqbar">✓ ${L('bar1','Equipment No / মেশিন নম্বর :')} ${esc(V('eqid',A.eq))}</div>
+<table class="bqt"><colgroup><col style="width:22%"><col style="width:20%"><col style="width:27%"><col></colgroup>${trs}</table>
+${blk('Nature Of Breakdown :\nব্রেকডাউনের প্রকৃতি :','h_nat','nature',A.reason)}
+${blk('Corrective Action :\nসংশোধনমূলক ব্যবস্থা :','h_cor','corr','')}
+${blk('Root Cause :\nমূল কারণ :','h_root','root','')}
+${blk('Spare Used :\nঅতিরিক্ত যন্ত্রাংশ ব্যবহার হয়েছে কি না / কি কি :','h_sp','spare','')}
+<div class="bqb" style="margin-bottom:0;border-radius:10px 10px 0 0"><div class="h">${L('h_rect','Rectify & Handover:\nসংশোধন এবং হস্তান্তর:')}</div></div><div class="bqsp"><div>${T('rect','')}</div><div><b style="font-size:13px;color:#0d3b7a">${L('h_time','Time :\nসময় :')}</b>${T('rhtime','')}</div><div><b style="font-size:13px;color:#0d3b7a">${L('h_date','Date :\nতারিখ :')}</b>${T('rhdate','')}</div></div>
+<div class="sg"><div><b>${L('h_person','Reported person will be responsible for ensuring resolved:\nরিপোর্টকৃত ব্যক্তির নাম এবং আইডি:')}</b>${T('person','')}</div><div><b>${L('h_sign','Sign. স্বাক্ষর :')}</b>${T('sign','')}</div></div>
+</div><div>
+<div class="bqbar">⚙ ${L('bar2','Why Why Analysis – কারণ বিশ্লেষণ :')}</div>
+<table class="bqt"><colgroup><col style="width:40%"><col></colgroup>${eqr.map(x=>`<tr><td class="l">${L('lb_'+x[1],x[0])}</td><td>${T(x[2],x[3])}</td></tr>`).join('')}</table>
+<div class="bqb"><div class="h">${L('h_5r','Root Cause is always from the following 5 Reasons /\nমূল কারণ নিম্নলিখিত ৫টি কারণের মধ্যে থেকে আসে')}</div><div class="bqrc">${rcs.map((x,j)=>`<div><div class="lb">${L('rc_l'+(j+1),x)}</div>${T('rc'+(j+1),'')}</div>`).join('')}</div></div>
+<div class="bqb"><div class="h" style="display:grid;grid-template-columns:1fr 190px;gap:10px"><span>${L('h_wact','Why did you take Above Action /\nআপনি কেন উপরের ব্যবস্থা গ্রহণ করেছেন:\n(Always Ask 1st: Why to the final action taken)')}</span><span>${L('h_due','Due To / কারণ বিশেষ :')}</span></div><div class="v" style="display:grid;grid-template-columns:1fr 190px;gap:10px"><div>${T('wact','')}</div><div>${T('due','')}</div></div></div>
+${why}
+<div class="bqb"><div class="h">${L('h_rootc','Root Cause :\nমূল কারণ :')}</div><div class="v">${T('rootc','')}</div></div>
+<div class="bqb"><div class="h">${L('h_appr','Approved By :\nTechnical Department')}</div><div class="v" style="min-height:90px">${apv}</div></div>
+</div></div>
+<div class="afft"><button class="${ro?'on':''}" onclick="bqView()">View</button>${can?`<button class="${ro?'':'on'}" onclick="bqEdit()">Edit</button>`:''}${adm?`<button class="sb" onclick="bqSaveLb()">Save</button>`:''}${can&&!sub?`<button class="sb" onclick="bqSubmit()">Submit</button>`:''}<button onclick="bqClose()">Close</button><span class="afdl"><button onclick="afDlMenu()">⬇ Download ▾</button><div class="afdm" id="afdm"><a onclick="bqDl('png')">🖼 PNG</a><a onclick="bqDl('pdf')">📄 PDF</a></div></span><span class="nt">${BQ.msg?'<b style="color:#1f9d3a">'+esc(BQ.msg)+'</b> · ':''}${st}${sub&&S.role!='Admin'?' · locked: only Admin can edit':''}${S.role=='Viewer'?' · view only':''}</span></div></div>`;
+document.body.appendChild(b);b.scrollTop=sc;b.querySelectorAll('textarea.bqx').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'})}
+const bqLbs=()=>S.set.bqlb||(S.set.bqlb={});
+function bqLb(k,el){const r=bqRow();if(!r||S.role!='Admin')return;const v=el.innerText.replace(/\n+$/,'');bqLbs()[k]=v;if(r.bq&&r.bq.snap&&r.bq.snap.lb)r.bq.snap.lb[k]=v;bqTouch(r)}
+function bqSaveLb(){const r=bqRow();if(!r||S.role!='Admin')return;document.querySelectorAll('#bqm .bqe').forEach(e=>{const o=e.getAttribute('onblur')||'',m=/bqLb\('([^']+)'/.exec(o);if(m){const v=e.innerText.replace(/\n+$/,'');bqLbs()[m[1]]=v;if(r.bq&&r.bq.snap&&r.bq.snap.lb)r.bq.snap.lb[m[1]]=v}});save();BQ.ro=true;BQ.msg='Saved ✔ — এখন থেকে সব নতুন ফর্মে এই লেখা দেখাবে';bqDraw()}
+function bqOpen(id,i){if(!S.d[id]||!S.d[id][i])return;BQ={id,i,ro:true};bqDraw()}
+function bqClose(){const e=$('#bqm');if(e)e.remove();BQ=null}
+function bqView(){BQ.ro=true;bqDraw()}
+function bqEdit(){if(!bqCan(bqRow()))return;BQ.ro=false;BQ.msg='';bqDraw()}
+function bqTouch(r){if(r.bq&&r.bq.sub)r.bq.eat=new Date().toLocaleString()+' ('+S.role+')';save()}
+function bqIn(k,el){const r=bqRow();if(!r||!bqCan(r))return;(r.bq=r.bq||{})[k]=el.value;if(el.tagName=='TEXTAREA'){el.style.height='auto';el.style.height=el.scrollHeight+'px'}bqTouch(r)}
+function bqSet(k,v){const r=bqRow();if(!r||!bqCan(r))return;(r.bq=r.bq||{})[k]=v;bqTouch(r);bqDraw()}
+function bqSubmit(){const r=bqRow();if(!r||!bqCan(r)||(r.bq&&r.bq.sub))return;if(!confirm('Submit this form?\nAfter submit only Admin can edit it.'))return;const D=r.bq=r.bq||{};D.snap=bqAuto(r,BQ.i);D.snap.lb=JSON.parse(JSON.stringify(bqLbs()));D.sub=1;D.sat=new Date().toLocaleString()+' ('+S.role+')';BQ.ro=true;save();bqDraw();const t=$('#tw');if(t&&V==BQ.id)t.innerHTML=tmTbl(BQ.id)}
+async function bqDl(kind){const m=$('#afdm');if(m)m.classList.remove('show');const src=$('#bqm .bqc'),r=bqRow();if(!src||!r)return;document.body.style.cursor='progress';let host=null;
+try{await afLib(kind);const W=src.offsetWidth;host=document.createElement('div');host.style.cssText='position:fixed;left:-99999px;top:0;width:'+W+'px';const c=src.cloneNode(true);
+const o=[...src.querySelectorAll('textarea')],n=[...c.querySelectorAll('textarea')];
+n.forEach((e,i)=>{const q=o[i],v=document.createElement('div');v.className='bqv';v.textContent=q.value;e.replaceWith(v)});
+c.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));const ad=c.querySelector('.bqadm');if(ad)ad.remove();
+const ft=c.querySelector('.afft');if(ft)ft.remove();c.style.width=W+'px';c.style.boxShadow='none';host.appendChild(c);document.body.appendChild(host);
+const cv=await html2canvas(c,{scale:2,backgroundColor:'#ffffff',useCORS:true,scrollX:0,scrollY:0});
+const nm=('MBPL-103_'+(r.tool||r.mc||'form')+'_'+new Date().toISOString().slice(0,10)).replace(/[^\w.-]+/g,'_');
+if(kind=='png'){cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nm+'.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)},'image/png')}
+else{const{jsPDF}=window.jspdf,pdf=new jsPDF({orientation:'l',unit:'mm',format:'a4'}),pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight(),mg=8,k=Math.min((pw-2*mg)/cv.width,(ph-2*mg)/cv.height),w=cv.width*k,h=cv.height*k;pdf.addImage(cv.toDataURL('image/png'),'PNG',(pw-w)/2,mg,w,h);pdf.save(nm+'.pdf')}
+}catch(e){console.error(e);alert('Download failed: '+(e.message||e))}finally{if(host)host.remove();document.body.style.cursor=''}}
+
+function tpaMark(id,i){const r=S.d[id]&&S.d[id][i];if(!r)return;const me=window.PPC_ME||{};if(r.tpa=='Approved'||r.tpa=='Rejected'){r.tpby=me.name||me.login_id||'';r.tpid=me.login_id||'';r.tpat=new Date().toLocaleString()}else{r.tpby='';r.tpid='';r.tpat=''}save();const t=$('#tw');if(t&&V==id)t.innerHTML=tmTbl(id)}
+
+function tcvOpts(t){t=String(t||'').trim();if(!t)return[];const f=L=>{const o=new Set();(L||[]).forEach(x=>{if(String(x.tool).trim()==t){const c=num(x.cavity);if(c>0)o.add(c)}});return[...o].sort((a,b)=>b-a)};const a=f(S.d.tool);return a.length?a:f(S.d.map)}
+function tcvSync(id,i){const r=S.d[id]&&S.d[id][i];if(!r)return;const O=tcvOpts(r.tool);r.cav=O.length?String(O[0]):'';save();const t=$('#tw');if(t&&V==id)t.innerHTML=tmTbl(id)}
+/* ===== Gantt header / week row: light card style (same look as the "FG Inward – by Tr. Type" card) ===== */
+(function(){const s=document.createElement('style');s.textContent=`
+.gx .gtop{background:linear-gradient(100deg,#e6ebf6 0%,#f5f7fc 55%,#fff 100%);color:#0b1f4d;border-bottom:3px solid #2d5fb8;box-shadow:none}
+.gx .gtop h2{color:#0b1f4d;text-shadow:none}
+.gx .gtop .mbadge{background:none;box-shadow:none;border:0;padding:0;color:#2d5fb8;font-size:20px;font-weight:700;letter-spacing:0;text-shadow:none}
+.gx .gtop .mbadge::before{content:"– "}
+.gx .gic{background:#fff;border:1px solid #d3deef;box-shadow:0 2px 8px rgba(30,70,140,.15)}
+.gx .gnav{background:#fff;border:1px solid #d3deef;box-shadow:0 2px 8px rgba(30,70,140,.12)}
+.gx .gwr div{background:linear-gradient(100deg,#e6ebf6,#fff);color:#0b1f4d;text-shadow:none;border-right:1px solid #d3deef;border-bottom:3px solid #2d5fb8;height:32px;line-height:29px;font-weight:800}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .gx .gtop{background:linear-gradient(100deg,#1b2a44,#223455);color:#e6edf8}
+:root:not([data-theme="light"]) .gx .gtop h2{color:#e6edf8}:root:not([data-theme="light"]) .gx .gtop .mbadge{color:#7fb2ff}
+:root:not([data-theme="light"]) .gx .gwr div{background:linear-gradient(100deg,#1b2a44,#223455);color:#e6edf8;border-right-color:#34486b}}
+`;document.head.appendChild(s)})();
+
 /* ===== Header notification bell (next to the user name) ===== */
 function nfItems(){const L=[];(S.d.co||[]).forEach((r,i)=>{const w='M/C '+(r.mc||'-')+' · '+(r.fart||'-')+' → '+(r.tart||'-'),sub=r.af&&r.af.sub,pa=r.pa||'Pending',pm=r.pma||'Pending';
 if(!sub)L.push({i,k:'w',t:'Approval Form not submitted',w});
@@ -1996,8 +2167,19 @@ else if(pa=='Approved'&&pm=='Pending')L.push({i,k:'w',t:'Waiting for Production 
 if(pa=='Rejected')L.push({i,k:'r',t:'Rejected by Planner',w});
 if(pm=='Rejected')L.push({i,k:'r',t:'Rejected by Production Manager',w});
 if((r.ms||'')=='On Hold')L.push({i,k:'h',t:'Maintenance On Hold'+(r.msr?': '+r.msr:''),w})});return L}
-function nfRefresh(){const b=document.getElementById('nbg'),p=document.getElementById('np');if(!b||!p)return;const L=nfItems();b.textContent=L.length>99?'99+':L.length;b.style.display=L.length?'grid':'none';
-p.innerHTML='<div class="nph">Notifications <span>'+L.length+'</span></div>'+(L.length?L.map(x=>`<div class="npi ${x.k}" onclick="nfGo(${x.i})"><i></i><div><b>${esc(x.t)}</b><small>${esc(x.w)}</small></div></div>`).join(''):'<div class="npe">No notifications</div>')}
+/* ---- Changeover Alert in bell: 7 din thakbe · unread upore, read niche ---- */
+const NF_DAYS=7;
+const nfMe=()=>window.PPC_ME||{},nfUK=()=>String(nfMe().login_id||nfMe().name||'').trim().toLowerCase();
+function nfStage(r){const m=(Date.now()-r.al.at)/6e4;return m<45?0:1+Math.floor((m-45)/35)}
+function nfMine(r){const me=nfMe();if(!me.name&&!me.login_id)return false;if(ERP.notifOn&&ERP.notifOn(me,'changeover'))return true;const n=x=>String(x||'').trim().toLowerCase();return String(r.mn||'').split(/[,;\n]+/).map(n).filter(Boolean).some(x=>x==n(me.name)||x==n(me.login_id))}
+function nfAgo(ts){const m=Math.floor((Date.now()-ts)/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.floor(m/60)+' h ago':Math.floor(m/1440)+' d ago'}
+function nfAlerts(){const O=[];(S.d.co||[]).forEach((r,i)=>{if(!r.al||Date.now()-r.al.at>NF_DAYS*864e5||!nfMine(r))return;const done=/complete|done/i.test(r.status||'')||r.ms=='Completed',cur=done?0:nfStage(r),m=manMachines().find(x=>nk(x.id)==nk(r.mc));let rd=null;try{rd=localStorage.getItem('nfread_'+nfUK()+'_'+r.al.id)}catch(e){}
+O.push({i,k:'a',id:r.al.id,cur,ts:r.al.at,u:rd===null||(!done&&+rd<cur),t:'🔔 CHANGEOVER ALERT'+(done?' · Completed':cur>0?' · Update status':''),w:(m&&m.bay?m.bay+' · ':'')+'M/C '+(r.mc||'-')+' · '+(r.fmodel||'-')+' → '+(r.tmodel||'-')+(r.ttool?' · Tool '+r.ttool:''),ago:nfAgo(r.al.at)})});return O.sort((a,b)=>b.ts-a.ts)}
+function nfRead(id,cur){const u=nfUK();try{localStorage.setItem('nfread_'+u+'_'+id,String(cur));localStorage.setItem('coack_'+u+'_'+id+'#'+cur,'1')}catch(e){}}
+function nfOpenAl(i,id,cur){nfRead(id,cur);nfGo(i)}
+function nfRefresh(){const b=document.getElementById('nbg'),p=document.getElementById('np');if(!b||!p)return;const A=nfAlerts(),U=A.filter(x=>x.u),R=A.filter(x=>!x.u),V=nfItems(),n=U.length+V.length;b.textContent=n>99?'99+':n;b.style.display=n?'grid':'none';
+const row=x=>`<div class=\"npi ${x.k}${x.id&&!x.u?' rd':''}\" onclick=\"${x.id?`nfOpenAl(${x.i},'${x.id}',${x.cur})`:`nfGo(${x.i})`}\"><i></i><div><b>${esc(x.t)}</b><small>${esc(x.w)}</small>${x.ago?`<small style=\"display:block\">${esc(x.ago)}</small>`:''}</div></div>`,g=t=>`<div class=\"npg\">${t}</div>`;
+p.innerHTML='<div class=\"nph\">Notifications <span>'+n+'</span></div>'+((U.length||V.length||R.length)?((U.length||V.length)?g('UNREAD')+U.map(row).join('')+V.map(row).join(''):'')+(R.length?g('READ · LAST 7 DAYS')+R.map(row).join(''):''):'<div class=\"npe\">No notifications</div>')}
 function nfToggle(e){if(e)e.stopPropagation();const p=document.getElementById('np');if(p){nfRefresh();p.classList.toggle('on')}}
 function nfGo(i){const p=document.getElementById('np');if(p)p.classList.remove('on');go('co');setTimeout(()=>{const tr=document.querySelectorAll('#tw tr')[i+1];if(tr){tr.scrollIntoView({block:'center'});tr.style.transition='background .4s';tr.style.background='#fff3c4';setTimeout(()=>tr.style.background='',1800)}},50)}
 (function(){const g=go;go=function(id){g(id);nfRefresh()}})();
@@ -2117,7 +2299,7 @@ function nfGo(i){const p=document.getElementById('np');if(p)p.classList.remove('
                 if (!PS) { $e("#main").innerHTML = '<div class="card"><b>Planning data source not found</b><div class="mu">Create a sub-module named “Planning” under Production &amp; Planning in Admin Console.</div></div>'; return }
                 const CAN_EDIT = ME.role === "admin" || ERP.can(ME, PS.id, "e", PM.id);
                 const role = ME.role === "admin" ? "Admin" : CAN_EDIT ? "Planner" : "Viewer";
-                window.PPC_ALLOW = k => ERP.pageOn(ME, k);   /* Admin → Planning page access */
+                window.PPC_ME = ME; window.PPC_ALLOW = k => ERP.pageOn(ME, k);   /* Admin → Planning page access */
                 /* start PPC engine only after access is confirmed */
                 const s = document.createElement("script"); s.textContent = document.getElementById("ppc-code").textContent; document.body.appendChild(s);
                 S.role = role; let w = role !== "Viewer"; PPC_CLOUD.init(PS.id, ME, false);
