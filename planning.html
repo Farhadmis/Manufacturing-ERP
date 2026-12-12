@@ -1521,6 +1521,137 @@
             font-weight: 800;
             font-size: 13px
         }
+
+        /* ===== Priority Analysis table: frozen Art#/Buyer/Model, wrapped text, gradient header ===== */
+        .pt th {
+            z-index: 3;
+            background: linear-gradient(135deg, #e3eafa, #f7f9fe);
+            color: #0f2a63;
+            font-weight: 700;
+            font-size: 12.5px;
+            padding: 9px;
+            border-bottom: 2px solid #2f5fc4
+        }
+
+        .pt .cw {
+            white-space: normal;
+            min-width: 110px;
+            max-width: 140px;
+            word-break: break-word;
+            line-height: 1.3
+        }
+
+        .pt .c1,
+        .pt .c2,
+        .pt .c3 {
+            position: sticky;
+            z-index: 2;
+            background: var(--sf)
+        }
+
+        .pt .c1 {
+            left: 0;
+            width: 64px;
+            min-width: 64px;
+            max-width: 64px
+        }
+
+        .pt .c2 {
+            left: 64px;
+            width: 130px;
+            min-width: 130px;
+            max-width: 130px
+        }
+
+        .pt .c3 {
+            left: 194px;
+            width: 150px;
+            min-width: 150px;
+            max-width: 150px;
+            border-right: 1px solid var(--bd)
+        }
+
+        .pt th.c1,
+        .pt th.c2,
+        .pt th.c3 {
+            z-index: 5;
+            background: linear-gradient(135deg, #e3eafa, #f7f9fe)
+        }
+
+        .pt tr.dd td {
+            background: var(--bg)
+        }
+
+        .pt tr.dd td.ds {
+            border-bottom: 1px solid var(--bd)
+        }
+
+        @media (prefers-color-scheme: dark) {
+
+            :root:not([data-theme="light"]) .pt th,
+            :root:not([data-theme="light"]) .pt th.c1,
+            :root:not([data-theme="light"]) .pt th.c2,
+            :root:not([data-theme="light"]) .pt th.c3 {
+                background: linear-gradient(135deg, #1f2a44, #1d2128);
+                color: #cfe0ff;
+                border-bottom-color: #3b6fe0
+            }
+        }
+
+        .pbt {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 4px 0 10px
+        }
+
+        .pbt button {
+            border: 0;
+            border-radius: 999px;
+            padding: 9px 22px;
+            font-weight: 700;
+            color: #0f2a63;
+            background: var(--sf);
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(30, 70, 140, .18)
+        }
+
+        .pbt button.p {
+            color: #fff;
+            background: linear-gradient(180deg, #2d8bff, #0b57cf);
+            box-shadow: 0 4px 10px rgba(11, 87, 207, .45), inset 0 1px 0 rgba(255, 255, 255, .4)
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) .pbt button:not(.p) {
+                color: #cfe0ff
+            }
+        }
+
+        .pt tr.tt td {
+            position: sticky;
+            bottom: 0;
+            z-index: 3;
+            background: #e9f0fd;
+            color: #0f2a63;
+            font-weight: 700;
+            border-top: 2px solid #2f5fc4;
+            border-bottom: 0
+        }
+
+        .pt tr.tt td.c1,
+        .pt tr.tt td.c2,
+        .pt tr.tt td.c3 {
+            z-index: 6
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) .pt tr.tt td {
+                background: #1f2a44;
+                color: #cfe0ff;
+                border-top-color: #3b6fe0
+            }
+        }
     </style>
 </head>
 
@@ -1592,7 +1723,7 @@ co:['Changeover','mc=Machine No|machinenumber|mc;fart=From ART|fromarticle;tart=
 run:['Today Running','mc=Machine No|machinenumber|mc;article=Article;model=Model;tool=Tool No|toolnumber']};
 const CO={};for(const id in M)CO[id]=M[id][1].split(';').map(s=>{const[k,r]=s.split('='),q=r.split('|');const a=[nk(k),nk(q[0]),...q.slice(1).map(nk)];({article:['art','artno'],model:['modelname'],tool:['toolid','toolno'],mc:['mcno','machineno'],grp:['tonnagegroup'],status:['mcstatus'],daily:['daycapacity']}[k]||[]).forEach(x=>a.push(x));return{k,l:q[0],a}});
 const NAV=['prio',...Object.keys(M),'gantt','plan','feas','lead'];
-let S={d:{},locks:{},set:{start:ymd(new Date()),days:365,block:1},hist:[],man:{rows:{}},role:'Admin'},P=null,dirty=1,V='prio',G={bay:'',w0:0};
+let S={d:{},locks:{},set:{start:ymd(new Date()),days:365,block:1},hist:[],man:{rows:{}},role:'Admin'},P=null,dirty=1,V='prio',G={bay:'',w0:null};   /* w0 null = open the Gantt at the running (today) date */
 for(const id in M)S.d[id]=[];
 
 const save=()=>{dirty=1;if(typeof PPC_CLOUD!=='undefined')PPC_CLOUD.touch()};
@@ -1756,7 +1887,7 @@ return`<tr><td>${esc(o.art)}</td><td>${esc(o.model)}</td><td>${esc(o.tl)}</td><t
 return`<h2>Single-Tool Feasibility &amp; Machine Lock</h2><p class=\"mu\">Shows only Articles whose Production Lead Time is more than ${LIM} days (single tool or 2/3 tools together). Working days used: ${wd} (Shift Plan Calendar${WI.m?'; '+WI.m+' day(s) not in the calendar are counted as working except Friday':''}). Tick a machine to lock it to that Article/Model; no other model is planned on it until unticked.</p><div class=\"tw\"><table><tr><th>Article</th><th>Model</th><th>Tool</th><th>Compatible Machines (Lock)</th><th>Daily Capacity</th><th>Annual Required</th><th>Est. Annual Capacity</th><th>Lead Time (Days)</th><th>Status</th></tr>${rows.join('')||'<tr><td colspan=9>No Article with Lead Time above '+LIM+' days</td></tr>'}</table></div>`}
 function lock(m,k,on){if(on)S.locks[m]=k;else delete S.locks[m];save();go('feas')}
 const wk=d=>{const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));t.setUTCDate(t.getUTCDate()+4-(t.getUTCDay()||7));return Math.ceil(((t-Date.UTC(t.getUTCFullYear(),0,1))/864e5+1)/7)};
-function ganttV(){if(manOn())return manGanttV();if(dirty||!P)plan();const W=28,dw=104,px=dw/24,lo=G.w0*24+6,hi=lo+W*24,T0=P.T0;   /* কারখানার দিন = সকাল ০৬:০০ থেকে পরদিন ০৬:০০, তাই কলাম ০৬:০০ থেকে শুরু */
+function ganttV(){if(manOn())return manGanttV();G.w0=Math.max(0,G.w0||0);if(dirty||!P)plan();const W=28,dw=104,px=dw/24,lo=G.w0*24+6,hi=lo+W*24,T0=P.T0;   /* কারখানার দিন = সকাল ০৬:০০ থেকে পরদিন ০৬:০০, তাই কলাম ০৬:০০ থেকে শুরু */
 const bays=[...new Set(Object.values(P.MC).map(m=>m.bay))].sort();if(!bays.length)return'<h2>Gantt Chart</h2><p>No machines yet. Upload the Machine List or load demo data in Planning Engine.</p>';
 if(!bays.includes(G.bay))G.bay=bays[0];
 const mcs=Object.values(P.MC).filter(m=>m.bay==G.bay).sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}));
@@ -1783,8 +1914,31 @@ o.order+=num(r.order);o.stock+=num(r.stock);o.ntp+=num(r.ntp);o.budget+=num(r.bu
 let p=99;for(let i=1;i<=11;i++)if(num(r['p'+i])>0){p=i;break}if(p==99&&num(r.priority))p=num(r.priority);o.pr=Math.min(o.pr,p)});
 return Object.values(R).map(o=>{const l=lc[o.k],ts=l?Object.keys(l.ds).map(Number):[];o.run=run[o.k]||[];o.lc=l?l.q:0;
 if(ts.length){const t=Math.min(...ts),dd=Math.round((t-now)/864e5);o.dt=ymd(new Date(t));o.dq=ts.reduce((x,y)=>x+l.ds[y],0);o.dl=ts.slice().sort((x,y)=>x-y).map(y=>[ymd(new Date(y)),l.ds[y]]);o.st=dd<0?'Overdue '+(-dd)+' d':dd==0?'Due today':'Due in '+dd+' d';o.bad=dd<0}else{o.dt='-';o.dq='';o.dl=[];o.st='No LC';o.bad=0}return o}).sort((a,b)=>(b.urg-a.urg)||a.pr-b.pr||(a.dt=='-')-(b.dt=='-')||(a.dt>b.dt?1:-1))}
-function ptbl(){const q=(($('#q')||{}).value||'').toLowerCase(),f=n=>n?n.toLocaleString():'-',L=p=>p>=99?'-':p+(p<=3?' (Lot 1)':p<=6?' (Lot 2)':p<=8?' (Lot 3)':' (Lot 4)');
-return`<table><tr>${['ART','Buyer','Model','Color','Priority','MC Running Status','Budget','Order','LC','Stock','Need to Produce','Delivery Date','Delivery Qty','Delivery Status'].map(h=>`<th>${h}</th>`).join('')}</tr>`+prioData().filter(o=>!q||[o.art,o.buyer,o.model,o.color].some(x=>String(x).toLowerCase().includes(q))).map(o=>`<tr><td>${esc(o.art)}</td><td>${esc(o.buyer||'')}</td><td>${esc(o.model)}</td><td>${esc(o.color||'')}</td><td>${o.urg?'🚨 Urgent · ':''}${L(o.pr)}</td><td class="${o.run.length?'ok':'mu'}">${o.run.length?'Running: '+esc(o.run.join(', ')):'Not running'}</td><td>${f(o.budget)}</td><td>${f(o.order)}</td><td>${f(o.lc)}</td><td>${f(o.stock)}</td><td><b>${f(o.ntp)}</b></td><td>${o.dt}</td><td title="${esc(o.dl.map(x=>x[0]+'  →  '+x[1].toLocaleString()).join('\n'))}" style="cursor:help">${f(o.dq)}${o.dl.length>1?' <span class=\"mu\">ⓘ</span>':''}</td><td class="${o.bad?'bad':o.st=='No LC'?'mu':'ok'}">${o.st}</td></tr>`).join('')+'</table>'}
+/* ===== Priority Analysis (Excel-based) - used ONLY by the Priority Analysis page; prioData() is untouched (Lead Time still uses it) ===== */
+function prioData2(){const D=S.d,now=new Date();now.setHours(0,0,0,0);
+const has=v=>{v=String(v==null?'':v).trim();return v!==''&&v!=='0'&&v!=='-'},GR=[[1,2,3],[4,5,6],[7,8,9],[10,11]];
+const lcA={},runA={};
+D.lc.forEach(r=>{if(!r.article)return;const a=nk(r.article);(lcA[a]=lcA[a]||[]).push({m:nk(r.model),q:num(r.lcqty),d:dt(r.delivery),dq:num(r.delqty)})});
+D.run.forEach(r=>{if(!r.article)return;const a=nk(r.article);(runA[a]=runA[a]||[]).push({m:nk(r.model),mc:r.mc})});
+const R={};
+D.ord.forEach(r=>{if(!r.article)return;const k=nk(r.article)+'|'+nk(r.model),o=R[k]||(R[k]={art:r.article,buyer:'',model:r.model,color:'',hook:'',print:'',acc:'',other:'',order:0,stock:0,ntp:0,urg:0,g:99});
+o.order+=num(r.order);o.stock+=num(r.stock);o.ntp+=num(r.ntp);
+['buyer','color','hook','print','acc','other'].forEach(f=>{if(!o[f]&&r[f])o[f]=r[f]});
+if(/^(y|yes|1|true|urgent)/i.test(r.urgent))o.urg=1;
+for(let g=0;g<4;g++){if(GR[g].some(i=>has(r['p'+i]))){o.g=Math.min(o.g,g+1);break}}});
+return Object.values(R).map(o=>{const a=nk(o.art),nm=nk(o.model),mt=x=>!x.m||x.m==nm,L=(lcA[a]||[]).filter(mt);
+o.lc=L.reduce((s,x)=>s+x.q,0);o.run=(runA[a]||[]).filter(mt).map(x=>x.mc);
+const ds={};L.forEach(x=>{if(x.d){const t=+x.d;ds[t]=(ds[t]||0)+x.dq}});
+const ts=Object.keys(ds).map(Number).sort((x,y)=>x-y);
+o.dl=ts.map(t=>{const dd=Math.round((t-now)/864e5);return{d:ymd(new Date(t)),q:ds[t],st:dd<0?'Overdue '+(-dd)+' d':dd==0?'Due today':'Due in '+dd+' d',bad:dd<0}});
+o.dt=o.dl.length?o.dl[0].d:'-';
+if(!(o.lc>0&&ts.length))o.g=5;   /* LC and Delivery Date must both match the Art# - otherwise no Priority is assigned */
+return o}).filter(o=>o.g!=5||o.ntp>0).sort((a,b)=>(a.g-b.g)||((a.dl.length?0:1)-(b.dl.length?0:1))||(a.dt>b.dt?1:a.dt<b.dt?-1:0))}
+function ptbl(){const q=(($('#q')||{}).value||'').toLowerCase(),f=n=>n?n.toLocaleString():'-',PL=g=>g>=99?'-':g==5?'Without LC':['1st','2nd','3rd','4th'][g-1]+' Priority',H=['Art#','Buyer','Model','Color','Hook','Print','Accessories','Other','Priority','Order','LC','Stock','Need To Produce','MC Running Status','Delivery Date','Delivery Qty','Delivery Status'],C=['c1','c2 cw','c3 cw','cw','cw','cw','cw','cw'];
+const RW=prioData2().filter(o=>(!PF||o.g==PF)&&(!q||[o.art,o.buyer,o.model,o.color].some(x=>String(x).toLowerCase().includes(q)))),sm=k=>RW.reduce((t,o)=>t+k(o),0),TT=`<tr class="tt"><td class="c1">Total</td><td class="c2"></td><td class="c3"></td><td colspan="6"></td><td>${f(sm(o=>o.order))}</td><td>${f(sm(o=>o.lc))}</td><td>${f(sm(o=>o.stock))}</td><td>${f(sm(o=>o.ntp))}</td><td></td><td></td><td>${f(sm(o=>o.dl[0]?o.dl[0].q:0))}</td><td></td></tr>`;
+return`<table class="pt"><tr>${H.map((h,i)=>`<th class="${C[i]||''}">${h}</th>`).join('')}</tr>`+RW.map(o=>{const d=o.dl[0],n=o.dl.length,
+sub=n>1?o.dl.slice(1).map(x=>`<tr class="dd" hidden><td class="ds" colspan="14"></td><td>${x.d}</td><td>${f(x.q)}</td><td class="${x.bad?'bad':'ok'}">${x.st}</td></tr>`).join('')+`<tr class="dd" hidden><td class="ds" colspan="14"></td><td><b>Total</b></td><td><b>${f(o.dl.reduce((s,x)=>s+x.q,0))}</b></td><td></td></tr>`:'';
+return`<tr><td class="c1">${esc(o.art)}</td><td class="c2 cw">${esc(o.buyer||'')}</td><td class="c3 cw">${esc(o.model)}</td><td class="cw">${esc(o.color||'')}</td><td class="cw">${esc(o.hook||'')}</td><td class="cw">${esc(o.print||'')}</td><td class="cw">${esc(o.acc||'')}</td><td class="cw">${esc(o.other||'')}</td><td>${o.urg?'🚨 Urgent · ':''}${PL(o.g)}</td><td>${f(o.order)}</td><td>${f(o.lc)}</td><td>${f(o.stock)}</td><td><b>${f(o.ntp)}</b></td><td class="${o.run.length?'ok':'mu'}">${o.run.length?'Running: '+esc(o.run.join(', ')):'Not running'}</td><td>${n>1?`<span style="cursor:pointer" title="Show / hide all deliveries" onclick="var r=this.closest('tr').nextElementSibling,h=!r.hidden;while(r&&r.classList.contains('dd')){r.hidden=h;r=r.nextElementSibling}this.firstChild.textContent=h?'▸ ':'▾ '"><b>▸ </b>${d.d} <span class="mu">+${n-1}</span></span>`:(n?d.d:'-')}</td><td>${d?f(d.q):'-'}</td><td class="${d?(d.bad?'bad':'ok'):'mu'}">${d?d.st:'No LC'}</td></tr>`+sub}).join('')+(RW.length?TT:'')+'</table>'}
 function leadData(){const D=S.d,K=(a,m)=>nk(a)+'|'+nk(m),now=new Date();now.setHours(0,0,0,0);
 const st=new Date(S.set.start+'T00:00:00'),en=+st+(S.set.days||365)*864e5,from=Math.max(+now,+st);
 const av=wdInfo(from,en).w;
@@ -1801,9 +1955,11 @@ return o})}
 function ltbl(){const q=(($('#q')||{}).value||'').toLowerCase(),f=n=>n?n.toLocaleString():'-';
 return`<table><tr>${['ART','Buyer','Model','Color','Order','LC','Stock','Need to Produce','Day Capacity','Tool','Cavity','Tool Qty','Lead Time (Days)'].map(h=>`<th>${h}</th>`).join('')}</tr>`+leadData().filter(o=>!q||[o.art,o.buyer,o.model,o.color].some(x=>String(x).toLowerCase().includes(q))).map(o=>`<tr><td>${esc(o.art)}</td><td>${esc(o.buyer||'')}</td><td>${esc(o.model)}</td><td>${esc(o.color||'')}</td><td>${f(o.order)}</td><td>${f(o.lc)}</td><td>${f(o.stock)}</td><td><b>${f(o.ntp)}</b></td><td>${f(o.cap)}</td><td>${esc(o.tn)}</td><td>${o.cv||'-'}</td><td>${o.tq||'-'}</td><td class="${o.bad2?'bad':''}" style="white-space:normal;min-width:230px"><b>${o.lt}</b>${o.rm?`<div style="font-size:12px">${esc(o.rm)}</div>`:''}</td></tr>`).join('')+'</table>'}
 function leadV(){return`<h2>Production Lead Time</h2><div class="bar"><input id="q" placeholder="Search Art / Buyer / Model / Color" oninput="$('#lw').innerHTML=ltbl()"></div><div class="mu" style="margin-bottom:8px">Day Capacity = Tool List daily capacity of the max-cavity tool. Lead Time = working days needed from today to produce Need to Produce at Day Capacity (holidays in Shift Plan Calendar excluded). If one tool cannot finish within the working days left in the planning year, more tools are added (next max cavity first).</div><div class="tw" id="lw">${ltbl()}</div>`}
-function prioV(){return`<h2>Priority Analysis</h2><div class="bar"><input id="q" placeholder="Search Art / Buyer / Model / Color" oninput="$('#tw').innerHTML=ptbl()"><span class="mu">Sorted by Urgent, then Priority, then earliest Delivery Date. Budget is read from an optional "Budget" column in the Order sheet.</span></div><div class="tw" id="tw">${ptbl()}</div>`}
+let PF=0;
+function pbar(){return[['All',0],['1st Priority',1],['2nd Priority',2],['3rd Priority',3],['4th Priority',4],['Without LC',5]].map(x=>`<button class="${PF==x[1]?'p':''}" onclick="PF=${x[1]};$('#pb').innerHTML=pbar();$('#tw').innerHTML=ptbl()">${x[0]}</button>`).join('')}
+function prioV(){return`<h2>Priority Analysis</h2><div class="bar"><input id="q" placeholder="Search Art / Buyer / Model / Color" oninput="$('#tw').innerHTML=ptbl()"><span class="mu">Sorted by Priority (1st → 4th), then earliest Delivery Date. Art# without a matching LC and Delivery Date is listed last as Without LC.</span></div><div class="pbt" id="pb">${pbar()}</div><div class="tw" id="tw">${ptbl()}</div>`}
 function pgOK(id){return typeof PPC_ALLOW!='function'||PPC_ALLOW(DET.includes(id)?'det':id)}
-function go(id){if(!pgOK(id))id=[...MAIN,...DET].find(pgOK)||id;V=id;if(DET.includes(id))DO=true;nav();$('#main').innerHTML=id=='prio'?prioV():id=='lead'?leadV():id=='plan'?planX():id=='feas'?feasV():id=='gantt'?ganttV():view(id)}
+function go(id){if(!pgOK(id))id=[...MAIN,...DET].find(pgOK)||id;V=id;if(id!='gantt')G.w0=null;if(DET.includes(id))DO=true;nav();$('#main').innerHTML=id=='prio'?prioV():id=='lead'?leadV():id=='plan'?planX():id=='feas'?feasV():id=='gantt'?ganttV():view(id)}
 function setAll(o,fn){let c=[];for(const id in M){if(MT[id]&&!MT[id].up)continue;S.d[id]=o[id]?imp(id,o[id]):[];c.push(M[id][0]+': '+S.d[id].length)}S.locks={};S.set.start=ymd(new Date());save();go('plan');return c}
 function loadPPC(){S.set.nocal=0;setAll(PPC)}
 function upWB(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{try{S.set.nocal=0;const wb=XLSX.read(e.target.result,{type:'array',cellDates:true}),o={};wb.SheetNames.forEach(n=>{const id=Object.keys(M).find(i=>nk(M[i][0])==nk(n));if(id)o[id]=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames.indexOf(n)>=0?wb.Sheets[n]:0],{defval:''})});setAll(o);S.hist.unshift({f:f.name,at:new Date().toLocaleString(),n:S.d.ord.reduce((a,r)=>a+num(r.ntp),0)});save()}catch(x){alert('Could not read workbook: '+x.message)}};r.readAsArrayBuffer(f)}
@@ -1852,6 +2008,9 @@ function manFill(r){const om=manOrdModel(r.art);if(om)r.model=om;const T=manTool
 /* ---- validation ---- */
 function manBasic(r){if(!r||!r.art)return'Select Article';if(!manToolList(r.art,r.model).length)return'Article not in Tool List';if(!(+r.pq>0))return'Planned Qty missing';const a=dt(r.from),b=dt(r.to);if(!a)return'Finish From missing';if(!b)return'Finish To missing';if(b<=a)return'Finish To must be after Finish From';return''}
 const manT0=()=>+new Date(S.set.start+'T00:00:00');
+/* earliest day (relative to Plan start) the Manual Gantt may go back to = earliest Finish From of the Manual Planning rows (the opening planning date) */
+function manNowW(){const N=Math.min(800,+S.set.days||365);return Math.max(0,Math.min(Math.floor((Date.now()-manT0())/864e5),N-7))}
+function manMinW(){const T0=manT0();let m=0;Object.values(manRows()).forEach(A=>(A||[]).forEach(r=>{const a=r&&dt(r.from);if(a){const d=Math.floor((a-T0)/864e5);if(d<m)m=d}}));return Math.max(-800,m)}
 const manKey=r=>nk(r.art)+'|'+nk(r.model);
 const manFmt=d=>new Date(d).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
 const manOpen=x=>!/complete|done/i.test(x.status);
@@ -1885,7 +2044,7 @@ function manAdd(mc){if(S.role=='Viewer')return;const A=manRows()[mc]||(manRows()
 function manDel(mc,i){if(S.role=='Viewer')return;const A=manRows()[mc];if(!A||!A[i]||!confirm('Remove this planning row?'))return;A.splice(i,1);if(!A.length)delete manRows()[mc];manSave();manRefresh()}
 function manHok(mc,i){if(S.role=='Viewer')return;const r=(manRows()[mc]||[])[i];if(!r)return;if(!r.hok){const e=manChk(mc,i);if(e){alert('Cannot confirm: '+e);manRefresh();return}r.hok=1}else r.hok=0;manSave();manRefresh()}
 function manPl(mc,i,on){if(S.role=='Viewer')return;const r=(manRows()[mc]||[])[i];if(!r)return;if(on){const e=manChk(mc,i);if(e){alert('Cannot mark as Planned: '+e);manRefresh();return}r.pl=1;manSave();manRefresh()}else{r.pl=0;manSave();manRefresh()}}   /* stays on the Planning Engine page (use the 📅 icon to open the Gantt) */
-function manGoGantt(mc,r){const m=manMachines().find(x=>x.id==mc),a=dt(r&&r.from),T0=+new Date(S.set.start+'T00:00:00'),N=Math.min(800,+S.set.days||365);if(m)G.bay=m.bay;MAN_HL=mc;G.w0=Math.max(0,Math.min(N-7,a?Math.floor((a-T0)/864e5)-1:0));go('gantt')}
+function manGoGantt(mc,r){const m=manMachines().find(x=>x.id==mc),a=dt(r&&r.from),T0=+new Date(S.set.start+'T00:00:00'),N=Math.min(800,+S.set.days||365);if(m)G.bay=m.bay;MAN_HL=mc;G.w0=Math.max(manMinW(),Math.min(N-7,a?Math.floor((a-T0)/864e5)-1:0));go('gantt')}
 function manBay(i){MAN_BAY=manBays()[i]||MAN_BAY;go('plan')}
 function manRefresh(){const e=$('#mtw');if(!e){go('plan');return}const x=e.scrollLeft,y=e.scrollTop;e.innerHTML=manTbl();e.scrollLeft=x;e.scrollTop=y}
 /* ---- Manual planning table ---- */
@@ -1914,12 +2073,12 @@ function manDays(r,T0,f){const a=(dt(r.from)-T0)/36e5,b=(dt(r.to)-T0)/36e5,out=[
 for(let d0=Math.floor((a-6)/24)*24+6;d0<b;d0+=24){let s=null,e=null,qm=0,qn=0;[[d0,0],[d0+12,1]].forEach(([w0,nt])=>{const x=Math.max(a,w0),y=Math.min(b,w0+12);if(y<=x||!f(w0).ok)return;if(s==null||x<s)s=x;if(e==null||y>e)e=y;const q=(nt?n:m)*(y-x)/12;if(nt)qn+=q;else qm+=q});if(s==null)continue;out.push({s,e,qty:Math.round(qm+qn),m:Math.round(qm),n:Math.round(qn)})}return out}
 /* split the working days of a block into runs; holiday shifts leave a gap, so no bar is drawn over them */
 function manRuns(ds){const R=[];ds.forEach(d=>{const l=R[R.length-1];if(l&&d.s-l[l.length-1].e<.01)l.push(d);else R.push([d])});return R}
-function manGanttV(){const W=28,dw=104,px=dw/24,T0=+new Date(S.set.start+'T00:00:00'),N=Math.min(800,+S.set.days||365),H=N*24;G.w0=Math.max(0,Math.min(G.w0||0,N-7));const lo=G.w0*24+6,hi=lo+W*24;
+function manGanttV(){const W=28,dw=104,px=dw/24,T0=+new Date(S.set.start+'T00:00:00'),N=Math.min(800,+S.set.days||365),H=N*24;G.w0=Math.max(manMinW(),Math.min(G.w0==null?manNowW():G.w0,N-7));const lo=G.w0*24+6,hi=lo+W*24;
 const bays=manBays();if(!bays.length)return'<h2>Gantt Chart</h2><p>No machines yet. Upload the Machine List first.</p>';if(!bays.includes(G.bay))G.bay=bays[0];
 const mcs=manMachines().filter(m=>m.bay==G.bay).sort((a,b)=>manNat(a.id,b.id)),hl=MAN_HL;MAN_HL='';
 const fmtm=h=>new Date(T0+h*36e5).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
 const cal={};if(!S.set.nocal)(S.d.cal||[]).forEach(r=>{const d=dt(r.date);if(d){const k=ymd(d);cal[k+'M']=r.morning;cal[k+'N']=r.night}});
-const okh=h=>{const o=h%24,m=o>=6&&o<18,d=new Date(T0+(Math.floor(h/24)-(o<6?1:0))*864e5),v=cal[ymd(d)+(m?'M':'N')];return(v===undefined||v==='')?(d.getDay()!==5?1:0):(isw(v)?1:0)};
+const okh=h=>{const o=((h%24)+24)%24,m=o>=6&&o<18,d=new Date(T0+(Math.floor(h/24)-(o<6?1:0))*864e5),v=cal[ymd(d)+(m?'M':'N')];return(v===undefined||v==='')?(d.getDay()!==5?1:0):(isw(v)?1:0)};
 const days=[...Array(W)].map((_,i)=>new Date(T0+(G.w0+i)*864e5)),weeks=[];days.forEach(d=>{const w='Week '+wk(d),l=weeks[weeks.length-1];l&&l.w==w?l.n++:weeks.push({w,n:1})});
 const hdr=`<div class="hd"><div class="gr" style="height:66px"><div class="gl gmc" style="height:66px">⚙ Machine</div><div class="gi" style="width:${W*dw}px;background-image:none"><div class="gh gwr" style="width:${W*dw}px">${weeks.map(x=>`<div style="width:${x.n*dw}px">${x.w}</div>`).join('')}</div><div class="gh gdr" style="width:${W*dw}px">${days.map(d=>`<div style="width:${dw}px"><span>${p2(d.getDate())}-${d.toLocaleString('en',{month:'short'})}</span><em>${d.toLocaleString('en',{weekday:'short'})}</em></div>`).join('')}</div></div></div></div>`;
 let hol='',s=-1;for(let h=lo;h<=hi;h++){const bad=h<hi&&h<H&&!okh(h);if(bad&&s<0)s=h;if(!bad&&s>=0){hol+=`<div class="ho" style="left:${(s-lo)*px}px;width:${(h-s)*px}px"></div>`;s=-1}}
@@ -1939,7 +2098,7 @@ const usedTools=new Set((manRows()[m.id]||[]).filter(r=>r&&!manBasic(r)).map(r=>
 (S.d.mm||[]).forEach(r=>{if(nk(r.mc)==nk(m.id)&&!/complete|done/i.test(r.status)){const a=dt(r.from),c=dt(r.to);if(!a||!c)return;const s0=Math.max((a-T0)/36e5,lo),e0=Math.min((c-T0)/36e5+(String(r.to).length<=10?24:0),hi);if(e0>s0)b+=`<div class="b mm" style="left:${(s0-lo)*px}px;width:${Math.max(2,(e0-s0)*px)}px" title="Machine maintenance ${esc(r.shift||'')}">${(e0-s0)*px>=90?'🔧 MC Maint':''}</div>`}});
 return`<div class="gr"><div class="gl${m.id==hl?' mhl':''}">${esc(m.id)}${m.act?'':' <span class="bad" title="Non-active">✕</span>'}</div><div class="gi" style="width:${W*dw}px;${m.act?'':'background:var(--bg)'}">${hol}${b}</div></div>`}).join('');
 setTimeout(()=>{const e=document.querySelector('.gl.mhl');if(e)e.scrollIntoView({block:'center',behavior:'smooth'})},60);
-return`<div class="gx" style="--dw:${dw}px"><div class="gtop"><div class="gic">📅</div><h2>Gantt Chart</h2><span class="mbadge">Manual Plan</span><div class="gnav"><button onclick="G.w0=Math.max(0,G.w0-7);go('gantt')">◀ Week</button><span class="gdr0">📅 ${fmtm(lo).slice(0,6)} – ${fmtm(hi-1).slice(0,6)}</span><button onclick="G.w0=Math.min(${N-7},G.w0+7);go('gantt')">Week ▶</button></div><button class="grf" onclick="go('gantt')">⟳ Refresh</button></div><div class="gbays">${bays.map(x=>`<button class="${x==G.bay?'p':''}" onclick="G.bay='${esc(x)}';go('gantt')">${esc(x)}</button>`).join('')}</div>
+return`<div class="gx" style="--dw:${dw}px"><div class="gtop"><div class="gic">📅</div><h2>Gantt Chart</h2><span class="mbadge">Manual Plan</span><div class="gnav"><button onclick="G.w0=Math.max(${manMinW()},G.w0-7);go('gantt')">◀ Week</button><span class="gdr0">📅 ${fmtm(lo).slice(0,6)} – ${fmtm(hi-1).slice(0,6)}</span><button onclick="G.w0=Math.min(${N-7},G.w0+7);go('gantt')">Week ▶</button></div><button class="grf" onclick="G.w0=null;go('gantt')">⟳ Refresh</button></div><div class="gbays">${bays.map(x=>`<button class="${x==G.bay?'p':''}" onclick="G.bay='${esc(x)}';go('gantt')">${esc(x)}</button>`).join('')}</div>
 <div class="lg card"><span><i style="background:#1f6feb"></i>Upcoming (blue shades per model; number = planned qty of that day)</span><span><i style="background:#13892f"></i>Running now (blinking)</span><span><i style="background:#9aa3b0"></i>Completed / past</span><span><i style="background:var(--co)"></i>Changeover</span><span><i style="background:var(--mm)"></i>Machine maintenance</span><span><i style="background:var(--tm)"></i>Tool maintenance</span><span><i style="background:var(--ho)"></i>Holiday (shade only, planning allowed)</span></div><div class="g">${hdr}${body}</div></div>`}
 const PPC={};
 
