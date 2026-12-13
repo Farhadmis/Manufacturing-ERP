@@ -1652,6 +1652,176 @@
                 border-top-color: #3b6fe0
             }
         }
+
+        .shrow {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 10px
+        }
+
+        .shb {
+            border: 0;
+            border-radius: 999px;
+            padding: 9px 22px;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(180deg, #2d8bff, #0b57cf);
+            box-shadow: 0 4px 10px rgba(11, 87, 207, .35);
+            cursor: pointer
+        }
+
+        .shprev {
+            overflow-x: auto;
+            padding-bottom: 6px
+        }
+
+        .shcard {
+            width: 1280px;
+            background: #fff;
+            color: #10203f;
+            font-family: Inter, Arial, sans-serif;
+            border: 1px solid #c9d6ee;
+            border-radius: 12px;
+            overflow: hidden
+        }
+
+        .sht {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px
+        }
+
+        .sht th {
+            background: #e4ecfb;
+            color: #0a2a6b;
+            font-weight: 700;
+            padding: 10px;
+            text-align: left;
+            border-bottom: 2px solid #2f5fc4;
+            position: static
+        }
+
+        .sht td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #dde5f4;
+            vertical-align: middle;
+            white-space: normal;
+            background: #fff
+        }
+
+        .sht .shq {
+            text-align: right
+        }
+
+        .sht td.shm {
+            font-weight: 800;
+            font-size: 14px;
+            background: #f3f7ff;
+            border-right: 1px solid #dde5f4
+        }
+
+        .sht td.shc {
+            text-align: center;
+            background: #fff
+        }
+
+        .sht tr.shf1 td {
+            border-top: 2px solid #b8c8e8
+        }
+
+        .sht .shno {
+            color: #7b8aa8;
+            font-style: italic
+        }
+
+        .sht .shy {
+            display: inline-block;
+            padding: 3px 14px;
+            border-radius: 999px;
+            background: #fff0d6;
+            color: #a15c00;
+            font-weight: 800
+        }
+
+        .sht .shn {
+            display: inline-block;
+            padding: 3px 14px;
+            border-radius: 999px;
+            background: #e3f6e8;
+            color: #17703a;
+            font-weight: 700
+        }
+
+        .sht tr.shd0 td {
+            background: #fffaf0;
+            padding: 6px 12px 10px
+        }
+
+        .shdt0 {
+            font-weight: 700;
+            color: #a15c00;
+            margin-bottom: 4px
+        }
+
+        .shi {
+            border-collapse: collapse;
+            font-size: 12.5px
+        }
+
+        .shi th {
+            background: #fde9c4;
+            color: #7a4600;
+            padding: 5px 14px;
+            text-align: left;
+            border-bottom: 1px solid #e8c88a
+        }
+
+        .shi td {
+            padding: 5px 14px;
+            border-bottom: 1px solid #f0dfbf;
+            background: transparent
+        }
+
+        .sht tr.shtt td {
+            font-weight: 800;
+            background: #e4ecfb;
+            color: #0a2a6b;
+            border-top: 2px solid #2f5fc4
+        }
+
+        .shh {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 28px;
+            background: linear-gradient(135deg, #e6ecf8, #fff 78%);
+            border-bottom: 2px solid #2f5fc4
+        }
+
+        .shtl b {
+            font-size: 26px;
+            font-weight: 800;
+            color: #0f1f4d
+        }
+
+        .shtl span {
+            font-size: 26px;
+            font-weight: 700;
+            color: #2f5fc4
+        }
+
+        .shdt {
+            font-size: 20px;
+            color: #2f5fc4;
+            font-weight: 600
+        }
+
+        .shdt b {
+            color: #0f1f4d;
+            font-weight: 800
+        }
     </style>
 </head>
 
@@ -1984,7 +2154,7 @@ const manNat=(a,b)=>String(a).localeCompare(String(b),undefined,{numeric:true});
 const manId=()=>'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function manMode(m,on){if(S.role!=='Admin')return;MAN_MODE=on?m:(m=='manual'?'auto':'manual');try{localStorage.setItem(MAN_LS,MAN_MODE)}catch(e){}S.man=S.man||{rows:{}};S.man.mode=MAN_MODE;manSave();go('plan')}
 function manBar(){if(S.role!=='Admin')return'';return`<div class="card mtg"><b>Planning Mode</b><label class="sw"><input type="checkbox" ${manOn()?'':'checked'} onchange="manMode('auto',this.checked)"><i></i>Auto Mode</label><label class="sw"><input type="checkbox" ${manOn()?'checked':''} onchange="manMode('manual',this.checked)"><i></i>Manual Mode</label><span class="mu" style="margin-left:14px">${manOn()?'Manual plan is stored separately. It never changes the Auto plan.':'Fully automatic planning (unchanged).'}</span></div>`}
-function planX(){if(manOn())return'<h2>Planning Engine</h2>'+manBar()+manV();return planV().replace('<h2>Planning Engine</h2>','<h2>Planning Engine</h2>'+manBar())}
+function planX(){if(manOn())return'<h2>Planning Engine</h2>'+(SH.on?'':manBar())+manV();return planV().replace('<h2>Planning Engine</h2>','<h2>Planning Engine</h2>'+manBar())}
 /* ---- master data (read-only use of the uploaded sheets) ---- */
 const manBayOf=r=>{let b=String(r.bay||'Bay-01').trim();if(/^\d+$/.test(b))b='Bay-'+p2(b);return b};
 function manMachines(){const seen={},L=[];(S.d.mc||[]).forEach(r=>{const id=String(r.mc).trim();if(!id||seen[id])return;seen[id]=1;L.push({id,bay:manBayOf(r),act:!/non|inact|disab|down|break|^off/i.test(r.status)})});return L}
@@ -2049,7 +2219,49 @@ function manBay(i){MAN_BAY=manBays()[i]||MAN_BAY;go('plan')}
 function manRefresh(){const e=$('#mtw');if(!e){go('plan');return}const x=e.scrollLeft,y=e.scrollTop;e.innerHTML=manTbl();e.scrollLeft=x;e.scrollTop=y}
 /* ---- Manual planning table ---- */
 function manV(){const bays=manBays();if(!bays.length)return'<div class="card">No machines yet. Upload the Machine List (Auto Mode → Upload full workbook, or Details → Machine List).</div>';if(!bays.includes(MAN_BAY))MAN_BAY=bays[0];
-return`<div class="mbays">${bays.map((b,i)=>`<button class="${b==MAN_BAY?'p':''}" onclick="manBay(${i})">${esc(b)}</button>`).join('')}</div>${S.role==='Admin'?`<div class="mu" style="margin-bottom:8px">Machines of the selected Bay in Machine serial order. Pick an Article (Article numbers come from the Order sheet): Model, Color, Hook, Print, Accessories and Other fill automatically from the Order sheet; Cavity, Cycle Time and Planned (= Tool List Day Capacity, split half Morning / half Night) fill automatically; Planned, Morning and Night can be edited. Pick Finish From / Finish To, and confirm the row with the <b>Planned</b> switch (it re-checks conflicts and stays on this page; use the 📅 icon to open the Gantt Chart; all confirmed models of the machine show in the Gantt Chart). Use ＋ to add the next model on the same machine. The <b>Holiday</b> column lists the holidays inside Finish From – Finish To and has a <b>✔</b> symbol: with ✔ the plan from Finish From to Finish To is drawn in the Gantt Chart <b>including</b> the holidays (holiday shifts are worked); without ✔ the plan skips the holiday days (the bar is cut at holidays and continues after them). Planned rows are drawn either way; a row with a conflict in Status is never drawn. Holidays are only shaded; machine / tool maintenance and changeover time cannot be overlapped by a production row.</div>`:''}<div class="tw" id="mtw">${manTbl()}</div>`}
+if(SH.on)return shOnly();
+return`<div class="mbays">${bays.map((b,i)=>`<button class="${b==MAN_BAY?'p':''}" onclick="manBay(${i})">${esc(b)}</button>`).join('')}<label class="sw" style="margin-left:auto;align-self:center"><input type="checkbox" ${SH.on?'checked':''} onchange="shTog(this.checked)"><i></i><b>Shared with Planning</b></label></div>${SH.on?`<div class="card" id="shp">${shPanel()}</div>`:''}${S.role==='Admin'?`<div class="mu" style="margin-bottom:8px">Machines of the selected Bay in Machine serial order. Pick an Article (Article numbers come from the Order sheet): Model, Color, Hook, Print, Accessories and Other fill automatically from the Order sheet; Cavity, Cycle Time and Planned (= Tool List Day Capacity, split half Morning / half Night) fill automatically; Planned, Morning and Night can be edited. Pick Finish From / Finish To, and confirm the row with the <b>Planned</b> switch (it re-checks conflicts and stays on this page; use the 📅 icon to open the Gantt Chart; all confirmed models of the machine show in the Gantt Chart). Use ＋ to add the next model on the same machine. The <b>Holiday</b> column lists the holidays inside Finish From – Finish To and has a <b>✔</b> symbol: with ✔ the plan from Finish From to Finish To is drawn in the Gantt Chart <b>including</b> the holidays (holiday shifts are worked); without ✔ the plan skips the holiday days (the bar is cut at holidays and continues after them). Planned rows are drawn either way; a row with a conflict in Status is never drawn. Holidays are only shaded; machine / tool maintenance and changeover time cannot be overlapped by a production row.</div>`:''}<div class="tw" id="mtw">${manTbl()}</div>`}
+/* ===== Shared with Planning: bay-wise PNG / PDF export. Read-only - it only reads the Manual plan and the Changeover list, nothing is changed ===== */
+let SH={on:false,bay:'',date:null};   /* date null = current date + 1 day; only an Admin can pick another date */
+const shDate=()=>{if(SH.date&&S.role=='Admin'){const x=new Date(SH.date+'T00:00:00');if(!isNaN(x))return x}const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+1);return d};   /* current date + 1 day (Admin can choose any date) */
+const shDS=d=>p2(d.getDate())+'.'+p2(d.getMonth()+1)+'.'+d.getFullYear();
+const shTM=t=>{const d=new Date(t);return shDS(d)+' '+p2(d.getHours())+':'+p2(d.getMinutes())};
+const shN=n=>n?Math.round(n).toLocaleString('en-US'):'-';
+function shData(bay){const T0=manT0(),d0=+shDate(),d1=d0+864e5,h0=(d0-T0)/36e5+6,OKF=manOkh(),CO=S.d.co||[],
+ms=manMachines().filter(m=>m.bay==bay).sort((a,b)=>manNat(a.id,b.id));
+return ms.map(m=>{const rows=[];
+(manRows()[m.id]||[]).forEach((r,i)=>{if(!r||r.sup||!r.pl||manBasic(r)||manChk(m.id,i))return;
+const d=manDays(r,T0,r.hok?null:OKF).find(x=>x.s>=h0-.01&&x.s<h0+24);if(!d)return;
+const at=manAttr(r),T=manToolList(r.art,r.model).find(x=>x.tool==r.tool);
+rows.push({art:r.art,model:at.model||r.model||'',color:at.color,hook:at.hook,print:at.print,acc:at.acc,other:at.other,tool:r.tool||'',cav:r.cav||(T?T.cav:''),cyc:r.cyc||(T?T.cycle:''),pq:d.qty,mq:d.m,nq:d.n,from:+dt(r.from)})});
+rows.sort((a,b)=>a.from-b.from);
+const cos=[];
+CO.forEach(r=>{if(!r.mc||nk(r.mc)!=nk(m.id))return;const g=coFill(r),a=dt(g.from),c=dt(g.to);if(!a||!c)return;const e=+c+(String(g.to).length<=10?864e5:0);
+if(+a<d1&&e>d0)cos.push({t:+a,art:r.tart||'',model:r.tmodel||'',color:manColor(r.tart,r.tmodel),tool:r.ttool||'',cav:r.tcav||''})});
+manCOs(m.id,T0,null,1).forEach(c=>{const a=T0+c.s*36e5,e=T0+c.e*36e5;if(!(a<d1&&e>d0))return;if(cos.some(x=>nk(x.art)==nk(c.art)&&nk(x.model)==nk(c.model)))return;
+const n=c.next||{};cos.push({t:a,art:c.art||'',model:c.model||'',color:manColor(c.art,c.model),tool:n.tool||'',cav:n.cav||''})});
+cos.sort((a,b)=>a.t-b.t);
+return{id:m.id,act:m.act,rows,cos}}).filter(x=>x.act||x.rows.length||x.cos.length)}
+function shCard(bay){const D=shDate(),L=shData(bay);let tp=0,tm=0,tn=0;
+const body=L.map(x=>{const k=x.rows.length||1,co=x.cos.length?'<span class="shy">Yes</span>':'<span class="shn">No</span>',mc=`<td class="shm" rowspan="${k+(x.cos.length?1:0)}">${esc(x.id)}</td>`;
+let h='';
+if(!x.rows.length)h=`<tr class="shf1">${mc}<td colspan="11" class="shno">No planning for this date</td><td class="shc" rowspan="1">${co}</td></tr>`;
+else h=x.rows.map((r,i)=>{tp+=r.pq;tm+=r.mq;tn+=r.nq;return`<tr class="${i?'':'shf1'}">${i?'':mc}<td>${esc(r.art)}</td><td>${esc(r.model||'-')}</td><td>${esc(r.color||'-')}</td><td>${esc(r.hook||'-')}</td><td>${esc(r.print||'-')}</td><td>${esc(r.acc||'-')}</td><td>${esc(r.other||'-')}</td><td>${r.tool?esc(r.tool)+' - '+esc(r.cav||'-')+' - '+(r.cyc?esc(r.cyc)+' s':'-'):'-'}</td><td class="shq">${shN(r.pq)}</td><td class="shq">${shN(r.mq)}</td><td class="shq">${shN(r.nq)}</td>${i?'':`<td class="shc" rowspan="${k}">${co}</td>`}</tr>`}).join('');
+if(x.cos.length)h+=`<tr class="shd0"><td colspan="12"><div class="shdt0">Changeover Details</div><table class="shi"><tr><th>From Date &amp; Time</th><th>Model</th><th>Color</th><th>Tool</th><th>Cavity</th></tr>${x.cos.map(c=>`<tr><td>${shTM(c.t)}</td><td>${esc(c.model||c.art||'-')}</td><td>${esc(c.color||'-')}</td><td>${esc(c.tool||'-')}</td><td>${esc(c.cav||'-')}</td></tr>`).join('')}</table></td></tr>`;
+return h}).join('');
+return`<div class="shcard"><div class="shh"><div class="shtl"><b>Mainetti Bangladesh Pvt. Ltd.</b><span> – ${esc(bay)} Planning</span></div><div class="shdt"><span>Date:</span> <b>${shDS(D)}</b></div></div>
+<table class="sht"><tr>${['Machine','Article','Model','Color','Hook','Print','Accessories','Other','Tool-Cavity-Cycle Time','Planned','Morning Shift','Night Shift','Changeover Status'].map((h,i)=>`<th class="${i>8&&i<12?'shq':''}">${h}</th>`).join('')}</tr>${body||'<tr><td colspan="13" class="shno">No machines in this Bay</td></tr>'}<tr class="shtt"><td colspan="9">Total</td><td class="shq">${shN(tp)}</td><td class="shq">${shN(tm)}</td><td class="shq">${shN(tn)}</td><td></td></tr></table></div>`}
+function shPanel(){const bays=manBays(),b=SH.bay;return`<div class="shrow"><b>Select Bay</b><div class="mbays" style="margin:0">${bays.map((x,i)=>`<button class="${x==b?'p':''}" onclick="shBay(${i})">${esc(x)}</button>`).join('')}</div>${S.role=='Admin'?`<b style="margin-left:18px">Date</b><input type="date" value="${ymd(shDate())}" onchange="shDt(this.value)" title="Admin: pick an earlier or later date" style="padding:8px 10px;border-radius:10px">`:''}<b style="margin-left:18px">Export</b><button class="shb" title="Only the selected Bay (${esc(b)}) is exported" onclick="shDl('png')">⬇ PNG</button><button class="shb" title="Only the selected Bay (${esc(b)}) is exported" onclick="shDl('pdf')">⬇ PDF</button></div><div class="shprev">${shCard(b)}</div>`}
+function shOnly(){return`<div class="mbays"><label class="sw" style="margin-left:auto;align-self:center"><input type="checkbox" checked onchange="shTog(this.checked)"><i></i><b>Shared with Planning</b></label></div><div class="card" id="shp">${shPanel()}</div>`}
+function shDt(v){if(S.role!=='Admin')return;SH.date=v||null;const e=$('#shp');if(e)e.innerHTML=shPanel()}
+function shTog(on){SH.on=!!on;if(!on)SH.date=null;if(on&&!manBays().includes(SH.bay))SH.bay=MAN_BAY;go('plan')}
+function shBay(i){SH.bay=manBays()[i]||SH.bay;const e=$('#shp');if(e)e.innerHTML=shPanel()}
+async function shDl(kind){const bay=SH.bay||MAN_BAY;document.body.style.cursor='progress';let host=null;
+try{await afLib(kind);host=document.createElement('div');host.style.cssText='position:fixed;left:-99999px;top:0;width:1280px';host.innerHTML=shCard(bay);document.body.appendChild(host);
+const cv=await html2canvas(host.firstElementChild,{scale:2,backgroundColor:'#ffffff',useCORS:true,scrollX:0,scrollY:0}),nm=('Planning_'+bay+'_'+shDS(shDate()).replace(/\./g,'-')).replace(/[^\w.-]+/g,'_');
+if(kind=='png'){cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nm+'.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)},'image/png')}
+else{const{jsPDF}=window.jspdf,pdf=new jsPDF({orientation:cv.width>=cv.height?'l':'p',unit:'mm',format:'a4'}),pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight(),mg=8,k=Math.min((pw-2*mg)/cv.width,(ph-2*mg)/cv.height),w=cv.width*k,h=cv.height*k;pdf.addImage(cv.toDataURL('image/png'),'PNG',(pw-w)/2,mg,w,h);pdf.save(nm+'.pdf')}
+}catch(e){console.error(e);alert('Download failed: '+(e.message||e))}finally{if(host)host.remove();document.body.style.cursor=''}}
 function manTbl(){const ro=S.role=='Viewer'?'disabled':'',rows=manRows(),ms=manMachines().filter(m=>m.bay==MAN_BAY).sort((a,b)=>manNat(a.id,b.id));
 const HF=manOkh();let h=`<datalist id="manarts">${manArts().map(a=>`<option value="${esc(a)}">`).join('')}</datalist><table class="mt"><tr>${['Machine','Article','Model','Color','Hook','Print','Accessories','Other','Cavity','Cycle Time','Planned','Morning Shift','Night Shift','Finish From','Finish To','Total Day','Status','Holiday','Remark'].map(x=>`<th>${x}</th>`).join('')}<th></th></tr>`;
 ms.forEach(m=>{const A=rows[m.id]&&rows[m.id].length?rows[m.id]:[null];A.forEach((r0,i)=>{const r=r0||{},id=m.id,ev=(k,x)=>`onchange="manSet('${id}',${i},'${k}',${x||'this.value'})"`;
