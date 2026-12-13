@@ -1948,11 +1948,11 @@ if(rem>1e-6&&!j.why)j.why=(S.pins[j.id]&&S.pins[j.id].to)?'Not completed by the 
 Object.values(MC).forEach(m=>{const f=m.bl.filter(b=>b.type=='pl').sort((a,b)=>a.s-b.s)[0];if(R[m.id]&&f&&f.k==R[m.id].key&&f.s<h0+24)f.type='run'});
 P={H,T0,h0,ok,MC,R,jobs,N};dirty=0}
 /* ---------- views ---------- */
-const MAIN=['gantt','plan','prio','lead','feas','spc','co','tm','mm'],DET=Object.keys(M).filter(k=>!MAIN.includes(k));let DO=false;
-const NAVO=['prio','gantt','plan','lead','feas','spc','co','tm','mm'];
+const MAIN=['pva','gantt','plan','prio','lead','feas','spc','co','tm','mm'],DET=Object.keys(M).filter(k=>!MAIN.includes(k));let DO=false;
+const NAVO=['pva','prio','gantt','plan','lead','feas','spc','co','tm','mm'];
 const IC={prio:'<svg viewBox="0 0 24 24"><path d="M4 20V10h4v10H4zm6 0V4h4v16h-4zm6 0v-7h4v7h-4z"/></svg>',gantt:'<svg viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zM5 10h14v10H5V10zm2 2v2h2v-2H7zm4 0v2h2v-2h-2zm4 0v2h2v-2h-2zm-8 4v2h2v-2H7zm4 0v2h2v-2h-2z"/></svg>',plan:'<svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>',lead:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm1-13h-2v6l5 3 1-1.7-4-2.3V7z"/></svg>',feas:'<svg viewBox="0 0 24 24"><path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zM9 6a3 3 0 0 1 6 0v2H9V6z"/></svg>',spc:'<svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>',co:'<svg viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6a6 6 0 0 1 5.65 8h2.07A8 8 0 0 0 12 4zm-5.65 4H4.28A8 8 0 0 0 12 20v3l4-4-4-4v3a6 6 0 0 1-5.65-8z"/></svg>',tm:'<svg viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>',det:'<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 13h8v2H8v-2zm0 4h8v2H8v-2z"/></svg>',dot:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></svg>',fac:'<svg viewBox="0 0 24 24"><path d="M2 22V9l6 3.5V9l6 3.5V4h3v8.5l1 .3V4h2v18H2z"/></svg>'};
-IC.mm=IC.plan;
-function nav(){const T=id=>M[id]?M[id][0]:id=='prio'?'Priority Analysis':id=='lead'?'Production Lead Time':id=='gantt'?'Gantt Chart':id=='plan'?'Planning Engine':'Feasibility & Lock',L=(id,x)=>`<a class=\"${V==id?'on':''}\" ${x||''} onclick=\"go('${id}')\"><i>${IC[id]||IC.dot}</i><span>${T(id)}</span></a>`;
+IC.mm=IC.plan;IC.pva='<svg viewBox="0 0 24 24"><path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5v2h2V1h-2v2zm0 15H5l5-6v6zm9-15h-5v2h5v13l-5-6v9h5a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg>';
+function nav(){const T=id=>M[id]?M[id][0]:id=='pva'?'Plan vs Actual View':id=='prio'?'Priority Analysis':id=='lead'?'Production Lead Time':id=='gantt'?'Gantt Chart':id=='plan'?'Planning Engine':'Feasibility & Lock',L=(id,x)=>`<a class=\"${V==id?'on':''}\" ${x||''} onclick=\"go('${id}')\"><i>${IC[id]||IC.dot}</i><span>${T(id)}</span></a>`;
 $('#side').innerHTML=`<div class=\"sbh\"><i class=\"sbi\">${IC.fac}</i><div><b>Production Planning</b><small>Planning &amp; Control Center</small></div><button class=\"sbc\" title=\"Collapse / Expand\" onclick=\"$('#side').classList.toggle('mini')\">⌄</button></div><div class=\"sbl\">PLANNING MODULES</div>`+NAVO.filter(id=>MAIN.includes(id)&&pgOK(id)).map(id=>L(id)).join('')+(pgOK('det')?`<hr><a class=\"dt${DO?' open':''}\" onclick=\"DO=!DO;nav()\" style=\"cursor:pointer\"><i>${IC.det}</i><span>Details &amp; Reports</span><em>›</em></a>`:'')+(DO?DET.filter(pgOK).map(id=>L(id,'style=\"padding-left:52px\"')).join(''):'')+`<hr><div class=\"r\">Role <select onchange=\"S.role=this.value;save();go(V)\">${['Admin','Planner','Viewer'].map(r=>`<option${S.role==r?' selected':''}>${r}</option>`).join('')}</select></div>`}
 function tbl(id){if(MT[id])return tmTbl(id);const C=CO[id],q=(($('#q')||{}).value||'').toLowerCase();let n=0;return`<table><tr><th>#</th>${C.map(c=>`<th>${c.l}</th>`).join('')}<th></th></tr>`+S.d[id].map((r,i)=>{if(q&&!C.some(c=>String(r[c.k]).toLowerCase().includes(q)))return'';if(++n>400)return'';return`<tr><td>${i+1}</td>${C.map(c=>`<td contenteditable data-i="${i}" data-c="${c.k}">${esc(r[c.k])}</td>`).join('')}<td><a style="cursor:pointer" onclick="del('${id}',${i})">✕</a></td></tr>`}).join('')+'</table>'}
 function coHrs(mc,k){const K=(a,m)=>nk(a)+'|'+nk(m),dh=r=>{const a=dt(r.from),b=dt(r.to);return a&&b&&b>a?(b-a)/36e5:num(r.hours)},L=S.d.co.filter(r=>K(r.tart||r.article,r.tmodel||r.model)==k&&(r.hours||/complete|done/i.test(r.status))&&dh(r)>0).sort((a,b)=>String(b.to||'').localeCompare(String(a.to||''))),r=L.find(r=>r.mc&&nk(r.mc)==nk(mc))||L.find(r=>!r.mc&&!r.from);return r?dh(r):2}
@@ -1963,7 +1963,7 @@ const MTM=(n,k,h,w,ty)=>({n,cols:[[k,h,ty||'t',w],...(k=='tool'?[['cav','Cavity'
 const MT={tm:MTM('Tool Maintenance','tool','Tool No',110),mm:MTM('Machine Maintenance','mc','Machine No',110,'mc'),cal:{n:'Shift Plan Calendar',up:1,note:'Pick the Date; Month and Work Status fill automatically (Holiday when both shifts are Holiday). Weekly Off = Yes sets both shifts to Holiday. The Planning Engine workbook upload replaces this calendar.',cols:[['date','Date','d'],['month','Month','mo'],['woff','Weekly Off?','yn'],['wstatus','Work Status','ws'],['morning','Morning Shift','wd'],['night','Night Shift','wd']]},spc:{n:'Special Requirement',note:'Enter ART: Model and Tool fill automatically (Order and Tool List sheets, max-cavity tool first). Lead Time = working days needed to produce Qty at that tool\'s daily capacity. In Progress rows are planned first.',cols:[['article','ART','ar',90],['model','Model','md',110,'article'],['tool','Tool','tl',90],['qty','Qty','nm',110],['lead','Lead Time (Days)','lt'],['delivery','Required By','d'],['status','Status','st'],['remark','Remark','ta',240]]},co:{n:'Changeover',cols:[['mc','Machine No','mc',110],['fart','From ART','ar',90],['tart','To ART','ar',90],['fmodel','From Model','md',110,'fart'],['tmodel','To Model','md',110,'tart'],['ttool','Tool','ctl',90],['tcav','Cavity','ccv',70],['from','From Date & Time','dt'],['to','To Date & Time','dt'],['dur','Changeover Duration','du'],['runv','Running (Day / Hrs)','rn',130],['shift','Shift','sh'],['status','Changeover Status','st'],['reason','Changeover Reason','ta',240],['mn','Mention (Name / Login ID, comma separated)','t',200],['appr','Approval Form','af',170],['pa','Planner Approval','pap',130],['pma','Production Manager Approval','pap',130],['ms','Maintenance Status','ms',130]]}};
 const NUMK=['ntp','order','stock','budget','lcqty','delqty','cavity','cycle','daily','ton'];
 ['ord','lc','mc','tool','map','cmb','run'].forEach(id=>{const sp={run:{mc:'mc',article:'ar',model:'md',tool:'tl'},lc:{article:'ar',model:'md',delivery:'d'}}[id]||{};
-MT[id]={n:M[id][0],up:1,note:'Edit cells directly or use + Add Row. The Planning Engine workbook upload replaces this data.',cols:CO[id].map(c=>{const k=c.k,t=sp[k]||(NUMK.includes(k)?'nm':k=='comp'?'ta':'t');return[k,c.l,t,t=='ta'?300:/^p\d+$/.test(k)?80:t=='nm'?100:t=='mc'?110:110].concat(t=='md'?['article']:[])})}});
+MT[id]={n:M[id][0],up:1,note:'Edit cells directly or use + Add Row. The Planning Engine workbook upload replaces this data'+(id=='tool'?', except the rows you add here with + Add Row, which are kept.':'.'),cols:CO[id].map(c=>{const k=c.k,t=sp[k]||(NUMK.includes(k)?'nm':k=='comp'?'ta':'t');return[k,c.l,t,t=='ta'?300:/^p\d+$/.test(k)?80:t=='nm'?100:t=='mc'?110:110].concat(t=='md'?['article']:[])})}});
 const tmV=v=>{const d=dt(v);return d?ymd(d)+'T'+p2(d.getHours())+':'+p2(d.getMinutes()):''};
 function tmDur(f,t){const a=dt(f),b=dt(t);if(!a||!b||b<=a)return'';const m=Math.round((b-a)/6e4),d=Math.floor(m/1440),h=Math.floor(m%1440/60),n=m%60;return[d&&d+' d',h&&h+' h',n&&n+' m'].filter(Boolean).join(' ')}
 function tmSel(id,i,k,opts,v,ro){const o=opts.includes(v)||!v?opts:[...opts,v];return`<select ${ro?'disabled':''} onchange=\"tmSet('${id}',${i},'${k}',this.value)\">${o.map(x=>`<option ${x==v?'selected':''}>${esc(x)}</option>`).join('')}</select>`}
@@ -2026,7 +2026,8 @@ if(id=='spc'){if(k=='article'){const ms=ordModels(v);r.model=ms.length==1?ms[0]:
 if(id=='co'&&(k=='tart'||k=='tmodel'||k=='ttool')){if(k=='tart'){const ms=ordModels(v);r.tmodel=ms.length==1?ms[0]:(ms.includes(r.tmodel)?r.tmodel:'')}const T=toolsFor(r.tart,r.tmodel);if(k!='ttool'&&!T.some(x=>x.tool==r.ttool))r.ttool=T[0]?T[0].tool:'';const o=T.find(x=>x.tool==r.ttool);if(o)r.tcav=o.cav;save();$('#tw').innerHTML=tmTbl(id);return}
 if(id=='co'&&k=='ms'){r.ms=v;if(v!='On Hold')r.msr='';if(v=='Completed'){r.status='Complete';const n=new Date();r.to=ymd(n)+' '+p2(n.getHours())+':'+p2(n.getMinutes());r.dur=tmDur(r.from,r.to)}save();$('#tw').innerHTML=tmTbl(id);return}
 if(k=='fart'||k=='tart'){const mk=k=='fart'?'fmodel':'tmodel',ms=ordModels(v);r[mk]=ms.length==1?ms[0]:(ms.includes(r[mk])?r[mk]:'');save();$('#tw').innerHTML=tmTbl(id);return}save()}
-function tmAdd(id){if(S.role=='Viewer')return;const r={};MT[id].cols.forEach(c=>r[c[0]]='');if(['tm','mm','co','spc'].includes(id)){if(MT[id].cols.some(c=>c[0]=='shift'))r.shift='Morning';r.status='In Progress'}if(id=='tm'||id=='mm')r.tpa='Pending';if(id=='co'){r.pa='Pending';r.pma='Pending';r.ms='Scheduled'}if(id=='cal'){r.woff='No';r.morning='Working Day';r.night='Working Day';r.wstatus='Working Day'}S.d[id].push(r);save();$('#tw').innerHTML=tmTbl(id)}
+function tmAdd(id){if(S.role=='Viewer')return;const r={};MT[id].cols.forEach(c=>r[c[0]]='');if(['tm','mm','co','spc'].includes(id)){if(MT[id].cols.some(c=>c[0]=='shift'))r.shift='Morning';r.status='In Progress'}if(id=='tm'||id=='mm')r.tpa='Pending';if(id=='co'){r.pa='Pending';r.pma='Pending';r.ms='Scheduled'}if(id=='cal'){r.woff='No';r.morning='Working Day';r.night='Working Day';r.wstatus='Working Day'}if(id=='tool')r._on=1;   /* added online: kept when a new workbook is uploaded */
+S.d[id].push(r);save();$('#tw').innerHTML=tmTbl(id)}
 function tmXls(id){const T=MT[id],wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(S.d[id].map(r=>{const o={};T.cols.forEach(c=>o[c[1]]=tmVal(c,r));return o})),T.n);XLSX.writeFile(wb,T.n+'.xlsx')}
 function tmV2(id){const ro=S.role=='Viewer';return`<h2>${MT[id].n}</h2><div class=\"bar\"><input id=\"q\" placeholder=\"Search\" oninput=\"$('#tw').innerHTML=tmTbl('${id}')\"><button class=\"p\" onclick=\"tmAdd('${id}')\" ${ro?'disabled':''}>+ Add Row</button><button onclick=\"tmXls('${id}')\">Download Excel</button><span class=\"mu\" id=\"tmc\">${S.d[id].length} rows</span></div><p class=\"mu\">${MT[id].note||'Pick Date &amp; Time from the calendar; Duration is calculated automatically.'} This data is kept here and is not changed when the Planning Engine workbook is uploaded.</p><div class=\"tw\" id=\"tw\">${tmTbl(id)}</div>${id=='ord'?`<div class=\"card\" style=\"margin-top:12px\"><b>Upload History</b> <span class=\"mu\">(daily upload = latest demand; planning is recalculated)</span>${S.hist.length?'<table>'+S.hist.map(x=>`<tr><td>${esc(x.f)}</td><td>${x.at}</td><td>Total Need to Produce: ${x.n.toLocaleString()}</td></tr>`).join('')+'</table>':'<div class=\"mu\">No uploads yet</div>'}</div>`:''}`}
 function view(id){if(MT[id])return tmV2(id);const C=CO[id],ro=S.role=='Viewer';let h=`<h2>${M[id][0]}</h2><div class="bar"><input id="q" placeholder="Search" oninput="$('#tw').innerHTML=tbl('${id}')"><input type="file" accept=".xlsx,.xls,.csv" onchange="up('${id}',this)" ${ro?'disabled':''}><button onclick="clr('${id}')" ${ro?'disabled':''}>Clear</button><span class="mu">${S.d[id].length} rows (cells are editable)</span></div><p class="mu">Columns: ${C.map(c=>c.l).join(' · ')}</p><div class="tw" id="tw">${tbl(id)}</div>`;
@@ -2128,9 +2129,11 @@ function leadV(){return`<h2>Production Lead Time</h2><div class="bar"><input id=
 let PF=0;
 function pbar(){return[['All',0],['1st Priority',1],['2nd Priority',2],['3rd Priority',3],['4th Priority',4],['Without LC',5]].map(x=>`<button class="${PF==x[1]?'p':''}" onclick="PF=${x[1]};$('#pb').innerHTML=pbar();$('#tw').innerHTML=ptbl()">${x[0]}</button>`).join('')}
 function prioV(){return`<h2>Priority Analysis</h2><div class="bar"><input id="q" placeholder="Search Art / Buyer / Model / Color" oninput="$('#tw').innerHTML=ptbl()"><span class="mu">Sorted by Priority (1st → 4th), then earliest Delivery Date. Art# without a matching LC and Delivery Date is listed last as Without LC.</span></div><div class="pbt" id="pb">${pbar()}</div><div class="tw" id="tw">${ptbl()}</div>`}
-function pgOK(id){return typeof PPC_ALLOW!='function'||PPC_ALLOW(DET.includes(id)?'det':id)}
-function go(id){if(!pgOK(id))id=[...MAIN,...DET].find(pgOK)||id;V=id;if(id!='gantt')G.w0=null;if(DET.includes(id))DO=true;nav();$('#main').innerHTML=id=='prio'?prioV():id=='lead'?leadV():id=='plan'?planX():id=='feas'?feasV():id=='gantt'?ganttV():view(id)}
-function setAll(o,fn){let c=[];for(const id in M){if(MT[id]&&!MT[id].up)continue;S.d[id]=o[id]?imp(id,o[id]):[];c.push(M[id][0]+': '+S.d[id].length)}S.locks={};S.set.start=ymd(new Date());save();go('plan');return c}
+function pgOK(id){if(id=='pva')return pvaOK();return typeof PPC_ALLOW!='function'||PPC_ALLOW(DET.includes(id)?'det':id)}
+function go(id){if(!pgOK(id))id=[...MAIN,...DET].find(pgOK)||id;V=id;if(id!='gantt')G.w0=null;if(DET.includes(id))DO=true;nav();$('#main').innerHTML=id=='pva'?pvaV():id=='prio'?prioV():id=='lead'?leadV():id=='plan'?planX():id=='feas'?feasV():id=='gantt'?ganttV():view(id)}
+function setAll(o,fn){let c=[];for(const id in M){if(MT[id]&&!MT[id].up)continue;const keep=id=='tool'?(S.d.tool||[]).filter(r=>r._on&&String(r.tool||'').trim()):[];S.d[id]=o[id]?imp(id,o[id]):[];
+if(keep.length){const K=r=>[r.article,r.model,r.tool,r.cavity].map(nk).join('|'),have=new Set(S.d.tool.map(K));keep.forEach(r=>{if(!have.has(K(r)))S.d.tool.push(r)})}   /* Tool List: uploaded sheet + rows added online */
+c.push(M[id][0]+': '+S.d[id].length)}S.locks={};S.set.start=ymd(new Date());save();go('plan');return c}
 function loadPPC(){S.set.nocal=0;setAll(PPC)}
 function upWB(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{try{S.set.nocal=0;const wb=XLSX.read(e.target.result,{type:'array',cellDates:true}),o={};wb.SheetNames.forEach(n=>{const id=Object.keys(M).find(i=>nk(M[i][0])==nk(n));if(id)o[id]=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames.indexOf(n)>=0?wb.Sheets[n]:0],{defval:''})});setAll(o);S.hist.unshift({f:f.name,at:new Date().toLocaleString(),n:S.d.ord.reduce((a,r)=>a+num(r.ntp),0)});save()}catch(x){alert('Could not read workbook: '+x.message)}};r.readAsArrayBuffer(f)}
 function demo(){if(!confirm('Replace all data with demo data?'))return;S.set.nocal=0;const t=new Date();t.setHours(0,0,0,0);const dd=n=>ymd(new Date(+t+n*864e5)),d={};for(const k in M)d[k]=[];
@@ -2227,7 +2230,7 @@ const shDate=()=>{if(SH.date&&S.role=='Admin'){const x=new Date(SH.date+'T00:00:
 const shDS=d=>p2(d.getDate())+'.'+p2(d.getMonth()+1)+'.'+d.getFullYear();
 const shTM=t=>{const d=new Date(t);return shDS(d)+' '+p2(d.getHours())+':'+p2(d.getMinutes())};
 const shN=n=>n?Math.round(n).toLocaleString('en-US'):'-';
-function shData(bay){const T0=manT0(),d0=+shDate(),d1=d0+864e5,h0=(d0-T0)/36e5+6,OKF=manOkh(),CO=S.d.co||[],
+function shData(bay,dd){const T0=manT0(),d0=+(dd||shDate()),d1=d0+864e5,h0=(d0-T0)/36e5+6,OKF=manOkh(),CO=S.d.co||[],
 ms=manMachines().filter(m=>m.bay==bay).sort((a,b)=>manNat(a.id,b.id));
 return ms.map(m=>{const rows=[];
 (manRows()[m.id]||[]).forEach((r,i)=>{if(!r||r.sup||!r.pl||manBasic(r)||manChk(m.id,i))return;
@@ -2262,6 +2265,39 @@ const cv=await html2canvas(host.firstElementChild,{scale:2,backgroundColor:'#fff
 if(kind=='png'){cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nm+'.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)},'image/png')}
 else{const{jsPDF}=window.jspdf,pdf=new jsPDF({orientation:cv.width>=cv.height?'l':'p',unit:'mm',format:'a4'}),pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight(),mg=8,k=Math.min((pw-2*mg)/cv.width,(ph-2*mg)/cv.height),w=cv.width*k,h=cv.height*k;pdf.addImage(cv.toDataURL('image/png'),'PNG',(pw-w)/2,mg,w,h);pdf.save(nm+'.pdf')}
 }catch(e){console.error(e);alert('Download failed: '+(e.message||e))}finally{if(host)host.remove();document.body.style.cursor=''}}
+/* ===== Plan vs Actual View: visible only to Admin and to the users the Admin lists (name or login ID) ===== */
+const pvaAdm=()=>!window.PPC_ME||String(window.PPC_ME.role).toLowerCase()=='admin';
+function pvaOK(){const me=window.PPC_ME;if(!me||pvaAdm())return true;const n=x=>String(x||'').trim().toLowerCase(),L=String(((S.man||{}).pva||{}).users||'').split(/[,;\n]+/).map(n).filter(Boolean);return L.includes(n(me.name))||L.includes(n(me.login_id))}
+let PV={bay:'',date:'',R:[]};
+/* ===== Shopfloor data (Admin > Data Manager > Production > Shopfloor) -> Actual Morning/Night (Finish Product), WIP, Good Production =====
+   Key = Date + Bay + M/C No + Model. Same machine+shift+model repeated in Excel -> summed; different model -> separate plan row. */
+const pvaSh={idx:null,st:0};
+async function pvaSfLoad(){if(pvaSh.st)return;pvaSh.st=1;
+try{const E=window.PPC_ERP||window.ERP,mods=await E.tree(),PM=mods.find(x=>/production/i.test(String(x.name))),SS=PM&&PM.subs.find(z=>E.packKey(z.name)=='shopfloor'),P=SS?await E.packed(SS.id,'shopfloor'):null;
+if(P&&P.c&&P.m){const D=P.dict,C=P.c,Q=P.m,n=(C.date||[]).length,I=new Map();
+for(let i=0;i<n;i++){const sh=nk(D.shifttime[C.shifttime[i]]),s=/^m/.test(sh)?'m':/^n/.test(sh)?'n':'';if(!s)continue;
+const key=[D.date[C.date[i]],nk(D.bayname[C.bayname[i]]),nk(D.mcno[C.mcno[i]]),nk(D.modelname[C.modelname[i]])].join('|'),e=I.get(key)||{m:null,n:null,wip:0,gd:0};
+e[s]=(e[s]||0)+(Q.finishproduct[i]||0);e.wip+=Q.wip[i]||0;e.gd+=Q.goodproduction[i]||0;I.set(key,e)}
+pvaSh.idx=I}}catch(e){console.error('Shopfloor data load failed',e)}
+pvaSh.st=2;if(V=='pva'){const t=$('#pvt');if(t)t.innerHTML=pvaTbl();pvaCalc()}}
+const pvaF=n=>n?Math.round(n).toLocaleString('en-US'):'-',pvaP=()=>{S.man=S.man||{rows:{}};const P=S.man.pva=S.man.pva||{users:'',act:{}};P.act=P.act||{};return P};
+function pvaBay(i){PV.bay=manBays()[i]||PV.bay;go('pva')}
+function pvaDt(v){PV.date=v||ymd(new Date());go('pva')}
+function pvaUsers(v){if(!pvaAdm())return;pvaP().users=String(v||'');manSave()}
+function pvaSet(i,f,v){if(S.role=='Viewer')return;const r=PV.R[i];if(!r)return;const P=pvaP(),a=P.act[r.k]=P.act[r.k]||{};if(v===''||v==null)delete a[f];else a[f]=Math.max(0,Math.round(+v||0));if(a.m==null&&a.n==null)delete P.act[r.k];manSave();if(v===''||v==null){const t=$('#pvt');if(t)t.innerHTML=pvaTbl()}pvaCalc()}
+function pvaCell(id,has,at,pq){const set=(x,t,c,col)=>{const e=$('#'+x+id);if(e){e.textContent=t;e.className=c;e.style.color=col||''}},v=at-pq,pc=pq?Math.round(at*100/pq):0;
+set('pt',has?pvaF(at):'-','shq');set('pv',has?(v>0?'+':'')+(v?pvaF(v):'0'):'-','shq '+(has?(v>=0?'ok':'bad'):'mu'));set('pp',has&&pq?pc+' %':'-','shq '+(!has||!pq?'mu':pc>=100?'ok':pc>=90?'':'bad'),has&&pq&&pc>=90&&pc<100?'#b45309':'')}
+function pvaCalc(){const A=pvaP().act;let sp=0,sm=0,sn=0,tm=0,tn=0,any=false;
+PV.R.forEach((r,i)=>{const a=A[r.k]||{},em=a.m!=null?a.m:r.sm,en=a.n!=null?a.n:r.sn,m=+em||0,n=+en||0,has=em!=null||en!=null;sp+=r.pq;sm+=r.mq;sn+=r.nq;tm+=m;tn+=n;if(has)any=true;pvaCell(i,has,m+n,r.pq)});
+const e=(x,t)=>{const z=$('#'+x);if(z)z.textContent=t};e('pTm',pvaF(tm));e('pTn',pvaF(tn));pvaCell('T',any,tm+tn,sp)}
+function pvaTbl(){const ds=PV.date,A=pvaP().act,L=shData(PV.bay,new Date(ds+'T00:00:00')),ro=S.role=='Viewer'?'disabled':'';PV.R=[];let sp=0,sm=0,sn=0,i=0,tw=0,tg=0,anyS=false;const U=new Set(),sfv=pvaSh.idx;
+const inp=(f,v,j)=>`<input type="number" min="0" style="width:96px" value="${v==null?'':v}" ${ro} onchange="pvaSet(${j},'${f}',this.value)">`;
+const body=L.map(x=>x.rows.length?x.rows.map((r,k)=>{const j=i++,key=[ds,x.id,nk(r.art),nk(r.model)].join('|'),a=A[key]||{},sk=[ds,nk(PV.bay),nk(x.id),nk(r.model)].join('|'),sf=sfv&&!U.has(sk)?(sfv.get(sk)||null):null;U.add(sk);if(sf){tw+=sf.wip;tg+=sf.gd;anyS=true}const am=a.m!=null?a.m:(sf?sf.m:null),an=a.n!=null?a.n:(sf?sf.n:null);PV.R.push({k:key,pq:r.pq,mq:r.mq,nq:r.nq,sm:sf?sf.m:null,sn:sf?sf.n:null});sp+=r.pq;sm+=r.mq;sn+=r.nq;
+return`<tr class="${k?'':'mfirst'}"><td><b>${k?'':esc(x.id)}</b></td><td>${esc(r.art)}</td><td>${esc(r.model||'-')}</td><td class="shq">${pvaF(r.mq)}</td><td class="shq">${pvaF(r.nq)}</td><td class="shq"><b>${pvaF(r.pq)}</b></td><td>${inp('m',am,j)}</td><td>${inp('n',an,j)}</td><td id="pt${j}" class="shq"></td><td id="pv${j}" class="shq"></td><td id="pp${j}" class="shq"></td><td class="shq">${sf?(sf.wip?pvaF(sf.wip):'0'):'-'}</td><td class="shq">${sf?(sf.gd?pvaF(sf.gd):'0'):'-'}</td></tr>`}).join(''):`<tr class="mfirst"><td><b>${esc(x.id)}</b></td><td colspan="12" class="mu">No planning for this date</td></tr>`).join('');
+return`<table><tr><th>Machine</th><th>Article</th><th>Model</th><th>Plan Morning</th><th>Plan Night</th><th>Plan Total</th><th>Actual Morning</th><th>Actual Night</th><th>Actual Total</th><th>Variance</th><th>Achievement</th><th>WIP Production</th><th>Good Production</th></tr>${body||'<tr><td colspan="13" class="mu">No machines in this Bay</td></tr>'}<tr class="mfirst"><td colspan="3"><b>Total</b></td><td class="shq"><b>${pvaF(sm)}</b></td><td class="shq"><b>${pvaF(sn)}</b></td><td class="shq"><b>${pvaF(sp)}</b></td><td class="shq"><b id="pTm"></b></td><td class="shq"><b id="pTn"></b></td><td id="ptT" class="shq"></td><td id="pvT" class="shq"></td><td id="ppT" class="shq"></td><td class="shq"><b>${anyS?(tw?pvaF(tw):'0'):'-'}</b></td><td class="shq"><b>${anyS?(tg?pvaF(tg):'0'):'-'}</b></td></tr></table>`}
+function pvaV(){const bays=manBays();if(!bays.length)return'<h2>Plan vs Actual View</h2><div class="card">No machines yet. Upload the Machine List first.</div>';if(!bays.includes(PV.bay))PV.bay=bays[0];if(!PV.date)PV.date=ymd(new Date());
+setTimeout(pvaCalc,0);pvaSfLoad();
+return`<h2>Plan vs Actual View</h2><div class="mbays">${bays.map((b,i)=>`<button class="${b==PV.bay?'p':''}" onclick="pvaBay(${i})">${esc(b)}</button>`).join('')}<label style="margin-left:auto;align-self:center;font-weight:700">Date <input type="date" value="${PV.date}" onchange="pvaDt(this.value)" style="padding:8px 10px;border-radius:10px"></label></div><div class="mu" style="margin-bottom:8px">Plan = the confirmed (Planned) Manual Plan of the selected Bay for that production day. Enter the Actual Morning / Night quantity; Actual Morning / Night, WIP and Good Production fill automatically from Admin › Data Manager › Production › Shopfloor (you can still overwrite Actual manually); Variance and Achievement are calculated automatically.</div><div class="tw" id="pvt">${pvaTbl()}</div>${pvaAdm()?`<div class="card" style="margin-top:14px"><b>Who can see Plan vs Actual View</b><div class="mu" style="margin:4px 0 8px">Admin always has access. Add other users by name or login ID (one per line or separated by commas); only they will see this menu.</div><textarea rows="3" style="width:100%;max-width:520px" onchange="pvaUsers(this.value)" placeholder="e.g. rahim, karim.planner">${esc(pvaP().users||'')}</textarea></div>`:''}`}
 function manTbl(){const ro=S.role=='Viewer'?'disabled':'',rows=manRows(),ms=manMachines().filter(m=>m.bay==MAN_BAY).sort((a,b)=>manNat(a.id,b.id));
 const HF=manOkh();let h=`<datalist id="manarts">${manArts().map(a=>`<option value="${esc(a)}">`).join('')}</datalist><table class="mt"><tr>${['Machine','Article','Model','Color','Hook','Print','Accessories','Other','Cavity','Cycle Time','Planned','Morning Shift','Night Shift','Finish From','Finish To','Total Day','Status','Holiday','Remark'].map(x=>`<th>${x}</th>`).join('')}<th></th></tr>`;
 ms.forEach(m=>{const A=rows[m.id]&&rows[m.id].length?rows[m.id]:[null];A.forEach((r0,i)=>{const r=r0||{},id=m.id,ev=(k,x)=>`onchange="manSet('${id}',${i},'${k}',${x||'this.value'})"`;
@@ -2437,7 +2473,7 @@ function afSubmit(){const r=S.d.co[AF.i];if(!afCan(r)||(r.af&&r.af.sub))return;i
 .bqsp+.sg,.bqsp~.sg{margin-top:14px}
 .bqrc{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px}
 @media(max-width:1300px){.bqrc{grid-template-columns:1fr}}
-.bqrc>div{background:#f6faff;border:1px solid #cfe0f1;border-radius:8px;padding:8px}.bqrc .lb{font-size:12.5px;font-weight:700;margin-bottom:5px;color:#0d3b7a}
+.bqrc>div{background:#f6faff;border:1px solid #cfe0f1;border-radius:8px;padding:8px}.bqrc .lb{font-size:12.5px;font-weight:700;margin-bottom:5px;color:#0d3b7a}.bqrc>div.on{background:#cfe3f6;border-color:#0d3b7a}.bqrc .ck{cursor:pointer;font-size:17px;margin-right:6px;user-select:none}
 .bqwy{display:grid;grid-template-columns:90px 1fr 190px;border:1px solid #9cb9d8;border-radius:10px;margin-top:12px;overflow:hidden}.bqwy>div{padding:8px 10px;border-right:1px solid #cfe0f1}.bqwy>div:last-child{border-right:0}.bqwy>.l{background:#e3eefa;font-weight:800;font-size:13px;color:#0d3b7a;display:flex;flex-direction:column;justify-content:center}
 .bqc .sg{display:grid;grid-template-columns:1fr 240px;border:1px solid #9cb9d8;border-left:5px solid #0d3b7a;border-radius:10px;margin-top:14px;min-height:110px;overflow:hidden}.bqc .sg>div{padding:10px 12px}.bqc .sg>div:first-child{border-right:1px solid #cfe0f1}
 .bqc .sg b{display:block;margin-bottom:6px;color:#0d3b7a;font-size:13px}
@@ -2481,7 +2517,7 @@ ${blk('Spare Used :\nঅতিরিক্ত যন্ত্রাংশ ব্
 </div><div>
 <div class="bqbar">⚙ ${L('bar2','Why Why Analysis – কারণ বিশ্লেষণ :')}</div>
 <table class="bqt"><colgroup><col style="width:40%"><col></colgroup>${eqr.map(x=>`<tr><td class="l">${L('lb_'+x[1],x[0])}</td><td>${T(x[2],x[3])}</td></tr>`).join('')}</table>
-<div class="bqb"><div class="h">${L('h_5r','Root Cause is always from the following 5 Reasons /\nমূল কারণ নিম্নলিখিত ৫টি কারণের মধ্যে থেকে আসে')}</div><div class="bqrc">${rcs.map((x,j)=>`<div><div class="lb">${L('rc_l'+(j+1),x)}</div>${T('rc'+(j+1),'')}</div>`).join('')}</div></div>
+<div class="bqb"><div class="h">${L('h_5r','Root Cause is always from the following 5 Reasons /\nমূল কারণ নিম্নলিখিত ৫টি কারণের মধ্যে থেকে আসে')}</div><div class="bqrc">${rcs.map((x,j)=>{const on=V('rck'+(j+1),'')=='1';return`<div class="${on?'on':''}"><div class="lb"><span class="ck" ${ro?'':`onclick="bqSet('rck${j+1}','${on?'':'1'}')"`}>${on?'☑':'☐'}</span>${L('rc_l'+(j+1),x)}</div>${T('rc'+(j+1),'')}</div>`}).join('')}</div></div>
 <div class="bqb"><div class="h" style="display:grid;grid-template-columns:1fr 190px;gap:10px"><span>${L('h_wact','Why did you take Above Action /\nআপনি কেন উপরের ব্যবস্থা গ্রহণ করেছেন:\n(Always Ask 1st: Why to the final action taken)')}</span><span>${L('h_due','Due To / কারণ বিশেষ :')}</span></div><div class="v" style="display:grid;grid-template-columns:1fr 190px;gap:10px"><div>${T('wact','')}</div><div>${T('due','')}</div></div></div>
 ${why}
 <div class="bqb"><div class="h">${L('h_rootc','Root Cause :\nমূল কারণ :')}</div><div class="v">${T('rootc','')}</div></div>
@@ -2585,7 +2621,8 @@ function nfGo(i){const p=document.getElementById('np');if(p)p.classList.remove('
             /* baseline of what this browser last synced: lets a save merge another user's changes (per machine) instead of asking to overwrite */
             let baseMan = null, baseOth = null;
             const other = () => JSON.stringify({ d: S.d, locks: S.locks, set: S.set, pins: S.pins, hist: S.hist });
-            function snap() { const R = (S.man && S.man.rows) || {}; baseMan = {}; for (const k in R) baseMan[k] = JSON.stringify(R[k]); baseOth = other() }
+            let baseRows = null, baseSec = null;
+            function snap() { const R = (S.man && S.man.rows) || {}; baseMan = {}; for (const k in R) baseMan[k] = JSON.stringify(R[k]); baseOth = other(); baseRows = {}; for (const id in S.d) baseRows[id] = (S.d[id] || []).map(r => JSON.stringify(r)); baseSec = { locks: JSON.stringify(S.locks), set: JSON.stringify(S.set), pins: JSON.stringify(S.pins), hist: JSON.stringify(S.hist), pva: JSON.stringify(S.man && S.man.pva) } }
             function redraw() {
                 const mn = $e("#main"), y = mn.scrollTop, x = mn.scrollLeft, mt = $e("#mtw"), my = mt ? mt.scrollTop : 0, mx = mt ? mt.scrollLeft : 0;
                 go(V);
@@ -2611,13 +2648,36 @@ function nfGo(i){const p=document.getElementById('np');if(p)p.classList.remove('
                     const lm = S.man && S.man.mode; applyRemote(rem, merged); if (S.role === "Admin" && lm) S.man.mode = lm; redraw(); return true
                 } catch (e) { console.error("Merge failed", e); return false }
             }
+            /* row-level 3-way merge: remote rows, minus the rows this user deleted / edited, plus the rows this user added / edited */
+            function mergeRows(B, Lr, Rr) {
+                const Ls = Lr.map(r => JSON.stringify(r)), LS = new Set(Ls), BS = new Set(B), removed = new Set(B.filter(x => !LS.has(x))), out = [], seen = new Set();
+                Rr.forEach(r => { const j = JSON.stringify(r); if (removed.has(j)) return; out.push(r); seen.add(j) });
+                Lr.forEach((r, i) => { if (BS.has(Ls[i]) || seen.has(Ls[i])) return; out.push(r); seen.add(Ls[i]) });
+                return out
+            }
+            /* someone else saved first and this user also changed other tables: merge both - no question asked, nothing is lost */
+            async function mergeAll() {
+                if (!baseRows || !baseSec) return false;
+                try {
+                    const rem = await load(); if (!rem || !rem.state) return false;
+                    const RS = rem.state, loc = { d: S.d, locks: S.locks, set: S.set, pins: S.pins, hist: S.hist, man: S.man };
+                    const Rm = (RS.man && RS.man.rows) || {}, Lm = (loc.man && loc.man.rows) || {}, mr = Object.assign({}, Rm), bm = baseMan || {};
+                    new Set([...Object.keys(Lm), ...Object.keys(bm)]).forEach(k => { const lj = Lm[k] ? JSON.stringify(Lm[k]) : undefined; if (lj !== bm[k]) { if (Lm[k]) mr[k] = Lm[k]; else delete mr[k] } });
+                    const D = {};
+                    new Set([...Object.keys(loc.d || {}), ...Object.keys(RS.d || {})]).forEach(id => { const B = baseRows[id]; D[id] = B ? mergeRows(B, loc.d[id] || [], (RS.d && RS.d[id]) || []) : (loc.d[id] || (RS.d && RS.d[id]) || []) });
+                    applyRemote(rem, mr); S.d = D; for (const id in M) if (!S.d[id]) S.d[id] = [];
+                    ["locks", "set", "pins", "hist"].forEach(k => { if (JSON.stringify(loc[k]) !== baseSec[k]) S[k] = loc[k] });
+                    if (loc.man) { if (S.role === "Admin" && loc.man.mode) S.man.mode = loc.man.mode; if (JSON.stringify(loc.man.pva) !== baseSec.pva) S.man.pva = loc.man.pva }
+                    redraw(); return true
+                } catch (e) { console.error("Merge failed", e); return false }
+            }
             async function push() {
                 if (!canWrite) return;
                 if (busy) { again = true; return }
                 busy = true; st("Saving…", "w");
                 try {
                     const m = await meta();
-                    if ((m ? m.v : null) !== ver && !(await mergeRemote()) && !confirm("Someone else saved newer Planning data.\nOK = overwrite with my version\nCancel = reload their version")) { canWrite = false; location.reload(); return }
+                    if ((m ? m.v : null) !== ver && !(await mergeRemote()) && !(await mergeAll())) { st("Sync failed - retrying…", "bad"); touch(5000); return }   /* no pop-up: both users' changes are merged automatically */
                     const v = Date.now(), at = new Date().toISOString(), by = ME.name || ME.login_id;
                     const obj = { v, at, by, state: { d: S.d, locks: S.locks, set: S.set, pins: S.pins, hist: S.hist, man: S.man } };
                     const gz = await new Response(new Blob([JSON.stringify(obj)]).stream().pipeThrough(new CompressionStream("gzip"))).blob();
@@ -2670,7 +2730,7 @@ function nfGo(i){const p=document.getElementById('np');if(p)p.classList.remove('
                 if (!PS) { $e("#main").innerHTML = '<div class="card"><b>Planning data source not found</b><div class="mu">Create a sub-module named “Planning” under Production &amp; Planning in Admin Console.</div></div>'; return }
                 const CAN_EDIT = ME.role === "admin" || ERP.can(ME, PS.id, "e", PM.id);
                 const role = ME.role === "admin" ? "Admin" : CAN_EDIT ? "Planner" : "Viewer";
-                window.PPC_ME = ME; window.PPC_ALLOW = k => ERP.pageOn(ME, k);   /* Admin → Planning page access */
+                window.PPC_ME = ME; window.PPC_ERP = ERP; window.PPC_ALLOW = k => ERP.pageOn(ME, k);   /* Admin → Planning page access */
                 /* start PPC engine only after access is confirmed */
                 const s = document.createElement("script"); s.textContent = document.getElementById("ppc-code").textContent; document.body.appendChild(s);
                 S.role = role; let w = role !== "Viewer"; PPC_CLOUD.init(PS.id, ME, false);
