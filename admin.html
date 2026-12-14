@@ -8,6 +8,9 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script src="erp.js"></script>
+  <script src="inv-config.js"></script>
+  <script src="inv-logic.js"></script>
+  <script src="inv-data.js"></script>
   <style>
     :root {
       --navy: #0f2a5a;
@@ -663,7 +666,33 @@
   ${c ? `<label class="btn red" style="margin:0;color:#fff;font-size:14px;cursor:pointer">⬆ Upload Excel / CSV<input type="file" accept=".csv,.xlsx,.xls" hidden onchange="${c.ppc ? 'packPPC' : c.generic ? 'packTable' : 'pack'}(this)"></label>` : ""}${meta ? `<button class="btn del" onclick="dClr()">Delete data</button>` : ""}</div></div>
   ${c && c.ppc ? `<div class="empty" style="padding:14px;text-align:left"><b>Planning Engine workbook (PPC.xlsx)</b> এখানে Upload করুন — Excel-এর <b>সব sheet</b> পড়া হয় (Shift Plan Calendar · Order · Special Requirement · LC &amp; Delivery Date · Machine List · Tool List · Model wise Tool &amp; Machine · Combined Tool · Today Running)। Upload শেষে <b>Planning</b> পেজ খুললেই নতুন ডেটা নিজে import হয়ে যাবে (Tool/Machine Maintenance ও Changeover Planning পেজ থেকেই দেওয়া হয়)। নতুন Upload আগের ডেটা বদলে দেবে। ডেটা শুধু <b>${DMM === "audit" ? "Audit" : "Office"}</b> mode-এ জমা হবে।</div>` : c && c.generic ? `<div class="empty" style="padding:14px;text-align:left">Excel / CSV-এর <b>প্রথম sheet</b>, <b>প্রথম সারি = column-এর নাম</b>।${c.key === "plan_pi" ? " <b>Priority Intelligence</b>-এ Excel-এর <b>সব sheet</b> পড়া হয়: Outstanding · Delivery Date · Special Requirement।" : c.key === "plan_cap" ? " <b>Capacity</b>-এ Excel-এর <b>MODEL &amp; TOOL</b> ও <b>MACHINE</b> — দুটি sheet-ই জমা হয় (Mold Demand · Avg. Daily Output · Budget · Machine list)।" : c.key === "machine" ? " <b>Machine Overview</b>-এ Excel-এর <b>Machine</b> ও <b>Mold</b> দুটি sheet-ই জমা হয় (এখন পেজ শুধু Machine sheet দিয়ে চলে)।" : ""} নতুন Upload আগের ডেটা বদলে দেবে। ডেটা শুধু <b>${DMM === "audit" ? "Audit" : "Office"}</b> mode-এ জমা হবে।</div>` : c ? `<div style="max-width:320px"><label>তারিখ লেখা থাকলে (যেমন 05/03/2025)</label><select id="df"><option value="0">Month first (MM/DD/YYYY)</option><option value="1">Day first (DD/MM/YYYY)</option></select></div>` : `<div class="empty">${ERP.isPlanSub(m) ? "Planning-এর নিচের › section (Priority Intelligence, Annual Planning Calendar …) বেছে আলাদা আলাদা Upload করুন।" : m.subs && m.subs.length ? "এই module-এ সরাসরি Upload নেই — বাঁ দিকের ↳ sub-module বেছে সেখানে Upload করুন।" : "এই section-এর জন্য Storage প্যাক এখনো সেটআপ হয়নি।"}</div>`}
   ${meta ? `<div class="kpis" style="margin-top:14px">${kp.map(k => `<div class="kpi"><b style="font-size:22px">${typeof k[1] === "number" ? k[1].toLocaleString() : k[1]}</b><span>${k[0]}</span></div>`).join("")}</div>${meta.totals ? `<p style="color:var(--mute);font-size:12px">Totals: ${Object.entries(meta.totals).map(([k, v]) => k + " = " + v.toLocaleString()).join(" | ")}</p>` : ""}` : ""}
-  <pre class="lg" id="lg" style="display:${LOG ? "block" : "none"}">${esc(LOG)}</pre><div style="margin-top:6px">${use}</div>`
+  <pre class="lg" id="lg" style="display:${LOG ? "block" : "none"}">${esc(LOG)}</pre><div style="margin-top:6px">${use}</div>`;
+      if (isMatMaster(m)) matMasterPanel();
+    }
+
+        /* ===== Mixer Room > Material Master: one-time Excel import into the centralized Supabase material master ===== */
+    const isMatMaster = m => /material\s*master/i.test(m.name) && MODS.some(x => /mixer/i.test(x.name) && x.subs.some(s => s.id === m.id));
+    async function matMasterPanel() {
+      const dm = $("#dm"), box = document.createElement("div"); box.style.marginTop = "14px";
+      box.innerHTML = `<div class="empty" style="padding:14px;text-align:left"><b>Centralized Material Master</b> - Excel-এর <b>প্রথম sheet</b> (Group · Category Type · Item Name · Unit Type · Unit) একবার Upload করুন। Item Supabase-এ জমা হয় এবং ৩টি Unit একই Master ব্যবহার করে। Duplicate Item বাদ যায়; আগে থেকে থাকা Item বদলায় না (আবার Upload করা নিরাপদ)। Material Master Office/Audit mode-এ আলাদা নয় - একটাই।</div>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap"><label class="btn red" style="margin:0;color:#fff;font-size:14px;cursor:pointer">⬆ Upload Material Master Excel<input type="file" accept=".xlsx,.xls,.csv" hidden onchange="matMasterUp(this)"></label><span id="mmc" style="font-weight:600"></span></div>
+        <pre class="lg" id="mml" style="display:none;margin-top:10px"></pre>`;
+      dm.appendChild(box); matMasterCount();
+    }
+    async function matMasterCount() { const e = $("#mmc"); if (!e) return; try { e.textContent = "Material Master-এ এখন " + (await InvData.materialCount()) + "টি Item আছে" } catch (x) { e.innerHTML = `<span style="color:#b3261e">${esc(x.message)}</span>` } }
+    async function matMasterUp(inp) {
+      const file = inp.files[0]; inp.value = ""; if (!file) return;
+      const lg = $("#mml"), log = t => { lg.textContent += t + "\n"; lg.scrollTop = 1e9 }; lg.style.display = "block"; lg.textContent = "";
+      try {
+        log("ফাইল পড়া হচ্ছে: " + file.name);
+        const wb = XLSX.read(await file.arrayBuffer(), { type: "array" }), A = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true, defval: null }), P = InvLogic.parseMasterRows(A);
+        log(`Valid item: ${P.items.length} · Group heading বাদ: ${P.headers} · Invalid: ${P.invalid.length} · Duplicate: ${P.dups.length}`);
+        P.fixes.forEach(x => log("ঠিক করা: " + x)); P.dups.forEach(x => log("⚠ " + x)); P.invalid.forEach(x => log("⚠ " + x));
+        if (!P.items.length) throw new Error("Import করার মতো কোনো Item নেই");
+        if (!confirm(`${P.items.length}টি Item Material Master-এ যোগ হবে (আগে থেকে থাকলে বাদ যাবে)।\nচালিয়ে যাবেন?`)) { log("বাতিল করা হয়েছে"); return }
+        const R = await InvData.importMaterials(P.items);
+        log(`✔ নতুন যোগ হয়েছে: ${R.inserted} · আগে থেকেই ছিল: ${R.existing}`); log("৩টি Unit-এ Item এখন Inward/Outward Entry ও Stock Position-এ available।"); matMasterCount();
+      } catch (e) { log("✖ " + (e.message || JSON.stringify(e))) }
     }
 
     const upRetry = async (st, path, body, opts) => {
