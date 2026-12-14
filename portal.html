@@ -855,14 +855,30 @@
             FIRST.forEach(re => { const x = base.find(o => !pick.includes(o) && re.test(o.m.name.trim())); if (x) pick.push(x) });
             const ord = [...pick, ...base.filter(o => !pick.includes(o))];
             const isAd = ME.role === "admin", HID = new Set(ERP.hiddenIds || []);
-            $("#g").innerHTML = ord.map(({ m, i }, pos) => {
+            const RM = ord.find(o => /raw\s*material/i.test(o.m.name)), MX = ord.find(o => /mixer/i.test(o.m.name)), GRP = RM && MX && RM !== MX ? [RM, MX] : null;
+            const items = ord.filter(o => !(GRP && o === MX));
+            window.rmIds = GRP ? GRP.map(o => o.m.id) : [];
+            /* একটি module-এর card (pop = RM Management pop-up-এর ভেতরে: Hide বোতাম ও serial নেই) */
+            const cardOf = ({ m, i }, num, pop) => {
                 const hidden = HID.has(m.id); if (hidden && !isAd) return "";   /* pos ঠিকই থাকে, তাই serial সরে না */
                 const ok = nodeOk(m), [a1, a2, t1, t2, bd, k] = P[i % 13], ic = IC[i % 13];
                 const ds = /stock\s*manage/i.test(m.name) ? "Centralized inventory records, stock movements and balance monitoring across all units." : (DESC[i] || "Module data and records managed from the Admin Console.");
-                return `<div class="card ${ok ? "ok" : "lock"} ${hidden ? "hid" : ""}" ${ok ? `onclick="openM('${m.id}')"` : ""} style="--a1:${a1};--a2:${a2};--t1:${t1};--t2:${t2};--bd:${bd};--k:${k}">${isAd ? `<button class="hb" onclick="event.stopPropagation();togH('${m.id}',this)">${hidden ? "Show" : "Hide"}</button>` : ""}<div class="row"><div class="ic"><svg viewBox="0 0 24 24">${SOL[i % 13]}</svg></div><h3>${esc(dn(m.name))}</h3></div>
+                return `<div class="card ${ok ? "ok" : "lock"} ${hidden && !pop ? "hid" : ""}" ${ok ? `onclick="${pop ? "rmClose();" : ""}openM('${m.id}')"` : ""} style="--a1:${a1};--a2:${a2};--t1:${t1};--t2:${t2};--bd:${bd};--k:${k}">${isAd && !pop ? `<button class="hb" onclick="event.stopPropagation();togH('${m.id}',this)">${hidden ? "Show" : "Hide"}</button>` : ""}<div class="row"><div class="ic"><svg viewBox="0 0 24 24">${SOL[i % 13]}</svg></div><h3>${esc(dn(m.name))}</h3></div>
   <p>${esc(ds)}</p>${ok ? `<button class="btn">Open ${esc(dn(m.name))} →</button>` : `<span class="no">No access</span>`}
-  <div class="wm"><svg viewBox="0 0 24 24">${SOL[WMI[i % 13]]}</svg></div><span class="num">${String(pos + 1).padStart(2, "0")}</span></div>`
-            }).join("") + STATUS;
+  <div class="wm"><svg viewBox="0 0 24 24">${SOL[WMI[i % 13]]}</svg></div>${pop ? "" : `<span class="num">${String(num).padStart(2, "0")}</span>`}</div>`
+            };
+            /* Raw Material Store + Mixer Room → একটি "RM Management" card; click করলে দুটি card-এর pop-up */
+            const grpCard = pos => {
+                const vis = GRP.filter(o => isAd || !HID.has(o.m.id)); if (!vis.length) return "";
+                const hidden = GRP.every(o => HID.has(o.m.id)), ok = vis.some(o => nodeOk(o.m)), [a1, a2, t1, t2, bd, k] = P[RM.i % 13];
+                const ICO = { store: "<path d='M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6'/>", flask: "<path d='M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M8 15h8'/>", cube: "<path d='M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9'/>" };
+                const rb = (ic, t, act) => `<button class="rl" ${act ? `onclick="${act}"` : "disabled style='opacity:.5;cursor:default'"}><i><svg viewBox="0 0 24 24">${ICO[ic]}</svg></i>${esc(t)}</button>`;
+                window.rmBtns = () => vis.map(o => rb(/mixer/i.test(o.m.name) ? "flask" : "store", dn(o.m.name), nodeOk(o.m) ? (/mixer/i.test(o.m.name) ? "location.href='inventory.html'" : `rmClose();openM('${o.m.id}')`) : "")).join("");
+                return `<div class="card ${ok ? "ok" : "lock"} ${hidden ? "hid" : ""}" ${ok ? `onclick="rmPop()"` : ""} style="--a1:${a1};--a2:${a2};--t1:${t1};--t2:${t2};--bd:${bd};--k:${k}">${isAd ? `<button class="hb" onclick="event.stopPropagation();togHG(this)">${hidden ? "Show" : "Hide"}</button>` : ""}<div class="row"><div class="ic"><svg viewBox="0 0 24 24">${SOL[1]}</svg></div><h3>RM Management</h3></div>
+  <p>Material receipt, inspection and storage, plus mixer room batch recipes, colour matching and consumption.</p>${ok ? `<button class="btn">Open RM Management →</button>` : `<span class="no">No access</span>`}
+  <div class="wm"><svg viewBox="0 0 24 24">${SOL[2]}</svg></div><span class="num">${String(pos + 1).padStart(2, "0")}</span></div>`
+            };
+            $("#g").innerHTML = items.map((o, pos) => GRP && o === RM ? grpCard(pos) : cardOf(o, pos + 1, false)).join("") + STATUS;
             addEventListener("resize", layout); layout(); if (document.fonts) document.fonts.ready.then(layout);
             stamp();
         })().catch(e => { console.error(e); document.body.innerHTML = '<p style="padding:30px;font-family:sans-serif">Could not load portal: ' + esc(e.message || e) + '</p>' });
@@ -973,6 +989,35 @@
             const h = s.has(id); b.closest(".card").classList.toggle("hid", h); b.textContent = h ? "Show" : "Hide";
         }
         function shut() { $("#ov").style.display = "none" } $("#ov").onclick = e => { if (e.target.id === "ov") shut() };
+        /* ===== RM Management pop-up (Raw Material Store + Mixer Room) ===== */
+        function rmClose() { const o = document.getElementById("rmp"); if (o) o.remove() }
+        function rmPop() {
+            if (document.getElementById("rmp")) { rmClose(); return } if (!window.rmBtns) return;
+            if (!document.getElementById("rmp-css")) {
+                const st = document.createElement("style"); st.id = "rmp-css";
+                st.textContent = "#rmp{position:fixed;z-index:20;left:50%;top:50%;transform:translate(-50%,-50%);width:min(900px,calc(100vw - 24px));max-height:92vh;overflow:hidden;background:linear-gradient(180deg,#eef4fd,#e4edfb);border-radius:22px;box-shadow:0 30px 80px rgba(16,44,92,.45),0 0 0 100vmax rgba(10,25,60,.5);border:1px solid #cfdcf0;font-family:Inter,sans-serif;animation:rmin .18s ease-out}" +
+                    "@keyframes rmin{from{opacity:0;transform:translate(-50%,-47%) scale(.97)}to{opacity:1;transform:translate(-50%,-50%)}}" +
+                    "#rmp .rmh{display:flex;align-items:center;gap:22px;padding:34px 40px;color:#fff;background:linear-gradient(100deg,#0a2a6e 0%,#0f3f9e 55%,#1d5fd0 100%)}" +
+                    "#rmp .rmi{flex:none;width:70px;height:70px;display:grid;place-items:center}#rmp .rmi svg{width:66px;height:66px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}" +
+                    "#rmp .rms{flex:none;width:2px;height:78px;background:rgba(255,255,255,.55)}#rmp h2{margin:0;font-size:clamp(26px,5vw,48px);font-weight:800;letter-spacing:-.02em;line-height:1.05}#rmp .rmh p{margin:5px 0 0;color:#a9cdfc;font-weight:600;font-size:18px}" +
+                    "#rmp .rmb{padding:26px 28px 28px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}" +
+                    "#rmp .rl{display:flex;align-items:center;gap:12px;padding:0 20px;min-height:104px;border:0;border-radius:20px;background:#fff;color:#102C5C;font:800 20px Inter,sans-serif;text-align:left;cursor:pointer;box-shadow:0 3px 10px rgba(16,44,92,.10);transition:transform .12s,box-shadow .12s}#rmp .rl:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(16,44,92,.18)}" +
+                    "#rmp .rl i{flex:none;width:46px;height:46px;border-radius:50%;background:#0f3a8e;display:grid;place-items:center}#rmp .rl svg{width:25px;height:25px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}" +
+                    "@media(max-width:700px){#rmp .rmb{grid-template-columns:1fr}#rmp .rmh{padding:24px}}";
+                document.head.appendChild(st);
+            }
+            const o = document.createElement("div"); o.id = "rmp";
+            o.innerHTML = `<div class="rmh"><div class="rmi"><svg viewBox="0 0 24 24"><path d='M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9'/></svg></div><i class="rms"></i><div><h2>RM Management</h2><p>Raw Material Store &amp; Mixer Room</p></div></div><div class="rmb">${window.rmBtns()}</div>`;
+            document.body.appendChild(o);
+            const k = e => { if (e.key === "Escape" || (e.type === "mousedown" && !o.contains(e.target))) { rmClose(); document.removeEventListener("keydown", k); document.removeEventListener("mousedown", k) } };
+            document.addEventListener("keydown", k); setTimeout(() => document.addEventListener("mousedown", k), 0);
+        }
+        async function togHG(b) {
+            const ids = window.rmIds || [], s = new Set(ERP.hiddenIds || []), h = !ids.every(id => s.has(id));
+            ids.forEach(id => h ? s.add(id) : s.delete(id));
+            try { await ERP.setHiddenIds([...s]) } catch (e) { alert("Save failed: " + (e.message || e)); return }
+            b.closest(".card").classList.toggle("hid", h); b.textContent = h ? "Show" : "Hide";
+        }
     </script>
 </body>
 
