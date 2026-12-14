@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Mainetti · Mixer Room · Inventory</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f1f5fb;
+      --sf: #fff;
+      --tx: #0f2a5a;
+      --mu: #6d7c99;
+      --bd: #dbe4f2;
+      --nv: #0f2a5a;
+      --ac: #a61935;
+      --ok: #1f9d55;
+      --bad: #b3261e;
+      --u1: #2563eb;
+      --u2: #f59e0b;
+      --u3: #16a34a
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--tx);
+      font: 13px Inter, system-ui, sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden
+    }
+
+    header {
+      flex: none;
+      height: 64px;
+      background: linear-gradient(100deg, #5c0716, #8d0b20 45%, #b3122f);
+      color: #fff;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 6px 20px rgba(100, 10, 30, .25);
+      z-index: 6
+    }
+
+    .bk {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, .4);
+      background: rgba(255, 255, 255, .12);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer
+    }
+
+    .logo {
+      font-weight: 800;
+      letter-spacing: .06em;
+      font-size: 16px;
+      line-height: 1
+    }
+
+    .logo small {
+      display: block;
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: .2em;
+      opacity: .8;
+      margin-top: 3px
+    }
+
+    header img {
+      height: 34px
+    }
+
+    .sep {
+      width: 1px;
+      height: 30px;
+      background: rgba(255, 255, 255, .35)
+    }
+
+    .ht {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: center
+    }
+
+    .ht b {
+      font-size: 18px;
+      display: block
+    }
+
+    .ht span {
+      font-size: 12px;
+      opacity: .85
+    }
+
+    .user {
+      position: relative
+    }
+
+    .ub {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, .14);
+      border: 1px solid rgba(255, 255, 255, .4);
+      color: #fff;
+      border-radius: 999px;
+      padding: 5px 14px 5px 5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px
+    }
+
+    .av {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--ac);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 11px
+    }
+
+    .menu {
+      position: absolute;
+      right: 0;
+      top: 44px;
+      background: #fff;
+      color: var(--nv);
+      border-radius: 12px;
+      box-shadow: 0 14px 34px rgba(16, 44, 92, .25);
+      min-width: 150px;
+      display: none;
+      overflow: hidden
+    }
+
+    .menu div {
+      padding: 11px 16px;
+      cursor: pointer;
+      font-weight: 600
+    }
+
+    .menu div:hover {
+      background: #f1f5fc
+    }
+
+    .lay {
+      flex: 1;
+      min-height: 0;
+      display: flex
+    }
+
+    aside {
+      flex: none;
+      width: 214px;
+      background: #fff;
+      border-right: 1px solid var(--bd);
+      padding: 10px 0;
+      transition: .2s;
+      overflow: hidden
+    }
+
+    aside.col {
+      width: 62px
+    }
+
+    .nv {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 20px;
+      cursor: pointer;
+      font-weight: 600;
+      color: #3a4d73;
+      border-left: 3px solid transparent;
+      white-space: nowrap
+    }
+
+    .nv svg {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    .nv:hover {
+      background: #f5f8fd
+    }
+
+    .nv.on {
+      color: var(--ac);
+      background: #fdeff2;
+      border-left-color: var(--ac)
+    }
+
+    .nv.t {
+      color: var(--mu);
+      margin-bottom: 6px
+    }
+
+    .chip {
+      background: #fdeff2;
+      color: var(--ac);
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-weight: 700;
+      font-size: 12px
+    }
+
+    main {
+      flex: 1;
+      min-width: 0;
+      overflow: auto;
+      padding: 16px 22px 30px
+    }
+
+    .card {
+      background: var(--sf);
+      border: 1px solid var(--bd);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(16, 44, 92, .05)
+    }
+
+    .fr {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      margin-bottom: 8px
+    }
+
+    .fr.one {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      align-items: flex-end;
+      padding-bottom: 4px
+    }
+
+    .fr.one label {
+      flex: none
+    }
+
+    .fr.one input:not([type=date]),
+    .fr.one select {
+      min-width: 120px
+    }
+
+    .fr .fl {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--mu)
+    }
+
+    .fr.one .fl {
+      flex: none
+    }
+
+    .msb {
+      min-width: 150px;
+      max-width: 230px;
+      text-align: left;
+      font: 500 13px Inter, sans-serif;
+      padding: 7px 28px 7px 10px;
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      background: #fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' fill='none' stroke='%230f2a5a' stroke-width='1.6'/></svg>") no-repeat right 10px center;
+      color: var(--tx);
+      cursor: pointer;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap
+    }
+
+    #msp {
+      position: fixed;
+      z-index: 50;
+      width: 262px;
+      background: #fff;
+      border: 1px solid var(--bd);
+      border-radius: 14px;
+      box-shadow: 0 14px 34px rgba(16, 44, 92, .22);
+      padding: 10px
+    }
+
+    #msp>input {
+      width: 100%;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      padding: 8px 10px
+    }
+
+    .msl {
+      max-height: 230px;
+      overflow: auto;
+      margin: 0 -4px
+    }
+
+    .msl label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 8px;
+      font-weight: 600;
+      color: var(--nv);
+      cursor: pointer;
+      border-radius: 8px
+    }
+
+    .msl label:hover {
+      background: #f5f8fd
+    }
+
+    .msl input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--ac)
+    }
+
+    .msf {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px
+    }
+
+    .msf .b {
+      flex: 1;
+      border-radius: 999px;
+      padding: 8px 6px
+    }
+
+    .fr label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--mu)
+    }
+
+    input,
+    select,
+    textarea {
+      font: 500 13px Inter, sans-serif;
+      padding: 7px 9px;
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--tx)
+    }
+
+    input[type=number] {
+      width: 104px;
+      text-align: right
+    }
+
+    .b {
+      border: 1px solid var(--bd);
+      background: #fff;
+      color: var(--nv);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font: 700 13px Inter, sans-serif;
+      cursor: pointer
+    }
+
+    .b:hover {
+      background: #fdf3f5
+    }
+
+    .b.pri {
+      background: var(--ac);
+      color: #fff;
+      border-color: var(--ac)
+    }
+
+    .b.pri:hover {
+      background: var(--nv)
+    }
+
+    .b.red {
+      color: var(--bad);
+      border-color: #f0c4c0
+    }
+
+    .b.sm {
+      padding: 4px 9px;
+      font-size: 12px
+    }
+
+    .b:disabled {
+      opacity: .5;
+      cursor: default
+    }
+
+    .tw {
+      overflow: auto;
+      max-height: 66vh;
+      border: 1px solid var(--bd);
+      border-radius: 12px;
+      background: #fff;
+      padding: 0
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: #fdeff2;
+      color: var(--nv);
+      font-size: 12px;
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 2px solid var(--ac);
+      white-space: nowrap;
+      z-index: 1
+    }
+
+    td {
+      padding: 6px 10px;
+      border-bottom: 1px solid #edf1f8;
+      vertical-align: middle
+    }
+
+    tr:hover td {
+      background: #f8faff
+    }
+
+    td.n,
+    th.n {
+      text-align: right;
+      font-variant-numeric: tabular-nums
+    }
+
+    .mu {
+      color: var(--mu)
+    }
+
+    .ok {
+      color: var(--ok)
+    }
+
+    .bad {
+      color: var(--bad)
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700
+    }
+
+    .tag.in {
+      background: #dff5e8;
+      color: #157a42
+    }
+
+    .tag.out {
+      background: #fde4e2;
+      color: #a31f17
+    }
+
+    .tag.off {
+      background: #eceff5;
+      color: #6b7a99
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px
+    }
+
+    .kpi {
+      background: #fff;
+      border: 1px solid var(--bd);
+      border-radius: 14px;
+      padding: 14px
+    }
+
+    .kpi b {
+      display: block;
+      font-size: 24px;
+      margin: 2px 0
+    }
+
+    .kpi span {
+      color: var(--mu);
+      font-size: 12px;
+      font-weight: 600
+    }
+
+    .bars .row {
+      display: grid;
+      grid-template-columns: 90px 1fr 110px;
+      gap: 10px;
+      align-items: center;
+      margin: 5px 0
+    }
+
+    .bar {
+      height: 12px;
+      border-radius: 6px
+    }
+
+    .lg {
+      display: flex;
+      gap: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px
+    }
+
+    .lg i {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 5px
+    }
+
+    #mdl {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 25, 60, .5);
+      display: none;
+      place-items: center;
+      z-index: 30;
+      padding: 14px
+    }
+
+    #mdl .box {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      width: min(520px, 100%);
+      max-height: 92vh;
+      overflow: auto
+    }
+
+    #mdl h3 {
+      margin: 0 0 12px
+    }
+
+    #mdl .g {
+      display: grid;
+      gap: 10px
+    }
+
+    #mdl label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--mu)
+    }
+
+    #mdl input,
+    #mdl select {
+      width: 100%
+    }
+
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      background: var(--nv);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      display: none;
+      z-index: 40;
+      max-width: 92vw
+    }
+
+    #toast.bad {
+      background: var(--bad)
+    }
+
+    .xlog {
+      display: none;
+      background: #0f1c3a;
+      color: #d6e4ff;
+      font: 12px/1.6 ui-monospace, Consolas, monospace;
+      padding: 12px 14px;
+      border-radius: 10px;
+      max-height: 300px;
+      overflow: auto;
+      white-space: pre-wrap;
+      margin: 10px 0 0
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--mu);
+      margin: 6px 0
+    }
+
+    .empty {
+      padding: 26px;
+      text-align: center;
+      color: var(--mu)
+    }
+
+    /* ===== portal-style header (same as Stock Management) ===== */
+
+    /* ===== Portal-style header (same as Mainetti ERP Portal) ===== */
+    header {
+      height: clamp(66px, 9vh, 88px);
+      padding: 0;
+      gap: 0;
+      align-items: stretch;
+      color: var(--nv);
+      background: linear-gradient(90deg, #f8fbff, #e8f0fc);
+      box-shadow: 0 4px 18px rgba(16, 44, 92, .12);
+      position: relative;
+      z-index: 20
+    }
+
+    header .hl {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 1.5vw, 24px);
+      padding: 0 clamp(14px, 1.8vw, 30px);
+      position: relative;
+      z-index: 2;
+      flex: none
+    }
+
+    header .hl img {
+      height: clamp(40px, 6.2vh, 58px);
+      display: block
+    }
+
+    header .bk {
+      width: 36px;
+      height: 36px;
+      flex: none;
+      border-radius: 10px;
+      border: 1px solid #b9c8e3;
+      background: #fff;
+      color: #12408f;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(16, 44, 92, .10)
+    }
+
+    header .bk:hover {
+      border-color: #2f6fe4
+    }
+
+    header .logo {
+      font-weight: 800;
+      letter-spacing: .06em;
+      font-size: 20px;
+      line-height: 1;
+      color: var(--nv)
+    }
+
+    header .logo small {
+      display: block;
+      font-size: 9px;
+      letter-spacing: .2em;
+      margin-top: 3px;
+      color: #12408f;
+      opacity: 1;
+      font-weight: 700
+    }
+
+    header .sep {
+      width: 1px;
+      height: 46px;
+      background: #9fb3d3;
+      flex: none
+    }
+
+    header .tag {
+      background: none;
+      padding: 0;
+      border-radius: 0;
+      font-style: italic;
+      font-weight: 600;
+      color: #12408f;
+      font-size: clamp(12px, 1.15vw, 18px);
+      white-space: nowrap
+    }
+
+    header .tag i {
+      font-style: normal;
+      margin: 0 .7em;
+      opacity: .55
+    }
+
+    header .gr {
+      font-size: 11.5px;
+      color: var(--mu);
+      margin-top: 3px;
+      white-space: nowrap
+    }
+
+    header .hp {
+      flex: 1;
+      min-width: 0;
+      position: relative;
+      overflow: hidden
+    }
+
+    header .hp:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url(assets/header-photo.jpg) right center/cover no-repeat;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%);
+      mask-image: linear-gradient(90deg, transparent, #000 40%)
+    }
+
+    header .hr {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 1.2vw, 18px);
+      padding: 0 clamp(14px, 1.6vw, 26px) 0 clamp(54px, 5vw, 84px);
+      color: #fff;
+      flex: none
+    }
+
+    header .hr:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(100deg, #0a2a70, #0b3d94);
+      clip-path: polygon(44px 0, 100% 0, 100% 100%, 0 100%);
+      z-index: 0
+    }
+
+    header .hr>* {
+      position: relative;
+      z-index: 1
+    }
+
+    header .hr svg.fy {
+      width: clamp(30px, 2.6vw, 42px);
+      height: clamp(30px, 2.6vw, 42px);
+      flex: none
+    }
+
+    header .ht b {
+      display: block;
+      font-size: clamp(15px, 1.5vw, 23px);
+      font-weight: 800;
+      white-space: nowrap
+    }
+
+    header .ht span {
+      display: block;
+      font-size: clamp(9.5px, .8vw, 12px);
+      opacity: .92;
+      margin-top: 2px;
+      white-space: nowrap
+    }
+
+    header .ub {
+      padding: 4px 14px 4px 4px;
+      font-family: inherit
+    }
+
+    header .av {
+      width: 30px;
+      height: 30px;
+      font-size: 12px;
+      color: #0b3d94
+    }
+
+    header .menu {
+      top: 46px
+    }
+
+    @media(max-width:1000px) {
+
+      header .hp,
+      header .gr {
+        display: none
+      }
+
+      header .hp {
+        flex: 1
+      }
+    }
+
+    @media(max-width:700px) {
+
+      header .tag,
+      header .sep {
+        display: none
+      }
+    }
+
+    header .ht {
+      display: block;
+      flex: none;
+      justify-content: initial
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="hl">
+      <button class="bk" onclick="location.href='portal.html'" title="Back to portal">←</button>
+      <img src="assets/logo.png" alt="Mainetti Bangladesh"
+        onerror="this.outerHTML='&lt;div class=&quot;logo&quot;&gt;MAINETTI&lt;small&gt;BANGLADESH PVT. LTD.&lt;/small&gt;&lt;/div&gt;'">
+      <div class="sep"></div>
+      <div>
+        <div class="tag">Drive Efficiency<i>/</i>Ensure Quality<i>/</i>Grow Together</div>
+        <div class="gr" id="gr"></div>
+      </div>
+    </div>
+    <div class="hp"></div>
+    <div class="hr"><svg class="fy" viewBox="0 0 24 24">
+        <path fill="#fff" d="M2 21V10l6 3.6V10l6 3.6V4h3.4v9.6H22V21z" />
+        <path fill="rgba(11,61,148,.55)" d="M5 17h2.2v2.2H5zM10 17h2.2v2.2H10zM15 17h2.2v2.2H15z" />
+        <path fill="#fff" opacity=".7" d="M16.2 1.5h2.6v2h-2.6z" />
+      </svg>
+      <div class="ht"><b>Mixer Room</b><span id="hsub">Inventory Management</span></div>
+      <div class="user"><button class="ub" id="ub"><span class="av" id="av"></span><span id="un"></span> ▾</button>
+        <div class="menu" id="mn">
+          <div onclick="location.href='portal.html'">Portal</div>
+          <div onclick="ERP.signOut()">Sign out</div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="lay">
+    <aside id="sd"></aside>
+    <main id="v">
+      <div class="empty">Loading…</div>
+    </main>
+  </div>
+  <div id="mdl">
+    <div class="box" id="mbox"></div>
+  </div>
+  <div id="toast"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="erp.js"></script>
+  <script src="inv-config.js"></script>
+  <script src="inv-logic.js"></script>
+  <script src="inv-data.js"></script>
+  <script>
+    const $ = s => document.querySelector(s), p2 = n => String(n).padStart(2, "0"), f = InvLogic.fmt;
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const ymd = d => d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()), today = () => ymd(new Date());
+    const mStart = s => s.slice(0, 7) + "-01";
+    let ME, ADM = false, MY = null, UNITS = [], MATS = [], MM = new Map(), ALLOWNEG = false, tab = "entry", BUSY = false;
+    const ST = {
+      ent: { unit: null, date: today(), ref: "", rem: "", q: "", g: new Set(), c: new Set(), map: {}, stock: {}, op: {}, cl: {}, su: null },
+      pos: { view: "all", mode: "range", from: mStart(today()), to: today(), q: "", g: new Set(), c: new Set(), hz: true, rows: null },
+      led: { unit: "", from: "", to: "", type: "", q: "", rows: [] }, dash: { d: today() }, open: { unit: null, asOf: mStart(today()), q: "", g: new Set(), c: new Set(), cur: new Map(), in: {} }
+    };
+    const uname = id => (UNITS.find(u => u.id === id) || {}).name || id || "";
+    const aUnits = () => UNITS.filter(u => u.active);
+    const setMats = a => { MATS = a; MM = new Map(a.map(m => [m.id, m])) };
+    const groups = () => [...new Set(MATS.map(m => m.grp))].sort();
+    const toast = (t, bad) => { const e = $("#toast"); e.textContent = t; e.className = bad ? "bad" : ""; e.style.display = "block"; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.display = "none", bad ? 6000 : 2600) };
+    const ask = async fn => { try { return await fn() } catch (e) { toast(e.message || String(e), true); return undefined } };
+    const gOpts = sel => `<option value="">All groups</option>` + groups().map(g => `<option ${g === sel ? "selected" : ""}>${esc(g)}</option>`).join("");
+    const uOpts = (sel, all) => (all ? `<option value="">All units</option>` : "") + aUnits().map(u => `<option value="${u.id}" ${u.id === sel ? "selected" : ""}>${esc(u.name)}</option>`).join("");
+    const cOpts = (g, sel) => `<option value="">All categories</option>` + [...new Set(MATS.filter(m => !g || m.grp === g).map(m => m.category))].sort().map(c => `<option ${c === sel ? "selected" : ""}>${esc(c)}</option>`).join("");
+    /* ===== multi-select checkbox filter (search + Select all / Clear). Empty selection = all ===== */
+    const MS = {}, inS = (S, v) => !S.size || S.has(v);
+    const catList = gs => [...new Set(MATS.filter(m => !gs.size || gs.has(m.grp)).map(m => m.category))].sort();
+    const msText = m => m.sel.size === 0 ? m.all : m.sel.size === 1 ? [...m.sel][0] : m.sel.size + " selected";
+    function msBox(id, title, all, opts, sel, fn) { MS[id] = { all, opts, sel, fn }; return `<div class="fl"><span>${title}</span><button type="button" class="msb" id="msb_${id}" onclick="msOpen('${id}',event)">${esc(msText(MS[id]))}</button></div>` }
+    const gcPair = (k, S, fn) => msBox(k + "g", "Group", "All groups", groups(), S.g, () => { msSet(k + "c", catList(S.g)); fn() }) + msBox(k + "c", "Category Type", "All categories", catList(S.g), S.c, fn);
+    function msSet(id, opts) { const m = MS[id]; if (!m) return; m.opts = opts;[...m.sel].forEach(v => { if (!opts.includes(v)) m.sel.delete(v) }); const b = $("#msb_" + id); if (b) b.textContent = msText(m) }
+    function msClose() { const o = $("#msp"); if (o) o.remove() }
+    function msOpen(id, ev) {
+      ev.stopPropagation(); const same = $("#msp") && $("#msp").dataset.id === id; msClose(); if (same) return;
+      const r = $("#msb_" + id).getBoundingClientRect(), p = document.createElement("div"); p.id = "msp"; p.dataset.id = id; p.style.left = Math.max(6, Math.min(r.left, innerWidth - 272)) + "px"; p.style.top = r.bottom + 4 + "px"; p.onclick = e => e.stopPropagation();
+      p.innerHTML = `<input placeholder="Search..." oninput="msList('${id}',this.value)"><div class="msl" id="msl"></div><div class="msf"><button type="button" class="b" onclick="msAll('${id}')">Select all</button><button type="button" class="b" onclick="msClr('${id}')">Clear</button></div>`;
+      document.body.appendChild(p); msList(id, ""); p.querySelector("input").focus();
+    }
+    function msList(id, q) {
+      const m = MS[id], el = $("#msl"); m.q = (q || "").toLowerCase(); if (!el) return; const L = m.opts.filter(o => o.toLowerCase().includes(m.q));
+      el.innerHTML = L.map(o => `<label><input type="checkbox" ${m.sel.has(o) ? "checked" : ""} data-v="${esc(o)}" onchange="msPick('${id}',this.dataset.v,this.checked)"><span>${esc(o)}</span></label>`).join("") || `<div class="note" style="padding:8px">No match</div>`
+    }
+    function msDone(id) { const m = MS[id]; $("#msb_" + id).textContent = msText(m); msList(id, m.q || ""); m.fn() }
+    function msPick(id, v, on) { const m = MS[id]; on ? m.sel.add(v) : m.sel.delete(v); msDone(id) }
+    function msAll(id) { const m = MS[id]; m.opts.filter(o => o.toLowerCase().includes(m.q || "")).forEach(o => m.sel.add(o)); msDone(id) }
+    function msClr(id) { MS[id].sel.clear(); msDone(id) }
+    document.addEventListener("click", msClose); document.addEventListener("keydown", e => { if (e.key === "Escape") msClose() });
+    const match = (m, q) => !q || (m.item_name + " " + m.category + " " + m.grp).toLowerCase().includes(q.toLowerCase());
+    const modal = h => { $("#mbox").innerHTML = h; $("#mdl").style.display = "grid" }, closeM = () => $("#mdl").style.display = "none";
+    $("#mdl").onclick = e => { if (e.target.id === "mdl") closeM() };
+
+    /* ================= boot ================= */
+    (async () => {
+      try {
+        ME = await ERP.require(); if (!ME) return; ADM = ME.role === "admin";
+        const [ctx, u, m, neg] = await Promise.all([InvData.context(ME), InvData.units(), InvData.materials(), InvData.getAllowNeg()]);
+        MY = ctx.unit; UNITS = u; setMats(m); ALLOWNEG = neg;
+        const nm = ME.name || ME.login_id || "User"; $("#av").textContent = nm.split(/\s+/).map(x => x[0]).join("").slice(0, 2).toUpperCase(); $("#un").textContent = nm; { const h = new Date().getHours(); $("#gr").textContent = `Good ${h < 12 ? "morning" : h < 17 ? "afternoon" : "evening"}, ${String(nm).split(" ")[0]}. Here is your operation at a glance.` }
+        $("#hsub").innerHTML = "Inventory · " + (ADM ? "Admin · All units" : esc(uname(MY) || "No unit"));
+        $("#ub").onclick = e => { e.stopPropagation(); const m = $("#mn"); m.style.display = m.style.display === "block" ? "none" : "block" }; document.addEventListener("click", () => $("#mn").style.display = "none");
+        if (!ADM && !MY) { $("#sd").innerHTML = ""; $("#v").innerHTML = `<div class="card empty"><b>আপনার কোনো Unit assign করা নেই।</b><br>Admin-এর সাথে যোগাযোগ করুন।</div>`; return }
+        go(ADM ? "dash" : "entry");
+      } catch (e) { console.error(e); $("#v").innerHTML = `<div class="card"><b class="bad">Inventory load হয়নি</b><div class="note">${esc(e.message || e)}</div></div>` }
+    })();
+    const IC = {
+      entry: "M4 4h16v16H4zM12 8v8M8 12h8", pos: "M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9", led: "M5 4h14v16H5zM8 9h8M8 13h8M8 17h5", dash: "M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z",
+      mat: "M4 7l8-4 8 4-8 4zM4 12l8 4 8-4M4 17l8 4 8-4", open: "M5 21V4M5 4h13l-3 4 3 4H5", users: "M16 20v-2a4 4 0 00-8 0v2M12 12a3 3 0 100-6 3 3 0 000 6z", tools: "M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v3M12 19v3M2 12h3M19 12h3"
+    };
+    function go(t) {
+      tab = t; const T = [["entry", "Entry"], ["pos", "Stock Position"], ["led", "Ledger"], ...(ADM ? [["dash", "Dashboard"], ["mat", "Materials"], ["open", "Opening & Import"], ["users", "Users & Units"], ["tools", "Admin Tools"]] : [])];
+      $("#sd").innerHTML = `<div class="nv t" onclick="$('#sd').classList.toggle('col')"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></div>` +
+        T.map(([k, n]) => `<div class="nv ${k === t ? "on" : ""}" onclick="go('${k}')"><svg viewBox="0 0 24 24"><path d="${IC[k]}"/></svg><span>${n}</span></div>`).join("");
+      ({ entry: vEntry, pos: vPos, led: vLed, dash: vDash, mat: vMat, open: vOpen, users: vUsers, tools: vTools })[t]()
+    }
+
+    /* ================= Entry ================= */
+    async function vEntry() {
+      const E = ST.ent; if (!E.unit) E.unit = ADM ? (aUnits()[0] || {}).id : MY;
+      $("#v").innerHTML = `<div class="card"><div class="fr one">
+    <label>Unit ${ADM ? `<select onchange="entUnit(this.value)">${uOpts(E.unit)}</select>` : `<span class="chip">${esc(uname(MY))}</span>`}</label>
+    <label>Entry date <input type="date" value="${E.date}" max="${today()}" onchange="entDate(this.value)"></label>
+    <label>Ref / Challan no <input value="${esc(E.ref)}" oninput="ST.ent.ref=this.value"></label>
+    <label>Remarks <input value="${esc(E.rem)}" oninput="ST.ent.rem=this.value"></label>
+    <label>Search <input id="eq" value="${esc(E.q)}" placeholder="Item / category…" oninput="entFilter()"></label>
+    ${gcPair("e", E, entRows)}
+    <span class="mu" id="ecnt" style="align-self:center"></span><button class="b pri" style="margin-left:auto" onclick="entSave()">Save entries</button></div>
+    <div class="note">Monthly Inward/Outward: মাসের শেষ তারিখ (বা প্রকৃত তারিখ) দিয়ে প্রতিটি Item-এর পরিমাণ লিখুন। Entry একবার Save হলে বদলানো যায় না - ভুল হলে Admin Reverse করবে।</div></div>
+    <div class="card tw" id="etb"><div class="empty">Loading stock…</div></div>`;
+      await entStock(); entRows();
+    }
+    function entUnit(u) { ST.ent.unit = u; ST.ent.map = {}; ST.ent.su = null; vEntry() }
+    async function entDate(v) { if (!v) return; ST.ent.date = v; ST.ent.su = null; $("#etb").innerHTML = `<div class="empty">Loading stock…</div>`; await entStock(); entRows() }
+    /* Opening Stock = balance at the START of the entry date; Closing = Opening + saved movements that day + the Inward/Outward typed now. stock = balance today (used to block over-issue). */
+    async function entStock() {
+      const E = ST.ent, key = E.unit + "|" + E.date; if (E.su === key) return; const t = today(), d = E.date || t;
+      const [a, b] = await Promise.all([ask(() => InvData.position(d, d, E.unit)), d === t ? null : ask(() => InvData.position(t, t, E.unit))]);
+      E.op = {}; E.cl = {}; E.stock = {}; (a || []).forEach(r => { E.op[r.material_id] = +r.opening || 0; E.cl[r.material_id] = +r.closing || 0 });
+      if (d === t) E.stock = { ...E.cl }; else (b || []).forEach(r => E.stock[r.material_id] = +r.closing || 0); E.su = key
+    }
+    function entFilter() { ST.ent.q = $("#eq").value; entRows() }
+    function entRows() {
+      const E = ST.ent, L = MATS.filter(m => m.active && inS(E.g, m.grp) && inS(E.c, m.category) && match(m, E.q)).sort((a, b) => ((E.cl[b.id] || 0) > 0) - ((E.cl[a.id] || 0) > 0)), cap = 400, v = x => x == null ? "" : x;
+      $("#etb").innerHTML = L.length ? `<table><tr><th>Group</th><th>Category Type</th><th>Item Name</th><th>UOM</th><th class="n">Opening Stock</th><th class="n">Inward</th><th class="n">Outward</th><th class="n">Closing</th></tr>` +
+        L.slice(0, cap).map(m => {
+          const e = E.map[m.id] || {}; return `<tr><td class="mu">${esc(m.grp)}</td><td class="mu">${esc(m.category)}</td><td><b>${esc(m.item_name)}</b></td><td>${esc(m.unit_type)}</td><td class="n">${f(E.op[m.id] || 0)}</td>
+      <td class="n"><input type="number" min="0" step="any" value="${v(e.i)}" oninput="entSet(${m.id},'i',this.value)"></td><td class="n"><input type="number" min="0" step="any" value="${v(e.o)}" oninput="entSet(${m.id},'o',this.value)"></td><td class="n" id="ecl${m.id}"><b>${f((E.cl[m.id] || 0) + (e.i || 0) - (e.o || 0))}</b></td></tr>`
+        }).join("") +
+        `</table>${L.length > cap ? `<div class="note" style="padding:8px 12px">প্রথম ${cap}টি দেখানো হচ্ছে (মোট ${L.length}) - Search/Group দিয়ে ছোট করুন।</div>` : ""}` : `<div class="empty">কোনো Item পাওয়া যায়নি</div>`;
+      entCount();
+    }
+    function entSet(id, k, val) { const E = ST.ent, n = +val, e = E.map[id] = E.map[id] || {}; if (n > 0) e[k] = n; else delete e[k]; if (!e.i && !e.o) delete E.map[id]; const c = $("#ecl" + id); if (c) { const v = (E.cl[id] || 0) + (e.i || 0) - (e.o || 0); c.innerHTML = `<b class="${v < 0 ? "bad" : ""}">${f(v)}</b>` } entCount() }
+    function entCount() { const n = Object.keys(ST.ent.map).length, e = $("#ecnt"); if (e) e.textContent = n ? n + " item(s) pending" : "" }
+    async function entSave() {
+      if (BUSY) return; const E = ST.ent, V = InvLogic.validateEntry(E.map, E.stock, MM, ALLOWNEG);
+      if (!E.date) return toast("Date দিন", true); if (!V.n) return toast("কোনো Inward/Outward লেখা হয়নি", true);
+      if (V.errs.length) return toast(V.errs.slice(0, 4).join(" · ") + (V.errs.length > 4 ? " …" : ""), true);
+      if (!confirm(`${uname(E.unit)} · ${E.date}\n${V.n} item-এর entry Save করবেন? Save হলে বদলানো যাবে না।`)) return;
+      BUSY = true; const rows = Object.entries(E.map).map(([id, v]) => ({ material_id: +id, inward: v.i || 0, outward: v.o || 0 }));
+      const n = await ask(() => InvData.postEntries(E.unit, E.date, rows, E.ref, E.rem)); BUSY = false;
+      if (n != null) { toast(n + " transaction saved"); E.map = {}; E.su = null; await entStock(); entRows() }
+    }
+
+    /* ================= Stock Position ================= */
+    function vPos() {
+      const P = ST.pos;
+      $("#v").innerHTML = `<div class="card"><div class="fr">
+    ${ADM ? `<label>View <select id="pv" onchange="ST.pos.view=this.value;posGo()"><option value="all" ${P.view === "all" ? "selected" : ""}>All units combined</option>${uOpts(P.view)}</select></label>` : `<label>Unit <span class="chip">${esc(uname(MY))}</span></label>`}
+    <label>Mode <select id="pm" onchange="ST.pos.mode=this.value;vPos()"><option value="range" ${P.mode === "range" ? "selected" : ""}>Date range</option><option value="day" ${P.mode === "day" ? "selected" : ""}>As on date</option></select></label>
+    ${P.mode === "range" ? `<label>From <input type="date" id="pf" value="${P.from}"></label><label>To <input type="date" id="pt" value="${P.to}"></label>` : `<label>Date <input type="date" id="pt" value="${P.to}"></label>`}
+    ${gcPair("p", P, posDraw)}
+    <label>Search <input id="pq" value="${esc(P.q)}" oninput="ST.pos.q=this.value;posDraw()"></label>
+    <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" ${P.hz ? "checked" : ""} onchange="ST.pos.hz=this.checked;posDraw()">Hide zero rows</label>
+    <button class="b pri" onclick="posGo()">Show</button><button class="b" onclick="posXls()">⬇ Excel</button></div></div><div id="pbd"><div class="empty">Loading…</div></div>`;
+      posGo();
+    }
+    async function posGo() {
+      const P = ST.pos; P.to = $("#pt").value || today(); P.from = P.mode === "range" ? ($("#pf").value || mStart(P.to)) : P.to;
+      if (P.from > P.to) return toast("From date, To date-এর পরে হতে পারে না", true);
+      $("#pbd").innerHTML = `<div class="empty">Loading…</div>`; const unit = ADM ? (P.view === "all" ? null : P.view) : MY;
+      const rows = await ask(() => InvData.position(P.from, P.to, unit)); if (!rows) return; P.rows = rows; posDraw();
+    }
+    function posList() {
+      const P = ST.pos, C = InvLogic.combine(P.rows || []);
+      return MATS.filter(m => (m.active || C.has(m.id)) && inS(P.g, m.grp) && inS(P.c, m.category) && match(m, P.q) && (!P.hz || !InvLogic.isZero(C.get(m.id))))
+        .map(m => ({ m, e: C.get(m.id) || { opening: 0, inward: 0, outward: 0, closing: 0, by: {} } }));
+    }
+    function posDraw() {
+      const P = ST.pos; if (!P.rows) return; const L = posList(), U = aUnits(), showU = ADM && P.view === "all", cap = 500, T = new Map();
+      L.forEach(({ m, e }) => { const t = T.get(m.unit_type) || { o: 0, i: 0, x: 0, c: 0 }; t.o += e.opening; t.i += e.inward; t.x += e.outward; t.c += e.closing; T.set(m.unit_type, t) });
+      $("#pbd").innerHTML = `<div class="card tw" style="margin-bottom:10px">${L.length ? `<table><tr><th>Group</th><th>Category Type</th><th>Item Name</th><th class="n">Box Qty</th><th>UOM</th><th class="n">Unit Opening</th><th class="n">Inward</th><th class="n">Outward</th><th class="n">Closing</th>${showU ? U.map(u => `<th class="n">${esc(u.name)}</th>`).join("") : ""}</tr>` +
+        L.slice(0, cap).map(({ m, e }) => `<tr><td class="mu">${esc(m.grp)}</td><td class="mu">${esc(m.category)}</td><td><b>${esc(m.item_name)}</b>${m.active ? "" : ` <span class="tag off">inactive</span>`}</td><td class="n mu">${m.pack_size == null ? "" : f(m.pack_size)}</td><td>${esc(m.unit_type)}</td>
+      <td class="n">${f(e.opening)}</td><td class="n ok">${f(e.inward)}</td><td class="n bad">${f(e.outward)}</td><td class="n"><b>${f(e.closing)}</b></td>${showU ? U.map(u => `<td class="n mu">${f(e.by[u.id] || 0)}</td>`).join("") : ""}</tr>`).join("") +
+        `</table>${L.length > cap ? `<div class="note" style="padding:8px 12px">প্রথম ${cap}টি দেখানো হচ্ছে (মোট ${L.length}) - পুরো তালিকা Excel-এ পাবেন।</div>` : ""}` : `<div class="empty">এই সময়ে কোনো stock/transaction নেই</div>`}</div>
+    ${T.size ? `<div class="card"><b>Totals by UOM</b> <span class="note">(আলাদা UOM যোগ করা হয় না)</span><table style="margin-top:6px"><tr><th>UOM</th><th class="n">Opening</th><th class="n">Inward</th><th class="n">Outward</th><th class="n">Closing</th></tr>` +
+          [...T].sort().map(([k, t]) => `<tr><td><b>${esc(k)}</b></td><td class="n">${f(t.o)}</td><td class="n">${f(t.i)}</td><td class="n">${f(t.x)}</td><td class="n"><b>${f(t.c)}</b></td></tr>`).join("") + `</table></div>` : ""}`;
+    }
+    function posXls() {
+      const P = ST.pos; if (!P.rows) return toast("আগে Show চাপুন", true); const U = aUnits(), showU = ADM && P.view === "all";
+      const A = [["Group", "Category Type", "Item Name", "Box Qty", "UOM", "Unit Opening", "Inward", "Outward", "Closing", ...(showU ? U.map(u => u.name + " Closing") : [])]];
+      posList().forEach(({ m, e }) => A.push([m.grp, m.category, m.item_name, m.pack_size, m.unit_type, e.opening, e.inward, e.outward, e.closing, ...(showU ? U.map(u => e.by[u.id] || 0) : [])]));
+      const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(A), "Stock Position");
+      XLSX.writeFile(wb, `Stock_Position_${ADM ? P.view : MY}_${P.from}_${P.to}.xlsx`);
+    }
+
+    /* ================= Ledger ================= */
+    function vLed() {
+      const L = ST.led;
+      $("#v").innerHTML = `<div class="card"><div class="fr">${ADM ? `<label>Unit <select id="lu">${uOpts(L.unit, true)}</select></label>` : ""}
+    <label>From <input type="date" id="lf" value="${L.from}"></label><label>To <input type="date" id="lt" value="${L.to}"></label>
+    <label>Type <select id="ly"><option value="">All</option><option value="IN" ${L.type === "IN" ? "selected" : ""}>Inward</option><option value="OUT" ${L.type === "OUT" ? "selected" : ""}>Outward</option></select></label>
+    <label>Search item <input id="lq" value="${esc(L.q)}"></label><button class="b pri" onclick="ledGo()">Show</button></div><div class="note">সর্বশেষ ৩০০টি transaction. Transaction বদলানো/মোছা যায় না${ADM ? " - ভুল হলে Reverse করুন" : ""}।</div></div><div id="lbd"></div>`;
+      ledGo();
+    }
+    async function ledGo() {
+      const L = ST.led; L.unit = ADM ? $("#lu").value : ""; L.from = $("#lf").value; L.to = $("#lt").value; L.type = $("#ly").value; L.q = $("#lq").value;
+      const rows = await ask(() => InvData.transactions({ unit: ADM ? L.unit : MY, from: L.from, to: L.to, type: L.type })); if (!rows) return;
+      const rev = new Set(rows.filter(r => r.reversal_of).map(r => r.reversal_of)), q = L.q.toLowerCase(), mm = r => r.inv_materials || {};
+      const R = rows.filter(r => !q || (mm(r).item_name || "").toLowerCase().includes(q));
+      $("#lbd").innerHTML = `<div class="card tw">${R.length ? `<table><tr><th>#</th><th>Date</th><th>Unit</th><th>Item</th><th>Type</th><th class="n">Qty</th><th>UOM</th><th>Ref</th><th>Remarks</th><th>By</th>${ADM ? "<th></th>" : ""}</tr>` +
+        R.map(r => `<tr><td class="mu">${r.id}</td><td>${r.tx_date}</td><td>${esc(uname(r.unit_id))}</td><td><b>${esc(mm(r).item_name || r.material_id)}</b></td><td><span class="tag ${r.tx_type === "IN" ? "in" : "out"}">${r.tx_type === "IN" ? "Inward" : "Outward"}</span></td>
+    <td class="n ${r.qty < 0 ? "bad" : ""}">${f(r.qty)}</td><td>${esc(mm(r).unit_type || "")}</td><td>${esc(r.ref_no || "")}</td><td class="mu">${esc(r.remarks || "")}</td><td class="mu">${esc(r.created_by_name || r.created_by_login || "")}<br><span style="font-size:11px">${(r.created_at || "").slice(0, 16).replace("T", " ")}</span></td>
+    ${ADM ? `<td>${r.reversal_of ? `<span class="tag off">reversal</span>` : rev.has(r.id) ? `<span class="tag off">reversed</span>` : `<button class="b sm red" onclick="txRev(${r.id})">Reverse</button>`}</td>` : ""}</tr>`).join("") + `</table>` : `<div class="empty">কোনো transaction নেই</div>`}</div>`;
+    }
+    async function txRev(id) {
+      const r = prompt("Transaction #" + id + " Reverse করার কারণ লিখুন:"); if (r === null) return; if (!r.trim()) return toast("কারণ দিন", true);
+      if (await ask(async () => { await InvData.reverse(id, r.trim()); return true })) { toast("Reversed"); ledGo() }
+    }
+
+    /* ================= Dashboard (admin) ================= */
+    async function vDash() {
+      const d = ST.dash.d || today(); $("#v").innerHTML = `<div class="card"><div class="fr"><label>As on date <input type="date" id="dd" value="${d}" max="${today()}"></label><button class="b pri" onclick="ST.dash.d=$('#dd').value;vDash()">Show</button></div></div><div class="empty">Loading…</div>`;
+      const [cl, mo] = await Promise.all([ask(() => InvData.position(d, d, null)), ask(() => InvData.position(mStart(d), d, null))]); if (!cl || !mo) return;
+      const U = aUnits(), col = { u1: "var(--u1)", u2: "var(--u2)", u3: "var(--u3)" }, c = u => col[u.id] || "#6b7a99";
+      const inStock = u => cl.filter(r => r.unit_id === u.id && +r.closing > 0).length, rcv = u => mo.filter(r => r.unit_id === u.id && +r.inward > 0).length, iss = u => mo.filter(r => r.unit_id === u.id && +r.outward > 0).length;
+      const byT = InvLogic.sumBy(cl, MM, m => m.unit_type), byG = InvLogic.sumBy(cl, MM, m => m.grp + "\u0001" + m.unit_type);
+      const bars = [...byT].sort().map(([t, e]) => {
+        const mx = Math.max(1, ...U.map(u => e.by[u.id] || 0)); return `<div class="row"><b>${esc(t)}</b><div>${U.map(u => `<div class="bar" style="width:${Math.max(1, (e.by[u.id] || 0) / mx * 100)}%;background:${c(u)};margin:2px 0" title="${esc(u.name)}: ${f(e.by[u.id] || 0)}"></div>`).join("")}</div>
+    <div class="n" style="font-size:12px">${U.map(u => `<div>${f(e.by[u.id] || 0)}</div>`).join("")}<b>= ${f(e.all)}</b></div></div>`
+      }).join("");
+      $("#v").innerHTML = `<div class="card"><div class="fr"><label>As on date <input type="date" id="dd" value="${d}" max="${today()}"></label><button class="b pri" onclick="ST.dash.d=$('#dd').value;vDash()">Show</button></div></div>
+    <div class="kpis">${U.map(u => `<div class="kpi" style="border-top:4px solid ${c(u)}"><span>${esc(u.name)}</span><b>${inStock(u)}</b><span>items in stock · received ${rcv(u)} · issued ${iss(u)} items this month</span></div>`).join("")}
+    <div class="kpi" style="border-top:4px solid var(--nv)"><span>Material Master</span><b>${MATS.filter(m => m.active).length}</b><span>active of ${MATS.length} items (common to all units)</span></div></div>
+    <div class="card"><b>Closing stock comparison by UOM</b><div class="lg" style="margin-top:8px">${U.map(u => `<span><i style="background:${c(u)}"></i>${esc(u.name)}</span>`).join("")}<span>Combined = sum</span></div><div class="bars">${bars || `<div class="empty">No stock yet</div>`}</div></div>
+    <div class="card tw"><table><tr><th>Group</th><th>UOM</th>${U.map(u => `<th class="n">${esc(u.name)}</th>`).join("")}<th class="n">Combined</th></tr>` +
+        [...byG].sort().map(([k, e]) => { const [g, t] = k.split("\u0001"); return `<tr><td>${esc(g)}</td><td>${esc(t)}</td>${U.map(u => `<td class="n">${f(e.by[u.id] || 0)}</td>`).join("")}<td class="n"><b>${f(e.all)}</b></td></tr>` }).join("") + `</table></div>`;
+    }
+
+    /* ================= Materials (admin) ================= */
+    let MQ = { q: "", g: new Set(), c: new Set(), s: "" };
+    function vMat() {
+      $("#v").innerHTML = `<div class="card"><div class="fr"><label>Search <input id="mq" value="${esc(MQ.q)}" oninput="MQ.q=this.value;matDraw()"></label>${gcPair("m", MQ, matDraw)}
+    <label>Status <select onchange="MQ.s=this.value;matDraw()"><option value="">All</option><option value="a" ${MQ.s === "a" ? "selected" : ""}>Active</option><option value="i" ${MQ.s === "i" ? "selected" : ""}>Inactive</option></select></label>
+    <button class="b pri" style="margin-left:auto" onclick="matForm()">+ Add Material</button></div>
+    <div class="note">Material Master একটাই - নতুন/Edit করলে ৩টি Unit-এ একসাথে প্রযোজ্য। Excel দিয়ে একবারে Upload: <b>Admin › Data Manager › Mixer Room › Material Master</b>। Transaction থাকলে Delete নয় - Deactivate করুন।</div></div><div id="mbd"></div>`;
+      matDraw();
+    }
+    function matDraw() {
+      const L = MATS.filter(m => inS(MQ.g, m.grp) && inS(MQ.c, m.category) && (!MQ.s || (MQ.s === "a") === m.active) && match(m, MQ.q)), cap = 400;
+      $("#mbd").innerHTML = `<div class="card tw">${L.length ? `<table><tr><th>Group</th><th>Category Type</th><th>Item Name</th><th>UOM</th><th class="n">Box Qty</th><th>Status</th><th></th></tr>` +
+        L.slice(0, cap).map(m => `<tr><td class="mu">${esc(m.grp)}</td><td class="mu">${esc(m.category)}</td><td><b>${esc(m.item_name)}</b></td><td>${esc(m.unit_type)}</td><td class="n">${m.pack_size == null ? "" : f(m.pack_size)}</td>
+    <td><span class="tag ${m.active ? "in" : "off"}">${m.active ? "Active" : "Inactive"}</span></td><td style="white-space:nowrap"><button class="b sm" onclick="matForm(${m.id})">Edit</button> <button class="b sm" onclick="matTog(${m.id})">${m.active ? "Deactivate" : "Activate"}</button> <button class="b sm red" onclick="matDel(${m.id})">Delete</button></td></tr>`).join("") +
+        `</table>${L.length > cap ? `<div class="note" style="padding:8px 12px">প্রথম ${cap}টি (মোট ${L.length})</div>` : ""}` : `<div class="empty">কোনো Material নেই - Data Manager থেকে Excel Upload করুন বা Add করুন</div>`}</div>`;
+    }
+    function matForm(id) {
+      const m = id ? MM.get(id) : { grp: "", category: "", item_name: "", unit_type: "", pack_size: "", active: true }, uts = [...new Set(["KG", "BAG", "BOX", "PCS", "PKT", ...MATS.map(x => x.unit_type)])].sort();
+      modal(`<h3>${id ? "Edit" : "Add"} Material</h3><div class="g"><label>Group<input id="fg" list="dg" value="${esc(m.grp)}"></label><label>Category Type<input id="fc" list="dc" value="${esc(m.category)}"></label>
+    <label>Item Name<input id="fn" value="${esc(m.item_name)}"></label><label>UOM<select id="ft">${uts.map(u => `<option ${u === m.unit_type ? "selected" : ""}>${esc(u)}</option>`).join("")}</select></label>
+    <label>Box Qty (optional)<input id="fp" type="number" step="any" value="${m.pack_size ?? ""}"></label></div>
+    <datalist id="dg">${groups().map(g => `<option value="${esc(g)}">`).join("")}</datalist><datalist id="dc">${[...new Set(MATS.map(x => x.category))].sort().map(g => `<option value="${esc(g)}">`).join("")}</datalist>
+    <div class="fr" style="margin:14px 0 0;justify-content:flex-end"><button class="b" onclick="closeM()">Cancel</button><button class="b pri" onclick="matSave(${id || 0})">Save</button></div>`);
+    }
+    async function matSave(id) {
+      const m = { id: id || undefined, grp: $("#fg").value.trim(), category: $("#fc").value.trim(), item_name: $("#fn").value.trim(), unit_type: $("#ft").value.trim(), pack_size: $("#fp").value === "" ? null : +$("#fp").value };
+      if (!m.grp || !m.category || !m.item_name || !m.unit_type) return toast("Group, Category, Item Name ও UOM দিতে হবে", true);
+      const k = InvLogic.nameKey(m.item_name); if (MATS.some(x => x.id !== id && InvLogic.nameKey(x.item_name) === k)) return toast("Duplicate - এই নামে Material আগে থেকেই আছে", true);
+      if (id) m.active = MM.get(id).active;
+      if (await ask(async () => { await InvData.saveMaterial(m); return true })) { closeM(); await reloadMats(); toast("Saved - ৩টি Unit-এ প্রযোজ্য"); vMat() }
+    }
+    async function reloadMats() { setMats(await InvData.materials()) }
+    async function matTog(id) { const m = MM.get(id); if (await ask(async () => { await InvData.setActive(id, !m.active); return true })) { await reloadMats(); matDraw() } }
+    async function matDel(id) {
+      const m = MM.get(id); if (!confirm(`“${m.item_name}” Delete করবেন?\n(Transaction/Opening থাকলে Delete হবে না)`)) return;
+      if (await ask(async () => { await InvData.deleteMaterial(id); return true })) { await reloadMats(); matDraw(); toast("Deleted") }
+    }
+
+    /* ================= Opening stock (admin) ================= */
+    async function vOpen() {
+      const O = ST.open; if (!O.unit) O.unit = (aUnits()[0] || {}).id;
+      $("#v").innerHTML = `<div class="card"><b>Excel Import</b> <span class="note">- Openning + Inward + Outward একসাথে</span>
+    <div class="note">Excel-এ ৩টি sheet থাকবে: <b>Openning</b>, <b>Inward</b>, <b>Outward</b> - column: Date · Unit Name · Group · Category Type · Item Name · (Openning / Inward / Outward)। Opening সেই তারিখের (যেমন 1 Dec) শুরুর stock; Inward/Outward-এর প্রতিটি Unit ও তারিখের entry Ledger-এ জমা হয়। আবার Upload করলেও Duplicate হয় না - শুধু নতুন তারিখের/Item-এর row যোগ হয়। তারপর থেকে সরাসরি online Entry চালু করা যায়।</div>
+    <div class="fr"><label class="b pri" style="cursor:pointer">⬆ Attach Excel &amp; Import<input type="file" accept=".xlsx,.xls" hidden onchange="xlUp(this)"></label></div><pre class="xlog" id="xlog"></pre></div>
+    <div class="card"><div class="fr"><label>Unit <select onchange="ST.open.unit=this.value;ST.open.in={};vOpen()">${uOpts(O.unit)}</select></label>
+    <label>Opening as of (stock at START of this date) <input type="date" id="oa" value="${O.asOf}" onchange="ST.open.asOf=this.value"></label>
+    <label>Search <input id="oq" value="${esc(O.q)}" oninput="ST.open.q=this.value;opDraw()"></label>${gcPair("o", O, opDraw)}
+    <button class="b pri" style="margin-left:auto" onclick="opSave()">Save opening</button></div>
+    <div class="note">এই তারিখের আগের transaction হিসাবে ধরা হয় না। Opening শুধু Admin দিতে পারে; মাস Close হলে lock হয়ে যায়। শুধু যে ঘরে লিখবেন সেগুলোই Save হবে।</div></div><div id="obd"><div class="empty">Loading…</div></div>`;
+      const rows = await ask(() => InvData.openings(O.unit)); if (!rows) return; O.cur = new Map(rows.map(r => [r.material_id, r])); opDraw();
+    }
+    async function xlUp(inp) {
+      const file = inp.files[0]; inp.value = ""; if (!file || BUSY) return;
+      const lg = $("#xlog"), log = t => { lg.textContent += t + "\n"; lg.scrollTop = 1e9 }; lg.style.display = "block"; lg.textContent = ""; BUSY = true;
+      try {
+        log("ফাইল পড়া হচ্ছে: " + file.name);
+        const wb = XLSX.read(await file.arrayBuffer(), { type: "array" }), sh = {}; wb.SheetNames.forEach(n => sh[n] = XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: true, defval: null }));
+        const P = InvLogic.parseImport(sh); if (!P.found.length) throw new Error("Openning / Inward / Outward নামে কোনো sheet পাওয়া যায়নি");
+        log(`Sheet: ${P.found.join(", ")} · Opening ${P.opening.length} · Inward ${P.inward.length} · Outward ${P.outward.length} row`); P.problems.slice(0, 10).forEach(x => log("⚠ " + x));
+        await reloadMats(); const Z = InvLogic.buildPlan(P, aUnits(), new Map(MATS.map(m => [InvLogic.nameKey(m.item_name), m])));
+        if (Z.unknownUnits.length) throw new Error("Unit মেলেনি: " + Z.unknownUnits.join(", ") + "\\nAdmin Tools › unit names-এ Unit-এর নাম Excel-এর সাথে মেলান (Unit-01 / Unit-03 / Unit-05), তারপর আবার Upload করুন।");
+        if (Z.unknownItems.length) { log(`⚠ Material Master-এ নেই/inactive (${Z.unknownItems.length}) - এই row গুলো বাদ যাবে:`); Z.unknownItems.slice(0, 15).forEach(x => log("   " + x)) }
+        Object.entries(Z.ranges).forEach(([u, g]) => log(`${uname(u)}: Inward ${g.IN || "-"} পর্যন্ত · Outward ${g.OUT || "-"} পর্যন্ত`));
+        log(`Import হবে: Opening ${Z.opening.length} item · Transaction ${Z.tx.length} (Inward ${Z.tx.filter(t => t.tx_type === "IN").length}, Outward ${Z.tx.filter(t => t.tx_type === "OUT").length})${Z.merged ? " · একই দিনের " + Z.merged + " row যোগ করা হয়েছে" : ""}`);
+        Z.dupOpening.forEach(x => log("⚠ Opening duplicate: " + x));
+        if (Z.negatives.length) { log(`⚠ ${Z.negatives.length}টি Item-এর stock মাঝে negative হয় (Outward > available) - তবু import হবে, Excel-এর তথ্য যাচাই করুন:`); Z.negatives.slice(0, 15).forEach(x => log("   " + x)) }
+        if (!Z.opening.length && !Z.tx.length) throw new Error("Import করার মতো কিছু নেই");
+        if (!confirm(`Opening ${Z.opening.length} item ও Transaction ${Z.tx.length}টি import করবেন?\n(Transaction একবার জমা হলে বদলানো যায় না; আবার Upload করলে Duplicate হবে না)`)) { log("বাতিল করা হয়েছে"); return }
+        if (Z.opening.length) { await InvData.saveOpenings(Z.opening); log(`✔ Opening saved: ${Z.opening.length}`) }
+        let ins = 0, skp = 0, conf = [];
+        for (let i = 0; i < Z.tx.length; i += 500) {
+          const R = await InvData.importTransactions(Z.tx.slice(i, i + 500).map(t => ({ unit_id: t.unit_id, material_id: t.material_id, tx_date: t.tx_date, tx_type: t.tx_type, qty: t.qty })));
+          ins += R.inserted; skp += R.skipped; conf = conf.concat(R.conflicts || []); log(`… ${Math.min(i + 500, Z.tx.length)}/${Z.tx.length}`)
+        }
+        log(`✔ Transaction নতুন: ${ins} · আগেই ছিল (বাদ): ${skp}`);
+        if (conf.length) { log(`⚠ ${conf.length}টি row-তে আগের সংরক্ষিত qty থেকে আলাদা - বদলানো হয়নি (Ledger থেকে Reverse করে আবার Upload করুন):`); conf.slice(0, 10).forEach(c => log(`   ${uname(c.unit_id)} ${c.tx_date} ${c.tx_type} #${c.material_id}: file ${c.file_qty} ≠ saved ${c.saved_qty}`)) }
+        log("সম্পূর্ণ। এখন Stock Position ও Entry-তে নতুন stock দেখা যাবে।"); ST.ent.su = null; vOpenReload();
+      } catch (e) { log("✖ " + (e.message || JSON.stringify(e))) } finally { BUSY = false }
+    }
+    async function vOpenReload() { const O = ST.open, rows = await ask(() => InvData.openings(O.unit)); if (rows) { O.cur = new Map(rows.map(r => [r.material_id, r])); opDraw() } }
+    function opDraw() {
+      const O = ST.open, L = MATS.filter(m => m.active && inS(O.g, m.grp) && inS(O.c, m.category) && match(m, O.q)), cap = 400;
+      $("#obd").innerHTML = `<div class="card tw">${L.length ? `<table><tr><th>Group</th><th>Item Name</th><th>UOM</th><th class="n">Saved opening</th><th class="n">New opening</th></tr>` +
+        L.slice(0, cap).map(m => {
+          const c = O.cur.get(m.id); return `<tr><td class="mu">${esc(m.grp)}</td><td><b>${esc(m.item_name)}</b></td><td>${esc(m.unit_type)}</td><td class="n mu">${c ? f(c.qty) + " @ " + c.as_of : "-"}</td>
+    <td class="n"><input type="number" min="0" step="any" value="${O.in[m.id] ?? ""}" oninput="opSet(${m.id},this.value)"></td></tr>`
+        }).join("") + `</table>${L.length > cap ? `<div class="note" style="padding:8px 12px">প্রথম ${cap}টি (মোট ${L.length})</div>` : ""}` : `<div class="empty">কোনো Item নেই</div>`}</div>`;
+    }
+    function opSet(id, v) { if (v === "" || +v < 0) delete ST.open.in[id]; else ST.open.in[id] = +v }
+    async function opSave() {
+      const O = ST.open, rows = Object.entries(O.in).map(([id, q]) => ({ unit_id: O.unit, material_id: +id, as_of: O.asOf, qty: q }));
+      if (!O.asOf) return toast("Date দিন", true); if (!rows.length) return toast("কোনো Opening লেখা হয়নি", true);
+      if (!confirm(`${uname(O.unit)} · ${O.asOf}\n${rows.length} item-এর Opening Save করবেন?`)) return;
+      if (await ask(async () => { await InvData.saveOpenings(rows); return true })) { toast("Opening saved"); O.in = {}; vOpen() }
+    }
+
+    /* ================= Users & Units (admin) ================= */
+    async function vUsers() {
+      $("#v").innerHTML = `<div class="empty">Loading…</div>`; const [P, UU] = await Promise.all([ask(() => InvData.profiles()), ask(() => InvData.userUnits())]); if (!P || !UU) return;
+      const M = new Map(UU.map(r => [r.user_id, r.unit_id]));
+      $("#v").innerHTML = `<div class="card"><div class="note">প্রতিটি User একটি Unit-এ assign হবে - সে শুধু ওই Unit-এর Entry ও Stock দেখতে পারবে (Database-level RLS)। Unit ছাড়া User Inventory ব্যবহার করতে পারবে না। Admin সব Unit দেখে।</div></div>
+    <div class="card tw"><table><tr><th>Login ID</th><th>Name</th><th>Role</th><th>Status</th><th>Unit</th></tr>` + P.map(u => `<tr><td>${esc(u.login_id)}</td><td><b>${esc(u.name)}</b></td><td>${esc(u.role)}</td><td><span class="tag ${u.active ? "in" : "off"}">${u.active ? "Active" : "Inactive"}</span></td>
+    <td>${u.role === "admin" ? `<span class="mu">All units (Admin)</span>` : `<select onchange="usrSet('${u.id}',this.value)"><option value="">- not assigned -</option>${uOpts(M.get(u.id))}</select>`}</td></tr>`).join("") + `</table></div>`;
+    }
+    async function usrSet(id, u) { if (await ask(async () => { await InvData.assignUnit(id, u); return true })) toast(u ? "Unit assigned" : "Unit removed") }
+
+    /* ================= Admin tools ================= */
+    async function vTools() {
+      $("#v").innerHTML = `<div class="empty">Loading…</div>`; const [cm, sd] = await Promise.all([ask(() => InvData.closedMonths()), ask(() => InvData.snapshotDates())]); if (!cm || !sd) return;
+      const lm = new Date(); lm.setDate(1); lm.setMonth(lm.getMonth() - 1);
+      $("#v").innerHTML = `<div class="card"><b>Settings</b><div class="fr" style="margin-top:8px"><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" ${ALLOWNEG ? "checked" : ""} onchange="toolNeg(this.checked)">Negative stock-এর অনুমতি (Outward &gt; available) - সাধারণত বন্ধ রাখুন</label></div>
+    <div class="fr">${UNITS.map(u => `<label>${esc(u.id)} name<input id="un_${u.id}" value="${esc(u.name)}"></label>`).join("")}<button class="b" onclick="toolUnits()">Save unit names</button></div></div>
+    <div class="card"><b>Daily snapshot</b><div class="note">Date-wise Stock History database-এ সংরক্ষণ হয়। (Stock Position যেকোনো তারিখের হিসাব ledger থেকেই দেখায়; snapshot হলো সংরক্ষিত রেকর্ড।) Auto করতে SQL-এর শেষে pg_cron লাইন দেখুন।</div>
+    <div class="fr"><label>Date <input type="date" id="sd" value="${today()}" max="${today()}"></label><button class="b pri" onclick="toolSnap()">Save snapshot</button></div></div>
+    <div class="card"><b>Month close</b><div class="note">Month Close করলে সেই মাসের Opening/Closing সব Unit-এর জন্য সংরক্ষিত হয়, এবং ওই মাসে আর কোনো entry/opening বদলানো যায় না। পরের মাসের Opening = এই মাসের Closing (স্বয়ংক্রিয়)। এটি ফেরত নেওয়া যায় না।</div>
+    <div class="fr"><label>Month <input type="month" id="cm" value="${ymd(lm).slice(0, 7)}"></label><button class="b red" onclick="toolClose()">Close month</button></div>
+    <div class="note">Closed: ${cm.length ? cm.map(r => `<span class="chip">${r.month.slice(0, 7)}</span>`).join(" ") : "none"}</div></div>
+    <div class="card"><b>Saved snapshots</b>${sd.length ? `<table style="margin-top:6px"><tr><th>Type</th><th>Date</th><th class="n">Rows</th><th>Saved at</th></tr>${sd.map(r => `<tr><td>${r.snap_type === "M" ? "Monthly" : "Daily"}</td><td>${r.snap_date}</td><td class="n">${r.n}</td><td class="mu">${(r.taken_at || "").slice(0, 16).replace("T", " ")}</td></tr>`).join("")}</table>` : `<div class="note">কোনো snapshot নেই</div>`}</div>
+    <div class="card"><b>Backup</b><div class="note">সব inventory data (Master, Opening, Transactions, Snapshots) একটি portable JSON ফাইলে - ভবিষ্যতে Local Database-এ Migration বা Backup-এর জন্য।</div><button class="b" onclick="toolBackup()">⬇ Download JSON backup</button></div>`;
+    }
+    async function toolNeg(on) { if (await ask(async () => { await InvData.setAllowNeg(on); return true })) { ALLOWNEG = on; toast("Saved") } else vTools() }
+    async function toolUnits() { if (await ask(async () => { for (const u of UNITS) { const n = $("#un_" + u.id).value.trim(); if (n && n !== u.name) await InvData.renameUnit(u.id, n) } UNITS = await InvData.units(); return true })) toast("Saved") }
+    async function toolSnap() { const n = await ask(() => InvData.snapshot($("#sd").value)); if (n != null) { toast(n + " row saved"); vTools() } }
+    async function toolClose() {
+      const m = $("#cm").value; if (!m) return toast("Month দিন", true);
+      if (!confirm(`${m} Close করবেন?\nSnapshot সংরক্ষিত হবে এবং এই মাসে আর কোনো পরিবর্তন করা যাবে না। এটি ফেরত নেওয়া যায় না।`)) return;
+      const n = await ask(() => InvData.closeMonth(m + "-01")); if (n != null) { toast(`${m} closed · ${n} rows`); vTools() }
+    }
+    async function toolBackup() {
+      const b = await ask(() => InvData.backup()); if (!b) return;
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(b)], { type: "application/json" })); a.download = `inventory_backup_${today()}.json`; a.click(); toast("Backup downloaded");
+    }
+  </script>
+</body>
+
+</html>
