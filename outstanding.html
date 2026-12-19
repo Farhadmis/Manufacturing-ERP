@@ -2575,6 +2575,211 @@
       white-space: nowrap
     }
   </style>
+  <style id="bs-css">
+    /* ===== Buyer Order & Stock Analysis (light header like FG Inward) ===== */
+    .bsc .bh #bs-t {
+      font-size: clamp(13px, 1.1vw, 16px);
+      font-weight: 800;
+      flex: 1
+    }
+
+    .bsa {
+      display: flex;
+      gap: 8px;
+      margin-left: auto
+    }
+
+    .bsa button {
+      border: 1px solid #b9cdf0;
+      background: #fff;
+      color: #0f2a5a;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font: 700 12px Inter, sans-serif;
+      cursor: pointer
+    }
+
+    .bsa button:hover {
+      background: #08265f;
+      border-color: #08265f;
+      color: #fff
+    }
+
+    #bs-s {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      color: var(--mute);
+      margin: 0 0 8px
+    }
+
+    .bsn {
+      padding: 24px;
+      text-align: center;
+      color: var(--mute);
+      font-weight: 600
+    }
+
+    .bsw {
+      overflow: auto;
+      max-height: 460px;
+      border: 1px solid #dbe4f2;
+      border-radius: 12px;
+      background: #fff
+    }
+
+    .bst {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 13px
+    }
+
+    .bst th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      padding: 11px 16px;
+      text-align: right;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      color: #0f2a5a;
+      background: linear-gradient(180deg, #eaf0fc, #dde7f9);
+      border-bottom: 3px solid #2b5bb8;
+      white-space: nowrap
+    }
+
+    .bst th.sx {
+      cursor: pointer;
+      user-select: none
+    }
+
+    .bst th.sx:hover {
+      background: linear-gradient(180deg, #dde7f9, #cfdcf5)
+    }
+
+    .bst th .ar {
+      margin-left: 6px;
+      font-size: 10px;
+      color: #8ea3cc
+    }
+
+    .bst th.on .ar {
+      color: #2b5bb8
+    }
+
+    .bst th.l,
+    .bst td.bn,
+    .bst tfoot td.l {
+      text-align: left
+    }
+
+    .bst td {
+      padding: 9px 16px;
+      border-bottom: 1px solid #e3ebf7
+    }
+
+    .bst td.n {
+      text-align: right;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      min-width: 130px
+    }
+
+    .bst td.n u {
+      display: block;
+      height: 4px;
+      border-radius: 4px;
+      background: #eaf0fc;
+      margin-top: 4px;
+      overflow: hidden;
+      text-decoration: none
+    }
+
+    .bst td.n u i {
+      display: block;
+      height: 100%;
+      border-radius: 4px
+    }
+
+    .bst tr.bb1 {
+      cursor: pointer;
+      background: #f6f9ff
+    }
+
+    .bst tr.bb1:hover {
+      background: #e9f0fd
+    }
+
+    .bst tr.bb1 td.bn {
+      display: table-cell;
+      font-weight: 800;
+      color: #0f2a5a;
+      white-space: nowrap
+    }
+
+    .bst td.bn b {
+      font-weight: inherit;
+      display: inline-block;
+      max-width: 280px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      vertical-align: middle
+    }
+
+    .bst td.bn em {
+      font-style: normal;
+      font-size: 11px;
+      font-weight: 700;
+      color: #2b5bb8;
+      background: #dde7f9;
+      border-radius: 999px;
+      padding: 2px 9px;
+      margin-left: 10px;
+      vertical-align: middle
+    }
+
+    .bst i.bsv {
+      display: inline-block;
+      width: 18px;
+      font-style: normal;
+      color: #2b5bb8;
+      transition: transform .15s
+    }
+
+    .bst tr.open i.bsv {
+      transform: rotate(90deg)
+    }
+
+    .bst tr.bm td {
+      background: #fff;
+      font-weight: 600;
+      color: #3b4f78;
+      font-size: 12.5px
+    }
+
+    .bst tr.bm td.bn {
+      padding-left: 50px
+    }
+
+    .bst tr.bm:hover td {
+      background: #f6f9ff
+    }
+
+    .bst tfoot td {
+      position: sticky;
+      bottom: 0;
+      padding: 11px 16px;
+      text-align: right;
+      font-weight: 800;
+      color: #0f2a5a;
+      background: linear-gradient(180deg, #eaf0fc, #dde7f9);
+      border-top: 3px solid #2b5bb8;
+      font-variant-numeric: tabular-nums
+    }
+  </style>
   <style id="rsp-v1">
     /* ===================== RESPONSIVE v1 · Mobile collapsible filter ===================== */
     .fbc {
@@ -3512,6 +3717,56 @@
         plugins: [{ id: "dgl", afterDatasetsDraw(ch) { const { ctx } = ch; ctx.save(); ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ch.data.datasets.forEach((d, i) => ch.getDatasetMeta(i).data.forEach((bar, j) => { const v = d.data[j], h = Math.abs(bar.base - bar.y); if (v < 3 || h < 15) return; ctx.font = "700 " + (bar.width < 40 ? 10 : 11.5) + "px Inter,sans-serif"; ctx.fillText(v.toFixed(1) + "%", bar.x, (bar.y + bar.base) / 2) })); ctx.fillStyle = "#0f2a5a"; ctx.font = "800 12.5px Inter,sans-serif"; ctx.textBaseline = "bottom"; const y0 = ch.scales.y.getPixelForValue(100) - 6; ch.getDatasetMeta(0).data.forEach((bar, j) => ctx.fillText(dgq(t[j].dm), bar.x, y0)); ctx.restore() } }]
       })
     }
+    /* ---------- Buyer Order & Stock Analysis : Buyer (click = model wise) ---------- */
+    let BSO = new Set(), BSL = [], BST = null, BSK = { k: "dm", d: -1 };
+    const bsCmp = (x, y) => { const k = BSK.k, c = k === "k" ? String(x.k).localeCompare(String(y.k), undefined, { numeric: true }) : x[k] - y[k]; return (c * BSK.d) || String(x.k).localeCompare(String(y.k), undefined, { numeric: true }) };
+    const bsSort = k => { BSK = BSK.k === k ? { k, d: -BSK.d } : { k, d: k === "k" ? 1 : -1 }; bsRender(BST) };
+    function bsRender(a) {
+      const host = document.getElementById("bs-b"); if (!host) return;
+      BST = a;
+      const mb = new Map();
+      a.forEach(r => {
+        const b = r.buyer || "N/A", m = r.model || "N/A"; let o = mb.get(b);
+        if (!o) mb.set(b, o = { k: b, dm: 0, av: 0, pr: 0, ms: new Map() });
+        o.dm += r.dm; o.av += r.av; o.pr += r.pr;
+        let q = o.ms.get(m); if (!q) o.ms.set(m, q = { k: m, dm: 0, av: 0, pr: 0 });
+        q.dm += r.dm; q.av += r.av; q.pr += r.pr
+      });
+      BSL = [...mb.values()].filter(o => o.dm || o.av || o.pr).sort(bsCmp);
+      BSL.forEach(o => o.ml = [...o.ms.values()].filter(x => x.dm || x.av || x.pr).sort(bsCmp));
+      const ss = document.getElementById("bs-s"); if (ss) ss.textContent = "ALL " + BSL.length + " BUYERS  |  CLICK A COLUMN HEADER TO SORT (HIGH ↔ LOW)  |  CLICK A BUYER TO SEE MODEL WISE";
+      if (!BSL.length) { host.innerHTML = '<div class="bsn">No data</div>'; return }
+      const K = ["dm", "av", "pr"], C = ["#2b5bb8", "#15803d", "#ffa000"];
+      const mxB = K.map(k => Math.max(1, ...BSL.map(o => Math.max(0, o[k]))));
+      const cell = (v, mx, c) => `<td class="n"><span>${n0(v)}</span><u><i style="width:${v > 0 ? Math.max(3, Math.min(100, v / mx * 100)).toFixed(1) : 0}%;background:${c}"></i></u></td>`;
+      const tot = K.map(k => BSL.reduce((s, o) => s + o[k], 0));
+      let rows = "";
+      BSL.forEach((o, i) => {
+        const op = BSO.has(o.k);
+        rows += `<tr class="bb1${op ? " open" : ""}" data-i="${i}"><td class="bn"><i class="bsv">▸</i><b title="${esc(o.k)}">${esc(o.k)}</b><em>${o.ml.length} model${o.ml.length === 1 ? "" : "s"}</em></td>${K.map((k, q) => cell(o[k], mxB[q], C[q])).join("")}</tr>`;
+        if (op) {
+          const mxM = K.map(k => Math.max(1, ...o.ml.map(x => Math.max(0, x[k]))));
+          o.ml.forEach(x => { rows += `<tr class="bm"><td class="bn"><b title="${esc(x.k)}">${esc(x.k)}</b></td>${K.map((k, q) => cell(x[k], mxM[q], C[q])).join("")}</tr>` })
+        }
+      });
+      const keep = host.querySelector(".bsw"), st = keep ? keep.scrollTop : 0;
+      host.innerHTML = `<div class="bsw"><table class="bst"><thead><tr>${[["k", "Buyer", "l"], ["dm", "Total Order", ""], ["av", "Total Stock", ""], ["pr", "Need to Produce", ""]].map(([k, t, c]) => `<th class="${c} sx${BSK.k === k ? " on" : ""}" data-k="${k}">${t}<span class="ar">${BSK.k === k ? (BSK.d > 0 ? "▲" : "▼") : "⇅"}</span></th>`).join("")}</tr></thead><tbody>${rows}</tbody><tfoot><tr><td class="l">Total</td><td>${n0(tot[0])}</td><td>${n0(tot[1])}</td><td>${n0(tot[2])}</td></tr></tfoot></table></div>`;
+      const w = host.querySelector(".bsw"); w.scrollTop = st;
+      w.querySelectorAll("th.sx").forEach(th => th.onclick = () => bsSort(th.dataset.k));
+      w.querySelectorAll("tr.bb1").forEach(tr => tr.onclick = () => { const o = BSL[+tr.dataset.i]; BSO.has(o.k) ? BSO.delete(o.k) : BSO.add(o.k); bsRender(BST) })
+    }
+    function bsXls() {
+      if (!BSL.length || !window.XLSX) return alert("Nothing to download.");
+      const T = BSL.reduce((t, o) => ({ dm: t.dm + o.dm, av: t.av + o.av, pr: t.pr + o.pr }), { dm: 0, av: 0, pr: 0 });
+      const f = x => ({ "Total Order": Math.round(x.dm), "Total Stock": Math.round(x.av), "Need to Produce": Math.round(x.pr) });
+      const sb = BSL.map(o => ({ Buyer: o.k, Models: o.ml.length, ...f(o) })); sb.push({ Buyer: "Total", Models: "", ...f(T) });
+      const bm = []; BSL.forEach(o => o.ml.forEach(x => bm.push({ Buyer: o.k, Model: x.k, ...f(x) })));
+      const w = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(w, XLSX.utils.json_to_sheet(sb), "Buyer Summary");
+      XLSX.utils.book_append_sheet(w, XLSX.utils.json_to_sheet(bm), "Buyer - Model");
+      XLSX.writeFile(w, "Buyer_Order_Stock_Analysis_" + new Date().toISOString().slice(0, 10) + ".xlsx")
+    }
+    const bsAll = f => { BSO = new Set(f ? BSL.map(o => o.k) : []); bsRender(BST) };
     function ov(a) {
       $("#pgc").innerHTML = `<div class="rkp">${kcard(a, "rk-1", "dm")}${kcard(a, "rk-2", "lc")}${kcard(a, "rk-t", "av")}${kcard(a, "rk-3", "pr")}${scard(a)}</div>
 <div class="cg">
@@ -3519,10 +3774,11 @@
  <div class="c bq bh-s agc sdc"><div class="bh"><svg viewBox="0 0 24 24"><path fill="#fff" d="M3 20h18v2H3zM4 11h4v8H4zm6-7h4v15h-4zm6 4h4v11h-4z"/></svg><span id="sd-t">Stock Status</span></div><div class="bb"><div class="sdw"><div class="sdd"><canvas id="c2"></canvas><div class="sdt"><small>Total</small><b id="sd-n">0</b><small>Qty</small></div></div><div class="sdl" id="sd-l"></div></div></div></div>
  <div class="c pwc" id="pw-l"><div class="pwh"><svg viewBox="0 0 24 24"><path fill="#fff" d="M3 20h18v2H3zM4 11h4v8H4zm6-7h4v15h-4zm6 4h4v11h-4z"/></svg><span class="pwtt" id="pw-lt">Process wise</span><span class="agt"><button data-t="pri">Product Priority</button><button data-t="oa">Order Analysis</button><button data-t="sa">Stock &amp; Aging</button></span></div><div class="pwb" id="pw-lb"></div></div>
  <div class="c pwc" id="pw-r"><div class="pwh"><svg viewBox="0 0 24 24"><path fill="#fff" d="M3 20h18v2H3zM4 11h4v8H4zm6-7h4v15h-4zm6 4h4v11h-4z"/></svg><span class="pwtt" id="pw-rt">Process Wise Status</span><span class="agt"><button data-t="pri">Product Priority</button><button data-t="oa">Order Analysis</button><button data-t="sa">Stock &amp; Aging</button></span></div><div class="pwb"><div id="pw-rf"></div><div class="pwd"><div class="pwdc"><canvas id="pw-c"></canvas><div class="pwt"><small>Total</small><b id="pw-n">0</b><small>Qty</small></div></div><div class="pwl" id="pw-rl"></div></div><div id="pw-note" style="font-size:12.5px;color:var(--mute);padding:6px 2px"></div></div></div>
- <div class="c w bq bh-s agc dgc"><div class="bh"><svg viewBox="0 0 24 24"><path fill="#fff" d="M3 20h18v2H3zM4 11h4v8H4zm6-7h4v15h-4zm6 4h4v11h-4z"/></svg><span id="dg-t">Demand Coverage and Gap Analysis</span><span class="dgt"><button data-d="model">Model</button><button data-d="buyer">Buyer</button></span></div><div class="bb"><div id="dg-s" style="font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--mute);margin:0 0 8px"></div><div style="overflow-x:auto;overflow-y:hidden"><div id="c3w" class="cv" style="height:400px"><canvas id="c3"></canvas></div></div></div></div>`;
+ <div class="c w bq bh-s agc dgc"><div class="bh"><svg viewBox="0 0 24 24"><path fill="#fff" d="M3 20h18v2H3zM4 11h4v8H4zm6-7h4v15h-4zm6 4h4v11h-4z"/></svg><span id="dg-t">Demand Coverage and Gap Analysis</span><span class="dgt"><button data-d="model">Model</button><button data-d="buyer">Buyer</button></span></div><div class="bb"><div id="dg-s" style="font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--mute);margin:0 0 8px"></div><div style="overflow-x:auto;overflow-y:hidden"><div id="c3w" class="cv" style="height:400px"><canvas id="c3"></canvas></div></div></div></div>
+ <div class="c w bq bh-s agc dgc bsc"><div class="bh"><svg viewBox="0 0 24 24"><path fill="#fff" d="M3 5h18v3H3zM3 10.5h18v3H3zM3 16h18v3H3z"/></svg><span id="bs-t">Buyer Order &amp; Stock Analysis</span><span class="bsa"><button type="button" onclick="bsXls()">Download Excel</button><button type="button" onclick="bsAll(1)">Expand All</button><button type="button" onclick="bsAll(0)">Collapse All</button></span></div><div class="bb"><div id="bs-s"></div><div id="bs-b"></div></div></div>`;
       const top = (id, k, col) => { const t = grp(a, r => r.buyer).filter(x => x[k] > 0).sort((x, y) => y[k] - x[k]).slice(0, 10); mk(id, { type: "bar", data: { labels: t.map(x => x.k), datasets: [{ label: MT[k], data: t.map(x => x[k]), backgroundColor: col, borderRadius: 5 }] }, options: opt(false, true) }) };
       document.querySelectorAll(".agt button").forEach(b => b.onclick = () => { TB = b.dataset.t; agChart(a); ssCard(a); pwRender(a) }); agChart(a); ssCard(a);
-      document.querySelectorAll(".dgt button").forEach(b => b.onclick = () => { DG = b.dataset.d; dgChart(a) }); dgChart(a);
+      document.querySelectorAll(".dgt button").forEach(b => b.onclick = () => { DG = b.dataset.d; dgChart(a) }); dgChart(a); bsRender(a);
       pwRender(a)
     }
 
