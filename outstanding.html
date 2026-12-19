@@ -2575,6 +2575,41 @@
       white-space: nowrap
     }
   </style>
+  <style id="dglg-css">
+    .dgtop {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 24px;
+      margin: 0 0 10px
+    }
+
+    .dglg {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      align-items: center;
+      margin: 0;
+      flex: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: #0f2a5a
+    }
+
+    .dglg span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .dglg i {
+      display: inline-block;
+      width: 26px;
+      height: 10px;
+      border-radius: 2px
+    }
+  </style>
   <style id="bs-css">
     /* ===== Buyer Order & Stock Analysis (light header like FG Inward) ===== */
     .bsc .bh #bs-t {
@@ -3696,7 +3731,7 @@
       o.animation = false; o.layout = { padding: { top: 26 } };
       o.scales.x = { stacked: true, grid: { display: false }, border: { color: "#9aa3b8" }, ticks: { font: { size: 11.5 }, color: "#0f2a5a", autoSkip: false, minRotation: 35, maxRotation: 35 } };
       o.scales.y = { stacked: true, min: 0, max: 100, border: { display: false }, grid: { color: "#e9ebf0" }, ticks: { stepSize: 25, callback: v => v + "%", color: "#0f2a5a", font: { size: 12, weight: "700" } } };
-      o.plugins.legend.labels = { boxWidth: 26, boxHeight: 10, padding: 18, font: { size: 13 }, color: "#0f2a5a" };
+      o.plugins.legend = { display: false };
       o.plugins.tooltip = { callbacks: { label: c => ` ${c.dataset.label}: ${n0(S[c.datasetIndex].f(t[c.dataIndex]))} (${c.parsed.y.toFixed(1)}%)`, afterBody: it => { const x = t[it[0].dataIndex]; return ["Total Demand: " + n0(x.dm), "Available Stock (total): " + n0(x.av)] } } };
       o.onHover = (e, els) => { if (e.native && e.native.target) e.native.target.style.cursor = !isM && els.length ? "pointer" : "default" };
       o.onClick = (e, els) => { if (isM) return; if (!els.length) { DGS = null; dgChart(a); return } const k = t[els[0].index].k, same = DGS === k; DGS = same ? null : k; dgChart(a, same ? null : { x: e.native.clientX, y: e.native.clientY }) };
@@ -3774,7 +3809,7 @@
  <div class="c bq bh-s agc sdc"><div class="bh"><svg viewBox="0 0 24 24"><path fill="#fff" d="M3 20h18v2H3zM4 11h4v8H4zm6-7h4v15h-4zm6 4h4v11h-4z"/></svg><span id="sd-t">Stock Status</span></div><div class="bb"><div class="sdw"><div class="sdd"><canvas id="c2"></canvas><div class="sdt"><small>Total</small><b id="sd-n">0</b><small>Qty</small></div></div><div class="sdl" id="sd-l"></div></div></div></div>
  <div class="c pwc" id="pw-l"><div class="pwh"><svg viewBox="0 0 24 24"><path fill="#fff" d="M3 20h18v2H3zM4 11h4v8H4zm6-7h4v15h-4zm6 4h4v11h-4z"/></svg><span class="pwtt" id="pw-lt">Process wise</span><span class="agt"><button data-t="pri">Product Priority</button><button data-t="oa">Order Analysis</button><button data-t="sa">Stock &amp; Aging</button></span></div><div class="pwb" id="pw-lb"></div></div>
  <div class="c pwc" id="pw-r"><div class="pwh"><svg viewBox="0 0 24 24"><path fill="#fff" d="M3 20h18v2H3zM4 11h4v8H4zm6-7h4v15h-4zm6 4h4v11h-4z"/></svg><span class="pwtt" id="pw-rt">Process Wise Status</span><span class="agt"><button data-t="pri">Product Priority</button><button data-t="oa">Order Analysis</button><button data-t="sa">Stock &amp; Aging</button></span></div><div class="pwb"><div id="pw-rf"></div><div class="pwd"><div class="pwdc"><canvas id="pw-c"></canvas><div class="pwt"><small>Total</small><b id="pw-n">0</b><small>Qty</small></div></div><div class="pwl" id="pw-rl"></div></div><div id="pw-note" style="font-size:12.5px;color:var(--mute);padding:6px 2px"></div></div></div>
- <div class="c w bq bh-s agc dgc"><div class="bh"><svg viewBox="0 0 24 24"><path fill="#fff" d="M3 20h18v2H3zM4 11h4v8H4zm6-7h4v15h-4zm6 4h4v11h-4z"/></svg><span id="dg-t">Demand Coverage and Gap Analysis</span><span class="dgt"><button data-d="model">Model</button><button data-d="buyer">Buyer</button></span></div><div class="bb"><div id="dg-s" style="font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--mute);margin:0 0 8px"></div><div style="overflow-x:auto;overflow-y:hidden"><div id="c3w" class="cv" style="height:400px"><canvas id="c3"></canvas></div></div></div></div>
+ <div class="c w bq bh-s agc dgc"><div class="bh"><svg viewBox="0 0 24 24"><path fill="#fff" d="M3 20h18v2H3zM4 11h4v8H4zm6-7h4v15h-4zm6 4h4v11h-4z"/></svg><span id="dg-t">Demand Coverage and Gap Analysis</span><span class="dgt"><button data-d="model">Model</button><button data-d="buyer">Buyer</button></span></div><div class="bb"><div class="dgtop"><div id="dg-s" style="font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--mute);margin:0"></div><div class="dglg"><span><i style="background:#1259c4"></i>Stock Coverage</span><span><i style="background:#ffa000"></i>Production Requirement (Gap)</span></div></div><div style="overflow-x:auto;overflow-y:hidden"><div id="c3w" class="cv" style="height:400px"><canvas id="c3"></canvas></div></div></div></div>
  <div class="c w bq bh-s agc dgc bsc"><div class="bh"><svg viewBox="0 0 24 24"><path fill="#fff" d="M3 5h18v3H3zM3 10.5h18v3H3zM3 16h18v3H3z"/></svg><span id="bs-t">Buyer Order &amp; Stock Analysis</span><span class="bsa"><button type="button" onclick="bsXls()">Download Excel</button><button type="button" onclick="bsAll(1)">Expand All</button><button type="button" onclick="bsAll(0)">Collapse All</button></span></div><div class="bb"><div id="bs-s"></div><div id="bs-b"></div></div></div>`;
       const top = (id, k, col) => { const t = grp(a, r => r.buyer).filter(x => x[k] > 0).sort((x, y) => y[k] - x[k]).slice(0, 10); mk(id, { type: "bar", data: { labels: t.map(x => x.k), datasets: [{ label: MT[k], data: t.map(x => x[k]), backgroundColor: col, borderRadius: 5 }] }, options: opt(false, true) }) };
       document.querySelectorAll(".agt button").forEach(b => b.onclick = () => { TB = b.dataset.t; agChart(a); ssCard(a); pwRender(a) }); agChart(a); ssCard(a);
