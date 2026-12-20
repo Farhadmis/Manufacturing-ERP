@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Mainetti · Production Live · Auto Machine Production</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f1f5fb;
+      --sf: #fff;
+      --tx: #0f2a5a;
+      --mu: #6d7c99;
+      --bd: #dbe4f2;
+      --nv: #0f2a5a;
+      --ac: #a61935;
+      --ok: #1f9d55;
+      --bad: #b3261e;
+      --bl: #2563eb
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--tx);
+      font: 13px Inter, system-ui, sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden
+    }
+
+    /* ===== portal-style header (same as Mixer Room) ===== */
+    header {
+      flex: none;
+      height: clamp(66px, 9vh, 88px);
+      color: var(--nv);
+      background: linear-gradient(90deg, #f8fbff, #e8f0fc);
+      box-shadow: 0 4px 18px rgba(16, 44, 92, .12);
+      display: flex;
+      align-items: stretch;
+      position: relative;
+      z-index: 20
+    }
+
+    header .hl {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 1.5vw, 24px);
+      padding: 0 clamp(14px, 1.8vw, 30px);
+      position: relative;
+      z-index: 2;
+      flex: none
+    }
+
+    header .hl img {
+      height: clamp(40px, 6.2vh, 58px);
+      display: block
+    }
+
+    header .bk {
+      width: 36px;
+      height: 36px;
+      flex: none;
+      border-radius: 10px;
+      border: 1px solid #b9c8e3;
+      background: #fff;
+      color: #12408f;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(16, 44, 92, .10)
+    }
+
+    header .bk:hover {
+      border-color: #2f6fe4
+    }
+
+    header .logo {
+      font-weight: 800;
+      letter-spacing: .06em;
+      font-size: 20px;
+      line-height: 1;
+      color: var(--nv)
+    }
+
+    header .logo small {
+      display: block;
+      font-size: 9px;
+      letter-spacing: .2em;
+      margin-top: 3px;
+      color: #12408f;
+      font-weight: 700
+    }
+
+    header .sep {
+      width: 1px;
+      height: 46px;
+      background: #9fb3d3;
+      flex: none
+    }
+
+    header .tag {
+      font-style: italic;
+      font-weight: 600;
+      color: #12408f;
+      font-size: clamp(12px, 1.15vw, 18px);
+      white-space: nowrap
+    }
+
+    header .tag i {
+      font-style: normal;
+      margin: 0 .7em;
+      opacity: .55
+    }
+
+    header .gr {
+      font-size: 11.5px;
+      color: var(--mu);
+      margin-top: 3px;
+      white-space: nowrap
+    }
+
+    header .hp {
+      flex: 1;
+      min-width: 0;
+      position: relative;
+      overflow: hidden
+    }
+
+    header .hp:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url(assets/header-photo.jpg) right center/cover no-repeat;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%);
+      mask-image: linear-gradient(90deg, transparent, #000 40%)
+    }
+
+    header .hr {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 1.2vw, 18px);
+      padding: 0 clamp(14px, 1.6vw, 26px) 0 clamp(54px, 5vw, 84px);
+      color: #fff;
+      flex: none
+    }
+
+    header .hr:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(100deg, #0a2a70, #0b3d94);
+      clip-path: polygon(44px 0, 100% 0, 100% 100%, 0 100%);
+      z-index: 0
+    }
+
+    header .hr>* {
+      position: relative;
+      z-index: 1
+    }
+
+    header .hr svg.fy {
+      width: clamp(30px, 2.6vw, 42px);
+      height: clamp(30px, 2.6vw, 42px);
+      flex: none
+    }
+
+    header .ht b {
+      display: block;
+      font-size: clamp(15px, 1.5vw, 23px);
+      font-weight: 800;
+      white-space: nowrap
+    }
+
+    header .ht span {
+      display: block;
+      font-size: clamp(9.5px, .8vw, 12px);
+      opacity: .92;
+      margin-top: 2px;
+      white-space: nowrap
+    }
+
+    .user {
+      position: relative
+    }
+
+    .ub {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, .14);
+      border: 1px solid rgba(255, 255, 255, .4);
+      color: #fff;
+      border-radius: 999px;
+      padding: 4px 14px 4px 4px;
+      font: 600 13px Inter, sans-serif;
+      cursor: pointer
+    }
+
+    .av {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #fff;
+      color: #0b3d94;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 12px
+    }
+
+    .menu {
+      position: absolute;
+      right: 0;
+      top: 46px;
+      background: #fff;
+      color: var(--nv);
+      border-radius: 12px;
+      box-shadow: 0 14px 34px rgba(16, 44, 92, .25);
+      min-width: 150px;
+      display: none;
+      overflow: hidden
+    }
+
+    .menu div {
+      padding: 11px 16px;
+      cursor: pointer;
+      font-weight: 600
+    }
+
+    .menu div:hover {
+      background: #f1f5fc
+    }
+
+    @media(max-width:1000px) {
+
+      header .hp,
+      header .gr {
+        display: none
+      }
+
+      header .hp {
+        flex: 1
+      }
+    }
+
+    @media(max-width:700px) {
+
+      header .tag,
+      header .sep {
+        display: none
+      }
+    }
+
+    /* ===== layout ===== */
+    .lay {
+      flex: 1;
+      min-height: 0;
+      display: flex
+    }
+
+    aside {
+      flex: none;
+      width: 214px;
+      background: #fff;
+      border-right: 1px solid var(--bd);
+      padding: 10px 0;
+      transition: .2s;
+      overflow: hidden
+    }
+
+    aside.col {
+      width: 62px
+    }
+
+    .nv {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 20px;
+      cursor: pointer;
+      font-weight: 600;
+      color: #3a4d73;
+      border-left: 3px solid transparent;
+      white-space: nowrap
+    }
+
+    .nv svg {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    .nv:hover {
+      background: #f5f8fd
+    }
+
+    .nv.on {
+      color: var(--ac);
+      background: #fdeff2;
+      border-left-color: var(--ac)
+    }
+
+    .nv.t {
+      color: var(--mu);
+      margin-bottom: 6px
+    }
+
+    main {
+      flex: 1;
+      min-width: 0;
+      overflow: auto;
+      padding: 16px 22px 30px
+    }
+
+    .card {
+      background: var(--sf);
+      border: 1px solid var(--bd);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(16, 44, 92, .05)
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 14px
+    }
+
+    .fr {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: flex-end
+    }
+
+    .fr label,
+    .fg label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--mu)
+    }
+
+    .fg {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px
+    }
+
+    .fg .s2 {
+      grid-column: span 2
+    }
+
+    @media(max-width:520px) {
+      .fg .s2 {
+        grid-column: auto
+      }
+    }
+
+    input,
+    select {
+      font: 500 13px Inter, sans-serif;
+      padding: 7px 9px;
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--tx);
+      min-width: 0
+    }
+
+    input[readonly] {
+      background: #f1f5fb;
+      font-weight: 700
+    }
+
+    input:focus-visible,
+    select:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--bl);
+      outline-offset: 1px
+    }
+
+    .b {
+      border: 1px solid var(--bd);
+      background: #fff;
+      color: var(--nv);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font: 700 13px Inter, sans-serif;
+      cursor: pointer
+    }
+
+    .b:hover {
+      background: #fdf3f5
+    }
+
+    .b.pri {
+      background: var(--ac);
+      color: #fff;
+      border-color: var(--ac)
+    }
+
+    .b.pri:hover {
+      background: var(--nv)
+    }
+
+    .b.sm {
+      padding: 4px 9px;
+      font-size: 12px
+    }
+
+    .lk {
+      background: none;
+      border: 0;
+      color: var(--bl);
+      cursor: pointer;
+      font: 600 12px Inter, sans-serif;
+      padding: 2px 4px;
+      white-space: nowrap
+    }
+
+    .rw {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-top: 12px;
+      flex-wrap: wrap
+    }
+
+    #msg {
+      color: var(--bad);
+      font-size: 13px;
+      font-weight: 600
+    }
+
+    .tw {
+      overflow: auto;
+      max-height: 66vh;
+      border: 1px solid var(--bd);
+      border-radius: 12px;
+      background: #fff
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: #fdeff2;
+      color: var(--nv);
+      font-size: 12px;
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 2px solid var(--ac);
+      white-space: nowrap;
+      z-index: 1
+    }
+
+    td {
+      padding: 6px 10px;
+      border-bottom: 1px solid #edf1f8;
+      vertical-align: middle;
+      white-space: nowrap
+    }
+
+    tr:hover td {
+      background: #f8faff
+    }
+
+    td.n {
+      font-weight: 700;
+      background: #f5f8fd
+    }
+
+    td.rs {
+      color: var(--ac);
+      font-weight: 700
+    }
+
+    td.mn {
+      text-align: center;
+      font-weight: 700;
+      background: #f5f8fd
+    }
+
+    td.mn.bad {
+      color: var(--bad)
+    }
+
+    td.dl button {
+      background: none;
+      border: 0;
+      color: var(--mu);
+      cursor: pointer;
+      font: 600 12px Inter, sans-serif
+    }
+
+    td.dl button:hover {
+      color: var(--bad)
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--mu);
+      margin: 6px 0
+    }
+
+    .empty {
+      padding: 26px;
+      text-align: center;
+      color: var(--mu)
+    }
+
+    .bad {
+      color: var(--bad)
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px
+    }
+
+    .kpi {
+      background: #fff;
+      border: 1px solid var(--bd);
+      border-radius: 14px;
+      padding: 14px;
+      border-top: 4px solid var(--bl)
+    }
+
+    .kpi.r {
+      border-top-color: var(--ac)
+    }
+
+    .kpi b {
+      display: block;
+      font-size: 24px;
+      margin: 2px 0
+    }
+
+    .kpi span {
+      color: var(--mu);
+      font-size: 12px;
+      font-weight: 600
+    }
+
+    /* hourly grid */
+    .hi {
+      width: 60px;
+      padding: 6px 4px;
+      text-align: center
+    }
+
+    .hi.lo {
+      background: rgba(236, 70, 71, .18);
+      border-color: var(--bad)
+    }
+
+    .ht2 {
+      width: 118px;
+      padding: 6px
+    }
+
+    .ht2.er {
+      border-color: var(--bad)
+    }
+
+    #hr td {
+      padding: 5px 4px
+    }
+
+    #hr td.n {
+      padding: 5px 10px
+    }
+
+    td.rg {
+      white-space: normal;
+      min-width: 150px;
+      max-width: 210px;
+      font-weight: 600;
+      background: #f5f8fd;
+      line-height: 1.3
+    }
+
+    td.ph,
+    td.pl {
+      text-align: center;
+      font-weight: 700
+    }
+
+    td.off {
+      background: #eef2f8
+    }
+
+    td.ac {
+      text-align: center;
+      font-weight: 700
+    }
+
+    /* Ach. % traffic light: <70 red · 70–79.99 orange · 80–89.99 yellow · 90+ green */
+    td.ac.t1 {
+      background: #fde2e1;
+      color: #b3261e
+    }
+
+    td.ac.t2 {
+      background: #ffe6cc;
+      color: #b45309
+    }
+
+    td.ac.t3 {
+      background: #fff4bf;
+      color: #8a6a00
+    }
+
+    td.ac.t4 {
+      background: #d8f2e2;
+      color: #1a7a43
+    }
+
+    td.ac.bad {
+      color: var(--bad)
+    }
+
+    td.tt,
+    td.tg {
+      text-align: right;
+      font-weight: 600
+    }
+
+    .cx td {
+      background: #f5f8fd
+    }
+
+    .cf {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 6px 0
+    }
+
+    /* breakdown needed card */
+    .pc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 4px 0 2px
+    }
+
+    .pc button {
+      border: 1px solid #f0b8bd;
+      background: #fff5f6;
+      color: var(--ac);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font: 700 13px Inter, sans-serif;
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.25
+    }
+
+    .pc button small {
+      display: block;
+      font-weight: 600;
+      color: var(--mu);
+      font-size: 11px
+    }
+
+    .pc button:hover {
+      border-color: var(--ac)
+    }
+
+    .pc button.ok {
+      border-color: #b8e0c8;
+      background: #f2fbf6;
+      color: #1a7a43
+    }
+
+    .pc button.on {
+      outline: 2px solid var(--nv);
+      outline-offset: 1px
+    }
+
+    .pd {
+      margin-top: 12px;
+      border-top: 1px dashed var(--bd);
+      padding-top: 10px
+    }
+
+    .pd table {
+      min-width: 880px
+    }
+
+    .pd td,
+    .pd th {
+      text-align: center
+    }
+
+    .pd td:first-child,
+    .pd th:first-child {
+      text-align: left;
+      font-weight: 700;
+      background: #f5f8fd;
+      position: sticky;
+      left: 0
+    }
+
+    .pd tr.mr td {
+      background: #fff8f8
+    }
+
+    /* charts */
+    .cg {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 14px
+    }
+
+    .br {
+      display: grid;
+      grid-template-columns: minmax(90px, 160px) 1fr 84px;
+      gap: 8px;
+      align-items: center;
+      margin: 0 0 7px;
+      font-size: 12px
+    }
+
+    .bl {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--mu)
+    }
+
+    .bt {
+      background: #edf1f8;
+      border-radius: 4px;
+      height: 14px;
+      display: block
+    }
+
+    .bt i {
+      display: block;
+      height: 14px;
+      border-radius: 4px;
+      background: var(--ac)
+    }
+
+    .bt i.b {
+      background: var(--bl)
+    }
+
+    .bv {
+      text-align: right;
+      font-weight: 600
+    }
+
+    .hc {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 140px
+    }
+
+    .hb {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      font-size: 11px;
+      color: var(--mu)
+    }
+
+    .hb i {
+      display: block;
+      width: 100%;
+      background: var(--bl);
+      border-radius: 3px 3px 0 0;
+      min-height: 1px
+    }
+
+    .hb i.pk {
+      background: var(--ac)
+    }
+
+    .hb span {
+      height: 16px
+    }
+
+    .hm {
+      display: grid;
+      grid-template-columns: 130px repeat(12, minmax(34px, 1fr));
+      gap: 2px;
+      min-width: 620px;
+      font-size: 12px
+    }
+
+    .hm div {
+      text-align: center;
+      padding: 6px 0;
+      border-radius: 3px
+    }
+
+    .hm .l {
+      text-align: left;
+      color: var(--mu);
+      padding-left: 4px
+    }
+
+    .full {
+      grid-column: 1/-1
+    }
+
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      background: var(--nv);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      display: none;
+      z-index: 40;
+      max-width: 92vw
+    }
+
+    #toast.bad {
+      background: var(--bad)
+    }
+
+    .hbx {
+      padding: 10px 14px;
+      margin-bottom: 10px
+    }
+
+    .hbar {
+      display: flex;
+      gap: 16px;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap
+    }
+
+    .hnote {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--mu);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .mks {
+      display: flex;
+      gap: 8px;
+      flex-wrap: nowrap
+    }
+
+    .mk {
+      border: 1px solid var(--bd);
+      border-top: 3px solid #2a6fdb;
+      border-radius: 10px;
+      padding: 4px 14px;
+      min-width: 96px;
+      background: #fff
+    }
+
+    .mk.r {
+      border-top-color: #a8143a
+    }
+
+    .mk b {
+      display: block;
+      font-size: 17px;
+      color: var(--nv);
+      line-height: 1.3
+    }
+
+    .mk span {
+      font-size: 11px;
+      color: var(--mu)
+    }
+
+    /* Operator ID পর্যন্ত ৪টি কলাম freeze */
+    .hz thead th:nth-child(-n+4),
+    .hz tbody tr[data-m] td:nth-child(-n+4) {
+      position: sticky;
+      background: #fff;
+      z-index: 2
+    }
+
+    .hz thead th:nth-child(-n+4) {
+      background: #fdeff2;
+      z-index: 6
+    }
+
+    .hz thead th:nth-child(1),
+    .hz tbody tr[data-m] td:nth-child(1) {
+      left: 0;
+      width: 64px;
+      min-width: 64px;
+      max-width: 64px
+    }
+
+    .hz thead th:nth-child(2),
+    .hz tbody tr[data-m] td:nth-child(2) {
+      left: 64px;
+      width: 200px;
+      min-width: 200px;
+      max-width: 200px
+    }
+
+    .hz thead th:nth-child(3),
+    .hz tbody tr[data-m] td:nth-child(3) {
+      left: 264px;
+      width: 140px;
+      min-width: 140px;
+      max-width: 140px
+    }
+
+    .hz thead th:nth-child(4),
+    .hz tbody tr[data-m] td:nth-child(4) {
+      left: 404px;
+      width: 110px;
+      min-width: 110px;
+      max-width: 110px;
+      box-shadow: 2px 0 0 var(--bd)
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="hl">
+      <button class="bk" onclick="location.href='portal.html'" title="Back to portal">←</button>
+      <img src="assets/logo.png" alt="Mainetti Bangladesh"
+        onerror="this.outerHTML='&lt;div class=&quot;logo&quot;&gt;MAINETTI&lt;small&gt;BANGLADESH PVT. LTD.&lt;/small&gt;&lt;/div&gt;'">
+      <div class="sep"></div>
+      <div>
+        <div class="tag">Drive Efficiency<i>/</i>Ensure Quality<i>/</i>Grow Together</div>
+        <div class="gr" id="gr"></div>
+      </div>
+    </div>
+    <div class="hp"></div>
+    <div class="hr">
+      <svg class="fy" viewBox="0 0 24 24">
+        <path fill="#fff" d="M2 21V10l6 3.6V10l6 3.6V4h3.4v9.6H22V21z" />
+        <path fill="rgba(11,61,148,.55)" d="M5 17h2.2v2.2H5zM10 17h2.2v2.2H10zM15 17h2.2v2.2H15z" />
+        <path fill="#fff" opacity=".7" d="M16.2 1.5h2.6v2h-2.6z" />
+      </svg>
+      <div class="ht"><b>Auto Machine Production</b><span id="hsub">Production Live</span></div>
+      <div class="user"><button class="ub" id="ub"><span class="av" id="av"></span><span id="un"></span> ▾</button>
+        <div class="menu" id="mn">
+          <div onclick="location.href='portal.html'">Portal</div>
+          <div onclick="ERP.signOut()">Sign out</div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="lay">
+    <aside id="sd"></aside>
+    <main id="v">
+      <div class="empty">Loading…</div>
+    </main>
+  </div>
+  <div id="toast"></div>
+  <datalist id="ml"></datalist>
+  <datalist id="cl"></datalist>
+  <datalist id="opl"></datalist>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="erp.js"></script>
+  <script>
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const p2 = n => n < 10 ? "0" + n : "" + n, MO = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const ymd = d => d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
+    const fmt = s => { const d = new Date(s); return p2(d.getDate()) + "-" + MO[d.getMonth()] + "-" + String(d.getFullYear()).slice(2) + " " + p2(d.getHours()) + ":" + p2(d.getMinutes()) };
+    const loc = d => ymd(d) + "T" + p2(d.getHours()) + ":" + p2(d.getMinutes());
+    const mins = (a, b) => Math.round((new Date(b) - new Date(a)) / 60000);
+    const num = v => { const x = typeof v === "number" ? v : parseFloat(String(v ?? "").replace(/,/g, "")); return isNaN(x) ? 0 : x };
+    const toast = (t, bad) => { const e = $("#toast"); e.textContent = t; e.className = bad ? "bad" : ""; e.style.display = "block"; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.display = "none", bad ? 6000 : 2600) };
+    const opts = (arr, sel) => arr.map(x => `<option ${String(x) === String(sel) ? "selected" : ""}>${esc(x)}</option>`).join("");
+
+    let ME, ADM = false, SUB = null, TAB = "hourly", LOADED = false, PACKINFO = null;
+    let ALLMC = {}, SNAP = {}, OPS = {}, OPL = [], BAYS = {}, BAYKEYS = [], REASONS = [], CATLIST = [], CATMAP = {}, CONDS = [], HMODELS = [];
+    let LOG = [], HP = {}, RM = {}, KEY = "auto:office:", OPEN = null;
+    const H = { date: ymd(new Date()), shift: "Morning", bay: "", ct: "2.7" };
+    const D = { shift: "", bay: "", from: "", to: "" };
+    /* Shift window: Morning 06:00–18:00, Night 18:00–পরদিন 06:00 (Date = Shift শুরুর তারিখ) */
+    const SH = { Morning: [6, 18], Night: [18, 30] };
+    /* Working hours: Office = 12 hrs (720 min) · Audit = 11 hrs (660 min) — Shift শুরুর সময় একই, শেষ ১ ঘণ্টা কম */
+    const hnote = () => HNOTE_T.replace("Shift ১২", "Shift " + (NH() === 11 ? "১১" : "১২")), NH = () => ERP.shiftHrs(), shMin = () => ERP.shiftMin();
+    const hh = h => { h = ((h % 24) + 24) % 24; return (h % 12 || 12) + ":00 " + (h < 12 ? "AM" : "PM") };
+    const shApply = () => { SH.Morning = [6, 6 + NH()]; SH.Night = [18, 18 + NH()] };
+    const addD = (d, n) => { const x = new Date(d + "T00:00"); x.setDate(x.getDate() + n); return ymd(x) };
+    const shWin = (date, shift) => { const [a, b] = SH[shift] || SH.Morning; return [date + "T" + p2(a) + ":00", b >= 24 ? addD(date, 1) + "T" + p2(b - 24) + ":00" : date + "T" + p2(b) + ":00"] };
+    const shDate = r => { if (r.sd) return r.sd; const d = String(r.stop).slice(0, 10), h = +String(r.stop).slice(11, 13); return r.shift === "Night" && h < 6 ? addD(d, -1) : d };
+    const shLabel = shift => { const w = SH[shift] || SH.Morning; return (shift === "Night" ? "Night" : "Morning") + " (" + hh(w[0]) + " – " + hh(w[1]) + ")" };
+    const BF = { bay: "", mc: "", shift: "Morning", reason: "", cat: "", det: "", cond: "", act: "" };
+
+    const IC = {
+      hourly: "M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2",
+      break: "M13 2L4 14h7l-1 8 9-12h-7z",
+      dash: "M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z",
+      prod: "M3 5h18v14H3zM3 10h18M9 5v14",
+      down: "M12 3v12m0 0l-4-4m4 4l4-4M5 21h14",
+      list: "M4 20h4L19 9l-4-4L4 16zM13 7l4 4",
+      bay: "M4 4h16v16H4zM9.5 4v16M14.5 4v16"
+    };
+    const NAV = [["hourly", "Hourly Entry"], ["break", "Breakdown Entry"], ["dash", "Dashboard"], ["prod", "Production Raw"], ["down", "Downtime Raw"], ["bay", "Bay wise MC"]];
+
+    /* ================= boot ================= */
+    (async () => {
+      try {
+        ME = await ERP.require(); if (!ME) return; ADM = ME.role === "admin";
+        const nm = ME.name || ME.login_id || "User";
+        $("#av").textContent = nm.split(/\s+/).map(x => x[0]).join("").slice(0, 2).toUpperCase(); $("#un").textContent = nm;
+        { const h = new Date().getHours(); $("#gr").textContent = `Good ${h < 12 ? "morning" : h < 17 ? "afternoon" : "evening"}, ${String(nm).split(" ")[0]}. Here is your operation at a glance.` }
+        $("#hsub").textContent = "Production Live · " + (ADM ? "Admin · All bays" : "Auto Machine");
+        $("#ub").onclick = e => { e.stopPropagation(); const m = $("#mn"); m.style.display = m.style.display === "block" ? "none" : "block" };
+        document.addEventListener("click", () => $("#mn").style.display = "none");
+
+        const T = await ERP.tree();
+        const mod = T.find(m => /production\s*live/i.test(m.name)), sub = mod && mod.subs.find(s => /auto/i.test(s.name));
+        if (!sub) { $("#v").innerHTML = `<div class="card empty"><b>Auto Machine Production module পাওয়া যায়নি।</b><br>Admin → Modules-এ Production Live-এর নিচে “Auto Machine Production” আছে কিনা দেখুন।</div>`; return }
+        if (!ERP.can(ME, sub.id, "v", mod.id)) { location.replace("portal.html"); return }
+        SUB = sub; KEY = "auto:" + ERP.mode + ":"; shApply();
+        const pk = await ERP.packed(SUB.id, "auto").catch(e => { console.error(e); return null });
+        try { SNAP = JSON.parse(localStorage.getItem(KEY + "snap") || "{}") } catch (e) { SNAP = {} }
+        LOADED = buildLists(pk); PACKINFO = pk;
+        try { LOG = JSON.parse(localStorage.getItem(KEY + "bd") || "[]") } catch (e) { LOG = [] }
+        try { HP = JSON.parse(localStorage.getItem(KEY + "hp") || "{}") } catch (e) { HP = {} }
+        /* Audit Mode: H12 (১২তম ঘণ্টা) আর নেই — পুরনো জমা ডেটা থেকেও H12 মুছে ফেলা হয় */
+        if (ERP.mode === "audit") { const n = NH(); let ch = false; Object.values(HP).forEach(r => { ["h", "m", "c"].forEach(k => { if (r && Array.isArray(r[k]) && r[k].length > n) { r[k].length = n; ch = true } }) }); if (ch) saveHP() }
+        try { RM = JSON.parse(localStorage.getItem(KEY + "rm") || "{}") } catch (e) { RM = {} }
+        H.bay = BAYKEYS[0] || ""; BF.bay = H.bay;
+        $("#sd").innerHTML = `<div class="nv t" onclick="$('#sd').classList.toggle('col')"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></div>` +
+          (ADM ? NAV.concat([["list", "List Editor"]]) : NAV).map(([k, n]) => `<div class="nv" data-t="${k}" onclick="go('${k}')"><svg viewBox="0 0 24 24"><path d="${IC[k]}"/></svg><span>${n}</span></div>`).join("");
+        go("hourly");
+      } catch (e) { console.error(e); $("#v").innerHTML = `<div class="card"><b class="bad">Auto Machine Production load হয়নি</b><div class="note">${esc(e.message || e)}</div></div>` }
+    })();
+
+    /* ---------- Admin-এ আপলোড করা MC List / Breakdown list থেকে dropdown ---------- */
+    function buildLists(pk) {
+      ALLMC = {}; OPS = {}; OPL = []; BAYS = {}; BAYKEYS = []; REASONS = []; CATLIST = []; CATMAP = {}; CONDS = []; HMODELS = [];
+      const S = (pk && pk.sheets) || {}, M = S["MC List"] || (pk && pk.cols ? { cols: pk.cols, rows: pk.rows } : null);
+      if (!M || !M.rows || !M.rows.length) return false;
+      const ci = re => M.cols.findIndex(c => re.test(String(c)));
+      const iNo = ci(/m\s*\/\s*c|mc\s*no/i), iMod = ci(/machine\s*model/i), iHg = ci(/hanger/i), iBay = ci(/bay/i), i27 = ci(/2\.7/), i30 = ci(/3\.0/), iCat = ci(/categor/i);
+      if (iNo < 0 || iBay < 0) return false;
+      M.rows.forEach(r => {
+        const bay = String(r[iBay] ?? "").trim(), no = String(r[iNo] ?? "").trim(); if (!no) return;
+        const o = { no, model: iMod >= 0 ? String(r[iMod] ?? "") : "", hanger: iHg >= 0 ? String(r[iHg] ?? "") : "", cat: iCat >= 0 ? String(r[iCat] ?? "") : "", c27: i27 >= 0 ? num(r[i27]) : 0, c30: i30 >= 0 ? num(r[i30]) : 0 };
+        ALLMC[no] = o; if (bay) (BAYS[bay] = BAYS[bay] || []).push(o);
+      });
+      BAYKEYS = Object.keys(BAYS).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+      HMODELS = [...new Set(Object.values(BAYS).flat().map(m => m.hanger).filter(Boolean))];
+      try { Object.keys(BAYS).forEach(b => BAYS[b].forEach(m => { SNAP[b + "|" + m.no] = m })); localStorage.setItem(KEY + "snap", JSON.stringify(SNAP)) } catch (e) { }
+      REASONS = ((S["Breakdown Reason"] || {}).rows || []).map(r => String(r[0] ?? "").trim()).filter(Boolean);
+      ((S["Breakdown Detail"] || {}).rows || []).forEach(r => {
+        const g = String(r[0] ?? "").trim(), c = String(r[1] ?? "").trim(), d = String(r[2] ?? "").trim(); if (!c || !d) return;
+        if (/conductor/i.test(c)) { CONDS.push(d); return }
+        if (!CATMAP[c]) { CATMAP[c] = { group: g || "Other", cat: c, det: [] }; CATLIST.push(CATMAP[c]) }
+        CATMAP[c].det.push(d);
+      });
+      {
+        const O = S["Operator Name"]; if (O && O.rows) {
+          const nmI = O.cols.findIndex(c => /name/i.test(String(c))), idI = O.cols.findIndex((c, i) => i !== nmI && /id|code|card|no/i.test(String(c))), I = idI >= 0 ? idI : (nmI === 0 ? 1 : 0), N = nmI >= 0 ? nmI : (I === 0 ? 1 : 0);
+          O.rows.forEach(r => { const id = String(r[I] ?? "").trim(); if (id) { OPS[id.toLowerCase()] = String(r[N] ?? "").trim(); OPL.push([id, OPS[id.toLowerCase()]]) } })
+        }
+      }
+      $("#opl").innerHTML = OPL.map(([id, nm]) => `<option value="${esc(id)}">${esc(nm)}</option>`).join("");
+      $("#ml").innerHTML = HMODELS.map(x => `<option value="${esc(x)}">`).join("");
+      $("#cl").innerHTML = CONDS.map(x => `<option value="${esc(x)}">`).join("");
+      return BAYKEYS.length > 0;
+    }
+    const noData = () => `<div class="card empty"><b>MC List এখনো আপলোড করা হয়নি।</b><br>Admin → Data Manager → Production Live → <b>Auto Machine Production</b>-এ <b>Auto_MC.xlsx</b> আপলোড করুন।</div>`;
+    const saveHP = () => { try { localStorage.setItem(KEY + "hp", JSON.stringify(HP)) } catch (e) { } };
+    const saveLog = () => { try { localStorage.setItem(KEY + "bd", JSON.stringify(LOG)) } catch (e) { } };
+
+    function go(t) {
+      TAB = t; document.querySelectorAll("#sd .nv[data-t]").forEach(e => e.classList.toggle("on", e.dataset.t === t));
+      if (!LOADED && t !== "list") { $("#v").innerHTML = noData(); return }
+      ({ hourly: vHourly, break: vBreak, dash: vDash, prod: () => vRaw("prod"), down: () => vRaw("down"), bay: vBay, list: vList })[t]()
+    }
+
+    /* ================= Hourly Entry ================= */
+    const opName = id => OPS[String(id ?? "").trim().toLowerCase()] || "";
+    const mcs = () => {
+      const cur = BAYS[H.bay] || [], pre = H.date + "|" + H.shift + "|" + H.bay + "|", have = new Set(cur.map(m => m.no)), ex = [];
+      Object.keys(HP).forEach(k => { if (!k.startsWith(pre)) return; const no = k.slice(pre.length), r = HP[k]; if (have.has(no) || !((r.h || []).some(v => v != null && v !== "") || r.op || r.rej)) return; have.add(no); ex.push(SNAP[H.bay + "|" + no] || ALLMC[no] || { no }) });
+      return ex.length ? cur.concat(ex) : cur
+    };
+    const defOf = no => { const m = mcs().find(x => x.no === no) || {}; return { range: m.hanger || "", model: "", cap: (H.ct === "3.0" ? m.c30 : m.c27) || 0 } };
+    /* Plan Hrs = shift 12 hrs − ওই মেশিনের Changeover downtime (Breakdown Entry-র Changeover reason/category) */
+    function planHrs(no) {
+      const ch = LOG.filter(r => r.bay === H.bay && r.mc === no && r.shift === H.shift && shDate(r) === H.date && (/change.?over/i.test(r.reason) || /change.?over/i.test(r.cat) || /change.?over/i.test(r.group || ""))).reduce((a, r) => a + mins(r.stop, r.rest), 0);
+      return Math.round(Math.max(0, NH() - ch / 60) * 10) / 10
+    }
+    const hkey = no => H.date + "|" + H.shift + "|" + H.bay + "|" + no;
+    function getR(no) {
+      const d = defOf(no), r = HP[hkey(no)] || { op: "", h: [], rej: 0, m: [], c: [] };
+      r.m = r.m || []; r.c = r.c || []; r.h = r.h || [];
+      for (let i = 0; i < NH(); i++) { if (!r.m[i] || r.m[i] === d.range) r.m[i] = d.model; if (d.cap > 0) r.c[i] = d.cap }
+      return r
+    }
+    function segs(r) { const o = []; for (let i = 0; i < NH(); i++) { const l = o[o.length - 1]; if (l && l.model === r.m[i] && l.cap === r.c[i]) l.to = i; else o.push({ model: r.m[i], cap: r.c[i], from: i, to: i }) } return o }
+
+    const HNOTE_T = "Cap/min = MC List-এর CYCLE TIME (2.7 / 3.0) থেকে আসে (MC List-এ না থাকলে ঘরে লেখা যায়)। Plan Hrs = Shift ১২ ঘণ্টা − Changeover downtime। Hour target = Cap/min × 60। লাল ঘর = hour target-এর নিচে। Ach. %: ৭০%-এর নিচে লাল · ৭০–৭৯.৯৯ কমলা · ৮০–৮৯.৯৯ হলুদ · ৯০%+ সবুজ। Model Range MC List থেকে আসে; Model ঘরে লিখুন। Prod. Hrs = Good total ÷ (Cap/min × 60)। Model বদলালে + Changeover চাপুন। Entry এই browser-এ নিজে Save হয়।";
+    function vHourly() {
+      $("#v").innerHTML = `<div class="card hbx"><div class="hbar"><div class="fr">
+        <label>Date <input type="date" value="${H.date}" onchange="H.date=this.value;OPEN=null;renderHP()"></label>
+        <label>Shift <select onchange="H.shift=this.value;OPEN=null;renderHP()">${opts(["Morning", "Night"], H.shift)}</select></label>
+        <label>Bay <select onchange="H.bay=this.value;OPEN=null;renderHP()">${opts(BAYKEYS, H.bay)}</select></label>
+        <label>Cap/min basis <select onchange="H.ct=this.value;renderHP()">${opts(["2.7", "3.0"], H.ct)}</select></label></div>
+        <div class="mks" id="hsum"></div></div>${ADM ? `<div class="hnote" title="${esc(hnote())}">${esc(hnote())}</div>` : ""}</div>
+        <div class="tw"><table class="hz" style="min-width:1750px"><thead id="hh"></thead><tbody id="hr"></tbody></table></div>`;
+      renderHP()
+    }
+    function renderHP() {
+      const ms = mcs(); let th = "", x = "";
+      for (let i = 1; i <= NH(); i++) th += "<th>H" + i + "</th>";
+      $("#hh").innerHTML = "<tr><th>Machine</th><th>Model Range</th><th>Model</th><th>Operator ID</th><th>Operator Name</th><th>Plan Hrs</th><th>Prod. Hrs</th><th>Cap/min</th><th>Target</th>" + th + "<th>Rejection</th><th>Good total</th><th>Ach. %</th><th></th></tr>";
+      if (!ms.length) { $("#hr").innerHTML = `<tr><td colspan="${13 + NH()}" class="empty">এই Bay-তে কোনো Machine নেই</td></tr>`; recalc(); return }
+      ms.forEach(mc => {
+        const m = mc.no, r = getR(m), sg = segs(r), lock = defOf(m).cap > 0, ro = lock ? ' readonly tabindex="-1" title="MC List থেকে আসে" style="background:#f3f4f6"' : "";
+        sg.forEach((g, j) => {
+          const f = j === 0, l = j === sg.length - 1;
+          x += `<tr data-m="${esc(m)}" data-from="${g.from}" data-to="${g.to}"><td class="n" title="${esc(mc.model)}">${f ? esc(m) : `<button class="lk" data-u="${g.from}">↳ undo</button>`}</td>` +
+            `<td class="rg">${f ? esc(mc.hanger) : ""}</td><td><input class="ht2" data-f="model" placeholder="Model" value="${esc(g.model)}"></td><td>${f ? `<input class="ht2" style="width:90px" list="opl" placeholder="Select ID" autocomplete="off" data-f="op" value="${esc(r.op)}">` : ""}</td><td class="opn" style="white-space:nowrap">${f ? esc(opName(r.op)) : ""}</td>` +
+            `<td class="pl" title="Shift ${NH()} hrs − Changeover downtime">${f ? planHrs(m) : ""}</td><td class="ph"></td>` +
+            `<td><input class="hi" type="number" min="0" step="any" data-f="cap"${ro} value="${g.cap || ""}"></td><td class="tg"></td>`;
+          for (let i = 0; i < NH(); i++) { const v = r.h[i]; x += i >= g.from && i <= g.to ? `<td><input class="hi" type="number" min="0" data-i="${i}" value="${v == null ? "" : v}"></td>` : `<td class="off"></td>` }
+          x += `<td>${f ? `<input class="hi" type="number" min="0" data-f="rej" value="${r.rej || ""}">` : ""}</td><td class="tt"></td><td class="ac"></td><td>${l && g.from < 11 ? `<button class="lk" data-c="${esc(m)}">+ Changeover</button>` : ""}</td></tr>`;
+          if (l && OPEN === m) {
+            let op = ""; for (let q = g.from + 1; q < NH(); q++) op += `<option value="${q}">H${q + 1}</option>`;
+            x += `<tr class="cx"><td colspan="${13 + NH()}"><div class="cf"><b>Changeover on ${esc(m)}</b><input class="ht2" id="cm" placeholder="New model"><span>Cap/min</span><input class="hi" type="number" min="0" step="any" id="cc"${ro} value="${g.cap || ""}"><span>from</span><select id="cf">${op}</select><button class="b pri sm" data-a="1">Apply changeover</button><button class="lk" data-x="1">Cancel</button></div></td></tr>`
+          }
+        })
+      });
+      $("#hr").innerHTML = x; recalc()
+    }
+    function recalc() {
+      let T = 0, A = 0, R = 0;
+      $("#hr").querySelectorAll("tr[data-m]").forEach(tr => {
+        const a = +tr.dataset.from, z = +tr.dataset.to, c = num(tr.querySelector("[data-f=cap]").value), tg = c * 60 * (z - a + 1); let s = 0;
+        let any = false;
+        tr.querySelectorAll("input[data-i]").forEach(el => { const v = el.value === "" ? null : +el.value; if (v !== null) any = true; el.className = "hi" + (c && v !== null && v < c * 60 ? " lo" : ""); if (v) s += v });
+        const rj = tr.querySelector("[data-f=rej]"); if (rj) R += +rj.value || 0;
+        tr.querySelector(".tg").textContent = tg; tr.querySelector(".ph").textContent = c ? (s / (c * 60)).toFixed(1) : "–"; const p = tg ? s / tg * 100 : 0, e = tr.querySelector(".ac");
+        tr.querySelector(".tt").textContent = s; e.textContent = (Math.round(p * 10) / 10) + "%"; e.className = "ac" + (tg && any ? (p < 70 ? " t1" : p < 80 ? " t2" : p < 90 ? " t3" : " t4") : "");
+        T += tg; A += s
+      });
+      const hs = $("#hsum"); if (hs) hs.innerHTML = `<div class="mk"><b>${T.toLocaleString()}</b><span>Target</span></div><div class="mk"><b>${A.toLocaleString()}</b><span>Good production</span></div><div class="mk ${T && A / T < 1 ? "r" : ""}"><b>${T ? Math.round(A / T * 100) : 0}%</b><span>Achievement</span></div><div class="mk r"><b>${R.toLocaleString()}</b><span>Rejection</span></div>`
+    }
+    document.addEventListener("input", e => {
+      const el = e.target, tr = el.closest && el.closest("#hr tr"), m = tr && tr.dataset.m; if (!m) return;
+      const f = el.dataset.f, i = el.dataset.i, r = getR(m), a = +tr.dataset.from, z = +tr.dataset.to;
+      if (f === "op") return; else if (f === "rej") r.rej = +el.value || 0;
+      else if (f === "model") { for (let k = a; k <= z; k++) r.m[k] = el.value }
+      else if (f === "cap") { for (let k = a; k <= z; k++) r.c[k] = num(el.value) }
+      else if (i != null) r.h[+i] = el.value === "" ? null : +el.value;
+      HP[hkey(m)] = r; saveHP(); recalc()
+    });
+    document.addEventListener("change", e => {
+      const el = e.target; if (!(el.dataset && el.dataset.f === "op" && el.closest("#hr"))) return;
+      const tr = el.closest("tr"), m = tr.dataset.m, r = getR(m), v = el.value.trim(), k = v.toLowerCase();
+      if (v && OPL.length && !Object.prototype.hasOwnProperty.call(OPS, k)) { el.value = r.op || ""; toast("“" + v + "” Operator list-এ নেই। List থেকে ID বেছে নিন।", true); return }
+      const hit = OPL.find(x => x[0].toLowerCase() === k); r.op = hit ? hit[0] : v; el.value = r.op;
+      tr.querySelector(".opn").textContent = opName(r.op); HP[hkey(m)] = r; saveHP()
+    });
+    document.addEventListener("change", e => { const el = e.target; if (el.dataset && (el.dataset.f === "model" || el.dataset.f === "cap") && el.closest("#hr")) renderHP() });
+    document.addEventListener("click", e => {
+      const t = e.target; if (!t.dataset || !t.closest || !t.closest("#hr")) return;
+      if (t.dataset.c) { OPEN = t.dataset.c; renderHP(); const cm = $("#cm"); if (cm) cm.focus() }
+      else if (t.dataset.x) { OPEN = null; renderHP() }
+      else if (t.dataset.a) {
+        const nm = $("#cm").value.trim(); if (!nm) { $("#cm").classList.add("er"); return }
+        const m = OPEN, r = getR(m), f = +$("#cf").value, c = num($("#cc").value);
+        for (let i = f; i < NH(); i++) { r.m[i] = nm; r.c[i] = c }
+        HP[hkey(m)] = r; saveHP(); OPEN = null; renderHP(); prefill(m)
+      } else if (t.dataset.u != null && t.dataset.u !== "") {
+        const tr = t.closest("tr"), m2 = tr.dataset.m, r2 = getR(m2), u = +t.dataset.u, z = +tr.dataset.to;
+        for (let i = u; i <= z; i++) { r2.m[i] = r2.m[u - 1]; r2.c[i] = r2.c[u - 1] }
+        HP[hkey(m2)] = r2; saveHP(); renderHP()
+      }
+    });
+    function prefill(m) {
+      BF.bay = H.bay; BF.mc = m; BF.shift = H.shift;
+      BF.reason = REASONS.find(x => /changeover/i.test(x)) || BF.reason;
+      const ch = CATMAP["Change_Over"] || CATLIST.find(c => /change.?over/i.test(c.cat)); if (ch) { BF.cat = ch.cat; BF.det = ch.det.find(d => /hanger model change/i.test(d)) || ch.det[0] || "" }
+      BF.pf = "Changeover on " + m + " is saved in Hourly Entry. Enter its stop and re-start time to log the downtime.";
+      BF.date = H.date; go("break")
+    }
+
+    /* ================= Breakdown Entry ================= */
+    const catOpts = sel => { const g = {}; CATLIST.forEach(c => (g[c.group] = g[c.group] || []).push(c)); return Object.keys(g).map(k => `<optgroup label="${esc(k)}">` + g[k].map(c => `<option ${c.cat === sel ? "selected" : ""}>${esc(c.cat)}</option>`).join("") + "</optgroup>").join("") };
+    const mcOpts = (bay, sel) => (BAYS[bay] || []).map(m => `<option value="${esc(m.no)}" ${m.no === sel ? "selected" : ""}>${esc(m.no)}${m.model ? " · " + esc(m.model) : ""}</option>`).join("");
+    function vBreak() {
+      const B = BF; if (!B.bay || !BAYS[B.bay]) B.bay = BAYKEYS[0];
+      if (!B.mc || !(BAYS[B.bay] || []).some(m => m.no === B.mc)) B.mc = ((BAYS[B.bay] || [])[0] || {}).no || "";
+      if (!B.reason || !REASONS.includes(B.reason)) B.reason = REASONS[0] || "";
+      if (!B.cat || !CATMAP[B.cat]) { const c0 = CATLIST[0]; B.cat = c0 ? c0.cat : ""; B.det = "" }
+      const dets = (CATMAP[B.cat] || { det: [] }).det; if (!B.det || !dets.includes(B.det)) B.det = dets[0] || "";
+      if (!B.date) B.date = ymd(new Date()); if (!SH[B.shift]) B.shift = "Morning";
+      const now = new Date(), W = shWin(B.date, B.shift), nr = loc(now), ns = loc(new Date(now - 30 * 60000)), inW = ns >= W[0] && nr <= W[1];
+      const sd = inW ? ns : W[0], rd = inW ? nr : loc(new Date(new Date(W[0]).getTime() + 30 * 60000));
+      $("#v").innerHTML = `<div class="card"><h3>New breakdown</h3><div class="fg">
+        <label>Bay <select id="bay" onchange="BF.bay=this.value;BF.mc='';vBreak()">${opts(BAYKEYS, B.bay)}</select></label>
+        <label>Machine <select id="mc" onchange="BF.mc=this.value">${mcOpts(B.bay, B.mc)}</select></label>
+        <label>Date <input type="date" id="sdate" value="${B.date}" onchange="shChg()"></label>
+        <label>Shift <select id="shift" onchange="shChg()">${opts(["Morning", "Night"], B.shift)}</select><span class="note" id="shn">${shLabel(B.shift)}</span></label>
+        <label>Stop date/time <input type="datetime-local" id="stop" value="${sd}" min="${W[0]}" max="${W[1]}" oninput="calcM()"></label>
+        <label>Re-start date/time <input type="datetime-local" id="rest" value="${rd}" min="${W[0]}" max="${W[1]}" oninput="calcM()"></label>
+        <label>Time (min) <input id="mins" readonly value="0"></label>
+        <label>Breakdown reason <select id="reason" onchange="BF.reason=this.value">${opts(REASONS, B.reason)}</select></label>
+        <label>Breakdown category <select id="cat" onchange="BF.cat=this.value;BF.det='';vBreakKeep()">${catOpts(B.cat)}</select></label>
+        <label class="s2">Details occurrence <select id="det" onchange="BF.det=this.value">${opts(dets, B.det)}</select></label>
+        <label>Changeover conductor <input id="cond" list="cl" placeholder="Name or ID" value="${esc(B.cond)}" oninput="BF.cond=this.value"></label>
+        <label class="s2">Corrective action <input id="act" placeholder="What was done to fix it" value="${esc(B.act)}" oninput="BF.act=this.value"></label></div>
+        <div class="rw"><button class="b pri" onclick="addBd()">Add breakdown</button><span id="msg" role="alert"></span><span class="note" id="pf">${esc(B.pf || "")}</span></div></div>
+        <div class="card" id="pend"></div>
+        <div class="tw"><table><thead><tr><th>Date</th><th>Shift</th><th>Bay</th><th>Machine</th><th>Stop date/time</th><th>Re-start date/time</th><th>Time (min)</th><th>Breakdown reason</th><th>Breakdown category</th><th>Details occurrence</th><th>Changeover conductor</th><th>Corrective action</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>`;
+      B.pf = ""; calcM(); renderPending(); renderLog()
+    }
+    function shChg() { BF.date = $("#sdate").value || BF.date; BF.shift = $("#shift").value; vBreak() }
+    function vBreakKeep() { const keep = { stop: $("#stop").value, rest: $("#rest").value }; vBreak(); $("#stop").value = keep.stop; $("#rest").value = keep.rest; calcM(); renderPending() }
+    /* ---- Target achieve হয়নি এমন MC list + কোন ঘণ্টায় কত মিনিট লাগবে ---- */
+    /* এক Shift = Office ১২ ঘণ্টা (৭২০ মিনিট) / Audit ১১ ঘণ্টা (৬৬০ মিনিট): Production + Breakdown এর বেশি হবে না — shMin() */
+    function lossOf(bay, no, date, shift) {
+      const r = HP[date + "|" + shift + "|" + bay + "|" + no] || { h: [], c: [] }, mc = (BAYS[bay] || []).find(x => x.no === no) || {};
+      const dc = num(H.ct === "3.0" ? mc.c30 : mc.c27), hrs = [], all = []; let need = 0, prod = 0;
+      for (let i = 0; i < NH(); i++) {
+        const v = r.h && r.h[i], blank = v == null || v === "", c = dc || num(r.c && r.c[i]);
+        if (blank) { const o = { h: i + 1, t: c * 60, v: null, m: 60, c }; hrs.push(o); all.push(o); need += 60; continue }   /* ফাঁকা ঘর = ০ উৎপাদন = ৬০ মিনিট */
+        if (!c) { all.push({ h: i + 1, t: 0, v, m: 0, c: 0 }); continue }
+        const t = c * 60; prod += Math.min(60, v / c);
+        const m = v < t ? Math.round((t - v) / c) : 0, o = { h: i + 1, t, v, m, c }; all.push(o); if (m) { hrs.push(o); need += m }
+      }
+      return { hrs, all, need: Math.min(shMin(), need), prod: Math.round(prod) }
+    }
+    const loggedMin = (bay, no, date, shift) => LOG.filter(r => r.bay === bay && r.mc === no && r.shift === shift && shDate(r) === date).reduce((a, r) => a + mins(r.stop, r.rest), 0);
+    function renderPending() {
+      const box = $("#pend"); if (!box) return;
+      const bay = $("#bay").value, shift = $("#shift").value, date = $("#sdate").value || H.date;
+      const L = (BAYS[bay] || []).map(m => {
+        const x = lossOf(bay, m.no, date, shift); if (!x.hrs.length) return null;
+        const logged = loggedMin(bay, m.no, date, shift);
+        return { no: m.no, hrs: x.hrs, all: x.all, need: x.need, prod: x.prod, logged, rem: Math.max(0, Math.min(x.need, shMin() - x.prod) - logged) }
+      }).filter(Boolean).sort((a, b) => b.rem - a.rem || a.no.localeCompare(b.no, undefined, { numeric: true }));
+      const head = `<h3>Breakdown needed · ${esc(bay)} · ${esc(shift)} · ${fmt(date + "T00:00").slice(0, 9)}</h3>`;
+      if (!L.length) { box.innerHTML = head + `<div class="note">এই Bay / Shift / তারিখে সব মেশিন Target achieve করেছে। অন্য তারিখ দেখতে ওপরের Date বদলান।</div>`; return }
+      if (BF.pend && !L.some(x => x.no === BF.pend)) BF.pend = null;
+      const sel = L.find(x => x.no === BF.pend);
+      box.innerHTML = head + `<div class="note">${L.length}টি মেশিনে Breakdown লাগবে (Target-এর নিচের ঘর এবং ফাঁকা ঘর = ৬০ মিনিট করে)। মেশিনে ক্লিক করুন: কোন ঘণ্টায় কত মিনিট লাগবে দেখাবে এবং ওপরের ফর্মে ওই মেশিন বেছে নেবে।</div>
+        <div class="pc">${L.map(x => `<button data-no="${esc(x.no)}" class="${x.rem ? "" : "ok"}${x.no === BF.pend ? " on" : ""}" onclick="pickPend(this.dataset.no)">${esc(x.no)}<small>${x.rem ? "Need " + x.rem + " min" : "✓ covered"} · ${x.hrs.length} hrs</small></button>`).join("")}</div>` +
+        (sel ? `<div class="pd"><b>Machine ${esc(sel.no)}</b>
+          <div class="tw" style="margin-top:8px;max-height:none"><table class="wd"><thead><tr><th></th>${sel.all.map(h => `<th>H${h.h}</th>`).join("")}<th>Total</th></tr></thead><tbody>
+          <tr><td>Target</td>${sel.all.map(h => `<td>${h.t || "–"}</td>`).join("")}<td><b>${sel.all.reduce((q, h) => q + h.t, 0)}</b></td></tr>
+          <tr><td>Actual</td>${sel.all.map(h => `<td>${h.v == null ? '<span style="color:var(--mu)">blank</span>' : h.v}</td>`).join("")}<td><b>${sel.all.reduce((q, h) => q + (h.v || 0), 0)}</b></td></tr>
+          <tr><td>Short</td>${sel.all.map(h => `<td>${h.m && h.t ? h.t - (h.v || 0) : 0}</td>`).join("")}<td><b>${sel.all.reduce((q, h) => q + (h.m && h.t ? h.t - (h.v || 0) : 0), 0)}</b></td></tr>
+          <tr class="mr"><td>Min needed</td>${sel.all.map(h => `<td class="${h.m ? "bad" : ""}"><b>${h.m}</b></td>`).join("")}<td><b>${sel.need}</b></td></tr></tbody></table></div>
+          <div class="kpis" style="margin:10px 0 0"><div class="kpi r"><b>${sel.need}</b><span>Total breakdown needed (min)</span></div><div class="kpi"><b>${sel.prod}</b><span>Production time (min)</span></div><div class="kpi"><b>${sel.logged}</b><span>Already logged (min)</span></div><div class="kpi ${sel.rem ? "r" : ""}"><b>${sel.rem}</b><span>Remaining (min) · max ${Math.max(0, shMin() - sel.prod - sel.logged)} addable</span></div></div>
+          <div class="note">Min needed = (Hour target − Actual) ÷ Cap/min · ফাঁকা ঘর = ৬০ min · Shift সর্বোচ্চ ৭২০ min (Production + Breakdown)</div></div>` : "")
+    }
+    function pickPend(no) {
+      BF.pend = BF.pend === no ? null : no;
+      if (BF.pend) { const m = $("#mc"); if (m) { m.value = BF.pend; BF.mc = BF.pend } }
+      renderPending()
+    }
+    function calcM() { const m = mins($("#stop").value, $("#rest").value); $("#mins").value = isNaN(m) ? 0 : m }
+    function addBd() {
+      const s = $("#stop").value, r = $("#rest").value, m = $("#msg");
+      if (!s || !r) { m.textContent = "Enter both stop and re-start times."; return }
+      if (mins(s, r) <= 0) { m.textContent = "Re-start time must be after stop time."; return }
+      { const w = shWin($("#sdate").value, $("#shift").value); if (s < w[0] || r > w[1]) { m.textContent = `${$("#shift").value} Shift-এর সময় ${fmt(w[0])} – ${fmt(w[1])}। অন্য Shift-এর সময়ের Breakdown এখানে দেওয়া যাবে না।`; return } }
+      const add = mins(s, r), bay0 = $("#bay").value, mc0 = $("#mc").value, sh0 = $("#shift").value, dt0 = $("#sdate").value, W = shWin(dt0, sh0);
+      const pr = lossOf(bay0, mc0, dt0, sh0).prod, lg = loggedMin(bay0, mc0, dt0, sh0);
+      if (pr + lg + add > shMin()) { m.textContent = `এক Shift সর্বোচ্চ ${shMin()} min: Production ${pr} + Breakdown ${lg} = ${pr + lg} min আগেই আছে, আর সর্বোচ্চ ${Math.max(0, shMin() - pr - lg)} min যোগ করা যাবে।`; return }
+      m.textContent = ""; $("#pf").textContent = "";
+      LOG.push({ id: Date.now(), sd: dt0, stop: s, rest: r, bay: $("#bay").value, mc: $("#mc").value, shift: $("#shift").value, reason: $("#reason").value, cat: $("#cat").value, group: (CATMAP[$("#cat").value] || {}).group || "", det: $("#det").value, cond: $("#cond").value.trim(), act: $("#act").value.trim() });
+      saveLog(); BF.cond = ""; BF.act = ""; $("#cond").value = ""; $("#act").value = ""; renderLog(); renderPending(); toast("Breakdown added")
+    }
+    function renderLog() {
+      $("#rows").innerHTML = LOG.slice().sort((a, b) => a.stop < b.stop ? 1 : -1).map(r => {
+        const m = mins(r.stop, r.rest);
+        return `<tr><td>${fmt(shDate(r) + "T00:00").slice(0, 9)}</td><td>${esc(r.shift)}</td><td>${esc(r.bay)}</td><td><b>${esc(r.mc)}</b></td><td>${fmt(r.stop)}</td><td>${fmt(r.rest)}</td><td class="mn${m >= 60 ? " bad" : ""}">${m}</td><td class="rs">${esc(r.reason)}</td><td>${esc(r.cat)}</td><td>${esc(r.det)}</td><td>${esc(r.cond)}</td><td>${esc(r.act)}</td><td class="dl"><button onclick="delBd('${r.id}')">Delete</button></td></tr>`
+      }).join("") || `<tr><td colspan="13" class="empty">No breakdowns yet. Add the first one above.</td></tr>`
+    }
+    function delBd(id) { if (!confirm("এই breakdown মুছবেন?")) return; LOG = LOG.filter(r => String(r.id) !== String(id)); saveLog(); renderLog() }
+
+    /* ================= Production Raw / Downtime Raw ================= */
+    const RW = { shift: "", bay: "", from: "", to: "" };
+    const saveRM = () => { try { localStorage.setItem(KEY + "rm", JSON.stringify(RM)) } catch (e) { } };
+    const mcInfo = (bay, no) => (BAYS[bay] || []).find(x => x.no === no) || SNAP[bay + "|" + no] || ALLMC[no] || {};
+    const rawOK = (date, shift, bay) => (!RW.shift || shift === RW.shift) && (!RW.bay || bay === RW.bay) && (!RW.from || date >= RW.from) && (!RW.to || date <= RW.to);
+    const fD = d => fmt(d + "T00:00").slice(0, 9);
+    const r1 = x => Math.round(x * 10) / 10;
+    function planHrsFor(bay, no, shift, date) {
+      const ch = LOG.filter(r => r.bay === bay && r.mc === no && r.shift === shift && shDate(r) === date && (/change.?over/i.test(r.reason) || /change.?over/i.test(r.cat) || /change.?over/i.test(r.group || ""))).reduce((a, r) => a + mins(r.stop, r.rest), 0);
+      return r1(Math.max(0, NH() - ch / 60))
+    }
+    const rawSort = (a, b) => b.date.localeCompare(a.date) || a.shift.localeCompare(b.shift) || a.bay.localeCompare(b.bay, undefined, { numeric: true }) || a.mc.localeCompare(b.mc, undefined, { numeric: true });
+    /* Hourly Entry-র প্রতিটি Machine/Shift থেকে এক বা একাধিক row (Model/Cap বদলালে আলাদা row) */
+    function prodRows() {
+      const out = [];
+      Object.keys(HP).forEach(k => {
+        const [date, shift, bay, mc] = k.split("|"); if (!rawOK(date, shift, bay)) return;
+        const r = HP[k], inf = mcInfo(bay, mc), cap0 = (H.ct === "3.0" ? inf.c30 : inf.c27) || 0, h = r.h || [];
+        if (!h.some(v => v != null && v !== "") && !r.op && !r.rej) return;
+        const m = [], c = [];
+        for (let i = 0; i < NH(); i++) { m[i] = (r.m && r.m[i] && r.m[i] !== inf.hanger) ? r.m[i] : ""; c[i] = cap0 || num(r.c && r.c[i]) }
+        const sg = []; for (let i = 0; i < NH(); i++) { const l = sg[sg.length - 1]; if (l && l.m === m[i] && l.c === c[i]) l.to = i; else sg.push({ m: m[i], c: c[i], from: i, to: i }) }
+        sg.forEach((g, j) => {
+          let good = 0; for (let i = g.from; i <= g.to; i++) good += num(h[i]);
+          const tg = g.c * 60 * (g.to - g.from + 1), ph = g.c ? good / (g.c * 60) : 0, ach = tg ? good / tg * 100 : 0;
+          out.push({
+            date, shift, bay, mc, k: "p|" + k + "|" + g.from, ach: tg && good ? ach : null,
+            v: [fD(date), shift, bay, mc, inf.cat || inf.model || "", inf.hanger || "", g.m, r.op || "", opName(r.op), j === 0 ? planHrsFor(bay, mc, shift, date) : "", g.c ? r1(ph) : "", g.c || "", tg, j === 0 ? (r.rej || 0) : "", good, tg && good ? r1(ach) + "%" : ""]
+          })
+        })
+      });
+      return out.sort(rawSort)
+    }
+    function downRows() {
+      return LOG.filter(r => rawOK(shDate(r), r.shift, r.bay)).map(r => {
+        const inf = mcInfo(r.bay, r.mc), date = shDate(r);
+        return {
+          date, shift: r.shift, bay: r.bay, mc: r.mc, stop: r.stop, k: "d|" + r.id,
+          v: [fD(date), r.shift, r.bay, r.mc, inf.cat || inf.model || "", inf.hanger || "", fmt(r.stop), fmt(r.rest), mins(r.stop, r.rest), r.reason, r.cat, r.det, r.cond || "", r.act || ""]
+        }
+      }).sort((a, b) => b.date.localeCompare(a.date) || (a.stop < b.stop ? 1 : -1))
+    }
+    const RAWH = {
+      prod: ["Date", "Shift", "Bay", "Machine", "Category", "Model Range", "Model", "Operator ID", "Operator Name", "Plan Hrs", "Prod. Hrs", "Cap/min", "Target", "Rejection", "Good Prod", "Ach. %", "Remark"],
+      down: ["Date", "Shift", "Bay", "Machine", "Category", "Model Range", "Stop date/time", "Re-start date/time", "Time (min)", "Breakdown reason", "Breakdown category", "Details occurrence", "Changeover conductor", "Corrective action", "Remark"]
+    };
+    function vRaw(kind) {
+      const t = kind === "prod" ? "Production Raw" : "Downtime Raw";
+      $("#v").innerHTML = `<div class="card"><h3>${t}</h3><div class="fr">
+        <label>From <input type="date" value="${RW.from}" onchange="RW.from=this.value;renderRaw('${kind}')"></label>
+        <label>To <input type="date" value="${RW.to}" onchange="RW.to=this.value;renderRaw('${kind}')"></label>
+        <label>Shift <select onchange="RW.shift=this.value;renderRaw('${kind}')"><option value="">All shifts</option>${opts(["Morning", "Night"], RW.shift)}</select></label>
+        <label>Bay <select onchange="RW.bay=this.value;renderRaw('${kind}')"><option value="">All bays</option>${opts(BAYKEYS, RW.bay)}</select></label>
+        <button class="b pri" onclick="rawCsv('${kind}')">Download CSV</button><span class="note" id="rcnt"></span></div></div>
+        <div class="tw"><table style="min-width:${kind === "prod" ? 1500 : 1700}px"><thead><tr>${RAWH[kind].map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody id="rawb"></tbody></table></div>`;
+      renderRaw(kind)
+    }
+    function renderRaw(kind) {
+      const R = kind === "prod" ? prodRows() : downRows(), n = RAWH[kind].length, cnt = $("#rcnt"); if (cnt) cnt.textContent = R.length + " rows";
+      $("#rawb").innerHTML = R.map(r => "<tr>" + r.v.map((x, i) => {
+        if (kind === "prod" && i === 15) { const p = r.ach; return `<td class="ac${p == null ? "" : p < 70 ? " t1" : p < 80 ? " t2" : p < 90 ? " t3" : " t4"}">${esc(x)}</td>` }
+        if (kind === "down" && i === 8) return `<td class="mn${x >= 60 ? " bad" : ""}">${esc(x)}</td>`;
+        return `<td>${esc(x)}</td>`
+      }).join("") + `<td><input class="ht2" style="width:150px" data-rk="${esc(r.k)}" placeholder="Remark" value="${esc(RM[r.k] || "")}"></td></tr>`).join("") || `<tr><td colspan="${n}" class="empty">${kind === "prod" ? "Hourly Entry-তে এখনো কোনো ডেটা নেই।" : "এখনো কোনো Breakdown নেই।"}</td></tr>`
+    }
+    document.addEventListener("input", e => { const el = e.target; if (el.dataset && el.dataset.rk != null && el.closest("#rawb")) { RM[el.dataset.rk] = el.value; saveRM() } });
+    function rawCsv(kind) {
+      const R = kind === "prod" ? prodRows() : downRows(), q = x => '"' + String(x ?? "").replace(/"/g, '""') + '"';
+      const csv = "\ufeff" + [RAWH[kind]].concat(R.map(r => r.v.concat([RM[r.k] || ""]))).map(a => a.map(q).join(",")).join("\r\n");
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+      a.download = (kind === "prod" ? "Production_Raw_" : "Downtime_Raw_") + ymd(new Date()) + ".csv"; document.body.appendChild(a); a.click(); a.remove()
+    }
+
+    /* ================= MC & Breakdown List Editor (শুধু Admin) ================= */
+    const AUTO_TABS = [["MC List", "MC List"], ["Breakdown Reason", "Breakdown Reason"], ["Breakdown Detail", "Breakdown Detail (Group · Category · Details)"], ["Operator Name", "Operator Name"]];
+    let AUTOD = null, AUTOT = "MC List", AUTOQ = "", AUTODIRTY = false;
+    async function vList() {
+      if (!ADM) { $("#v").innerHTML = `<div class="card empty">শুধু Admin এই list বদলাতে পারবে।</div>`; return }
+      $("#v").innerHTML = '<div class="card empty">Editor loading…</div>'; AUTOD = null; AUTODIRTY = false;
+      try {
+        const r = await ERP._fetchStorage(SUB.id + "/auto.json.gz");
+        const o = await new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json(); o.sheets = o.sheets || {}; AUTOD = o
+      } catch (e) { AUTOD = null }
+      renderList()
+    }
+    function renderList() {
+      if (!AUTOD) { $("#v").innerHTML = `<div class="card empty"><b>MC & Breakdown List Editor</b><br>আগে Admin → Data Manager → Production Live → <b>Auto Machine Production</b>-এ <b>Auto_MC.xlsx</b> আপলোড করুন।</div>`; return }
+      if (!AUTOD.sheets["Operator Name"]) AUTOD.sheets["Operator Name"] = { cols: ["Operator ID", "Operator Name"], rows: [] };
+      const S = AUTOD.sheets[AUTOT] || { cols: [], rows: [] }, q = AUTOQ.toLowerCase();
+      const idx = S.rows.map((r, i) => i).filter(i => !q || S.rows[i].some(c => String(c).toLowerCase().includes(q))), cap = 300, shown = idx.slice(0, cap);
+      const hint = AUTOT === "Breakdown Detail" ? "নতুন Category যোগ করতে: Group ও Category-র নাম লিখে Detail দিন। Conductor category-র নামগুলো Breakdown Entry-র “Changeover conductor” dropdown-এ আসে।" : AUTOT === "Operator Name" ? "Operator ID দিলে Hourly Entry-তে ID-র suggestion আসে এবং Production Raw-এর Operator Name নিজে ভরে যায়।" : AUTOT === "MC List" ? "Bay Name অনুযায়ী Machine তালিকা তৈরি হয়। CYCLE TIME 2.7 / 3.0 = Hourly Entry-র Cap/min-এর ডিফল্ট।" : "এই তালিকা Breakdown Entry-র “Breakdown reason” dropdown-এ আসে।";
+      $("#v").innerHTML = `<div class="card"><h3>MC & Breakdown List Editor</h3><div class="fr">
+        ${AUTO_TABS.map(([k, n]) => `<button class="b ${k === AUTOT ? "pri" : ""} sm" onclick="AUTOT='${k}';AUTOQ='';renderList()">${esc(n)} (${AUTOD.sheets[k] ? AUTOD.sheets[k].rows.length : 0})</button>`).join("")}
+        <label>Search <input id="aeq" placeholder="Search…" value="${esc(AUTOQ)}" oninput="AUTOQ=this.value;renderList()"></label>
+        <button class="b sm" onclick="autoAdd()">＋ নতুন row</button><button class="b pri sm" id="aesv" onclick="autoSave()" ${AUTODIRTY ? "" : "disabled style='opacity:.5'"}>Save changes</button></div>
+        <div class="note" style="margin-top:8px">${hint} Save করলে সবার পেজে নতুন list দেখাবে।</div></div>
+        <div class="tw"><table style="min-width:${S.cols.length > 6 ? 1300 : 600}px"><thead><tr><th>#</th>${S.cols.map(c => `<th>${esc(c)}</th>`).join("")}<th></th></tr></thead><tbody>
+        ${shown.map(i => `<tr><td>${i + 1}</td>${S.rows[i].map((v, j) => `<td><input class="ht2" style="width:${S.cols.length > 6 ? 100 : 200}px" value="${esc(v)}" oninput="autoEdit(${i},${j},this.value)"></td>`).join("")}<td><button class="lk" onclick="autoDel(${i})">✕</button></td></tr>`).join("") || `<tr><td colspan="${S.cols.length + 2}" class="empty">কোনো row নেই</td></tr>`}
+        </tbody></table>${idx.length > cap ? `<div class="note" style="padding:8px">প্রথম ${cap}টি দেখানো হচ্ছে (মোট ${idx.length}) — Search ব্যবহার করুন।</div>` : ""}</div>`;
+      const qi = $("#aeq"); if (qi && AUTOQ) { qi.focus(); qi.setSelectionRange(AUTOQ.length, AUTOQ.length) }
+    }
+    function autoDirty() { AUTODIRTY = true; const b = $("#aesv"); if (b) { b.disabled = false; b.style.opacity = 1 } }
+    function autoEdit(i, j, v) { const S = AUTOD.sheets[AUTOT], n = parseFloat(v); S.rows[i][j] = (v !== "" && !isNaN(n) && String(n) === v.trim()) ? n : v; autoDirty() }
+    function autoAdd() { const S = AUTOD.sheets[AUTOT]; S.rows.push(S.cols.map(() => "")); AUTOQ = ""; autoDirty(); renderList(); const t = $(".tw"); if (t) t.scrollTop = t.scrollHeight }
+    function autoDel(i) { if (!confirm("এই row মুছবেন?")) return; AUTOD.sheets[AUTOT].rows.splice(i, 1); autoDirty(); renderList() }
+    async function autoSave() {
+      const st = sb.storage.from("erp-data"), b = $("#aesv"); if (b) { b.disabled = true; b.textContent = "Saving…" }
+      try {
+        for (const k in AUTOD.sheets) AUTOD.sheets[k].rows = AUTOD.sheets[k].rows.filter(r => r.some(x => String(x).trim() !== ""));
+        const mc = AUTOD.sheets["MC List"]; if (mc) { AUTOD.cols = mc.cols; AUTOD.rows = mc.rows }
+        AUTOD.v = Date.now();
+        const gz = await new Response(new Blob([JSON.stringify(AUTOD)]).stream().pipeThrough(new CompressionStream("gzip"))).blob(), mb = +(gz.size / 1048576).toFixed(2);
+        let r = await st.upload(ERP.spath(SUB.id + "/auto.json.gz", ERP.mode), gz, { upsert: true, contentType: "application/gzip", cacheControl: "0" }); if (r.error) throw r.error;
+        const n = (AUTOD.rows || []).length;
+        r = await st.upload(ERP.spath(SUB.id + "/auto_meta.json", ERP.mode), new Blob([JSON.stringify({ v: AUTOD.v, n, raw: n, mb, at: new Date().toISOString(), file: String(AUTOD.file || "Auto_MC.xlsx").replace(/ \(edited\)$/, "") + " (edited)" })], { type: "application/json" }), { upsert: true, contentType: "application/json", cacheControl: "0" }); if (r.error) throw r.error;
+        AUTODIRTY = false; LOADED = buildLists(AUTOD); if (!BAYS[H.bay]) H.bay = BAYKEYS[0] || ""; toast("Saved"); TAB === "bay" ? renderBay() : renderList()
+      } catch (e) { toast("Save হয়নি: " + (e.message || JSON.stringify(e)), true); const b2 = $("#aesv"); if (b2) { b2.disabled = false; b2.textContent = "Save changes" } }
+    }
+
+    /* ================= Bay wise MC (সবাই দেখতে পারে, বদলাতে পারে শুধু Admin) ================= */
+    let BAYX = [];
+    const mcCols = () => { const M = AUTOD && AUTOD.sheets && AUTOD.sheets["MC List"]; if (!M) return null; const f = re => M.cols.findIndex(c => re.test(String(c))); return { M, iNo: f(/m\s*\/\s*c|mc\s*no/i), iBay: f(/bay/i), iHg: f(/hanger/i) } };
+    async function vBay() {
+      if (!ADM) { AUTOD = null; renderBay(); return }
+      $("#v").innerHTML = '<div class="card empty">Loading…</div>'; AUTOD = null; AUTODIRTY = false;
+      try {
+        const r = await ERP._fetchStorage(SUB.id + "/auto.json.gz");
+        const o = await new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json(); o.sheets = o.sheets || {}; AUTOD = o
+      } catch (e) { AUTOD = null }
+      renderBay()
+    }
+    function renderBay() {
+      const edit = ADM && !!AUTOD, C = edit ? mcCols() : null, G = {}, all = [];
+      if (edit && (!C || C.iNo < 0 || C.iBay < 0)) { $("#v").innerHTML = '<div class="card empty">MC List-এ M/C No ও Bay Name কলাম পাওয়া যায়নি।</div>'; return }
+      if (edit) C.M.rows.forEach((r, i) => { const no = String(r[C.iNo] ?? "").trim(); if (!no) return; const b = String(r[C.iBay] ?? "").trim(), o = { i, no, hg: C.iHg >= 0 ? String(r[C.iHg] ?? "") : "", bay: b }; all.push(o); (G[b] = G[b] || []).push(o) });
+      else BAYKEYS.forEach(b => { G[b] = BAYS[b].map(m => ({ no: m.no, hg: m.hanger, bay: b })) });
+      const keys = [...new Set(Object.keys(G).filter(Boolean).concat(BAYX))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+      const cols = keys.concat(edit && (G[""] || []).length ? [""] : []), mx = Math.max(1, ...cols.map(b => (G[b] || []).length));
+      const th = cols.map(b => `<th colspan="2" style="border-left:2px solid var(--nv)">${b ? esc(b) : "Unassigned"} (${(G[b] || []).length})</th>`).join(""), th2 = cols.map(() => `<th style="border-left:2px solid var(--nv)">MC</th><th>Model Range</th>`).join("");
+      let rows = ""; for (let k = 0; k < mx; k++) rows += "<tr>" + cols.map(b => { const o = (G[b] || [])[k]; return o ? `<td style="border-left:2px solid var(--nv)"><b>${esc(o.no)}</b>${edit ? ` <button class="lk" title="${b ? "Bay থেকে সরান" : ""}" ${b ? `onclick="bayAssign(${o.i},'')"` : "disabled"}>${b ? "✕" : ""}</button>` : ""}</td><td>${esc(o.hg)}</td>` : `<td style="border-left:2px solid var(--nv)"></td><td></td>` }).join("") + "</tr>";
+      const add = edit ? "<tr>" + cols.map(b => { if (!b) return `<td colspan="2" style="border-left:2px solid var(--nv)"></td>`; const opt = all.filter(o => o.bay !== b).map(o => `<option value="${o.i}">${esc(o.no)} ${o.bay ? "(" + esc(o.bay) + ")" : "(unassigned)"}</option>`).join(""); return `<td colspan="2" style="border-left:2px solid var(--nv)"><select data-b="${esc(b)}" onchange="if(this.value!=='')bayAssign(+this.value,this.dataset.b)"><option value="">＋ Add MC</option>${opt}</select></td>` }).join("") + "</tr>" : "";
+      $("#v").innerHTML = `<div class="card"><h3>Bay wise MC</h3><div class="fr">${edit ? `<button class="b sm" onclick="bayNew()">＋ নতুন Bay</button><button class="b pri sm" id="aesv" onclick="autoSave()" ${AUTODIRTY ? "" : "disabled style='opacity:.5'"}>Save changes</button>` : ""}
+        <span class="note">${edit ? "MC বাদ দিতে ✕ চাপুন; নিচের “＋ Add MC” থেকে যেকোনো MC এই Bay-তে আনুন (অন্য Bay থেকে নিলে সেখান থেকে সরে যাবে)। Save করলে Hourly Entry-র Bay → Machine list বদলে যাবে।" : "Hourly Entry-র Bay অনুযায়ী Machine তালিকা। বদলানো শুধু Admin পারবে।"}</span></div></div>
+        <div class="tw"><table style="min-width:${cols.length * 230}px"><thead><tr>${th}</tr><tr>${th2}</tr></thead><tbody>${rows}${add}</tbody></table></div>`
+    }
+    function bayAssign(i, bay) { const C = mcCols(); C.M.rows[i][C.iBay] = bay; autoDirty(); renderBay() }
+    function bayNew() { const n = (prompt("নতুন Bay-র নাম (যেমন Bay-05)") || "").trim(); if (!n) return; if (!BAYX.includes(n)) BAYX.push(n); renderBay() }
+
+    /* ================= Dashboard ================= */
+    function vDash() {
+      $("#v").innerHTML = `<div class="card"><div class="fr">
+        <label>From <input type="date" value="${D.from}" onchange="D.from=this.value;renderDash()"></label>
+        <label>To <input type="date" value="${D.to}" onchange="D.to=this.value;renderDash()"></label>
+        <label>Shift <select onchange="D.shift=this.value;renderDash()"><option value="">All shifts</option>${opts(["Morning", "Night"], D.shift)}</select></label>
+        <label>Bay <select onchange="D.bay=this.value;renderDash()"><option value="">All bays</option>${opts(BAYKEYS, D.bay)}</select></label></div></div><div id="dbody"></div>`;
+      renderDash()
+    }
+    const agg = (l, key) => { const o = {}; l.forEach(r => { const k = key(r); o[k] = (o[k] || 0) + mins(r.stop, r.rest) }); return Object.keys(o).map(k => [k, o[k]]).sort((a, b) => b[1] - a[1]) };
+    function hbar(a, cum, cls) {
+      if (!a.length) return "<p class='note'>No data for this filter.</p>";
+      const mx = a[0][1], t = a.reduce((s, x) => s + x[1], 0); let c = 0;
+      return a.slice(0, 8).map(x => { c += x[1]; return `<div class="br"><span class="bl" title="${esc(x[0])}">${esc(x[0])}</span><span class="bt"><i class="${cls}" style="width:${Math.round(x[1] / mx * 100)}%"></i></span><span class="bv">${x[1]}${cum ? " · " + Math.round(c / t * 100) + "%" : ""}</span></div>` }).join("")
+    }
+    function renderDash() {
+      const inR = d => (!D.from || d >= D.from) && (!D.to || d <= D.to);
+      const l = LOG.filter(r => (!D.shift || r.shift === D.shift) && (!D.bay || r.bay === D.bay) && inR(shDate(r)));
+      const tot = l.reduce((a, r) => a + mins(r.stop, r.rest), 0), n = l.length, top = agg(l, r => r.det)[0];
+      /* production */
+      let T = 0, A = 0, R = 0; const g = {};
+      Object.keys(HP).forEach(k => {
+        const q = k.split("|"); if ((D.shift && q[1] !== D.shift) || (D.bay && q[2] !== D.bay) || !inR(q[0])) return;
+        const r = HP[k], nm = q[2] + " · " + q[3], mi = mcInfo(q[2], q[3]), dcap = (H.ct === "3.0" ? mi.c30 : mi.c27) || 0, o = g[nm] = g[nm] || { h: [], t: [] };
+        for (let i = 0; i < NH(); i++) { const v = (r.h && r.h[i]) || 0, t = (dcap || num(r.c && r.c[i])) * 60; o.h[i] = (o.h[i] || 0) + v; o.t[i] = (o.t[i] || 0) + t; A += v; T += t }
+        R += r.rej || 0
+      });
+      const ac = T ? Math.round(A / T * 100) : 0, rj = A + R ? (R / (A + R) * 100).toFixed(1) : "0.0";
+      const ks = Object.keys(g).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+      let hm = "<div class='hm' style='grid-template-columns:130px repeat(" + NH() + ",minmax(34px,1fr))'><div></div>"; for (let i = 1; i <= NH(); i++) hm += "<div>H" + i + "</div>";
+      ks.forEach(nm => {
+        const o = g[nm]; hm += `<div class="l">${esc(nm)}</div>`;
+        for (let i = 0; i < NH(); i++) {
+          if (!o.t[i]) { hm += "<div></div>"; continue }
+          const v = Math.round(o.h[i] / o.t[i] * 100), bg = v < 100 ? `rgba(236,70,71,${(0.2 + Math.min(100 - v, 100) / 100 * 0.4).toFixed(2)})` : v > 100 ? "rgba(42,111,219,.4)" : "rgba(135,135,135,.25)"; hm += `<div style="background:${bg}">${v}</div>`
+        }
+      });
+      const h = Array(24).fill(0); l.forEach(r => { h[new Date(r.stop).getHours()] += mins(r.stop, r.rest) }); const mx = Math.max.apply(null, h) || 1;
+      $("#dbody").innerHTML = `<div class="kpis"><div class="kpi"><b>${T.toLocaleString()}</b><span>Target</span></div><div class="kpi"><b>${A.toLocaleString()}</b><span>Good production</span></div><div class="kpi ${T && ac < 100 ? "r" : ""}"><b>${ac}%</b><span>Achievement</span></div><div class="kpi r"><b>${rj}%</b><span>Rejection</span></div></div>
+        <div class="kpis"><div class="kpi r"><b>${tot.toLocaleString()}</b><span>Total downtime (min)</span></div><div class="kpi r"><b>${n}</b><span>Breakdowns</span></div><div class="kpi r"><b>${n ? Math.round(tot / n) : 0}</b><span>Average per breakdown (min)</span></div><div class="kpi r"><b style="font-size:16px;line-height:1.7">${top ? esc(top[0]) : "–"}</b><span>Top cause${top ? " · " + top[1] + " min" : ""}</span></div></div>
+        <div class="cg"><div class="card"><h3>Downtime by detail (minutes · cumulative %)</h3>${hbar(agg(l, r => r.det), true, "")}</div>
+        <div class="card"><h3>Downtime by category (minutes)</h3>${hbar(agg(l, r => r.cat), false, "")}</div>
+        <div class="card"><h3>Downtime by reason (minutes)</h3>${hbar(agg(l, r => r.reason), false, "")}</div>
+        <div class="card"><h3>Downtime by machine (minutes)</h3>${hbar(agg(l, r => r.bay + " · " + r.mc), false, "b")}</div>
+        <div class="card"><h3>Downtime by stop hour (minutes)</h3><div class="hc">${h.map((v, i) => `<div class="hb" title="${p2(i)}:00 · ${v} min"><i${v === mx && v > 0 ? ' class="pk"' : ""} style="height:${Math.round(v / mx * 100)}%"></i><span>${i % 3 === 0 ? i : ""}</span></div>`).join("")}</div></div>
+        <div class="card full"><h3>Hour-wise achievement % (machine × hour)</h3><div style="overflow-x:auto">${ks.length ? hm + "</div><p class='note'>Red: below 100% · gray: exactly 100% · blue: above 100%</p>" : "<p class='note'>No hourly entries for this filter.</p>"}</div></div></div>`
+    }
+  </script>
+</body>
+
+</html>
