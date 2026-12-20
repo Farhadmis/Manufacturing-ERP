@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+    <script>try { if (localStorage.getItem("erp:brand") === "0") document.documentElement.classList.add("nobrand") } catch (e) { }</script>
     <meta charset="utf-8">
     <title>Mainetti · ERP Portal</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -773,6 +774,17 @@
             }
         }
     </style>
+    <style>
+        /* Branding OFF: logo, Mainetti Bangladesh Pvt. Ltd. brand image, welcome pic hide */
+        html.nobrand .brandimg,
+        html.nobrand .clogo,
+        html.nobrand .hl>img,
+        html.nobrand .hl .logo,
+        html.nobrand .hl .sep,
+        html.nobrand #wl {
+            display: none !important
+        }
+    </style>
 </head>
 
 <body>
@@ -825,7 +837,7 @@
         const sn = n => n.replace(/^(\w+) – /, "");
         const dn = n => /^report\s*&\s*analysis/i.test(n.trim()) ? "Executive Overview" : sn(n);
         (async () => {
-            ME = await ERP.require(); if (!ME) return; mods = await ERP.tree(); setTimeout(() => ERP.prefetch(ME, mods), 1500);
+            ME = await ERP.require(); if (!ME) return; ERP.brandLoad(); mods = await ERP.tree(); setTimeout(() => ERP.prefetch(ME, mods), 1500);
             const nm = ME.name || ME.login_id; $("#un").textContent = nm; $("#av").textContent = nm.slice(0, 2).toUpperCase();
             const hr = new Date().getHours(); $("#gr").textContent = `Good ${hr < 12 ? "morning" : hr < 17 ? "afternoon" : "evening"}, ${nm.split(" ")[0]}. Here is your operation at a glance.`;
             if (ME.role === "admin") $("#adm").style.display = "block";
@@ -851,7 +863,7 @@
             const WMI = [13, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 14, 3];
             const STATUS = `<div class="card st" style="--a1:#16a34a;--a2:#4ade80;--t1:#f4f9ff;--t2:#e3eefc;--bd:#cfe0f7;--k:#16a34a"><div class="sh"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M12 14h2M16 14h.01M8 17.5h2M12 17.5h2"/></svg>System Status</div><div class="so" id="so"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>All Systems Online</div><div class="sl"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><small>Last Updated</small><b id="lu">…</b></div></div></div>`;
             /* কার্ডের ক্রম: Executive Overview > Order Management > Production & Planning > Finish Good > Delivery, তারপর বাকিগুলো আগের ক্রমে. আইকন/বর্ণনা/রং আগের index (i) ধরেই থাকে, শুধু দেখানোর position (pos) বদলায় */
-            const FIRST = [/^(report|executive)/i, /^order\b/i, /production/i, /stock\s*manage/i, /finish/i, /deliver/i], base = mods.map((m, i) => ({ m, i })), pick = [];
+            const FIRST = [/^(report|executive)/i, /^order\b/i, /production(?!\s*live)/i, /stock\s*manage/i, /finish/i, /deliver/i], base = mods.map((m, i) => ({ m, i })), pick = [];
             FIRST.forEach(re => { const x = base.find(o => !pick.includes(o) && re.test(o.m.name.trim())); if (x) pick.push(x) });
             const ord = [...pick, ...base.filter(o => !pick.includes(o))];
             const isAd = ME.role === "admin", HID = new Set(ERP.hiddenIds || []);
@@ -928,8 +940,7 @@
                 return { cl: open + s(I, () => 1) - s(U, () => 1), wi: s(I, x => x.d > cut), wo: s(U, x => x.d > cut), asof }
             } catch (e) { console.error(e); return null }
         }
-        function stockPop() {
-            const old = document.getElementById("skp"); if (old) { old.remove(); return }
+        function skCss() {
             if (!document.getElementById("skp-css")) {
                 const st = document.createElement("style"); st.id = "skp-css";
                 st.textContent = "#skp{position:fixed;z-index:20;left:50%;top:50%;transform:translate(-50%,-50%);width:min(900px,calc(100vw - 24px));max-height:92vh;overflow-y:auto;background:linear-gradient(180deg,#eef4fd,#e4edfb);border-radius:22px;box-shadow:0 30px 80px rgba(16,44,92,.45),0 0 0 100vmax rgba(10,25,60,.5);border:1px solid #cfdcf0;font-family:Inter,sans-serif;animation:skin .18s ease-out;overflow:hidden}" +
@@ -948,6 +959,10 @@
                     "@media(max-width:560px){#skp .skb{grid-template-columns:1fr 1fr}#skp .th.f{grid-column:1/-1}#skp .rl{grid-column:1/-1}}";
                 document.head.appendChild(st);
             }
+        }
+        function stockPop() {
+            const old = document.getElementById("skp"); if (old) { old.remove(); return }
+            skCss();
             const ev = window.event, card = ev && ev.target && ev.target.closest ? ev.target.closest(".card") : null, mid = cur.id;
             const cube = "<path d='M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9'/>", cog = "<path d='M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v3M12 19v3M2 12h3M19 12h3'/>";
             const p = document.createElement("div"); p.id = "skp";
@@ -968,8 +983,42 @@
             setTimeout(() => { document.addEventListener("click", close); document.addEventListener("keydown", esc2) }, 0);
         }
 
+        /* ===== Production Live · pop-up (Stock Management-এর মতো একই design) =====
+           url বসালে ওই পেজে যাবে; url ফাঁকা থাকলে "Working Under Process" নোট দেখাবে */
+        const LIVE_ICO = {
+            auto: "<path d='M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2'/>",
+            manual: "<path d='M9 11V5a1.5 1.5 0 013 0v5M12 10V4a1.5 1.5 0 013 0v7M15 10V6a1.5 1.5 0 013 0v8c0 4-3 7-7 7-3 0-5-2-6.5-4.5L3 13a1.5 1.5 0 012.5-1.5L7 13V8a1.5 1.5 0 013 0'/>",
+            def: "<path d='M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9'/>"
+        };
+        /* sub-module-এর নাম অনুযায়ী পেজ বসান, যেমন: { auto: "autoproduction.html", manual: "manualproduction.html" } */
+        const LIVE_URL = { auto: "auto.html", manual: "" };
+        const liveItems = () => {
+            const subs = (cur && cur.subs || []).filter(n => can(n.id, "v", cur.id));
+            const L = subs.length ? subs.map(n => n.name) : ["Auto Machine Production", "Manual Production"];
+            return L.map(t => { const k = /auto/i.test(t) ? "auto" : /manual/i.test(t) ? "manual" : "def"; return { t, url: LIVE_URL[k] || "", ic: LIVE_ICO[k] } })
+        };
+        function livePop() {
+            const old = document.getElementById("skp"); if (old) { old.remove(); return }
+            skCss();
+            const cap = "<path d='M3 21V11l6 4v-4l6 4V4h4v17zM7 18h2M12 18h2'/>", LI = liveItems();
+            const p = document.createElement("div"); p.id = "skp";
+            p.innerHTML = "<div class='skh'><svg class='dc' viewBox='0 0 200 140' fill='none' stroke='#fff' stroke-width='3'><path d='M20 20h160M40 20l18 14 18-14M110 20l18 14 18-14M30 40l-12 26 22 6 4 50h40l4-50 22-6-12-26M104 40l-10 24 22 8 4 48h38l4-48 22-8-10-24'/></svg>" +
+                "<div class='ski'><svg viewBox='0 0 24 24'>" + cap + "</svg></div><i class='sks'></i><div><h2>Production Live</h2><p>Auto &amp; Manual Production Overview</p></div></div>" +
+                "<div class='skb' style='grid-template-columns:1fr 1fr'>" +
+                LI.map((x, i) => "<button class='rl' data-i='" + i + "'><i><svg viewBox='0 0 24 24'>" + x.ic + "</svg></i>" + x.t + "</button>").join("") +
+                "</div><div class='nt' id='skn'>🚧 Working Under Process</div>";
+            document.body.appendChild(p);
+            p.querySelectorAll(".rl").forEach(b => b.onclick = e => {
+                e.stopPropagation(); const x = LI[+b.dataset.i];
+                if (x.url) location.href = x.url; else document.getElementById("skn").style.display = "block"
+            });
+            const close = e => { if (!p.contains(e.target)) { p.remove(); document.removeEventListener("click", close); document.removeEventListener("keydown", esc2) } },
+                esc2 = e => { if (e.key === "Escape") close({ target: document.body }) };
+            setTimeout(() => { document.addEventListener("click", close); document.addEventListener("keydown", esc2) }, 0);
+        }
+
         function openM(id) {
-            cur = mods.find(m => m.id === id); if (/^order\b/i.test(cur.name.trim())) { location.href = "order.html"; return } if (/production/i.test(cur.name)) { location.href = "production.html"; return } if (/deliver/i.test(cur.name)) { location.href = "delivery.html"; return } if (/finish/i.test(cur.name)) { location.href = "fg.html"; return } if (/stock\s*manage/i.test(cur.name)) { stockPop(); return } if (/document/i.test(cur.name)) { location.href = "document.html"; return } if (/settings/i.test(cur.name)) { location.href = "settings.html"; return } const i = mods.indexOf(cur), [bg, ac] = CL[i % 13]; $("#ov").style.display = "grid";
+            cur = mods.find(m => m.id === id); if (/^order\b/i.test(cur.name.trim())) { location.href = "order.html"; return } if (/production\s*live/i.test(cur.name)) { livePop(); return } if (/production/i.test(cur.name)) { location.href = "production.html"; return } if (/deliver/i.test(cur.name)) { location.href = "delivery.html"; return } if (/finish/i.test(cur.name)) { location.href = "fg.html"; return } if (/stock\s*manage/i.test(cur.name)) { stockPop(); return } if (/document/i.test(cur.name)) { location.href = "document.html"; return } if (/settings/i.test(cur.name)) { location.href = "settings.html"; return } const i = mods.indexOf(cur), [bg, ac] = CL[i % 13]; $("#ov").style.display = "grid";
             $("#md").innerHTML = `<div class="mh" style="background:${ac}"><h3>${esc(dn(cur.name))}</h3><button class="x" onclick="shut()">✕</button></div><div class="tabs" id="tb"></div><div class="body" id="bd"></div>`;
             const t = [cur, ...cur.subs].filter(n => can(n.id, "v", n === cur ? null : cur.id)); $("#tb").innerHTML = t.map((n, j) => `<div class="tab ${j ? "" : "on"}" onclick="tab('${n.id}',this)">${n === cur ? "Overview" : esc(n.name)}</div>`).join("");
             if (t[0]) tab(t[0].id); else $("#bd").innerHTML = '<div class="empty">No access.</div>'
