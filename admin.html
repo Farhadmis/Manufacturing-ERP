@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+<script>try{if(localStorage.getItem("erp:brand")==="0")document.documentElement.classList.add("nobrand")}catch(e){}</script>
   <meta charset="utf-8">
   <title>Mainetti · Admin Console</title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -480,6 +481,14 @@
       margin-top: 14px
     }
   </style>
+<style>
+.sw{display:inline-block;position:relative;width:58px;height:32px;margin:0;flex:none}
+.sw input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer;z-index:2}
+.sw i{position:absolute;inset:0;background:#c5cee0;border-radius:32px;transition:.2s}
+.sw i::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:.2s}
+.sw input:checked+i{background:var(--ok)}
+.sw input:checked+i::after{left:30px}
+</style>
 </head>
 
 <body>
@@ -510,8 +519,8 @@
     const nodes = () => MODS.flatMap(m => [{ id: m.id, name: m.name, mod: m }, ...m.subs.map(s => ({ id: s.id, name: s.name, sub: true, mod: m }))]);
     (async () => { me = await ERP.require(true); if (!me) return; $("#app").style.display = "block"; await loadMods(); go("dash") })().catch(err);
     function go(v) {
-      view = v; ERP._force = null; $("#nav").innerHTML = [["dash", "Dashboard"], ["users", "Users & Access"], ["mods", "Modules"], ["mode", "Mode Management"], ["data", "Data Manager"], ["bk", "Backup"]].map(([k, n]) => `<div class="nav ${k === v ? "on" : ""}" onclick="go('${k}')">${n}</div>`).join("") + `<div class="nav" onclick="location.href='portal.html'">← Portal</div>`;
-      ({ dash, users, mods, mode, data, bk })[v]().catch(err)
+      view = v; ERP._force = null; $("#nav").innerHTML = [["dash", "Dashboard"], ["users", "Users & Access"], ["mods", "Modules"], ["mode", "Mode Management"], ["brand", "Branding"], ["data", "Data Manager"], ["bk", "Backup"]].map(([k, n]) => `<div class="nav ${k === v ? "on" : ""}" onclick="go('${k}')">${n}</div>`).join("") + `<div class="nav" onclick="location.href='portal.html'">← Portal</div>`;
+      ({ dash, users, mods, mode, brand, data, bk })[v]().catch(err)
     }
     /* ---------- DASHBOARD ---------- */
     async function dash() {
@@ -562,7 +571,7 @@
     /* Planning sidebar page access: list ERP.PLAN_PAGES (erp.js) theke auto */
     function pgTable(u) {
       const P = k => u.perm && u.perm["pg:" + k] && u.perm["pg:" + k].v ? "checked" : "";
-      return `<table class="pm2 pgb" style="margin-top:14px;width:100%"><tr><th>Planning page access (sidebar)</th><th>V</th></tr>${ERP.PLAN_PAGES.map(p => `<tr><td>${esc(p.name)}</td><td><input type="checkbox" data-n="pg:${p.k}" data-k="v" ${P(p.k) }></td></tr>`).join("")}</table><div style="color:var(--mute);font-size:12px;margin:4px 0 0">কোনোটাই টিক না দিলে Planning-এর সব page দেখাবে।</div>`
+      return `<table class="pm2 pgb" style="margin-top:14px;width:100%"><tr><th>Planning page access (sidebar)</th><th>V</th></tr>${ERP.PLAN_PAGES.map(p => `<tr><td>${esc(p.name)}</td><td><input type="checkbox" data-n="pg:${p.k}" data-k="v" ${P(p.k)}></td></tr>`).join("")}</table><div style="color:var(--mute);font-size:12px;margin:4px 0 0">কোনোটাই টিক না দিলে Planning-এর সব page দেখাবে।</div>`
     }
     /* Notification access: list ERP.NOTIFS (erp.js) theke auto — notun notification add korle ekhane nije ashbe */
     function ntTable(u) {
@@ -609,6 +618,14 @@
       } catch (e) { err(e) }
     }
 
+    /* ---------- BRANDING (Logo / Welcome pic ON-OFF) ---------- */
+    async function brand() {
+      const on = await ERP.brandLoad();
+      $("#main").innerHTML = `<div class="top"><h2>Branding</h2><span class="tag ${on ? "on" : "off"}">${on ? "ON" : "OFF"}</span></div>
+ <div class="card"><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><label class="sw"><input type="checkbox" id="brSw" ${on ? "checked" : ""} onchange="brSet(this)"><i></i></label><div><h3>Mainetti Logo &amp; Welcome pictures <span class="tag ${on ? "on" : "off"}">${on ? "ON" : "OFF"}</span></h3><p style="color:var(--mute);font-size:13px;margin:4px 0 0">ON thakle Mainetti Logo, Mainetti Bangladesh Pvt. Ltd. brand image (Portal header, Login page) ar Login-er pore Welcome pic dekhabe. OFF korle egulo kothao dekhabe na.</p></div></div>
+ <ul style="color:var(--mute);font-size:12.5px;margin:14px 0 0;padding-left:18px"><li>Portal: header-er Mainetti Logo</li><li>Login: upper-left Mainetti Bangladesh brand image + login card-er Logo</li><li>Login-er pore: "Welcome to Mainetti" pic (OFF hole sorasori Portal-e jabe)</li></ul></div>`
+    }
+    async function brSet(c) { try { await ERP.setBrand(c.checked); await brand(); toast("Branding " + (c.checked ? "ON" : "OFF")) } catch (x) { c.checked = !c.checked; err(x) } }
     /* ---------- MODE MANAGEMENT (Office / Audit) ---------- */
     async function mode() {
       await Promise.all([loadMods(), ERP.modeReady()]);
@@ -616,6 +633,7 @@
       const card = (k, t, d) => `<div class="card" style="flex:1;min-width:260px;border:2px solid ${ERP.mode === k ? "#1f9d55" : "transparent"}"><h3>${t} ${ERP.mode === k ? '<span class="tag on">ACTIVE</span>' : ""}</h3><p style="color:var(--mute);font-size:13px">${d}</p>${ERP.mode === k ? "" : `<button class="btn red" onclick="mSet('${k}')">Switch to ${t}</button>`}</div>`;
       $("#main").innerHTML = `<div class="top"><h2>Mode Management</h2><span class="tag ${A ? "" : "on"}">Active: ${A ? "Audit Mode" : "Office Mode"}</span></div>
  <div style="display:flex;gap:16px;flex-wrap:wrap">${card("office", "Office Mode", "Existing application · all modules · data from Office Data Manager.")}${card("audit", "Audit Mode", "Only the ticked modules below are visible · data from Audit Data Manager.")}</div>
+ <div class="card" style="margin-top:18px"><h3 style="margin-bottom:4px">Audit Mode · Working hours <span class="tag on">11 hrs · 660 min</span></h3><p style="color:var(--mute);font-size:12.5px;margin:0 0 10px">Audit Mode-এ Shift = ১১ ঘণ্টা (৬৬০ মিনিট), Office Mode-এ ১২ ঘণ্টা (৭২০ মিনিট)। Mode বদলালে সব Calculation নিজে বদলায়। Audit-এ আগে জমা থাকা Production ডেটা (Shopfloor / OEE) ৭২০ → ৬৬০ মিনিটে adjust করে recalculate করতে নিচের বাটন চাপুন (Office ডেটা অপরিবর্তিত; আবার চাপলে দ্বিতীয়বার বদলায় না)।</p><button class="btn red" onclick="recalcAudit()">Recalculate stored Audit data (720 → 660)</button><pre id="rcl" style="display:none;white-space:pre-wrap;font-size:12px;background:#f6f8fc;border-radius:10px;padding:10px;max-height:240px;overflow:auto;margin:10px 0 0"></pre></div>
  <div class="card" style="margin-top:18px"><h3 style="margin-bottom:4px">Audit Mode · visible modules</h3><p style="color:var(--mute);font-size:12.5px;margin:0 0 10px">Tick a module to show it (and all its sub-modules) in Audit Mode, or tick only some sub-modules. New modules/sub-modules appear here automatically. Office Mode is not affected.</p>
  <div class="scroll" style="max-height:52vh">${MODS.map(m => { const any = on.has(m.id) || m.subs.some(s => on.has(s.id)), all = m.subs.length && m.subs.every(s => on.has(s.id)); return `<div style="padding:6px 4px;border-bottom:1px solid #eef2fa"><label style="display:flex;gap:8px;align-items:center;margin:0;font-weight:700"><input type="checkbox" class="am" data-m="${m.id}" ${any ? "checked" : ""} onchange="amTick(this)"> ${esc(m.name)} ${m.subs.length ? `<span class="tag">${m.subs.filter(s => on.has(s.id)).length}/${m.subs.length}</span>` : ""}</label>${m.subs.map(s => `<label style="display:flex;gap:8px;align-items:center;margin:4px 0 0 26px;font-size:13px"><input type="checkbox" class="as" data-m="${m.id}" data-s="${s.id}" ${on.has(s.id) ? "checked" : ""} onchange="asTick(this)"> ↳ ${esc(s.name)}</label>`).join("")}</div>` }).join("")}</div>
  <div class="acts"><button class="btn red" onclick="amSave()">Save selection</button></div></div>`
@@ -625,6 +643,36 @@
     async function amSave() {
       const ids = []; document.querySelectorAll(".am").forEach(m => { const subs = [...document.querySelectorAll('.as[data-m="' + m.dataset.m + '"]')]; if (!subs.length) { if (m.checked) ids.push(m.dataset.m) } else { const s = subs.filter(x => x.checked); if (s.length) { ids.push(m.dataset.m); s.forEach(x => ids.push(x.dataset.s)) } } });
       try { await ERP.setAuditIds(ids); toast("Audit module selection saved") } catch (e) { err(e) }
+    }
+    /* Audit data-র জমা থাকা প্যাক (shiftlengthmin আছে এমন) ৭২০ → ৬৬০ মিনিটে adjust + recalculate; Office path ছোঁয় না */
+    async function recalcAudit() {
+      if (!confirm("Audit Mode-এর জমা থাকা Production ডেটা ৭২০ → ৬৬০ মিনিটে adjust ও recalculate হবে। Office ডেটা বদলাবে না। চালিয়ে যাবেন?")) return;
+      const box = $("#rcl"), st = sb.storage.from("erp-data"); let out = "";
+      const log = t => { out += t + "\n"; box.style.display = "block"; box.textContent = out; box.scrollTop = box.scrollHeight };
+      try {
+        await loadMods(); let did = 0;
+        const nodes = []; MODS.forEach(m => { nodes.push(m); m.subs.forEach(s => nodes.push(s)) });
+        for (const n of nodes) {
+          const key = ERP.packKey(n.name), c = key && ERP.PACK[key];
+          if (!c || !c.meas || !c.meas.includes("shiftlengthmin")) continue;
+          const base = n.id + "/" + key, p = ERP.spath(base + ".json.gz", "audit"), mp = ERP.spath(base + "_meta.json", "audit");
+          log("… " + n.name + " (" + key + ")");
+          const su = await st.createSignedUrl(p, 120); if (su.error) { log("   Audit ডেটা নেই — skip"); continue }
+          const rs = await fetch(su.data.signedUrl, { cache: "no-store" }); if (!rs.ok) { log("   Audit ডেটা নেই — skip"); continue }
+          const obj = await new Response(rs.body.pipeThrough(new DecompressionStream("gzip"))).json();
+          const before = obj.m.shiftlengthmin.reduce((s, x) => s + x, 0);
+          if (!ERP.auditAdjustPack(obj)) { log("   ✔ আগেই ৬৬০ মিনিটে আছে"); continue }
+          const after = obj.m.shiftlengthmin.reduce((s, x) => s + x, 0), ver = Date.now(); obj.v = ver;
+          const totals = {}; Object.keys(obj.m).forEach(k => totals[k] = Math.round(obj.m[k].reduce((s, x) => s + x, 0) * 100) / 100);
+          const gz = await new Response(new Blob([JSON.stringify(obj)]).stream().pipeThrough(new CompressionStream("gzip"))).blob();
+          let r = await upRetry(st, p, gz, { upsert: true, contentType: "application/gzip", cacheControl: "0" }); if (r.error) throw r.error;
+          let meta = {}; try { const ms = await st.createSignedUrl(mp, 120); if (!ms.error) meta = await (await fetch(ms.data.signedUrl, { cache: "no-store" })).json() } catch (e) { }
+          meta = { ...meta, v: ver, mb: +(gz.size / 1048576).toFixed(2), totals, at: new Date().toISOString(), adj: "720->660" };
+          r = await upRetry(st, mp, new Blob([JSON.stringify(meta)], { type: "application/json" }), { upsert: true, contentType: "application/json", cacheControl: "0" }); if (r.error) throw r.error;
+          log("   ✔ Σ Shift Length: " + before.toLocaleString() + " → " + after.toLocaleString() + " মিনিট · Capacity/Eff.Prod/Manhours recalculated"); did++;
+        }
+        log(did ? "সম্পন্ন — " + did + "টি pack আপডেট হয়েছে।" : "কোনো আপডেট দরকার হয়নি।"); toast("Audit data recalculated");
+      } catch (e) { log("✖ ত্রুটি: " + (e.message || JSON.stringify(e))); err(e) }
     }
     async function mSet(k) {
       if (!confirm("Switch the WHOLE application to " + (k === "audit" ? "Audit" : "Office") + " Mode now?")) return;
@@ -664,14 +712,15 @@
       const kp = meta ? [["Packed rows", meta.n], ["Source rows", meta.raw ?? "—"], ["File size", meta.mb ? meta.mb + " MB" : "—"], ["Updated", meta.at ? meta.at.slice(0, 16).replace("T", " ") : "—"]] : [];
       $("#dm").innerHTML = `<div class="top" style="margin-bottom:12px"><h3>${esc(m.name)} <span class="tag">${DMM === "audit" ? "AUDIT" : "OFFICE"}</span> <span class="tag ${meta ? "on" : "off"}">${meta ? "Live" : "No data"}</span></h3><div style="display:flex;gap:8px;flex-wrap:wrap">
   ${c ? `<label class="btn red" style="margin:0;color:#fff;font-size:14px;cursor:pointer">⬆ Upload Excel / CSV<input type="file" accept=".csv,.xlsx,.xls" hidden onchange="${c.ppc ? 'packPPC' : c.generic ? 'packTable' : 'pack'}(this)"></label>` : ""}${meta ? `<button class="btn del" onclick="dClr()">Delete data</button>` : ""}</div></div>
-  ${c && c.ppc ? `<div class="empty" style="padding:14px;text-align:left"><b>Planning Engine workbook (PPC.xlsx)</b> এখানে Upload করুন — Excel-এর <b>সব sheet</b> পড়া হয় (Shift Plan Calendar · Order · Special Requirement · LC &amp; Delivery Date · Machine List · Tool List · Model wise Tool &amp; Machine · Combined Tool · Today Running)। Upload শেষে <b>Planning</b> পেজ খুললেই নতুন ডেটা নিজে import হয়ে যাবে (Tool/Machine Maintenance ও Changeover Planning পেজ থেকেই দেওয়া হয়)। নতুন Upload আগের ডেটা বদলে দেবে। ডেটা শুধু <b>${DMM === "audit" ? "Audit" : "Office"}</b> mode-এ জমা হবে।</div>` : c && c.generic ? `<div class="empty" style="padding:14px;text-align:left">Excel / CSV-এর <b>প্রথম sheet</b>, <b>প্রথম সারি = column-এর নাম</b>।${c.key === "plan_pi" ? " <b>Priority Intelligence</b>-এ Excel-এর <b>সব sheet</b> পড়া হয়: Outstanding · Delivery Date · Special Requirement।" : c.key === "plan_cap" ? " <b>Capacity</b>-এ Excel-এর <b>MODEL &amp; TOOL</b> ও <b>MACHINE</b> — দুটি sheet-ই জমা হয় (Mold Demand · Avg. Daily Output · Budget · Machine list)।" : c.key === "machine" ? " <b>Machine Overview</b>-এ Excel-এর <b>Machine</b> ও <b>Mold</b> দুটি sheet-ই জমা হয় (এখন পেজ শুধু Machine sheet দিয়ে চলে)।" : ""} নতুন Upload আগের ডেটা বদলে দেবে। ডেটা শুধু <b>${DMM === "audit" ? "Audit" : "Office"}</b> mode-এ জমা হবে।</div>` : c ? `<div style="max-width:320px"><label>তারিখ লেখা থাকলে (যেমন 05/03/2025)</label><select id="df"><option value="0">Month first (MM/DD/YYYY)</option><option value="1">Day first (DD/MM/YYYY)</option></select></div>` : `<div class="empty">${ERP.isPlanSub(m) ? "Planning-এর নিচের › section (Priority Intelligence, Annual Planning Calendar …) বেছে আলাদা আলাদা Upload করুন।" : m.subs && m.subs.length ? "এই module-এ সরাসরি Upload নেই — বাঁ দিকের ↳ sub-module বেছে সেখানে Upload করুন।" : "এই section-এর জন্য Storage প্যাক এখনো সেটআপ হয়নি।"}</div>`}
+  ${c && c.ppc ? `<div class="empty" style="padding:14px;text-align:left"><b>Planning Engine workbook (PPC.xlsx)</b> এখানে Upload করুন — Excel-এর <b>সব sheet</b> পড়া হয় (Shift Plan Calendar · Order · Special Requirement · LC &amp; Delivery Date · Machine List · Tool List · Model wise Tool &amp; Machine · Combined Tool · Today Running)। Upload শেষে <b>Planning</b> পেজ খুললেই নতুন ডেটা নিজে import হয়ে যাবে (Tool/Machine Maintenance ও Changeover Planning পেজ থেকেই দেওয়া হয়)। নতুন Upload আগের ডেটা বদলে দেবে। ডেটা শুধু <b>${DMM === "audit" ? "Audit" : "Office"}</b> mode-এ জমা হবে।</div>` : c && c.generic ? `<div class="empty" style="padding:14px;text-align:left">Excel / CSV-এর <b>প্রথম sheet</b>, <b>প্রথম সারি = column-এর নাম</b>।${c.key === "plan_pi" ? " <b>Priority Intelligence</b>-এ Excel-এর <b>সব sheet</b> পড়া হয়: Outstanding · Delivery Date · Special Requirement।" : c.key === "plan_cap" ? " <b>Capacity</b>-এ Excel-এর <b>MODEL &amp; TOOL</b> ও <b>MACHINE</b> — দুটি sheet-ই জমা হয় (Mold Demand · Avg. Daily Output · Budget · Machine list)।" : c.key === "auto" ? " <b>Auto_MC.xlsx</b> Upload করুন — <b>MC List</b>, <b>Breakdown Detail's</b> ও <b>Operator Name</b> sheet পড়া হয়। এখান থেকেই Auto Machine Production পেজের Bay → Machine এবং Breakdown Reason / Category / Details dropdown তৈরি হয়। Upload-এর পর <b>Auto Machine Production</b> পেজের <b>List Editor</b> থেকে যেকোনো সময় বদলানো বা নতুন যোগ করা যায়।" : c.key === "machine" ? " <b>Machine Overview</b>-এ Excel-এর <b>Machine</b> ও <b>Mold</b> দুটি sheet-ই জমা হয় (এখন পেজ শুধু Machine sheet দিয়ে চলে)।" : ""} নতুন Upload আগের ডেটা বদলে দেবে। ডেটা শুধু <b>${DMM === "audit" ? "Audit" : "Office"}</b> mode-এ জমা হবে।</div>` : c ? `<div style="max-width:320px"><label>তারিখ লেখা থাকলে (যেমন 05/03/2025)</label><select id="df"><option value="0">Month first (MM/DD/YYYY)</option><option value="1">Day first (DD/MM/YYYY)</option></select></div>` : `<div class="empty">${ERP.isPlanSub(m) ? "Planning-এর নিচের › section (Priority Intelligence, Annual Planning Calendar …) বেছে আলাদা আলাদা Upload করুন।" : m.subs && m.subs.length ? "এই module-এ সরাসরি Upload নেই — বাঁ দিকের ↳ sub-module বেছে সেখানে Upload করুন।" : "এই section-এর জন্য Storage প্যাক এখনো সেটআপ হয়নি।"}</div>`}
   ${meta ? `<div class="kpis" style="margin-top:14px">${kp.map(k => `<div class="kpi"><b style="font-size:22px">${typeof k[1] === "number" ? k[1].toLocaleString() : k[1]}</b><span>${k[0]}</span></div>`).join("")}</div>${meta.totals ? `<p style="color:var(--mute);font-size:12px">Totals: ${Object.entries(meta.totals).map(([k, v]) => k + " = " + v.toLocaleString()).join(" | ")}</p>` : ""}` : ""}
   <pre class="lg" id="lg" style="display:${LOG ? "block" : "none"}">${esc(LOG)}</pre><div style="margin-top:6px">${use}</div>`;
       if (isMatMaster(m)) matMasterPanel();
     }
 
-        /* ===== Mixer Room > Material Master: one-time Excel import into the centralized Supabase material master ===== */
+    /* ===== Mixer Room > Material Master: one-time Excel import into the centralized Supabase material master ===== */
     const isMatMaster = m => /material\s*master/i.test(m.name) && MODS.some(x => /mixer/i.test(x.name) && x.subs.some(s => s.id === m.id));
+
     async function matMasterPanel() {
       const dm = $("#dm"), box = document.createElement("div"); box.style.marginTop = "14px";
       box.innerHTML = `<div class="empty" style="padding:14px;text-align:left"><b>Centralized Material Master</b> - Excel-এর <b>প্রথম sheet</b> (Group · Category Type · Item Name · Unit Type · Unit) একবার Upload করুন। Item Supabase-এ জমা হয় এবং ৩টি Unit একই Master ব্যবহার করে। Duplicate Item বাদ যায়; আগে থেকে থাকা Item বদলায় না (আবার Upload করা নিরাপদ)। Material Master Office/Audit mode-এ আলাদা নয় - একটাই।</div>
@@ -746,10 +795,12 @@
         const C = {}, M = {}; dims.forEach(k => C[k] = []); meas.forEach(k => M[k] = []);
         for (const e of acc.values()) { dims.forEach((k, j) => C[k].push(e.c[j])); meas.forEach((k, j) => M[k].push(Math.round(e.m[j] * 1e4) / 1e4)) }
         const n = M[meas[0]].length, totals = {}; meas.forEach((k, j) => totals[k] = Math.round(tot[j] * 100) / 100);
+        let smT = null;   /* Audit Mode: Shift ৭২০ → ৬৬০ মিনিট (শুধু shiftlengthmin আছে এমন pack — Shopfloor / OEE) */
+        if (DMM === "audit" && !c.legacyQ) { const o2 = { m: M }; if (ERP.auditAdjustPack(o2)) { smT = o2.sm; meas.forEach(k => totals[k] = Math.round(M[k].reduce((s, x) => s + x, 0) * 100) / 100); log("   Audit Mode: Shift ৭২০ → ৬৬০ মিনিট adjust ও recalculate হয়েছে") } }
         log("   তারিখ না পাওয়া row (বাদ): " + bad); log("   ছোট হওয়ার পর row: " + n.toLocaleString());
         log("   Totals: " + meas.map(k => k + " = " + totals[k].toLocaleString()).join(" | "));
         log("3/5 সংকুচিত (gzip) করা হচ্ছে…"); await tick();
-        const ver = Date.now(), out = { v: ver, dict, c: C }; if (c.legacyQ) out.q = M[meas[0]]; else out.m = M;
+        const ver = Date.now(), out = { v: ver, dict, c: C }; if (smT) out.sm = smT; if (c.legacyQ) out.q = M[meas[0]]; else out.m = M;
         const gz = await new Response(new Blob([JSON.stringify(out)]).stream().pipeThrough(new CompressionStream("gzip"))).blob(), mb = +(gz.size / 1048576).toFixed(2);
         log("   ফাইল সাইজ: " + mb + " MB");
         if (gz.size > 50 * 1048576) throw new Error("ফাইল ৫০ MB ছাড়িয়েছে (ফ্রি সীমা)। আমাকে জানান।");
@@ -771,7 +822,50 @@
     /* Priority Intelligence / Capacity: Excel-এর একাধিক sheet জমা হয় → { "Sheet নাম": { cols, rows } } ; অন্য section-এ null
    plan_pi  = সব sheet (Outstanding · Delivery Date · Special Requirement …)
    plan_cap = "MODEL & TOOL" + "MACHINE" — এই দুটি sheet (Mold Demand · Avg. Daily Output · Budget এখান থেকে আসবে) */
+
+    /* ===== Auto Machine Production · Auto_MC.xlsx -> 3টি সরল table =====
+       "MC List"          = M/C No · MACHINE MODEL · ... · Bay Name (প্রথম সারি = column-এর নাম)
+       "Breakdown Reason" = Breakdown Detail's sheet-এর A কলাম (Breakdown Reason list)
+       "Breakdown Detail" = Group (১ম সারি, merged হলে আগেরটা) · Category (২য় সারি) · Details Occurrence (নিচের ঘরগুলো) */
+    function autoSheets(wb) {
+      const out = {}, cl = v => v instanceof Date ? "" : typeof v === "number" ? v : cln(v);
+      const mc = wb.SheetNames.find(n => /mc\s*list/i.test(n)), bd = wb.SheetNames.find(n => /breakdown/i.test(n)), op = wb.SheetNames.find(n => /operator/i.test(n));
+      if (mc) {
+        const A = XLSX.utils.sheet_to_json(wb.Sheets[mc], { header: 1, raw: true, defval: "" });
+        if (A.length && A[0]) {
+          let w = A[0].length; while (w > 0 && !cln(A[0][w - 1])) w--;
+          const cols = A[0].slice(0, w).map((h, i) => cln(h) || "Column " + (i + 1)), rows = [];
+          for (let r = 1; r < A.length; r++) { const row = A[r]; if (!row.some(x => x !== "" && x != null)) continue; rows.push(cols.map((_, j) => cl(row[j]))) }
+          out["MC List"] = { cols, rows }
+        }
+      }
+      if (op) {
+        const A = XLSX.utils.sheet_to_json(wb.Sheets[op], { header: 1, raw: true, defval: "" });
+        if (A.length && A[0]) {
+          let w = A[0].length; while (w > 0 && !cln(A[0][w - 1])) w--;
+          const cols = A[0].slice(0, w).map((h, i) => cln(h) || "Column " + (i + 1)), rows = [];
+          for (let r = 1; r < A.length; r++) { const row = A[r]; if (!row.some(x => x !== "" && x != null)) continue; rows.push(cols.map((_, j) => cl(row[j]))) }
+          out["Operator Name"] = { cols, rows }
+        }
+      }
+      if (bd) {
+        const A = XLSX.utils.sheet_to_json(wb.Sheets[bd], { header: 1, raw: true, defval: "" }), reasons = [], det = [];
+        if (A.length > 2) {
+          for (let r = 2; r < A.length; r++) { const v = cln(A[r][0]); if (v) reasons.push([v]) }
+          let grp = "";
+          for (let j = 2; j < (A[1] || []).length; j++) {
+            const g = cln(A[0][j]); if (g) grp = g;
+            const cat = cln(A[1][j]); if (!cat) continue;
+            for (let r = 2; r < A.length; r++) { const v = cln(A[r][j]); if (v) det.push([grp, cat, v]) }
+          }
+        }
+        out["Breakdown Reason"] = { cols: ["Breakdown Reason"], rows: reasons };
+        out["Breakdown Detail"] = { cols: ["Breakdown Group", "Breakdown Category", "Details Occurrence"], rows: det };
+      }
+      return out
+    }
     function multiSheets(wb, key) {
+      if (key === "auto") return autoSheets(wb);
       if (key !== "plan_pi" && key !== "plan_cap" && key !== "machine" && key !== "stock") return null;
       const cl = v => v instanceof Date ? (isNaN(v) ? "" : (d => d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()))(new Date(v.getTime() + 43200000))) : typeof v === "number" ? v : cln(v), out = {};
       for (const nm of wb.SheetNames) {
