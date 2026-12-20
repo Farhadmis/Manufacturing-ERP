@@ -64,6 +64,35 @@ const ERP = {
      mode: "office" (default, existing behaviour) | "audit" (data under "a_<id>", only enabled modules visible)
      Every data read below goes through nid()/spath(), so pages need no mode logic. */
   mode: "office", auditIds: null, hiddenIds: [], _force: null,
+  /* ===== Working hours per mode: Office = 12 hrs (720 min) · Audit = 11 hrs (660 min) =====
+     নতুন কোনো page-এ ৭২০ / ১২ hardcode না করে ERP.shiftMin() / ERP.shiftHrs() ব্যবহার করুন — mode বদলালে নিজেই আপডেট হবে */
+  SHIFT: { office: { min: 720, hrs: 12 }, audit: { min: 660, hrs: 11 } },
+  _m() { return this._force || this.mode },
+  shiftMin(m) { return this.SHIFT[m || this._m()].min },
+  shiftHrs(m) { return this.SHIFT[m || this._m()].hrs },
+  /* Audit pack-এর ৭২০-মিনিট shift → ৬৬০ মিনিট; নির্ভরশীল field recalculate (idempotent: o.sm = 660 marker)
+     • shiftlengthmin  : k×720 → k×660 (k = merge হওয়া shift-এর সংখ্যা)
+     • productiondurationmin : প্রতি shift-এ ৬০ মিনিট কমে (০-এর নিচে নামে না)
+     • capacity / effprod    : plannedproduction × (1 − unplanned DT ÷ নতুন shift) ; effprod = min(totalproduction, capacity)
+     • manhours              : manpower × নতুন shift ÷ 60
+     Downtime মিনিট ও production quantity অপরিবর্তিত থাকে। Availability/Performance/OEE/PPPH পেজ Σ থেকে নিজেই হিসাব করে। */
+  auditAdjustPack(o) {
+    const T = this.SHIFT.audit.min, B = this.SHIFT.office.min, M = o && o.m;
+    if (!M || !M.shiftlengthmin || o.sm === T) return false;
+    const n = M.shiftlengthmin.length, g = (k, i) => (M[k] ? +M[k][i] || 0 : 0), r4 = x => Math.round(x * 1e4) / 1e4;
+    for (let i = 0; i < n; i++) {
+      const old = +M.shiftlengthmin[i] || 0; if (old <= 0 || old % B) continue;   /* শুধু পুরো ৭২০-মিনিট shift */
+      const k = old / B, sh = k * T;
+      M.shiftlengthmin[i] = sh;
+      if (M.productiondurationmin) M.productiondurationmin[i] = r4(Math.max(0, g("productiondurationmin", i) - k * (B - T)));
+      if (M.capacity && M.effprod && M.plannedproduction) {
+        const cap = sh > 0 ? Math.max(0, g("plannedproduction", i) * (1 - g("totalunplanneddt", i) / sh)) : 0;
+        M.capacity[i] = r4(cap); M.effprod[i] = r4(Math.min(g("totalproduction", i), cap));
+      }
+      if (M.manhours && M.manpower) M.manhours[i] = r4(g("manpower", i) * sh / 60);
+    }
+    o.sm = T; return true;
+  },
   nid(id, m) { m = m || this._force || this.mode; id = String(id); return m === "audit" && !id.startsWith("a_") ? "a_" + id : id; },
   spath(path, m) { m = m || this._force || this.mode; return m === "audit" && !path.startsWith("a_") ? "a_" + path : path; },
   modeReady() {
@@ -79,6 +108,11 @@ const ERP = {
   async setMode(m) { const { error } = await sb.from("app_settings").upsert({ key: "mode", value: { active: m }, updated_at: new Date().toISOString() }); if (error) throw error; this.mode = m; try { sessionStorage.removeItem("erp:mode") } catch (x) { } },
   async setAuditIds(ids) { const { error } = await sb.from("app_settings").upsert({ key: "audit_modules", value: { ids }, updated_at: new Date().toISOString() }); if (error) throw error; this.auditIds = ids; try { sessionStorage.removeItem("erp:mode") } catch (x) { } },
   async setHiddenIds(ids) { const { error } = await sb.from("app_settings").upsert({ key: "hidden_modules", value: { ids }, updated_at: new Date().toISOString() }); if (error) throw error; this.hiddenIds = ids; try { sessionStorage.removeItem("erp:mode") } catch (x) { } },
+  /* ===== BRANDING switch (Admin > Branding): ON = Logo / Mainetti Bangladesh Pvt. Ltd. / Welcome pic dekhabe, OFF = dekhabe na ===== */
+  brandOn() { try { return localStorage.getItem("erp:brand") !== "0" } catch (x) { return true } },
+  _brandApply(on) { try { localStorage.setItem("erp:brand", on ? "1" : "0") } catch (x) { } try { document.documentElement.classList.toggle("nobrand", !on) } catch (x) { } return on },
+  async brandLoad() { try { const { data, error } = await sb.from("app_settings").select("value").eq("key", "branding").maybeSingle(); if (!error && data) return this._brandApply(!(data.value && data.value.on === false)) } catch (x) { console.error("brand load", x) } return this.brandOn() },
+  async setBrand(on) { const { error } = await sb.from("app_settings").upsert({ key: "branding", value: { on: !!on }, updated_at: new Date().toISOString() }); if (error) throw error; this._brandApply(!!on) },
   sb,
   email: id => { id = String(id).trim().toLowerCase(); return id.includes("@") ? id : id + "@mainetti.app"; },
   /* session + profile guard. ERP.require() → profile | null (redirects when not allowed) */
@@ -179,11 +213,13 @@ const ERP = {
     const load = async () => {
       const r = await this._fetchStorage(base + ".json.gz");
       const obj = await new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json();
+      if (this._m() === "audit") this.auditAdjustPack(obj);      /* Audit: ৬৬০ মিনিট guard (stored pack আগে adjust না হলেও ঠিক থাকে) */
       await this._put(ck, obj);
       return obj;
     };
     const hit = await this._get(ck);
     if (hit) {
+      if (this._m() === "audit" && this.auditAdjustPack(hit)) this._put(ck, hit);
       /* cache থাকলে সাথে সাথে তা-ই দেখায়; নতুন ডেটা থাকলে পিছনে নামিয়ে রাখে (পরের বার নতুন দেখাবে) */
       metaP.then(m => { if (m && m.v !== hit.v) load().catch(() => { }) }).catch(() => { });
       return hit;
@@ -247,6 +283,8 @@ const ERP = {
     /* Machine Overview · Machine-Final.xlsx (sheet: Machine + Mold) — table হিসেবে জমা (generic), দৈনিক production pack নয় */
     machine: { match: /machine\s*overview/i, generic: true },
     stock: { match: /stock\s*management/i, generic: true },
+    /* Production Live › Auto Machine Production · Auto_MC.xlsx (sheet: MC List + Breakdown Detail's) → sheets: "MC List", "Breakdown Reason", "Breakdown Detail" */
+    auto: { match: /auto\s*machine/i, generic: true },
     manpower: {
       match: /manpower/i,
       dims: ["date", "bayname", "criteria", "shifttime", "mcno", "modelname", "tool", "unitname", "mctype"],
@@ -377,3 +415,27 @@ ERP.sideBanner = async function (ids, packs) {
 
 /* Changeover Alert engine: প্রতিটি ERP page-এ নিজে লোড হয় (login page বাদে, co-alert.js নিজে চেক করে) */
 (() => { try { const s = document.createElement("script"); s.src = "co-alert.js?v=1"; (document.head || document.documentElement).appendChild(s); } catch (e) { console.error("co-alert load", e) } })();
+
+/* ===== BRANDING OFF · sob page-e (erp.js ja-i load kore): logo image + "Mainetti Bangladesh (Pvt. Ltd.)" text hide ===== */
+(() => {
+  try {
+    if (localStorage.getItem("erp:brand") !== "0") return;
+    const de = document.documentElement; de.classList.add("nobrand");
+    const st = document.createElement("style");
+    st.textContent = 'html.nobrand img[src*="logo" i], html.nobrand img[alt*="mainetti" i], html.nobrand .logo, html.nobrand .brandimg, html.nobrand .clogo, html.nobrand .hl .sep { display: none !important }';
+    (document.head || de).appendChild(st);
+    const RE = /\s*Mainetti\s+Bangladesh(\s+Pvt\.?\s*Ltd\.?)?/gi, HAS = /Mainetti\s+Bangladesh/i;
+    const clean = s => s.replace(RE, "").replace(/^[\s\u2014\u2013\-\u00b7|]+/, "");
+    const scrub = root => {
+      if (!root) return;
+      const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; const hit = [];
+      while ((n = w.nextNode())) { const p = n.parentNode && n.parentNode.nodeName; if (p === "SCRIPT" || p === "STYLE") continue; if (HAS.test(n.nodeValue)) hit.push(n) }
+      hit.forEach(x => { x.nodeValue = clean(x.nodeValue) });
+      if (root.querySelectorAll) root.querySelectorAll("[title],[aria-label],[alt]").forEach(el => ["title", "aria-label", "alt"].forEach(a => { const v = el.getAttribute(a); if (v && HAS.test(v)) el.setAttribute(a, clean(v)) }));
+    };
+    const run = () => { scrub(document.body); if (HAS.test(document.title)) document.title = clean(document.title) };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+    let tm = 0;
+    new MutationObserver(() => { clearTimeout(tm); tm = setTimeout(run, 120) }).observe(de, { childList: true, subtree: true, characterData: true });
+  } catch (x) { console.error("brand off", x) }
+})();
