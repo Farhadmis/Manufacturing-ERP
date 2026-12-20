@@ -1058,6 +1058,7 @@
         /* Audit Mode: H12 (১২তম ঘণ্টা) আর নেই — পুরনো জমা ডেটা থেকেও H12 মুছে ফেলা হয় */
         if (ERP.mode === "audit") { const n = NH(); let ch = false; Object.values(HP).forEach(r => { ["h", "m", "c"].forEach(k => { if (r && Array.isArray(r[k]) && r[k].length > n) { r[k].length = n; ch = true } }) }); if (ch) saveHP() }
         try { RM = JSON.parse(localStorage.getItem(KEY + "rm") || "{}") } catch (e) { RM = {} }
+        await synInit();
         H.bay = BAYKEYS[0] || ""; BF.bay = H.bay;
         $("#sd").innerHTML = `<div class="nv t" onclick="$('#sd').classList.toggle('col')"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></div>` +
           (ADM ? NAV.concat([["list", "List Editor"]]) : NAV).map(([k, n]) => `<div class="nv" data-t="${k}" onclick="go('${k}')"><svg viewBox="0 0 24 24"><path d="${IC[k]}"/></svg><span>${n}</span></div>`).join("");
@@ -1071,11 +1072,11 @@
       const S = (pk && pk.sheets) || {}, M = S["MC List"] || (pk && pk.cols ? { cols: pk.cols, rows: pk.rows } : null);
       if (!M || !M.rows || !M.rows.length) return false;
       const ci = re => M.cols.findIndex(c => re.test(String(c)));
-      const iNo = ci(/m\s*\/\s*c|mc\s*no/i), iMod = ci(/machine\s*model/i), iHg = ci(/hanger/i), iBay = ci(/bay/i), i27 = ci(/2\.7/), i30 = ci(/3\.0/), iCat = ci(/categor/i);
+      const iNo = ci(/m\s*\/\s*c|mc\s*no/i), iMod = ci(/machine\s*model/i), iHg = ci(/hanger/i), iBay = ci(/bay/i), i27 = ci(/2\.7/), i30 = ci(/3\.0/), iCat = ci(/categor/i), iYr = ci(/year|\byr\b|install|commission|purchas|start|date/i);
       if (iNo < 0 || iBay < 0) return false;
       M.rows.forEach(r => {
         const bay = String(r[iBay] ?? "").trim(), no = String(r[iNo] ?? "").trim(); if (!no) return;
-        const o = { no, model: iMod >= 0 ? String(r[iMod] ?? "") : "", hanger: iHg >= 0 ? String(r[iHg] ?? "") : "", cat: iCat >= 0 ? String(r[iCat] ?? "") : "", c27: i27 >= 0 ? num(r[i27]) : 0, c30: i30 >= 0 ? num(r[i30]) : 0 };
+        const o = { no, model: iMod >= 0 ? String(r[iMod] ?? "") : "", hanger: iHg >= 0 ? String(r[iHg] ?? "") : "", cat: iCat >= 0 ? String(r[iCat] ?? "") : "", c27: i27 >= 0 ? num(r[i27]) : 0, c30: i30 >= 0 ? num(r[i30]) : 0, yr: iYr >= 0 ? ((String(r[iYr] ?? "").match(/(19|20)\d{2}/) || [""])[0]) : "" };
         ALLMC[no] = o; if (bay) (BAYS[bay] = BAYS[bay] || []).push(o);
       });
       BAYKEYS = Object.keys(BAYS).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
@@ -1100,8 +1101,8 @@
       return BAYKEYS.length > 0;
     }
     const noData = () => `<div class="card empty"><b>MC List এখনো আপলোড করা হয়নি।</b><br>Admin → Data Manager → Production Live → <b>Auto Machine Production</b>-এ <b>Auto_MC.xlsx</b> আপলোড করুন।</div>`;
-    const saveHP = () => { try { localStorage.setItem(KEY + "hp", JSON.stringify(HP)) } catch (e) { } };
-    const saveLog = () => { try { localStorage.setItem(KEY + "bd", JSON.stringify(LOG)) } catch (e) { } };
+    const saveHP = () => { synPersist(); synSoon() };
+    const saveLog = () => { synPersist(); synSoon() };
 
     function go(t) {
       TAB = t; document.querySelectorAll("#sd .nv[data-t]").forEach(e => e.classList.toggle("on", e.dataset.t === t));
@@ -1143,6 +1144,7 @@
       renderHP()
     }
     function renderHP() {
+      if (synNeed(H.date, renderHP)) return;
       const ms = mcs(); let th = "", x = "";
       for (let i = 1; i <= NH(); i++) th += "<th>H" + i + "</th>";
       $("#hh").innerHTML = "<tr><th>Machine</th><th>Model Range</th><th>Model</th><th>Operator ID</th><th>Operator Name</th><th>Plan Hrs</th><th>Prod. Hrs</th><th>Cap/min</th><th>Target</th>" + th + "<th>Rejection</th><th>Good total</th><th>Ach. %</th><th></th></tr>";
@@ -1316,7 +1318,7 @@
 
     /* ================= Production Raw / Downtime Raw ================= */
     const RW = { shift: "", bay: "", from: "", to: "" };
-    const saveRM = () => { try { localStorage.setItem(KEY + "rm", JSON.stringify(RM)) } catch (e) { } };
+    const saveRM = () => { synPersist(); synSoon() };
     const mcInfo = (bay, no) => (BAYS[bay] || []).find(x => x.no === no) || SNAP[bay + "|" + no] || ALLMC[no] || {};
     const rawOK = (date, shift, bay) => (!RW.shift || shift === RW.shift) && (!RW.bay || bay === RW.bay) && (!RW.from || date >= RW.from) && (!RW.to || date <= RW.to);
     const fD = d => fmt(d + "T00:00").slice(0, 9);
@@ -1372,6 +1374,7 @@
       renderRaw(kind)
     }
     function renderRaw(kind) {
+      if (synNeed(RW.from, () => renderRaw(kind))) return;
       const R = kind === "prod" ? prodRows() : downRows(), n = RAWH[kind].length, cnt = $("#rcnt"); if (cnt) cnt.textContent = R.length + " rows";
       $("#rawb").innerHTML = R.map(r => "<tr>" + r.v.map((x, i) => {
         if (kind === "prod" && i === 15) { const p = r.ach; return `<td class="ac${p == null ? "" : p < 70 ? " t1" : p < 80 ? " t2" : p < 90 ? " t3" : " t4"}">${esc(x)}</td>` }
@@ -1478,15 +1481,17 @@
       return a.slice(0, 8).map(x => { c += x[1]; return `<div class="br"><span class="bl" title="${esc(x[0])}">${esc(x[0])}</span><span class="bt"><i class="${cls}" style="width:${Math.round(x[1] / mx * 100)}%"></i></span><span class="bv">${x[1]}${cum ? " · " + Math.round(c / t * 100) + "%" : ""}</span></div>` }).join("")
     }
     function renderDash() {
+      if (synNeed(D.from, renderDash)) { const b = $("#dbody"); if (b) b.innerHTML = "<div class='card empty'>Server theke purono data ana hocche…</div>"; return }
       const inR = d => (!D.from || d >= D.from) && (!D.to || d <= D.to);
       const l = LOG.filter(r => (!D.shift || r.shift === D.shift) && (!D.bay || r.bay === D.bay) && inR(shDate(r)));
       const tot = l.reduce((a, r) => a + mins(r.stop, r.rest), 0), n = l.length, top = agg(l, r => r.det)[0];
       /* production */
-      let T = 0, A = 0, R = 0; const g = {};
+      let T = 0, A = 0, R = 0; const g = {}, RUN = new Set();
       Object.keys(HP).forEach(k => {
         const q = k.split("|"); if ((D.shift && q[1] !== D.shift) || (D.bay && q[2] !== D.bay) || !inR(q[0])) return;
         const r = HP[k], nm = q[2] + " · " + q[3], mi = mcInfo(q[2], q[3]), dcap = (H.ct === "3.0" ? mi.c30 : mi.c27) || 0, o = g[nm] = g[nm] || { h: [], t: [] };
         for (let i = 0; i < NH(); i++) { const v = (r.h && r.h[i]) || 0, t = (dcap || num(r.c && r.c[i])) * 60; o.h[i] = (o.h[i] || 0) + v; o.t[i] = (o.t[i] || 0) + t; A += v; T += t }
+        if ((r.h || []).some(v => num(v) > 0)) RUN.add(q[2] + "|" + q[3]);
         R += r.rej || 0
       });
       const ac = T ? Math.round(A / T * 100) : 0, rj = A + R ? (R / (A + R) * 100).toFixed(1) : "0.0";
@@ -1499,6 +1504,55 @@
           const v = Math.round(o.h[i] / o.t[i] * 100), bg = v < 100 ? `rgba(236,70,71,${(0.2 + Math.min(100 - v, 100) / 100 * 0.4).toFixed(2)})` : v > 100 ? "rgba(42,111,219,.4)" : "rgba(135,135,135,.25)"; hm += `<div style="background:${bg}">${v}</div>`
         }
       });
+      /* Category wise MC Qty / Running Qty / Idle Qty */
+      const UNI = {}; Object.keys(BAYS).forEach(b => { if (D.bay && b !== D.bay) return; BAYS[b].forEach(m => { UNI[b + "|" + m.no] = m }) });
+      RUN.forEach(k => { if (!UNI[k]) { const p = k.split("|"); UNI[k] = mcInfo(p[0], p[1]) } });
+      const CT = {}; Object.keys(UNI).forEach(k => { const c = (UNI[k].cat || UNI[k].model || "").trim() || "Uncategorized", o = CT[c] = CT[c] || { mc: 0, run: 0 }; o.mc++; if (RUN.has(k)) o.run++ });
+      const cks = Object.keys(CT).sort((a, b) => CT[b].mc - CT[a].mc || a.localeCompare(b));
+      const cMC = cks.reduce((a, c) => a + CT[c].mc, 0), cRun = cks.reduce((a, c) => a + CT[c].run, 0);
+      const ctRow = (n, mc, run, tot) => `<tr${tot ? ' style="font-weight:800;background:#f1f5fb"' : ""}><td>${esc(n)}</td><td style="text-align:right">${mc}</td><td style="text-align:right;color:var(--ok)">${run}</td><td style="text-align:right;color:var(--bad)">${mc - run}</td><td style="text-align:right">${mc ? Math.round(run / mc * 100) : 0}%</td></tr>`;
+      const ctTbl = cks.length ? `<div class="tw" style="max-height:none"><table><thead><tr><th>Category</th><th style="text-align:right">MC Qty</th><th style="text-align:right">Running Qty</th><th style="text-align:right">Idle Qty</th><th style="text-align:right">Running %</th></tr></thead><tbody>${cks.map(c => ctRow(c, CT[c].mc, CT[c].run)).join("")}${ctRow("Total", cMC, cRun, true)}</tbody></table></div><p class="note">Running = filter-er moddhe jei MC-te Hourly Entry-te production (good qty &gt; 0) ache. Idle = MC Qty − Running Qty.</p>` : "<p class='note'>No MC List data.</p>";
+      /* Year-to-Year Machine Addition Trend (poora fleet, filter lage na) */
+      const YC = {}; Object.keys(ALLMC).forEach(k => { const y = ALLMC[k].yr; if (y) YC[y] = (YC[y] || 0) + 1 });
+      const yrs = Object.keys(YC).sort(), noYr = Object.keys(ALLMC).length - yrs.reduce((a, y) => a + YC[y], 0);
+      let trend = "";
+      if (!yrs.length) trend = `<div class="card full"><h3>Year-to-Year Machine Addition Trend</h3><p class="note">MC List-e "Year" (installation year) column nei. Admin → Auto_MC.xlsx-e ekta "Year" column add kore abar upload / List Editor theke save korun.</p></div>`;
+      else {
+        let cum = 0; const cu = yrs.map(y => cum += YC[y]), top = cu[cu.length - 1], step = top > 100 ? 25 : top > 40 ? 10 : 5, YM = Math.ceil(top / step) * step;
+        const n = yrs.length, W = Math.max(720, n * 74 + 80), X0 = 46, B = 250, T0 = 28, pw = (W - X0 - 10) / n, xi = i => X0 + (i + .5) * pw, yv = v => B - v / YM * (B - T0), H2 = 310;
+        let sv = `<svg viewBox="0 0 ${W} ${H2}" style="width:100%;min-width:${Math.min(W, 720)}px;height:auto;display:block" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8cf5"/><stop offset="1" stop-color="#1747b8"/></linearGradient><radialGradient id="tc" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffc468"/><stop offset="1" stop-color="#f08a12"/></radialGradient></defs>`;
+        for (let v = 0; v <= YM; v += step) sv += `<line x1="${X0}" x2="${W - 6}" y1="${yv(v)}" y2="${yv(v)}" stroke="#dbe4f2"/><text x="${X0 - 8}" y="${yv(v) + 5}" text-anchor="end" font-size="15" font-weight="700" fill="#0f2a5a">${v}</text>`;
+        sv += `<line x1="${X0}" x2="${X0}" y1="${T0 - 10}" y2="${B}" stroke="#0f2a5a" stroke-width="2"/><line x1="${X0}" x2="${W - 6}" y1="${B}" y2="${B}" stroke="#0f2a5a" stroke-width="2.5"/>`;
+        yrs.forEach((y, i) => { const v = YC[y], hh = Math.max(4, B - yv(v)), bw = Math.min(40, pw * .5); sv += `<rect x="${xi(i) - bw / 2}" y="${B - hh}" width="${bw}" height="${hh}" rx="6" fill="url(#tg)"><title>${y} · New MC ${v}</title></rect><text x="${xi(i) + bw / 2 + 3}" y="${B - 4}" font-size="12" font-weight="700" fill="#0f2a5a" ${i === 0 ? 'opacity=".0"' : ""}>${v}</text>` });
+        sv += `<polyline fill="none" stroke="#f08a12" stroke-width="5" stroke-linejoin="round" points="${cu.map((v, i) => xi(i) + "," + yv(v)).join(" ")}"/>`;
+        cu.forEach((v, i) => { sv += `<circle cx="${xi(i)}" cy="${yv(v)}" r="11" fill="url(#tc)" stroke="#fff" stroke-width="2"><title>${yrs[i]} · Cumulative ${v}</title></circle><text x="${xi(i)}" y="${yv(v) - 18}" text-anchor="middle" font-size="19" font-weight="800" fill="#0f2a5a">${v}</text>` });
+        yrs.forEach((y, i) => { sv += `<rect x="${xi(i) - 29}" y="${B + 14}" width="58" height="30" rx="8" fill="#0f2a5a"/><text x="${xi(i)}" y="${B + 35}" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">${y}</text>` });
+        sv += "</svg>";
+        trend = `<div class="card full"><h3 style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span>Year-to-Year Machine Addition Trend</span><span style="font-size:12px;font-weight:600"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#2563eb;margin-right:4px"></i>New MC Added &nbsp; <i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#f08a12;margin:0 4px 0 8px"></i>Cumulative MC</span></h3><div style="overflow-x:auto">${sv}</div>${noYr > 0 ? `<p class="note">${noYr}-ta MC-r Year ney, tai chart-e dhora hoyni.</p>` : ""}</div>`
+      }
+      /* Machine Age Distribution (poora fleet, filter lage na) */
+      let age = "";
+      {
+        const CY = new Date().getFullYear(), BK = [["Very New (0–4 Yr)", 0, 4, "#22c55e"], ["New (5–9 Yr)", 5, 9, "#3b82f6"], ["Mid Age (10–14 Yr)", 10, 14, "#8b5cf6"], ["Mature (15–19 Yr)", 15, 19, "#f59e0b"], ["Old (20–24 Yr)", 20, 24, "#ef4444"], ["Very Old (25+ Yr)", 25, 999, "#64748b"]].map(b => ({ n: b[0], a: b[1], z: b[2], c: b[3], q: 0 }));
+        let tot = 0; Object.keys(ALLMC).forEach(k => { const y = +ALLMC[k].yr; if (!y) return; const a = Math.max(0, CY - y), b = BK.find(x => a >= x.a && a <= x.z); if (b) { b.q++; tot++ } });
+        const noY = Object.keys(ALLMC).length - tot, vis = BK.filter((b, i) => b.q > 0 || i < 5);
+        if (!tot) age = `<div class="card full"><h3>Machine Age Distribution</h3><p class="note">MC List-e "Year" (installation year) column nei, tai age hisab kora jachchhe na.</p></div>`;
+        else {
+          const cx = 130, cy = 130, R = 112, r = 70, pt = (rad, a) => [cx + rad * Math.sin(a), cy - rad * Math.cos(a)];
+          let a0 = 0, sv = `<svg viewBox="0 0 260 260" style="width:260px;max-width:100%;height:auto;filter:drop-shadow(0 6px 14px rgba(16,44,92,.18))" xmlns="http://www.w3.org/2000/svg">`;
+          BK.filter(b => b.q > 0).forEach(b => {
+            const f = b.q / tot, a1 = a0 + f * 2 * Math.PI; let d;
+            if (f > .9999) d = `M${cx - R},${cy}a${R},${R} 0 1,0 ${2 * R},0a${R},${R} 0 1,0 ${-2 * R},0ZM${cx - r},${cy}a${r},${r} 0 1,1 ${2 * r},0a${r},${r} 0 1,1 ${-2 * r},0Z`;
+            else { const [x1, y1] = pt(R, a0), [x2, y2] = pt(R, a1), [x3, y3] = pt(r, a1), [x4, y4] = pt(r, a0), lg = f > .5 ? 1 : 0; d = `M${x1},${y1}A${R},${R} 0 ${lg} 1 ${x2},${y2}L${x3},${y3}A${r},${r} 0 ${lg} 0 ${x4},${y4}Z` }
+            sv += `<path d="${d}" fill="${b.c}" fill-rule="evenodd" stroke="#fff" stroke-width="3"><title>${esc(b.n)} · ${b.q} MC</title></path>`;
+            if (f >= .06) { const [tx, ty] = pt((R + r) / 2, (a0 + a1) / 2); sv += `<text x="${tx}" y="${ty + 7}" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">${b.q}</text>` }
+            a0 = a1
+          });
+          sv += `<circle cx="${cx}" cy="${cy}" r="${r - 4}" fill="#fff" stroke="#c9d3e6" stroke-width="3"/><text x="${cx}" y="${cy + 6}" text-anchor="middle" font-size="40" font-weight="800" fill="#0f2a5a">${tot}</text><text x="${cx}" y="${cy + 28}" text-anchor="middle" font-size="15" font-weight="700" fill="#4b5b7a">Total MC</text></svg>`;
+          const lg = vis.map(b => `<div style="display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:8px 14px;box-shadow:0 2px 8px rgba(16,44,92,.06)"><i style="width:14px;height:14px;border-radius:50%;background:${b.c};flex:none"></i><div style="flex:1;min-width:0"><b style="display:block;font-size:13px">${esc(b.n)}</b><span style="color:var(--mu);font-size:12px;font-weight:600">${b.q} MC</span></div><span style="background:${b.c};color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:3px 12px">${(b.q / tot * 100).toFixed(1)}%</span></div>`).join("");
+          age = `<div class="card full"><h3>Machine Age Distribution</h3><div style="display:flex;flex-wrap:wrap;gap:34px;align-items:center;justify-content:center;padding:10px 0">${sv}<div style="display:flex;flex-direction:column;gap:9px;min-width:250px;max-width:340px;flex:1">${lg}</div></div><p class="note">Age = ${CY} − MC-r Year.${noY > 0 ? " " + noY + "-ta MC-r Year ney, tai ekhane dhora hoyni." : ""}</p></div>`
+        }
+      }
       const h = Array(24).fill(0); l.forEach(r => { h[new Date(r.stop).getHours()] += mins(r.stop, r.rest) }); const mx = Math.max.apply(null, h) || 1;
       $("#dbody").innerHTML = `<div class="kpis"><div class="kpi"><b>${T.toLocaleString()}</b><span>Target</span></div><div class="kpi"><b>${A.toLocaleString()}</b><span>Good production</span></div><div class="kpi ${T && ac < 100 ? "r" : ""}"><b>${ac}%</b><span>Achievement</span></div><div class="kpi r"><b>${rj}%</b><span>Rejection</span></div></div>
         <div class="kpis"><div class="kpi r"><b>${tot.toLocaleString()}</b><span>Total downtime (min)</span></div><div class="kpi r"><b>${n}</b><span>Breakdowns</span></div><div class="kpi r"><b>${n ? Math.round(tot / n) : 0}</b><span>Average per breakdown (min)</span></div><div class="kpi r"><b style="font-size:16px;line-height:1.7">${top ? esc(top[0]) : "–"}</b><span>Top cause${top ? " · " + top[1] + " min" : ""}</span></div></div>
@@ -1507,8 +1561,226 @@
         <div class="card"><h3>Downtime by reason (minutes)</h3>${hbar(agg(l, r => r.reason), false, "")}</div>
         <div class="card"><h3>Downtime by machine (minutes)</h3>${hbar(agg(l, r => r.bay + " · " + r.mc), false, "b")}</div>
         <div class="card"><h3>Downtime by stop hour (minutes)</h3><div class="hc">${h.map((v, i) => `<div class="hb" title="${p2(i)}:00 · ${v} min"><i${v === mx && v > 0 ? ' class="pk"' : ""} style="height:${Math.round(v / mx * 100)}%"></i><span>${i % 3 === 0 ? i : ""}</span></div>`).join("")}</div></div>
-        <div class="card full"><h3>Hour-wise achievement % (machine × hour)</h3><div style="overflow-x:auto">${ks.length ? hm + "</div><p class='note'>Red: below 100% · gray: exactly 100% · blue: above 100%</p>" : "<p class='note'>No hourly entries for this filter.</p>"}</div></div></div>`
+        <div class="card full"><h3>Category wise MC Qty · Running Qty · Idle Qty</h3>${ctTbl}</div>
+        <div class="card full"><h3>Hour-wise achievement % (machine × hour)</h3><div style="overflow-x:auto">${ks.length ? hm + "</div><p class='note'>Red: below 100% · gray: exactly 100% · blue: above 100%</p>" : "<p class='note'>No hourly entries for this filter.</p></div>"}</div>${trend}${age}</div>`
     }
+
+
+    /* ================= Live Sync (Supabase table: auto_entries) =================
+
+       Hourly / Breakdown / Remark ekhon server-e save hoy, shobar screen-e live dekhay.
+
+       localStorage thake cache hishebe (internet na thakle ei browser-e save thake, net ferle upload hoy). */
+
+    const SYN = { node: "", busy: false, again: false, t: null, stale: false, win: 90, warned: false, min: "9999-12-31", noLoad: 0 };
+    let LOADP = null;
+
+    let SENT = { hp: {}, bd: {}, rm: {} };
+
+    const stab = o => JSON.stringify(o, (k, v) => v && typeof v === "object" && !Array.isArray(v) ? Object.keys(v).sort().reduce((a, x) => (a[x] = v[x], a), {}) : v);
+
+    const synD = (kind, k, v) => kind === "hp" ? k.split("|")[0] : kind === "bd" ? shDate(v) : (k.startsWith("p|") ? k.split("|")[1] : null);
+
+    const synLocal = () => { const m = { hp: {}, bd: {}, rm: {} }; Object.keys(HP).forEach(k => m.hp[k] = HP[k]); LOG.forEach(r => m.bd[String(r.id)] = r); Object.keys(RM).forEach(k => { if (RM[k] != null && RM[k] !== "") m.rm[k] = RM[k] }); return m };
+
+    function synBadge(ok, msg) {
+
+      let e = $("#syn"); if (!e) { e = document.createElement("div"); e.id = "syn"; e.style.cssText = "position:fixed;right:14px;bottom:10px;z-index:50;font:600 11px Inter,sans-serif;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid var(--bd);box-shadow:0 2px 8px rgba(16,44,92,.15)"; document.body.appendChild(e) }
+
+      e.style.color = ok ? "var(--ok)" : "var(--bad)"; e.textContent = (ok ? "● " : "⚠ ") + msg
+
+    }
+
+    const synOK = () => { const d = new Date(); synBadge(true, "Live synced " + p2(d.getHours()) + ":" + p2(d.getMinutes()) + ":" + p2(d.getSeconds())) };
+
+    const synErr = e => { console.error("sync", e); synBadge(false, "Server-e save hocche na (ei browser-e save ache)"); if (!SYN.warned) { SYN.warned = true; toast("Live sync hocche na: " + (e && e.message || e), true) } };
+
+    const synPersist = () => {
+      try {
+        const since = addD(ymd(new Date()), -SYN.win), keep = (kind, k, v) => { const d = synD(kind, k, v); return !d || d >= since || SENT[kind][k] !== stab(v) };
+        const h = {}, lg = LOG.filter(r => keep("bd", String(r.id), r)), rm = {}, sent = { hp: {}, bd: {}, rm: {} };
+        Object.keys(HP).forEach(k => { if (keep("hp", k, HP[k])) h[k] = HP[k] });
+        Object.keys(RM).forEach(k => { if (keep("rm", k, RM[k])) rm[k] = RM[k] });
+        Object.keys(SENT.hp).forEach(k => { if (k in h) sent.hp[k] = SENT.hp[k] });
+        Object.keys(SENT.rm).forEach(k => { if (k in rm) sent.rm[k] = SENT.rm[k] });
+        lg.forEach(r => { const id = String(r.id); if (id in SENT.bd) sent.bd[id] = SENT.bd[id] });
+        localStorage.setItem(KEY + "hp", JSON.stringify(h)); localStorage.setItem(KEY + "bd", JSON.stringify(lg)); localStorage.setItem(KEY + "rm", JSON.stringify(rm)); localStorage.setItem(KEY + "sent", JSON.stringify(sent))
+      } catch (e) { }
+    };
+
+    function synSoon() { if (!SUB) return; clearTimeout(SYN.t); SYN.t = setTimeout(() => { SYN.t = null; synPush() }, 700) }
+
+
+
+    async function synPush() {
+
+      if (!SUB || !SYN.node) return;
+
+      if (SYN.busy) { SYN.again = true; return }
+
+      SYN.busy = true;
+
+      try {
+
+        const L = synLocal(), up = [], del = { hp: [], bd: [], rm: [] }, now = new Date().toISOString();
+
+        ["hp", "bd", "rm"].forEach(kind => {
+
+          Object.keys(L[kind]).forEach(k => { const js = stab(L[kind][k]); if (SENT[kind][k] !== js) up.push({ kind, k, js, row: { node_id: SYN.node, kind, k, d: synD(kind, k, L[kind][k]), data: kind === "rm" ? { v: L[kind][k] } : L[kind][k], updated_at: now } }) });
+
+          Object.keys(SENT[kind]).forEach(k => { if (!(k in L[kind])) del[kind].push(k) })
+
+        });
+
+        for (let i = 0; i < up.length; i += 200) {
+
+          const part = up.slice(i, i + 200), r = await sb.from("auto_entries").upsert(part.map(x => x.row), { onConflict: "node_id,kind,k" });
+
+          if (r.error) throw r.error; part.forEach(x => SENT[x.kind][x.k] = x.js)
+
+        }
+
+        for (const kind of ["hp", "bd", "rm"]) for (let i = 0; i < del[kind].length; i += 100) {
+
+          const ks = del[kind].slice(i, i + 100), r = await sb.from("auto_entries").delete().eq("node_id", SYN.node).eq("kind", kind).in("k", ks);
+
+          if (r.error) throw r.error; ks.forEach(k => delete SENT[kind][k])
+
+        }
+
+        synPersist(); synOK()
+
+      } catch (e) { synErr(e) }
+
+      finally { SYN.busy = false; if (SYN.again) { SYN.again = false; synSoon() } }
+
+    }
+
+
+
+    async function synPull() {
+
+      if (!SUB || !SYN.node || SYN.busy || SYN.t) return false;
+
+      SYN.busy = true; let changed = false;
+
+      try {
+
+        const since = addD(ymd(new Date()), -SYN.win); let rows = [];
+
+        for (let from = 0; ; from += 1000) {
+
+          const r = await sb.from("auto_entries").select("kind,k,d,data").eq("node_id", SYN.node).or("d.is.null,d.gte." + since).order("kind").order("k").range(from, from + 999);
+
+          if (r.error) throw r.error; rows = rows.concat(r.data || []); if ((r.data || []).length < 1000) break
+
+        }
+
+        const R = { hp: {}, bd: {}, rm: {} }; rows.forEach(x => { if (R[x.kind]) R[x.kind][x.k] = x.kind === "rm" ? (x.data || {}).v : x.data });
+
+        const inWin = (kind, k, v) => { const d = synD(kind, k, v); return !d || d >= since };
+
+        /* ---- Hourly ---- */
+
+        Object.keys(R.hp).forEach(k => { const js = stab(R.hp[k]); if (k in HP && SENT.hp[k] !== stab(HP[k])) return; if (!(k in HP) || stab(HP[k]) !== js) { HP[k] = R.hp[k]; changed = true } SENT.hp[k] = js });
+
+        Object.keys(HP).forEach(k => { if (!(k in R.hp) && k in SENT.hp && SENT.hp[k] === stab(HP[k]) && inWin("hp", k, HP[k])) { delete HP[k]; delete SENT.hp[k]; changed = true } });
+
+        /* ---- Breakdown ---- */
+
+        const mp = {}; LOG.forEach(r => mp[String(r.id)] = r);
+
+        Object.keys(R.bd).forEach(id => { const js = stab(R.bd[id]); if (id in mp && SENT.bd[id] !== stab(mp[id])) return; if (!(id in mp) || stab(mp[id]) !== js) { mp[id] = R.bd[id]; changed = true } SENT.bd[id] = js });
+
+        Object.keys(mp).forEach(id => { if (!(id in R.bd) && id in SENT.bd && SENT.bd[id] === stab(mp[id]) && inWin("bd", id, mp[id])) { delete mp[id]; delete SENT.bd[id]; changed = true } });
+
+        if (changed) LOG = Object.keys(mp).map(i => mp[i]).sort((a, b) => (+a.id || 0) - (+b.id || 0));
+
+        /* ---- Remark ---- */
+
+        Object.keys(R.rm).forEach(k => { const js = stab(R.rm[k]); if (k in RM && RM[k] !== "" && k in SENT.rm && SENT.rm[k] !== stab(RM[k])) return; if (RM[k] !== R.rm[k]) { RM[k] = R.rm[k]; changed = true } SENT.rm[k] = js });
+
+        Object.keys(RM).forEach(k => { if (!(k in R.rm) && k in SENT.rm && SENT.rm[k] === stab(RM[k]) && inWin("rm", k, RM[k])) { delete RM[k]; delete SENT.rm[k]; changed = true } });
+
+        synPersist(); synOK()
+
+      } catch (e) { synErr(e) }
+
+      finally { SYN.busy = false; if (SYN.again) { SYN.again = false; synSoon() } }
+
+      return changed
+
+    }
+
+
+
+    /* Purono data (90 dinr age-r): Date filter / Hourly date-e purono tarikh dile server theke oi gap-ta ana hoy */
+    function synMerge(R) {
+      let changed = false;
+      Object.keys(R.hp).forEach(k => { const js = stab(R.hp[k]); if (k in HP && SENT.hp[k] !== stab(HP[k])) return; if (!(k in HP) || stab(HP[k]) !== js) { HP[k] = R.hp[k]; changed = true } SENT.hp[k] = js });
+      const mp = {}; LOG.forEach(r => mp[String(r.id)] = r);
+      Object.keys(R.bd).forEach(id => { const js = stab(R.bd[id]); if (id in mp && SENT.bd[id] !== stab(mp[id])) return; if (!(id in mp) || stab(mp[id]) !== js) { mp[id] = R.bd[id]; changed = true } SENT.bd[id] = js });
+      if (changed) LOG = Object.keys(mp).map(i => mp[i]).sort((a, b) => (+a.id || 0) - (+b.id || 0));
+      Object.keys(R.rm).forEach(k => { const js = stab(R.rm[k]); if (k in RM && RM[k] !== "" && k in SENT.rm && SENT.rm[k] !== stab(RM[k])) return; if (RM[k] !== R.rm[k]) { RM[k] = R.rm[k]; changed = true } SENT.rm[k] = js });
+      return changed
+    }
+    async function synLoad(f) {
+      if (f >= SYN.min) return;
+      try {
+        const to = SYN.min, R = { hp: {}, bd: {}, rm: {} };
+        for (let from = 0; ; from += 1000) {
+          const r = await sb.from("auto_entries").select("kind,k,d,data").eq("node_id", SYN.node).gte("d", f).lt("d", to).order("kind").order("k").range(from, from + 999);
+          if (r.error) throw r.error; (r.data || []).forEach(x => { if (R[x.kind]) R[x.kind][x.k] = x.kind === "rm" ? (x.data || {}).v : x.data });
+          if ((r.data || []).length < 1000) break
+        }
+        synMerge(R); SYN.min = f; synPersist(); synOK()
+      } catch (e) { SYN.noLoad = Date.now(); synErr(e); throw e }
+    }
+    function synNeed(from, then) {
+      if (!SUB || !SYN.node || Date.now() - SYN.noLoad < 30000) return false;
+      const f = from || "0000-01-01"; if (f >= SYN.min) return false;
+      LOADP = (LOADP || Promise.resolve()).catch(() => { }).then(() => synLoad(f)); LOADP.then(() => then(), () => then());
+      return true
+    }
+
+    function synRefresh() {
+
+      const ae = document.activeElement, typing = ae && /^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName) && ae.closest && ae.closest("#v");
+
+      if (TAB === "dash") { renderDash(); SYN.stale = false; return }
+
+      if (typing) { SYN.stale = true; return }
+
+      const tw = $("#v .tw"), pos = tw ? [tw.scrollTop, tw.scrollLeft] : null;
+
+      if (TAB === "hourly") renderHP(); else if (TAB === "break") { renderLog(); renderPending() } else if (TAB === "prod" || TAB === "down") renderRaw(TAB); else { SYN.stale = false; return }
+
+      const t2 = $("#v .tw"); if (pos && t2) { t2.scrollTop = pos[0]; t2.scrollLeft = pos[1] }
+
+      SYN.stale = false
+
+    }
+
+    async function synTick() { if (document.hidden) return; const c = await synPull(); if (c || SYN.stale) synRefresh() }
+
+    async function synInit() {
+
+      SYN.node = ERP.spath(SUB.id + "/x", ERP.mode).split("/")[0]; SYN.min = addD(ymd(new Date()), -SYN.win);
+
+      try { SENT = JSON.parse(localStorage.getItem(KEY + "sent") || "null") || { hp: {}, bd: {}, rm: {} } } catch (e) { SENT = { hp: {}, bd: {}, rm: {} } }
+
+      SENT.hp = SENT.hp || {}; SENT.bd = SENT.bd || {}; SENT.rm = SENT.rm || {};
+
+      await synPull(); synSoon();                 /* ager local data (jegulo server-e jayni) auto upload hoy */
+
+      setInterval(synTick, 10000);
+
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) synTick() });
+
+      window.addEventListener("online", () => { synSoon(); synTick() })
+
+    }
+
   </script>
 </body>
 
