@@ -1858,7 +1858,7 @@
         const o = g[nm] = g[nm] || { h: [], t: [] }, dd = DY[q[0]] = DY[q[0]] || { t: 0, a: 0 };
         const bp = BP[q[2]] = BP[q[2]] || {}, bc = bp[catOf(mi)] = bp[catOf(mi)] || { t: 0, a: 0 }, cp = CP[catOf(mi)] = CP[catOf(mi)] || {}, cm = cp[nm] = cp[nm] || { t: 0, a: 0 };
         for (const i of hrs) { const v = (r.h && r.h[i]) || 0, t = stp ? 0 : (dcap || num(r.c && r.c[i])) * 60; o.h[i] = (o.h[i] || 0) + v; o.t[i] = (o.t[i] || 0) + t; A += v; T += t; dd.a += v; dd.t += t; bc.a += v; bc.t += t; cm.a += v; cm.t += t }
-        if (hrs.some(i => num(r.h && r.h[i]) > 0)) RUN.add(q[2] + "|" + q[3]);
+        if (hrs.some(i => num(r.h && r.h[i]) > 0)) RUN.add(String(q[3]));
         if (mt(0)) R += r.rej || 0
       });
       const ac = T ? Math.round(A / T * 100) : 0, rj = A + R ? (R / (A + R) * 100).toFixed(1) : "0.0";
@@ -1872,9 +1872,8 @@
         }
       });
       /* Category wise MC Qty / Running Qty / Idle Qty */
-      const UNI = {}; Object.keys(BAYS).forEach(b => { BAYS[b].forEach(m => { if (has("mc", m.no) && mcOK(b, m) && (has("model", m.hanger) || RUN.has(b + "|" + m.no))) UNI[b + "|" + m.no] = m }) });
-      RUN.forEach(k => { if (!UNI[k]) { const p = k.split("|"); UNI[k] = mcInfo(p[0], p[1]) } });
-      const CT = {}; Object.keys(UNI).forEach(k => { const c = (UNI[k].cat || UNI[k].model || "").trim() || "Uncategorized", o = CT[c] = CT[c] || { mc: 0, run: 0, idle: [] }; o.mc++; if (RUN.has(k)) o.run++; else o.idle.push({ no: UNI[k].no || k.split("|")[1], cat: c, range: UNI[k].hanger || "" }) });
+      const UNI = {}; Object.keys(BAYS).forEach(b => { BAYS[b].forEach(m => { if (has("mc", m.no) && mcOK(b, m) && (has("model", m.hanger) || RUN.has(m.no))) UNI[m.no] = m }) });
+      const CT = {}; Object.keys(UNI).forEach(k => { const c = (UNI[k].cat || UNI[k].model || "").trim() || "Uncategorized", o = CT[c] = CT[c] || { mc: 0, run: 0, idle: [] }; o.mc++; if (RUN.has(k)) o.run++; else o.idle.push({ no: k, cat: c, range: UNI[k].hanger || "" }) });
       const cks = Object.keys(CT).sort((a, b) => CT[b].mc - CT[a].mc || a.localeCompare(b));
       const cMC = cks.reduce((a, c) => a + CT[c].mc, 0), cRun = cks.reduce((a, c) => a + CT[c].run, 0);
       idleClose(); IDLE = [];
