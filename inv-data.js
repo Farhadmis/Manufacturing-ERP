@@ -52,6 +52,7 @@ const InvData = (() => {
       const { data, error } = await q; fail(error); return data || [];
     }
     async importTransactions(rows, tag) { const { data, error } = await this.sb.rpc(R.importTx, { p_rows: rows, p_tag: tag || "EXCEL-IMPORT" }); fail(error); return data }
+    async edit(id, e) { const { error } = await this.sb.rpc("inv_edit_tx", { p_id: id, p_type: e.type, p_qty: e.qty, p_ref: e.ref, p_reason: e.remark }); fail(error) }
     async reverse(id, reason) { const { data, error } = await this.sb.rpc(R.reverse, { p_id: id, p_reason: reason }); fail(error); return data }
 
     /* ---- opening stock ---- */
