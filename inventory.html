@@ -872,6 +872,7 @@
     <div class="box" id="mbox"></div>
   </div>
   <div id="toast"></div>
+  <div id="live" style="display:none;position:fixed;right:16px;bottom:16px;z-index:50;background:#fff;border:1px solid #e2e8f0;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.08)"></div>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script src="erp.js"></script>
@@ -942,7 +943,21 @@
       entry: "M4 4h16v16H4zM12 8v8M8 12h8", pos: "M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9", led: "M5 4h14v16H5zM8 9h8M8 13h8M8 17h5", dash: "M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z",
       mat: "M4 7l8-4 8 4-8 4zM4 12l8 4 8-4M4 17l8 4 8-4", open: "M5 21V4M5 4h13l-3 4 3 4H5", users: "M16 20v-2a4 4 0 00-8 0v2M12 12a3 3 0 100-6 3 3 0 000 6z", tools: "M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v3M12 19v3M2 12h3M19 12h3"
     };
+    /* ===== Live sync: Ledger ও Stock Position প্রতি ৩০ সেকেন্ডে ===== */
+    let SYNC_AT = "";
+    function live(ok) {
+      const e = $("#live"); if (ok) SYNC_AT = new Date().toLocaleTimeString("en-GB");
+      e.style.display = "block"; e.style.color = ok ? "#15803d" : "#b91c1c";
+      e.textContent = ok ? "● Live synced " + SYNC_AT : "● Sync failed" + (SYNC_AT ? " · শেষ " + SYNC_AT : "");
+    }
+    setInterval(() => {
+      const a = document.activeElement;
+      if (document.hidden || $("#mdl").style.display === "grid" || (a && /INPUT|SELECT|TEXTAREA/.test(a.tagName))) return;
+      if (tab === "led" && $("#lbd")) ledGo();
+      else if (tab === "pos" && ST.pos.rows && $("#pbd")) posGo(true);
+    }, 30000);
     function go(t) {
+      $("#live").style.display = "none"; SYNC_AT = "";
       tab = t; const T = [["entry", "Entry"], ["pos", "Stock Position"], ["led", "Ledger"], ...(ADM ? [["dash", "Dashboard"], ["mat", "Materials"], ["open", "Opening & Import"], ["users", "Users & Units"], ["tools", "Admin Tools"]] : [])];
       $("#sd").innerHTML = `<div class="nv t" onclick="$('#sd').classList.toggle('col')"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></div>` +
         T.map(([k, n]) => `<div class="nv ${k === t ? "on" : ""}" onclick="go('${k}')"><svg viewBox="0 0 24 24"><path d="${IC[k]}"/></svg><span>${n}</span></div>`).join("");
@@ -951,7 +966,7 @@
 
     /* ================= Entry ================= */
     async function vEntry() {
-      const E = ST.ent; if (!E.unit) E.unit = ADM ? (aUnits()[0] || {}).id : MY;
+      const E = ST.ent; E.su = null; if (!E.unit) E.unit = ADM ? (aUnits()[0] || {}).id : MY;
       $("#v").innerHTML = `<div class="card"><div class="fr one">
     <label>Unit ${ADM ? `<select onchange="entUnit(this.value)">${uOpts(E.unit)}</select>` : `<span class="chip">${esc(uname(MY))}</span>`}</label>
     <label>Entry date <input type="date" value="${E.date}" max="${today()}" onchange="entDate(this.value)"></label>
@@ -959,8 +974,8 @@
     <label>Remarks <input value="${esc(E.rem)}" oninput="ST.ent.rem=this.value"></label>
     <label>Search <input id="eq" value="${esc(E.q)}" placeholder="Item / category…" oninput="entFilter()"></label>
     ${gcPair("e", E, entRows)}
-    <span class="mu" id="ecnt" style="align-self:center"></span><button class="b pri" style="margin-left:auto" onclick="entSave()">Save entries</button></div>
-    <div class="note">Monthly Inward/Outward: মাসের শেষ তারিখ (বা প্রকৃত তারিখ) দিয়ে প্রতিটি Item-এর পরিমাণ লিখুন। Entry একবার Save হলে বদলানো যায় না - ভুল হলে Admin Reverse করবে।</div></div>
+    <span class="mu" id="ecnt" style="align-self:center"></span></div>
+    <div class="note">Monthly Inward/Outward: মাসের শেষ তারিখ (বা প্রকৃত তারিখ) দিয়ে প্রতিটি Item-এর পরিমাণ লিখুন। সংখ্যা লিখে Enter বা Tab চাপলেই Auto Save হবে। ভুল হলে Ledger থেকে Edit করুন (User: ২৪ ঘণ্টার মধ্যে)।</div></div>
     <div class="card tw" id="etb"><div class="empty">Loading stock…</div></div>`;
       await entStock(); entRows();
     }
@@ -970,7 +985,7 @@
     async function entStock() {
       const E = ST.ent, key = E.unit + "|" + E.date; if (E.su === key) return; const t = today(), d = E.date || t;
       const [a, b] = await Promise.all([ask(() => InvData.position(d, d, E.unit)), d === t ? null : ask(() => InvData.position(t, t, E.unit))]);
-      E.op = {}; E.cl = {}; E.stock = {}; (a || []).forEach(r => { E.op[r.material_id] = +r.opening || 0; E.cl[r.material_id] = +r.closing || 0 });
+      E.op = {}; E.cl = {}; E.stock = {}; E.day = {}; if (a) live(true); (a || []).forEach(r => { E.day[r.material_id] = { i: +r.inward || 0, o: +r.outward || 0 }; E.op[r.material_id] = +r.opening || 0; E.cl[r.material_id] = +r.closing || 0 });
       if (d === t) E.stock = { ...E.cl }; else (b || []).forEach(r => E.stock[r.material_id] = +r.closing || 0); E.su = key
     }
     function entFilter() { ST.ent.q = $("#eq").value; entRows() }
@@ -979,21 +994,37 @@
       $("#etb").innerHTML = L.length ? `<table><tr><th>Group</th><th>Category Type</th><th>Item Name</th><th>UOM</th><th class="n">Opening Stock</th><th class="n">Inward</th><th class="n">Outward</th><th class="n">Closing</th></tr>` +
         L.slice(0, cap).map(m => {
           const e = E.map[m.id] || {}; return `<tr><td class="mu">${esc(m.grp)}</td><td class="mu">${esc(m.category)}</td><td><b>${esc(m.item_name)}</b></td><td>${esc(m.unit_type)}</td><td class="n">${f(E.op[m.id] || 0)}</td>
-      <td class="n"><input type="number" min="0" step="any" value="${v(e.i)}" oninput="entSet(${m.id},'i',this.value)"></td><td class="n"><input type="number" min="0" step="any" value="${v(e.o)}" oninput="entSet(${m.id},'o',this.value)"></td><td class="n" id="ecl${m.id}"><b>${f((E.cl[m.id] || 0) + (e.i || 0) - (e.o || 0))}</b></td></tr>`
+      <td class="n"><input type="number" min="0" step="any" value="${v(e.i)}" oninput="entSet(${m.id},'i',this.value)" onchange="entAuto(${m.id},'i',this)">${savedTag(m.id, 'i')}</td><td class="n"><input type="number" min="0" step="any" value="${v(e.o)}" oninput="entSet(${m.id},'o',this.value)" onchange="entAuto(${m.id},'o',this)">${savedTag(m.id, 'o')}</td><td class="n" id="ecl${m.id}"><b>${f((E.cl[m.id] || 0) + (e.i || 0) - (e.o || 0))}</b></td></tr>`
         }).join("") +
         `</table>${L.length > cap ? `<div class="note" style="padding:8px 12px">প্রথম ${cap}টি দেখানো হচ্ছে (মোট ${L.length}) - Search/Group দিয়ে ছোট করুন।</div>` : ""}` : `<div class="empty">কোনো Item পাওয়া যায়নি</div>`;
       entCount();
     }
     function entSet(id, k, val) { const E = ST.ent, n = +val, e = E.map[id] = E.map[id] || {}; if (n > 0) e[k] = n; else delete e[k]; if (!e.i && !e.o) delete E.map[id]; const c = $("#ecl" + id); if (c) { const v = (E.cl[id] || 0) + (e.i || 0) - (e.o || 0); c.innerHTML = `<b class="${v < 0 ? "bad" : ""}">${f(v)}</b>` } entCount() }
     function entCount() { const n = Object.keys(ST.ent.map).length, e = $("#ecnt"); if (e) e.textContent = n ? n + " item(s) pending" : "" }
-    async function entSave() {
-      if (BUSY) return; const E = ST.ent, V = InvLogic.validateEntry(E.map, E.stock, MM, ALLOWNEG);
-      if (!E.date) return toast("Date দিন", true); if (!V.n) return toast("কোনো Inward/Outward লেখা হয়নি", true);
-      if (V.errs.length) return toast(V.errs.slice(0, 4).join(" · ") + (V.errs.length > 4 ? " …" : ""), true);
-      if (!confirm(`${uname(E.unit)} · ${E.date}\n${V.n} item-এর entry Save করবেন? Save হলে বদলানো যাবে না।`)) return;
-      BUSY = true; const rows = Object.entries(E.map).map(([id, v]) => ({ material_id: +id, inward: v.i || 0, outward: v.o || 0 }));
-      const n = await ask(() => InvData.postEntries(E.unit, E.date, rows, E.ref, E.rem)); BUSY = false;
-      if (n != null) { toast(n + " transaction saved"); E.map = {}; E.su = null; await entStock(); entRows() }
+    /* ===== Auto Save: এক এক করে save হয়, saved মোট box-এর নিচে থাকে ===== */
+    const savedText = (id, k) => { const n = ((ST.ent.day || {})[id] || {})[k]; return n ? "✓ " + f(n) + " saved" : "" };
+    const savedTag = (id, k) => `<div id="sv${k}${id}" style="font-size:11px;color:#15803d">${savedText(id, k)}</div>`;
+    let QUEUE = Promise.resolve();
+    function entAuto(id, k, el) {
+      const n = +el.value, E = ST.ent; if (!(n > 0) || el.readOnly) return;
+      if (!E.date) return toast("Date দিন", true);
+      const job = { unit: E.unit, date: E.date, ref: E.ref, rem: E.rem };
+      el.readOnly = true;
+      QUEUE = QUEUE.then(async () => {
+        const same = () => E.unit === job.unit && E.date === job.date;
+        const V = InvLogic.validateEntry({ [id]: { [k]: n } }, same() ? E.stock : {}, MM, ALLOWNEG || !same());
+        if (V.errs.length) { el.readOnly = false; el.style.borderColor = "#b91c1c"; return toast(V.errs[0], true) }
+        const done = await ask(() => InvData.postEntries(job.unit, job.date, [{ material_id: id, inward: k === "i" ? n : 0, outward: k === "o" ? n : 0 }], job.ref, job.rem));
+        el.readOnly = false; live(done != null);
+        if (done == null) { el.style.borderColor = "#b91c1c"; return }
+        el.value = ""; el.style.borderColor = "";
+        if (!same()) return;
+        const d = E.day[id] = E.day[id] || { i: 0, o: 0 }, delta = k === "i" ? n : -n;
+        d[k] += n; E.cl[id] = (E.cl[id] || 0) + delta; E.stock[id] = (E.stock[id] || 0) + delta;
+        if (E.map[id]) delete E.map[id][k];
+        entSet(id, k, 0);
+        const t = $("#sv" + k + id); if (t) t.textContent = savedText(id, k);
+      }).catch(e => { el.readOnly = false; toast(e.message || String(e), true) });
     }
 
     /* ================= Stock Position ================= */
@@ -1009,11 +1040,11 @@
     <button class="b pri" onclick="posGo()">Show</button><button class="b" onclick="posXls()">⬇ Excel</button></div></div><div id="pbd"><div class="empty">Loading…</div></div>`;
       posGo();
     }
-    async function posGo() {
+    async function posGo(quiet) {
       const P = ST.pos; P.to = $("#pt").value || today(); P.from = P.mode === "range" ? ($("#pf").value || mStart(P.to)) : P.to;
       if (P.from > P.to) return toast("From date, To date-এর পরে হতে পারে না", true);
-      $("#pbd").innerHTML = `<div class="empty">Loading…</div>`; const unit = ADM ? (P.view === "all" ? null : P.view) : MY;
-      const rows = await ask(() => InvData.position(P.from, P.to, unit)); if (!rows) return; P.rows = rows; posDraw();
+      if (quiet !== true) $("#pbd").innerHTML = `<div class="empty">Loading…</div>`; const unit = ADM ? (P.view === "all" ? null : P.view) : MY;
+      const rows = await ask(() => InvData.position(P.from, P.to, unit)); live(!!rows); if (!rows) return; P.rows = rows; posDraw();
     }
     function posList() {
       const P = ST.pos, C = InvLogic.combine(P.rows || []);
@@ -1044,18 +1075,45 @@
       $("#v").innerHTML = `<div class="card"><div class="fr">${ADM ? `<label>Unit <select id="lu">${uOpts(L.unit, true)}</select></label>` : ""}
     <label>From <input type="date" id="lf" value="${L.from}"></label><label>To <input type="date" id="lt" value="${L.to}"></label>
     <label>Type <select id="ly"><option value="">All</option><option value="IN" ${L.type === "IN" ? "selected" : ""}>Inward</option><option value="OUT" ${L.type === "OUT" ? "selected" : ""}>Outward</option></select></label>
-    <label>Search item <input id="lq" value="${esc(L.q)}"></label><button class="b pri" onclick="ledGo()">Show</button></div><div class="note">সর্বশেষ ৩০০টি transaction. Transaction বদলানো/মোছা যায় না${ADM ? " - ভুল হলে Reverse করুন" : ""}।</div></div><div id="lbd"></div>`;
+    <label>Search item <input id="lq" value="${esc(L.q)}"></label><button class="b pri" onclick="ledGo()">Show</button></div><div class="note">সর্বশেষ ৩০০টি transaction. ${ADM ? "Admin যেকোনো সময় Edit বা Reverse করতে পারবেন।" : "নিজের Entry ২৪ ঘণ্টার মধ্যে Edit করা যাবে (Remark বাধ্যতামূলক)। এরপর Admin-এর সাথে যোগাযোগ করুন।"}</div></div><div id="lbd"></div>`;
       ledGo();
     }
     async function ledGo() {
       const L = ST.led; L.unit = ADM ? $("#lu").value : ""; L.from = $("#lf").value; L.to = $("#lt").value; L.type = $("#ly").value; L.q = $("#lq").value;
-      const rows = await ask(() => InvData.transactions({ unit: ADM ? L.unit : MY, from: L.from, to: L.to, type: L.type })); if (!rows) return;
+      const rows = await ask(() => InvData.transactions({ unit: ADM ? L.unit : MY, from: L.from, to: L.to, type: L.type })); live(!!rows); if (!rows) return;
+      L.rows = rows;
       const rev = new Set(rows.filter(r => r.reversal_of).map(r => r.reversal_of)), q = L.q.toLowerCase(), mm = r => r.inv_materials || {};
       const R = rows.filter(r => !q || (mm(r).item_name || "").toLowerCase().includes(q));
-      $("#lbd").innerHTML = `<div class="card tw">${R.length ? `<table><tr><th>#</th><th>Date</th><th>Unit</th><th>Item</th><th>Type</th><th class="n">Qty</th><th>UOM</th><th>Ref</th><th>Remarks</th><th>By</th>${ADM ? "<th></th>" : ""}</tr>` +
+      $("#lbd").innerHTML = `<div class="card tw">${R.length ? `<table><tr><th>#</th><th>Date</th><th>Unit</th><th>Item</th><th>Type</th><th class="n">Qty</th><th>UOM</th><th>Ref</th><th>Remarks</th><th>By</th><th></th></tr>` +
         R.map(r => `<tr><td class="mu">${r.id}</td><td>${r.tx_date}</td><td>${esc(uname(r.unit_id))}</td><td><b>${esc(mm(r).item_name || r.material_id)}</b></td><td><span class="tag ${r.tx_type === "IN" ? "in" : "out"}">${r.tx_type === "IN" ? "Inward" : "Outward"}</span></td>
     <td class="n ${r.qty < 0 ? "bad" : ""}">${f(r.qty)}</td><td>${esc(mm(r).unit_type || "")}</td><td>${esc(r.ref_no || "")}</td><td class="mu">${esc(r.remarks || "")}</td><td class="mu">${esc(r.created_by_name || r.created_by_login || "")}<br><span style="font-size:11px">${(r.created_at || "").slice(0, 16).replace("T", " ")}</span></td>
-    ${ADM ? `<td>${r.reversal_of ? `<span class="tag off">reversal</span>` : rev.has(r.id) ? `<span class="tag off">reversed</span>` : `<button class="b sm red" onclick="txRev(${r.id})">Reverse</button>`}</td>` : ""}</tr>`).join("") + `</table>` : `<div class="empty">কোনো transaction নেই</div>`}</div>`;
+    <td style="white-space:nowrap">${ledAct(r, rev)}</td></tr>`).join("") + `</table>` : `<div class="empty">কোনো transaction নেই</div>`}</div>`;
+    }
+    // Admin: যেকোনো সময়। অন্যরা: শুধু নিজের Entry, ২৪ ঘণ্টার মধ্যে।
+    const canEdit = r => ADM || (r.created_by === ME.id && Date.now() - Date.parse(r.created_at) < 864e5);
+    function ledAct(r, rev) {
+      if (r.reversal_of) return `<span class="tag off">reversal</span>`;
+      if (rev.has(r.id)) return `<span class="tag off">reversed</span>`;
+      return (canEdit(r) ? `<button class="b sm" onclick="txEdit(${r.id})">Edit</button> ` : "") +
+        (ADM ? `<button class="b sm red" onclick="txRev(${r.id})">Reverse</button>` : "");
+    }
+    function txEdit(id) {
+      const r = ST.led.rows.find(x => x.id === id); if (!r) return;
+      modal(`<b>Transaction #${id} Edit</b><div class="note">${esc((r.inv_materials || {}).item_name || r.material_id)}</div>
+    <div class="fr"><label>Type <select id="ety"><option value="IN">Inward</option><option value="OUT" ${r.tx_type === "OUT" ? "selected" : ""}>Outward</option></select></label>
+    <label>Qty <input type="number" id="eqt" min="0" step="any" value="${r.qty}"></label>
+    <label>Ref <input id="erf" value="${esc(r.ref_no || "")}"></label>
+    <label>Remark (বাধ্যতামূলক) <input id="erm" placeholder="কেন Edit করছেন?"></label></div>
+    <div class="fr"><button class="b pri" onclick="txSave(${id})">Save</button><button class="b" onclick="closeM()">Cancel</button></div>`);
+    }
+    async function txSave(id) {
+      const qty = +$("#eqt").value, remark = $("#erm").value.trim();
+      if (!(qty > 0)) return toast("সঠিক Qty দিন", true);
+      if (!remark) return toast("Remark দিন", true);
+      if (BUSY) return; BUSY = true;
+      const ok = await ask(async () => { await InvData.edit(id, { type: $("#ety").value, qty, ref: $("#erf").value.trim(), remark }); return true });
+      BUSY = false;
+      if (ok) { closeM(); toast("Updated"); ledGo() }
     }
     async function txRev(id) {
       const r = prompt("Transaction #" + id + " Reverse করার কারণ লিখুন:"); if (r === null) return; if (!r.trim()) return toast("কারণ দিন", true);
