@@ -524,6 +524,17 @@
 .mco-bay svg{display:block;width:100%;height:auto}
 .mco-bay rect[data-bay]{cursor:pointer}
 .mco-bay rect[data-bay]:hover{filter:brightness(1.07)}
+.mco-bl{margin-top:14px}
+.mco-xl{margin-left:auto;background:#fff;color:#0b3d94;border:0;border-radius:8px;padding:6px 14px;font:700 12.5px Inter,system-ui,sans-serif;cursor:pointer}
+.mco-blw{overflow-x:auto;padding:12px 14px 14px}
+.mco-bl table{width:100%;min-width:640px;border-collapse:collapse;table-layout:fixed;font-size:12.5px;color:#0f2a5a;background:#fff}
+.mco-bl th,.mco-bl td{border:1px solid #dde7f5;padding:6px 10px;text-align:center}
+.mco-bl th{color:#fff;font-size:13px}
+.mco-bl th small{display:block;font-size:11px;font-weight:600;opacity:.92}
+.mco-bl .sl{width:44px;color:#6d7c99}
+.mco-bl th.sl{background:#0b3d94;color:#fff}
+.mco-bl td span{display:block;font-size:11px;color:#6d7c99}
+.mco-bl tbody tr:nth-child(even){background:#f5f8fe}
 .mco-age path[data-ag],.mco-al div[data-ag]{cursor:pointer}
 .mco-age path[data-ag]:hover{filter:brightness(1.07)}
 #mco-tip{position:fixed;z-index:9999;display:none;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(16,44,92,.28);padding:10px 12px;max-width:min(560px,92vw);max-height:80vh;overflow:hidden;font-size:12px;color:var(--navy)}
@@ -734,6 +745,37 @@
                 });
                 return '<div class="mco-dc mco-bay">' + head + '<div class="mco-db">' + s + '</svg></div></div>'
             }
+            /* ---------- Bay wise MC List (table) ---------- */
+            let BLX = [];
+            document.addEventListener("click", e => {
+                const btn = e.target.closest && e.target.closest(".mco-xl"); if (!btn) return;
+                const save = () => {
+                    const ws = XLSX.utils.aoa_to_sheet(BLX), wb = XLSX.utils.book_new();
+                    ws["!cols"] = BLX[0].map((h, i) => ({ wch: i ? 16 : 5 }));
+                    XLSX.utils.book_append_sheet(wb, ws, "Bay wise MC List");
+                    XLSX.writeFile(wb, "Bay_wise_MC_List.xlsx")
+                };
+                if (window.XLSX) return save();
+                const sc = document.createElement("script");
+                sc.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
+                btn.disabled = true;
+                sc.onload = () => { btn.disabled = false; save() };
+                sc.onerror = () => { btn.disabled = false; sc.remove(); alert("Excel library load হয়নি। Internet connection check করে আবার চেষ্টা করুন।") };
+                document.head.appendChild(sc)
+            });
+            function bayListHTML(L) {
+                const by = {}; L.forEach(r => { if (r.loc) (by[r.loc] = by[r.loc] || []).push(r) });
+                const nat = (a, b) => String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: "base" });
+                const ks = Object.keys(by).sort(nat); if (!ks.length) return "";
+                ks.forEach(k => by[k].sort((a, b) => nat(a.mc, b.mc)));
+                const n = Math.max(...ks.map(k => by[k].length)), total = ks.reduce((t, k) => t + by[k].length, 0);
+                BLX = [["SL"].concat(...ks.map(k => [k + " MC No", k + " Tonnage"]))];
+                for (let i = 0; i < n; i++) BLX.push([i + 1].concat(...ks.map(k => { const r = by[k][i]; return r ? [r.mc, r.tg || ""] : ["", ""] })));
+                let h = '<div class="mco-dc mco-bl">' + DH(ICO_LAY, "Bay wise MC List (" + total + " MC)").replace("</h4>", '</h4><button type="button" class="mco-xl">Excel Download</button>') + '<div class="mco-blw"><table><thead><tr><th class="sl">SL</th>' +
+                    ks.map((k, i) => '<th style="background:' + TGC[i % TGC.length][0] + '">' + E(k) + '<small>' + by[k].length + ' MC</small></th>').join("") + '</tr></thead><tbody>';
+                for (let i = 0; i < n; i++) h += '<tr><td class="sl">' + (i + 1) + '</td>' + ks.map(k => { const r = by[k][i]; return r ? '<td><b>' + E(r.mc) + '</b>' + (r.tg ? '<span>' + E(r.tg) + '</span>' : '') + '</td>' : '<td></td>' }).join("") + '</tr>';
+                return h + '</tbody></table></div></div>'
+            }
             (function tip() {
                 if (window.__mcoTip) return; window.__mcoTip = 1;
                 const T = document.createElement("div"); T.id = "mco-tip"; document.body.appendChild(T);
@@ -766,7 +808,7 @@
             })();
             function draw() {
                 const L = rowsF(), b = Q("#mco-body"); if (!b) return;
-                b.innerHTML = cardsHTML(L) + chartHTML(L) + '<div class="mco-two">' + ageHTML(L) + tonHTML(L) + '</div>' + bayHTML(L)
+                b.innerHTML = cardsHTML(L) + chartHTML(L) + '<div class="mco-two">' + ageHTML(L) + tonHTML(L) + '</div>' + bayHTML(L) + bayListHTML(L)
             }
 
             async function showMco() {
