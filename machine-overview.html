@@ -459,7 +459,7 @@
 .mco-fb{position:sticky;top:0;z-index:50;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px;box-shadow:0 4px 14px rgba(16,44,92,.12)}
 .mco-fh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-weight:700;color:var(--navy)}
 .mco-fh button{border:1px solid var(--line);background:#fff;color:var(--red);border-radius:8px;padding:5px 12px;font-weight:600;cursor:pointer;font-size:12px}
-.mco-fg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.mco-fg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
 @media(max-width:900px){.mco-fg{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
 .mco-f{position:relative}
 .mco-f>label{display:block;font-size:11px;font-weight:600;color:var(--mute);margin-bottom:3px}
@@ -592,7 +592,7 @@
 
             /* ---------- filters ---------- */
             function btnTxt(k) { const s = F[k]; return !s.size ? "All" : s.size === 1 ? ([...s][0] || "(Blank)") : s.size + " selected" }
-            const FKEYS = ["tg", "yr", "loc", "st", "ag", "ar"]; /* filter bar-e shudhu ei koyta */
+            const FKEYS = ["ton", "tg", "yr", "loc", "st", "ag", "ar"]; /* filter bar-e shudhu ei koyta */
             function filterHTML() {
                 return '<div class="mco-fb"><div class="mco-fh"><span>Filters</span><button type="button" data-a="reset">Reset all</button></div><div class="mco-fg">' +
                     FKEYS.map(k => COLS.find(c => c[0] === k)).map(c => '<div class="mco-f" data-k="' + c[0] + '"><label>' + E(c[1]) + '</label><button type="button" data-a="tog"><span>' + E(btnTxt(c[0])) + '</span><small>▾</small></button>' +
@@ -746,14 +746,14 @@
                 return '<div class="mco-dc mco-bay">' + head + '<div class="mco-db">' + s + '</svg></div></div>'
             }
             /* ---------- Bay wise MC List (table) ---------- */
-            let BLX = [];
+            const BLX = {};
             document.addEventListener("click", e => {
                 const btn = e.target.closest && e.target.closest(".mco-xl"); if (!btn) return;
                 const save = () => {
-                    const ws = XLSX.utils.aoa_to_sheet(BLX), wb = XLSX.utils.book_new();
-                    ws["!cols"] = BLX[0].map((h, i) => ({ wch: i ? 16 : 5 }));
-                    XLSX.utils.book_append_sheet(wb, ws, "Bay wise MC List");
-                    XLSX.writeFile(wb, "Bay_wise_MC_List.xlsx")
+                    const X = BLX[btn.dataset.f], ws = XLSX.utils.aoa_to_sheet(X.rows), wb = XLSX.utils.book_new();
+                    ws["!cols"] = X.rows[0].map((h, i) => ({ wch: i ? 16 : 5 }));
+                    XLSX.utils.book_append_sheet(wb, ws, X.title.slice(0, 31));
+                    XLSX.writeFile(wb, X.title.replace(/ /g, "_") + ".xlsx")
                 };
                 if (window.XLSX) return save();
                 const sc = document.createElement("script");
@@ -763,17 +763,17 @@
                 sc.onerror = () => { btn.disabled = false; sc.remove(); alert("Excel library load হয়নি। Internet connection check করে আবার চেষ্টা করুন।") };
                 document.head.appendChild(sc)
             });
-            function bayListHTML(L) {
-                const by = {}; L.forEach(r => { if (r.loc) (by[r.loc] = by[r.loc] || []).push(r) });
+            function mcListHTML(L, f, title, sub, subName) {
+                const by = {}; L.forEach(r => { if (r[f]) (by[r[f]] = by[r[f]] || []).push(r) });
                 const nat = (a, b) => String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: "base" });
                 const ks = Object.keys(by).sort(nat); if (!ks.length) return "";
                 ks.forEach(k => by[k].sort((a, b) => nat(a.mc, b.mc)));
                 const n = Math.max(...ks.map(k => by[k].length)), total = ks.reduce((t, k) => t + by[k].length, 0);
-                BLX = [["SL"].concat(...ks.map(k => [k + " MC No", k + " Tonnage"]))];
-                for (let i = 0; i < n; i++) BLX.push([i + 1].concat(...ks.map(k => { const r = by[k][i]; return r ? [r.mc, r.tg || ""] : ["", ""] })));
-                let h = '<div class="mco-dc mco-bl">' + DH(ICO_LAY, "Bay wise MC List (" + total + " MC)").replace("</h4>", '</h4><button type="button" class="mco-xl">Excel Download</button>') + '<div class="mco-blw"><table><thead><tr><th class="sl">SL</th>' +
+                const X = BLX[f] = { title, rows: [["SL"].concat(...ks.map(k => [k + " MC No", k + " " + subName]))] };
+                for (let i = 0; i < n; i++) X.rows.push([i + 1].concat(...ks.map(k => { const r = by[k][i]; return r ? [r.mc, r[sub] || ""] : ["", ""] })));
+                let h = '<div class="mco-dc mco-bl">' + DH(ICO_LAY, title + " (" + total + " MC)").replace("</h4>", '</h4><button type="button" class="mco-xl" data-f="' + f + '">Excel Download</button>') + '<div class="mco-blw"><table style="min-width:' + Math.max(640, 44 + ks.length * 105) + 'px"><thead><tr><th class="sl">SL</th>' +
                     ks.map((k, i) => '<th style="background:' + TGC[i % TGC.length][0] + '">' + E(k) + '<small>' + by[k].length + ' MC</small></th>').join("") + '</tr></thead><tbody>';
-                for (let i = 0; i < n; i++) h += '<tr><td class="sl">' + (i + 1) + '</td>' + ks.map(k => { const r = by[k][i]; return r ? '<td><b>' + E(r.mc) + '</b>' + (r.tg ? '<span>' + E(r.tg) + '</span>' : '') + '</td>' : '<td></td>' }).join("") + '</tr>';
+                for (let i = 0; i < n; i++) h += '<tr><td class="sl">' + (i + 1) + '</td>' + ks.map(k => { const r = by[k][i]; return r ? '<td><b>' + E(r.mc) + '</b>' + (r[sub] ? '<span>' + E(r[sub]) + '</span>' : '') + '</td>' : '<td></td>' }).join("") + '</tr>';
                 return h + '</tbody></table></div></div>'
             }
             (function tip() {
@@ -808,7 +808,7 @@
             })();
             function draw() {
                 const L = rowsF(), b = Q("#mco-body"); if (!b) return;
-                b.innerHTML = cardsHTML(L) + chartHTML(L) + '<div class="mco-two">' + ageHTML(L) + tonHTML(L) + '</div>' + bayHTML(L) + bayListHTML(L)
+                b.innerHTML = cardsHTML(L) + chartHTML(L) + '<div class="mco-two">' + ageHTML(L) + tonHTML(L) + '</div>' + bayHTML(L) + mcListHTML(L, "loc", "Bay wise MC List", "tg", "Tonnage Group") + mcListHTML(L, "ton", "Tonnage wise MC List", "loc", "Bay") + mcListHTML(L, "tg", "Tonnage Group wise MC List", "loc", "Bay")
             }
 
             async function showMco() {
